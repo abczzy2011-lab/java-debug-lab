@@ -174,13 +174,12 @@
       { sel: '.hub-shell .entry-grid > *', step: 0.055 },
       { sel: '.hub-shell .hub-sec-title', step: 0 },
       { sel: '.content .part-title', step: 0 },
-      { sel: '.content .ch-card', step: 0.045 },
-      { sel: '.content .module-card', step: 0.04 },
+      { sel: '.content .ch-card', step: 0.04, max: 5 },
+      { sel: '.content .module-card', step: 0.04, max: 4 },
       { sel: '.exam-blueprint .exam-section-head', step: 0 },
-      { sel: '.exam-blueprint .exam-scope > *', step: 0.045 },
+      { sel: '.exam-blueprint .exam-scope > *', step: 0.04, max: 5 },
       { sel: '.term-window', step: 0 },
-      { sel: '.guide-route', step: 0 },
-      { sel: '.guide-route > *', step: 0.045 },
+      { sel: '.guide-route > *', step: 0.045, max: 6 },
       { sel: '.quiz-window', step: 0 },
       /* 题库 / 改错页的动态主面板：让首屏和题卡也有统一的入场节奏 */
       { sel: '.quiz-panel .term-panel-head', step: 0 },
@@ -203,7 +202,10 @@
         if(el.dataset && el.dataset.fxDone) return;
         if(!el.classList.contains('fx-reveal')){
           el.classList.add('fx-reveal');
-          el.style.setProperty('--fx-delay', (n * spec.step).toFixed(3) + 's');
+          // 同组元素再多，也只让前几项承担错峰延迟；后面的卡片进入视口时立即开始，
+          // 避免长列表末尾等待近 1 秒才出现。
+          var stepIndex = Math.min(n, spec.max == null ? 6 : spec.max);
+          el.style.setProperty('--fx-delay', (stepIndex * spec.step).toFixed(3) + 's');
           el.addEventListener('animationend', function(e){
             if(e.animationName === 'fx-reveal') finish(el);
           }, { once: true });

@@ -320,7 +320,7 @@
           '<span class="stat"><b>' + chapters.length + '</b> 章</span>' +
           '<span class="stat"><b>' + total + '</b> ' + lessonWord() + '</span>' +
           '<span class="stat"><b>' + parts.length + '</b> 篇</span>' +
-          '<span class="stat"><b>' + Math.round(chars / 10000) + '</b> 万字 · ' + escapeHTML(cfg.materialLabel || '教材') + '</span>' +
+          '<span class="stat"><b>' + Math.round(chars / 10000) + '</b> 万字<span class="stat-note"> · ' + escapeHTML(cfg.materialLabel || '教材') + '</span></span>' +
           '<span class="stat"><b>' + done + '</b> ' + lessonWord() + '已完成</span>' +
         '</div>' +
         '<div class="hero-actions">' +

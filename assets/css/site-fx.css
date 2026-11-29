@@ -67,12 +67,13 @@ html.fx-motion .fx-tilt:focus-visible:not(:hover){
   pointer-events:none;
   opacity:0;
   background:
-    radial-gradient(260px circle at var(--fx-gx,50%) var(--fx-gy,0),
-      rgba(255,255,255,.13), rgba(200,169,118,.055) 34%, transparent 68%);
+    radial-gradient(250px circle at var(--fx-gx,50%) var(--fx-gy,0),
+      rgba(255,255,255,.16), rgba(200,169,118,.065) 30%, transparent 66%),
+    linear-gradient(118deg,rgba(255,255,255,.045),transparent 38%);
   mix-blend-mode:screen;
-  transition:opacity .22s ease;
+  transition:opacity .24s ease;
 }
-html.fx-motion .fx-tilt:hover .fx-glint{opacity:.9;will-change:opacity}
+html.fx-motion .fx-tilt:hover .fx-glint{opacity:.92;will-change:opacity}
 
 /* 顶部细进度条：长页面阅读位置，不占布局。 */
 .fx-progress{
