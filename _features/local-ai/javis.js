@@ -8,7 +8,7 @@ import { renderAnswer, validateCitations } from './src/citations.js';
 import { evaluateEnvironment, withBenchmark } from './src/perf-check.js?v=20261121c';
 import { runBenchmark } from './src/perf-benchmark.js?v=20261121b';
 import { admission, downloadDone, DECI } from './src/gatekeeper.js';
-import { createAssistant, MODELS, DEFAULT_MODEL_KEY, recommendModelKey, MODEL_FIT, inspectModelCache } from './src/assistant.js?v=20261123d';
+import { createAssistant, MODELS, DEFAULT_MODEL_KEY, recommendModelKey, MODEL_FIT, inspectModelCache } from './src/assistant.js?v=20261129z126';
 import { checkHealth, askCloud } from './src/cloud-client.js?v=20261122b';
 import { analyzeQuestion } from './src/query.js?v=20261123a';
 import { answerSiteQuestion } from './src/site-answer.js?v=20261122c';
@@ -1392,7 +1392,7 @@ function renderGate() {
       <div class="jv-copy">${esc(picked.size)}。下载完成后启用本地模型；云端 Javis 不依赖这次下载，随时可用。</div>
       <div class="jv-gate-card"><div class="jv-gate-title"><span class="jv-dot ok"></span>下载中 · ${Math.round(state.downloadProgress * 100)}%</div>
       <div class="jv-bar"><i style="width:${Math.max(2, Math.round(state.downloadProgress * 100))}%"></i></div>
-      <div class="jv-small">${esc(state.downloadStatus || '正在从官方模型仓库获取权重…')}</div></div>
+      <div class="jv-small">${esc(state.downloadStatus || '正在从 ModelScope 国内镜像获取权重…')}</div></div>
       <div class="jv-actions"><button class="jv-btn ghost" data-jv-action="cloud" type="button">先用云端</button><button class="jv-btn ghost" data-jv-action="cancelDownload" type="button">取消下载</button><button class="jv-btn ghost" data-jv-action="search" type="button">先用检索</button></div>
     </div>`;
     chatBox.hidden = true;

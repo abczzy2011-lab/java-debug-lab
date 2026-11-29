@@ -64,8 +64,8 @@ test('all three sizes remain registered for phone selection', () => {
   }
   const rec = WEBLLM_APP_CONFIG.model_list.find(m => m.model_id === MODELS['0.5b'].id);
   assert.ok(rec);
-  assert.match(rec.model, /javis-model-proxy\.abczzy2011\.workers\.dev\/model\/qwen05\/resolve\/main\//);
-  assert.match(rec.model_lib, /Qwen2-0\.5B-Instruct-q4f16_1/);
+  assert.match(rec.model, /^https:\/\/modelscope\.cn\/models\/mlc-ai\/Qwen2\.5-0\.5B-Instruct-q4f16_1-MLC\/resolve\/master\/$/);
+  assert.match(rec.model_lib, /^https:\/\/cdn\.jsdelivr\.net\/gh\/mlc-ai\/binary-mlc-llm-libs@main\/web-llm-models\/v0_2_48\/Qwen2-0\.5B-Instruct-q4f16_1-ctx4k_cs1k-webgpu\.wasm$/);
   assert.equal(WEBLLM_APP_CONFIG.useIndexedDBCache, false);
 });
 

@@ -1375,7 +1375,7 @@ span.apiref:hover{color:var(--accent);border-bottom-color:var(--accent)}
 /* 首页应用按需加载：学科卡是静态 HTML，不依赖 5.3 MB 应用包。
    学习中心、错题本、API 模式或键盘/指针预热时，才按顺序加载应用包与扩容数据。 */
 (function(){
-  var VERSION="20261128z109";
+  var VERSION="20261129z126";
   var CHAIN=[
     "./assets/js/home-bundle.js?v="+VERSION,
     "./assets/js/java-debug-expansion-z87.js?v=20261126z87f",
@@ -1477,10 +1477,18 @@ window.__JAVA_DOC_LINKS__=function(){
 };
 </script>
 <script defer src="./assets/js/java-doc.js?v=20261125z57"></script>
-<script>window.__JAVIS_CLOUD_BASE__ = window.__JAVIS_CLOUD_BASE__ || "https://javis-hybrid-router.abczzy2011.workers.dev";</script>
+<script>
+/* workers.dev 的 443 在当前网络被阻断，但 80 端口可达；本地/HTTP 页面走 HTTP 回退，
+   HTTPS 页面仍走 HTTPS，避免把用户内容发到不安全的公网明文链路。 */
+window.__JAVIS_CLOUD_BASE__ = window.__JAVIS_CLOUD_BASE__ || (function(){
+  var local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var useHttp = location.protocol !== "https:" && local;
+  return (useHttp ? "http://" : "https://") + "javis-hybrid-router.abczzy2011.workers.dev";
+})();
+</script>
 <!-- Liquid-glass refraction: hyalite v0.5.0, MIT, github.com/VII-Cae/hyalite--liquid-glass -->
 <script src="./assets/vendor/hyalite/hyalite.js"></script>
-<script type="module" src="./_features/local-ai/javis.js?v=20261128z122"></script>
+<script type="module" src="./_features/local-ai/javis.js?v=20261129z126"></script>
 <script>
 (function(){
   var q=new URLSearchParams(location.search);

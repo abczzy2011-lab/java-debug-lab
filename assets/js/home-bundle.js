@@ -15351,7 +15351,7 @@ const FILL_EQ_GROUPS=[
  ['值','值传递','传值','按值传递','按值'],
  ['字节','byte'],
  ['是','对','yes','true','正确','对的'],
- ['否','不','no','false','错误','不对'],
+ ['否','不','不是','no','false','错误','不正确','不对','错'],
  ['true','是','对','真','正确'],
  ['false','否','错','假','错误'],
  ['break','跳出','中断','终止循环','跳出循环'],
@@ -15376,7 +15376,12 @@ const FILL_EQ_GROUPS=[
  ['二进制','binary','二进位'],
  ['补码','twoscomplement','二进制补码'],
  ['原码','signmagnitude'],
- ['反码','onescomplement']
+ ['反码','onescomplement'],
+ ['根结点','根节点'],
+ ['单词结束','结束标记','词尾','terminal'],
+ ['出栈','弹出','pop'],
+ ['~掩码','掩码取反','按位取反','取反掩码'],
+ ['log n','logn','ologn','o(logn)']
 ];
 function _fillHalf(t){
   return String(t).replace(/[\uFF01-\uFF5E]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);})
@@ -15404,12 +15409,34 @@ function _fillCore(t){
   t=t.replace(/[\s,，。．、;；:：!！?？'"'`“”‘’()（）\[\]【】<>《》_—\-+&|^~=%×·]/g,'');
   return t;
 }
+/* 否定判断：不是 / 无环 / 没有监督 这类答案不能靠“包含核心词”蒙对。 */
+function _fillNeg(t){
+  return /^(?:不|无|没|非|未|没有|不是|不能|不可|错误|不对|false|no|not|否|错|假)/i.test(String(t));
+}
+function _negBefore(t,idx){
+  if(idx<=0)return false;
+  var pre=String(t).slice(Math.max(0,idx-2),idx);
+  return /(?:不|无|没|非|未|没有)$/.test(pre);
+}
+function _fillSymbol(t){
+  var s=_fillHalf(t).replace(/\s+/g,'');
+  return /^[<>=!&|+\-*/%^~]+$/.test(s)?s:'';
+}
 function looseFillOk(it,v){
   var raw=String(v==null?'':v);
   if(!raw.trim())return false;
   var ans=String(it.answer==null?'':it.answer);
   var u=_fillCore(raw),a=_fillCore(ans);
+  var uSym=_fillSymbol(raw),aSym=_fillSymbol(ans);
+  if(aSym)return uSym===aSym; /* 答案本身就是 < / <= / == 这类运算符时不能先被标点清洗掉 */
   if(!a)return false;
+  var uNeg=_fillNeg(u),aNeg=_fillNeg(a);
+  /* 正反义答案必须先对齐 polarity，否则「不是」会被「是」的包含匹配判对。 */
+  if(uNeg&&!aNeg)return false;
+  if(aNeg&&!uNeg)return false;
+  var uSign=/^-/.test(raw.trim())||/^负/.test(raw.trim());
+  var aSign=/^-/.test(ans.trim())||/^负/.test(ans.trim());
+  if(uSign!==aSign&&/\d/.test(raw)&&/\d/.test(ans))return false;
   /* ① 归一化后完全一致（含全角/大小写/中文数字/单位/标点容错） */
   if(u===a)return true;
   /* ② 答案属于某个同义等价组，且用户输入命中该组任一词（单向，避免「平方」误中「平方根」） */
@@ -15417,20 +15444,29 @@ function looseFillOk(it,v){
     var grp=FILL_EQ_GROUPS[gi].map(_fillCore);
     var aIn=grp.some(function(g){return g===a;});
     if(aIn){
-      var hit=grp.some(function(g){return g.length>=1&&u.indexOf(g)>=0;});
+      var hit=grp.some(function(g){
+        var at=u.indexOf(g);
+        if(at<0)return false;
+        if(g.length===1&&u!==g)return false; /* 单字只认精确，避免「不是」命中「是」 */
+        return !_negBefore(u,at);             /* 「无环」不能命中「环」 */
+      });
       if(hit)return true;
     }
   }
   /* ③ 数值题：两边提取首个数字，一致即算对（「四十二」「约 42 个」「42.0」都行） */
-  var an=ans.match(/\d+(\.\d+)?/g)||[],un=raw.match(/\d+(\.\d+)?/g)||[];
+  var an=ans.match(/-?\d+(\.\d+)?/g)||[],un=raw.match(/-?\d+(\.\d+)?/g)||[];
   if(an.length&&un.length){
     var av=parseFloat(an[0]),uv=parseFloat(un[0]);
     if(!isNaN(av)&&!isNaN(uv)&&Math.abs(av-uv)<1e-9)return true;
   }
+  /* 纯数字答案在数值不一致时，禁止再走“包含核心”分支，避免 42 被 142 判对。 */
+  if(/^-?\d+(\.\d+)?$/.test(a)&&/\d/.test(u))return false;
   /* ④ 用户写了完整一句话，其中包含答案核心（答案至少 2 个字符，避免单字母误命中） */
-  if(a.length>=2&&u.indexOf(a)>=0)return true;
-  /* ⑤ 单字母/单词答案：大小写不敏感，用户答案以它开头且长度接近（A / true / break / equals） */
-  if(a.length>=1&&u.length<=a.length+2&&u.indexOf(a)>=0)return true;
+  var at4=u.indexOf(a);
+  if(a.length>=2&&at4>=0&&!_negBefore(u,at4))return true;
+  /* ⑤ 单字母/单词答案：只认开头或结尾，且长度接近（A / 是 / true / break / equals） */
+  var at5=u.indexOf(a);
+  if(a.length>=1&&u.length<=a.length+2&&at5>=0&&!_negBefore(u,at5))return true;
   return false;
 }
 
@@ -15607,6 +15643,8 @@ function renderOrderBar(qIdx){
 }
 function logicChoose(qIdx,k){
   if(Q.answered)return;
+  /* 选择题一次落子即锁题：首次点击后 answeredFlags 已有布尔值，不能再次改写。 */
+  if(Q.answeredFlags[qIdx]!==undefined)return;
   const it=Q.current.items[qIdx];
   Q.answeredFlags[qIdx]= (k===it.answer);   // 选择题直接判对/错
   /* 标记选中态 */
@@ -15629,7 +15667,7 @@ function logicCollectFillEssay(){
       Q.fillValues=Q.fillValues||[];
       Q.fillValues[i]=v;
       /* 语义宽松判定优先：意思对即得分；失败再回退原 accept，绝不更严 */
-      const ok=looseFillOk(it,v)||(it.accept?!!it.accept(v):(v.trim()!==''));
+      const ok=looseFillOk(it,v)||(it.accept?!!it.accept(v):false);
       Q.answeredFlags[i]=ok;
     }else if(it.type==='essay'){
       const el=document.getElementById('lq-e-'+i);

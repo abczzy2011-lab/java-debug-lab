@@ -84,7 +84,11 @@ export function recommendModelKey({ portable = false, safari = false, gflops = 0
   return downshift('1.5b');
 }
 export const MODEL_ID = MODELS[DEFAULT_MODEL_KEY].id;
-export const MODEL_PROXY_BASE = 'https://javis-model-proxy.abczzy2011.workers.dev/model';
+/* 国内网络优先走 ModelScope；原 workers.dev 代理在当前网络不可达。
+   ModelScope 的模型文件带 ACAO:*，支持 Range，可直接给浏览器 WebLLM 用。 */
+export const MODEL_PROXY_BASE = 'https://modelscope.cn/models/mlc-ai';
+const MODEL_REPO = name => `${MODEL_PROXY_BASE}/${name}/resolve/master/`;
+const WASM_BASE = 'https://cdn.jsdelivr.net/gh/mlc-ai/binary-mlc-llm-libs@main/web-llm-models/v0_2_48/';
 export const WEBLLM_VERSION = '0.2.79'; // pinned; verify against registry at ship time
 export const GEN = { temperature: 0.2, top_p: 0.9, max_tokens: 320, repetition_penalty: 1.05 };
 export const LOAD_TIMEOUT_MS = 30 * 60 * 1000; // 1.5B/3B 模型在慢网/国内网络下需要更长的下载窗口
@@ -98,28 +102,28 @@ export const WEBLLM_APP_CONFIG = {
   useIndexedDBCache: false,
   model_list: [
     {
-      // 0.5B 也走本站模型代理：Safari 直连 HF 的 307/缓存链在线上 Origin 会被 CORS 拦截。
-      model: `${MODEL_PROXY_BASE}/qwen05/resolve/main/`,
+      // 0.5B 走 ModelScope 国内镜像；权重与 tokenizer 都带 ACAO:*。
+      model: MODEL_REPO('Qwen2.5-0.5B-Instruct-q4f16_1-MLC'),
       model_id: 'Qwen2.5-0.5B-Instruct-q4f16_1-MLC',
-      // wasm 也走本站代理：raw.githubusercontent 在国内移动网络经常不可达。
-      model_lib: 'https://javis-model-proxy.abczzy2011.workers.dev/libs/v0_2_48/Qwen2-0.5B-Instruct-q4f16_1-ctx4k_cs1k-webgpu.wasm',
+      // wasm 走 jsDelivr 国内 CDN；raw.githubusercontent 在移动网络经常不可达。
+      model_lib: `${WASM_BASE}Qwen2-0.5B-Instruct-q4f16_1-ctx4k_cs1k-webgpu.wasm`,
       low_resource_required: true,
       vram_required_MB: 944.62,
       // 0.5B 主要跑在手机/低内存设备；2048 上下文足够助教短问答，能少占 KV cache。
       overrides: { context_window_size: 2048 },
     },
     {
-      model: `${MODEL_PROXY_BASE}/qwen15/resolve/main/`,
+      model: MODEL_REPO('Qwen2.5-1.5B-Instruct-q4f16_1-MLC'),
       model_id: 'Qwen2.5-1.5B-Instruct-q4f16_1-MLC',
-      model_lib: 'https://javis-model-proxy.abczzy2011.workers.dev/libs/v0_2_48/Qwen2-1.5B-Instruct-q4f16_1-ctx4k_cs1k-webgpu.wasm',
+      model_lib: `${WASM_BASE}Qwen2-1.5B-Instruct-q4f16_1-ctx4k_cs1k-webgpu.wasm`,
       low_resource_required: true,
       vram_required_MB: 1629.75,
       overrides: { context_window_size: 4096 },
     },
     {
-      model: `${MODEL_PROXY_BASE}/qwen3/resolve/main/`,
+      model: MODEL_REPO('Qwen2.5-3B-Instruct-q4f16_1-MLC'),
       model_id: 'Qwen2.5-3B-Instruct-q4f16_1-MLC',
-      model_lib: 'https://javis-model-proxy.abczzy2011.workers.dev/libs/v0_2_48/Qwen2.5-3B-Instruct-q4f16_1-ctx4k_cs1k-webgpu.wasm',
+      model_lib: `${WASM_BASE}Qwen2.5-3B-Instruct-q4f16_1-ctx4k_cs1k-webgpu.wasm`,
       low_resource_required: true,
       vram_required_MB: 2504.76,
       overrides: { context_window_size: 4096 },
