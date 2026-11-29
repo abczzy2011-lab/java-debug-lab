@@ -111,6 +111,21 @@ body.quiz-page{overflow-x:hidden}
 .quiz-empty b{display:block;color:#eaf8ff;margin-bottom:6px}
 .quiz-retry-chip{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;font-family:var(--term-mono);font-size:10px;color:#f5c98a}
 
+/* 题卡与结算卡的动态入场：每次插入新题都有一小段节奏 */
+@media(prefers-reduced-motion:no-preference){
+  .quiz-card{animation:quiz-card-in .38s cubic-bezier(.22,1,.36,1) both}
+  .quiz-result-card{animation:quiz-result-in .46s cubic-bezier(.22,1,.36,1) both}
+  .quiz-option{animation:quiz-option-in .3s cubic-bezier(.22,1,.36,1) both}
+  .quiz-options .quiz-option:nth-child(2){animation-delay:.025s}
+  .quiz-options .quiz-option:nth-child(3){animation-delay:.05s}
+  .quiz-options .quiz-option:nth-child(4){animation-delay:.075s}
+  .quiz-feedback{animation:quiz-feedback-in .26s ease both}
+}
+@keyframes quiz-card-in{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+@keyframes quiz-result-in{from{opacity:0;transform:translate3d(0,12px,0) scale(.992)}to{opacity:1;transform:none}}
+@keyframes quiz-option-in{from{opacity:0;transform:translate3d(0,5px,0)}to{opacity:1;transform:none}}
+@keyframes quiz-feedback-in{from{opacity:0;transform:translate3d(0,4px,0)}to{opacity:1;transform:none}}
+
 @media(max-width:900px){
   .quiz-hero{grid-template-columns:1fr;gap:24px}
   .quiz-result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -134,7 +149,7 @@ body.quiz-page{overflow-x:hidden}
   .quiz-letter{width:22px;height:22px;font-size:10px}
   .quiz-nav{flex-wrap:wrap}
   .quiz-nav-note{order:3;width:100%}
-  .quiz-btn{flex:1;min-width:100px}
+  .quiz-btn{flex:1;min-width:100px;min-height:44px}
   .quiz-nav-right{flex:1;justify-content:flex-end}
   .quiz-result-card{padding:20px 15px;border-radius:15px}
   .quiz-result-grid{grid-template-columns:1fr;gap:7px}
@@ -142,6 +157,7 @@ body.quiz-page{overflow-x:hidden}
 }
 @media(prefers-reduced-motion:reduce){
   .quiz-option,.quiz-btn{transition:none}
+  .quiz-card,.quiz-result-card,.quiz-option,.quiz-feedback{animation:none!important}
 }
 @media(max-width:640px){
   .quiz-panel .quiz-progress{margin-top:10px;padding:0}
@@ -151,3 +167,7 @@ body.quiz-page{overflow-x:hidden}
 
 /* 题库页脚：指令全集 + 教程双入口 */
 .quiz-progress-link + .quiz-progress-link{margin-left:12px}
+@media(max-width:640px){
+  .quiz-progress-link{min-height:40px;padding:8px 0;margin-top:7px}
+  .quiz-progress-link + .quiz-progress-link{margin-left:0;margin-left:4px}
+}

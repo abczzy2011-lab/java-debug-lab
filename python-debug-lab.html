@@ -354,11 +354,17 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
   .actions .py-btn.big{min-height:44px;font-size:13px}
   .actions .py-btn.primary{grid-column:1/-1}
-  .actions .py-btn.text{grid-column:1/-1;min-height:26px}
+  .actions .py-btn.text{grid-column:1/-1;min-height:36px}
   .sub-note{display:none}
   .history-card{display:none}
   .py-top-actions .py-btn span{display:none}
   .py-engine{display:none}
+  .py-top-actions .py-btn{min-height:40px}
+  .py-back{min-height:40px}
+  .py-editor-toolbar{min-height:48px;padding:5px 9px}
+  .toolbar-note{display:none}
+  .editor-tools .py-btn{min-height:38px;padding:0 6px;font-size:10px}
+  .console-tab{min-height:38px}
   .line-gutter{flex-basis:38px;width:38px}
   .code-input,.code-highlight{padding:13px 12px 20px}
   .line-gutter-inner{padding:13px 0 20px}
@@ -377,9 +383,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   .landing-stats b{font-size:13px}
   .py-topbar{gap:7px;padding-left:9px;padding-right:9px}
   .py-brand .py-level{display:none}
-  .py-brand span.py-title{display:inline;max-width:74px;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
-  .py-top-actions .py-btn{min-height:32px;padding:0 8px;font-size:10.5px}
-  .py-back{padding:0 9px;font-size:11px}
+  .py-brand span.py-title{display:none}
+  .py-top-actions .py-btn{min-height:40px;padding:0 8px;font-size:10.5px}
+  .py-back{padding:0 9px;font-size:11px;min-height:40px}
   .py-left{max-height:44vh}
   .py-console{height:28vh;min-height:128px}
   .problem-title{font-size:19px}
@@ -391,12 +397,28 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   .modal-head h2{font-size:15px}
   .modal-body{padding:12px 13px 16px}
 }
+/* 手机端不再把题目、编辑器、控制台塞进三个固定高度的滚动区：
+   改成整页滚动 + 粘性顶栏，题目操作与编辑器都完整可见。 */
+@media (max-width:820px){
+  body:has(.py-practice:not([hidden])){height:auto;min-height:100dvh;overflow:auto}
+  .py-practice{height:auto;min-height:100dvh;overflow:visible}
+  .py-body{display:block;flex:none;overflow:visible}
+  .py-left{max-height:none;overflow:visible}
+  .py-right{display:flex;flex:none;min-height:0}
+  .py-editor-pane{height:360px;min-height:300px}
+  .py-console{height:250px;min-height:200px}
+  .py-topbar{position:sticky;top:0}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+@media (max-width:820px){
+  body:has(.py-practice:not([hidden])) .fx-quick-trigger{opacity:0;pointer-events:none;transform:translate3d(0,10px,0)}
+  body:has(.py-practice:not([hidden])){padding-bottom:0}
+}
 </style>
 <link rel="stylesheet" href="./assets/css/liquid-glass.css?v=20261125z70">
-<link rel="stylesheet" href="./assets/css/site-fx.css?v=20261128z122">
+<link rel="stylesheet" href="./assets/css/site-fx.css?v=20261129z128">
 </head>
 <body>
 
@@ -868,7 +890,7 @@ function renderProblem() {
   document.getElementById('problemRound').textContent = '第 ' + S.round + ' 轮';
   document.getElementById('problemTitle').textContent = p.title;
   document.getElementById('problemDesc').textContent = p.desc;
-  document.getElementById('problemTags').innerHTML = '<span class="tag">' + esc(p.group) + '</span><span class="tag">' + esc(p.topic) + '</span><span class="tag">Python 3.8</span>';
+  document.getElementById('problemTags').innerHTML = [p.group,p.topic,'Python 3.8'].filter(Boolean).map(function(t){return '<span class="tag">' + esc(t) + '</span>';}).join('');
   document.getElementById('targetOutput').textContent = p.expected || '（无输出）';
   document.getElementById('targetLines').textContent = (p.expected ? p.expected.split('\n').length : 0) + ' 行';
   document.getElementById('bugCount').textContent = String(p.bugCount);
@@ -1449,6 +1471,6 @@ document.addEventListener('keydown', function (e) {
   if (lv && LEVEL_INFO[lv]) startLevel(lv);
 })();
 </script>
-<script defer src="./assets/js/site-fx.js?v=20261128z122"></script>
+<script defer src="./assets/js/site-fx.js?v=20261129z128"></script>
 </body>
 </html>

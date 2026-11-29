@@ -3995,7 +3995,19 @@ function renderTopicOverview(){
   });
   const total=TEMPLATES.basic.length+TEMPLATES.intermediate.length+TEMPLATES.hard.length;
   el.innerHTML='题库共 <b>'+total+'</b> 道题 · 覆盖 <b>'+all.length+'</b> 类考点<br>'
-    +esc(all.join(' · '));
+    +esc(all.join(' · '))
+    +'<button class="topic-toggle" type="button">展开全部考点</button>';
+  if(!el._topicBound){
+    el._topicBound=true;
+    el.addEventListener('click',function(){
+      if(window.innerWidth>640)return;
+      const open=el.classList.toggle('is-expanded');
+      const btn=el.querySelector('.topic-toggle');
+      if(btn)btn.textContent=open?'收起考点':'展开全部考点';
+    });
+  }
+  el.classList.remove('is-expanded');
+  const t=el.querySelector('.topic-toggle'); if(t)t.textContent='展开全部考点';
 }
 
 /* ============================================================

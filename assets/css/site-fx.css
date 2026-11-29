@@ -13,27 +13,27 @@
    JS 未运行、出错或被禁用时内容保持原样可见。 */
 html.fx-motion .fx-intro{
   opacity:0;
-  transform:translate3d(0,14px,0);
+  transform:translate3d(0,var(--fx-intro-y,14px),0);
 }
 html.fx-motion .fx-intro.fx-in{
   animation:fx-rise .72s var(--fx-ease) var(--fx-delay,0s) both;
   will-change:transform,opacity;
 }
 @keyframes fx-rise{
-  from{opacity:0;transform:translate3d(0,14px,0)}
+  from{opacity:0;transform:translate3d(0,var(--fx-intro-y,14px),0)}
   to{opacity:1;transform:translate3d(0,0,0)}
 }
 
 html.fx-motion .fx-reveal{
   opacity:0;
-  transform:translate3d(0,12px,0) scale(.998);
+  transform:translate3d(0,var(--fx-reveal-y,12px),0) scale(.998);
 }
 html.fx-motion .fx-reveal.fx-in{
   animation:fx-reveal .66s var(--fx-ease) var(--fx-delay,0s) both;
   will-change:transform,opacity;
 }
 @keyframes fx-reveal{
-  from{opacity:0;transform:translate3d(0,12px,0) scale(.998)}
+  from{opacity:0;transform:translate3d(0,var(--fx-reveal-y,12px),0) scale(.998)}
   to{opacity:1;transform:none}
 }
 
@@ -105,9 +105,10 @@ html.fx-motion .fx-tilt:hover .fx-glint{opacity:.9;will-change:opacity}
   -webkit-backdrop-filter:blur(18px) saturate(145%);
   backdrop-filter:blur(18px) saturate(145%);
   box-shadow:0 12px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08);
-  transition:transform .18s var(--fx-ease),border-color .18s ease,background .18s ease,box-shadow .18s ease;
+  transition:transform .18s var(--fx-ease),border-color .18s ease,background .18s ease,box-shadow .18s ease,opacity .22s ease;
   -webkit-tap-highlight-color:transparent;
 }
+.fx-quick-trigger.is-quiet{opacity:0;pointer-events:none;transform:translate3d(0,10px,0)}
 .fx-quick-trigger:hover,.fx-quick-trigger:focus-visible{
   transform:translate3d(0,-2px,0);
   border-color:rgba(200,169,118,.42);
@@ -350,6 +351,10 @@ html.fx-palette-open .fx-quick-trigger{opacity:0;pointer-events:none;transform:t
 }
 
 @media (max-width:760px){
+  :root{--fx-intro-y:10px;--fx-reveal-y:8px}
+  html.fx-motion .fx-intro.fx-in{animation-duration:.56s}
+  html.fx-motion .fx-reveal.fx-in{animation-duration:.5s}
+  body.fx-mobile-safe{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   .fx-tilt:hover,.fx-tilt:active,.fx-tilt:focus-visible{transform:none!important}
   .fx-quick-trigger{
     left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));

@@ -180,7 +180,17 @@
       { sel: '.exam-blueprint .exam-scope > *', step: 0.045 },
       { sel: '.term-window', step: 0 },
       { sel: '.guide-route', step: 0 },
-      { sel: '.quiz-window', step: 0 }
+      { sel: '.guide-route > *', step: 0.045 },
+      { sel: '.quiz-window', step: 0 },
+      /* 题库 / 改错页的动态主面板：让首屏和题卡也有统一的入场节奏 */
+      { sel: '.quiz-panel .term-panel-head', step: 0 },
+      { sel: '.quiz-panel .quiz-os-tabs > *', step: 0.035 },
+      { sel: '.quiz-panel .quiz-meta-bar', step: 0 },
+      { sel: '.quiz-panel #quizStage', step: 0 },
+      { sel: '.quiz-panel .quiz-nav', step: 0 },
+      { sel: '.py-landing-inner .levels > *', step: 0.05 },
+      { sel: '.py-landing-inner .landing-stats > *', step: 0.04 },
+      { sel: '.py-landing-inner .landing-note', step: 0 }
     ];
     specs.forEach(function(spec){
       var nodes = [];
@@ -556,6 +566,33 @@
     return !!document.querySelector('script[src*="javis.js"]');
   }
 
+  function bindQuickAutoHide(trigger){
+    if(!trigger) return;
+    var lastY = window.pageYOffset || 0;
+    var ticking = false;
+    // 手机上首屏先收起：悬浮入口不再压住“开始答题”等主按钮；
+    // 往下读时继续收起，往回滚时才出现，回到页首再隐藏。
+    if(window.innerWidth <= 760) trigger.classList.add('is-quiet');
+    function apply(){
+      ticking = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if(window.innerWidth > 760){ trigger.classList.remove('is-quiet'); lastY = y; return; }
+      var delta = y - lastY;
+      if(y < 80) trigger.classList.add('is-quiet');
+      else if(delta > 8 && y > 150){ trigger.classList.add('is-quiet'); }
+      else if(delta < -8){ trigger.classList.remove('is-quiet'); }
+      lastY = y;
+    }
+    window.addEventListener('scroll', function(){
+      if(!ticking){ ticking = true; window.requestAnimationFrame(apply); }
+    }, { passive: true });
+    window.addEventListener('resize', function(){
+      if(window.innerWidth > 760) trigger.classList.remove('is-quiet');
+    }, { passive: true });
+    trigger.addEventListener('focus', function(){ trigger.classList.remove('is-quiet'); });
+    trigger.addEventListener('pointerdown', function(){ trigger.classList.remove('is-quiet'); }, { passive: true });
+  }
+
   function buildQuickNav(){
     if(quickBuilt || !document.body) return;
     quickBuilt = true;
@@ -577,6 +614,8 @@
       '<kbd class="fx-quick-kbd">' + keyLabel + '</kbd>';
     quickTrigger.addEventListener('click', openQuickNav);
     document.body.appendChild(quickTrigger);
+    bindQuickAutoHide(quickTrigger);
+    if(window.innerWidth <= 760) document.body.classList.add('fx-mobile-safe');
 
     quickWrap = document.createElement('div');
     quickWrap.className = 'fx-palette';
@@ -865,6 +904,9 @@
     if(window.self !== window.top) return;
     if(location.search.indexOf('embed=1') >= 0) return;
     if(document.documentElement.classList.contains('fx-quick-off')) return;
+    // iframe 包装页的滚动发生在子页面里，外层固定入口既收不起来，也会盖住
+    // 练习区；手机上交给页面自身的返回/导航按钮。
+    if(window.innerWidth <= 760 && document.querySelector('.frame-wrap iframe')) return;
     buildQuickNav();
   }
 

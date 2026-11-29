@@ -1,5 +1,12 @@
 /* 三端课程阅读器 · 浅色 / 深色主题 */
 :root{color-scheme:dark}
+.hero-box h1,.lesson-head h1{text-wrap:balance}
+.hero-br{display:none}
+@media (max-width:760px){.hero-br{display:block}}
+@media (max-width:380px){
+  .subbar .brand b{display:none}
+  .subbar .brand{padding:7px 9px}
+}
 html[data-theme="light"]{color-scheme:light}
 
 .theme-toggle{

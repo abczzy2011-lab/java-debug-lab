@@ -273,8 +273,16 @@ html,body{height:100%;background:var(--bg-canvas);color:var(--text-primary);font
 .topic-chip{flex-shrink:0;padding:2px 8px;border-radius:5px;background:rgba(163,230,53,.10);border:1px solid #2C4A22;color:var(--accent);font-weight:600}
 .topic-chip.src-bank{background:rgba(88,166,255,.10);border-color:#1F3A5F;color:#79C0FF}
 .topic-overview{max-width:760px;margin:0 auto 18px;padding:9px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg-elevated);font-size:11.5px;line-height:1.75;color:var(--text-muted);text-align:center}
+.topic-toggle{display:none}
 .topic-overview b{color:var(--accent);font-weight:700}
-@media(max-width:640px){ .topic-overview{font-size:11px;padding:8px 10px;margin-bottom:12px} }
+@media(max-width:640px){
+  .topic-overview{font-size:11px;padding:9px 11px 32px;margin-bottom:12px;text-align:left;max-height:104px;overflow:hidden;position:relative;cursor:pointer}
+  .topic-overview.is-expanded{max-height:none}
+  .topic-toggle{display:block;position:absolute;left:0;right:0;bottom:0;width:100%;min-height:30px;border:0;border-top:1px solid rgba(125,211,252,.14);background:rgba(5,11,20,.96);color:#5EEAD4;font:inherit;font-size:11px;font-weight:750;letter-spacing:.02em;cursor:pointer}
+  .topic-toggle::after{content:" ↓"}
+  .topic-overview.is-expanded .topic-toggle{position:static;margin-top:7px;border-top:0;background:none;color:#8C9DB5;text-align:left;padding:0;min-height:24px}
+  .topic-overview.is-expanded .topic-toggle::after{content:""}
+}
 
 /* ========== Debug 调试器 ========== */
 .gutter-line{position:relative;height:20px;line-height:20px;padding-right:2px;cursor:pointer;border-radius:3px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -767,11 +775,11 @@ span.apiref:hover{color:var(--accent);border-bottom-color:var(--accent)}
   #term-overlay{padding:12px}
 }
 </style>
-<link rel="stylesheet" href="./_features/local-ai/javis.css?v=20261128z122">
+<link rel="stylesheet" href="./_features/local-ai/javis.css?v=20261129z128">
 <link rel="stylesheet" href="./assets/css/liquid-glass.css?v=20261123z47">
 <link rel="stylesheet" href="./assets/css/fullstack-entry.css?v=20261126z86">
 <link rel="stylesheet" href="./assets/css/java-doc.css?v=20261125z57">
-<link rel="stylesheet" href="./assets/css/site-fx.css?v=20261128z122">
+<link rel="stylesheet" href="./assets/css/site-fx.css?v=20261129z128">
 </head>
 <body>
 
@@ -1375,7 +1383,7 @@ span.apiref:hover{color:var(--accent);border-bottom-color:var(--accent)}
 /* 首页应用按需加载：学科卡是静态 HTML，不依赖 5.3 MB 应用包。
    学习中心、错题本、API 模式或键盘/指针预热时，才按顺序加载应用包与扩容数据。 */
 (function(){
-  var VERSION="20261129z127";
+  var VERSION="20261129z128";
   var CHAIN=[
     "./assets/js/home-bundle.js?v="+VERSION,
     "./assets/js/java-debug-expansion-z87.js?v=20261126z87f",
@@ -1572,7 +1580,7 @@ window.__JAVIS_CLOUD_BASE__ = window.__JAVIS_CLOUD_BASE__ || (function(){
   },{passive:true});
 })();
 </script>
-<script defer src="./assets/js/site-fx.js?v=20261128z122"></script>
+<script defer src="./assets/js/site-fx.js?v=20261129z128"></script>
 <script defer src="./assets/js/fullstack/fullstack-data.js?v=20261127z93n"></script>
 <script defer src="./assets/js/fullstack/fullstack-entry.js?v=20261127z93n"></script>
 </body>

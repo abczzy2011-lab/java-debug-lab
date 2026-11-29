@@ -310,7 +310,11 @@
     $('#content').innerHTML = '<div class="panel"><div class="overview">' +
       '<section class="hero-box">' +
         '<div class="kicker">' + escapeHTML(cfg.kicker) + '</div>' +
-        '<h1>' + escapeHTML(cfg.overviewTitle) + '</h1>' +
+        '<h1>' + (function(t){
+          var html = escapeHTML(t);
+          if(t === 'JavaScript 核心编程与浏览器实战') return 'JavaScript 核心<br class="hero-br">编程与浏览器实战';
+          return html.replace(/编程与/g, '编程<br class="hero-br">与');
+        })(cfg.overviewTitle) + '</h1>' +
         '<p class="sub">' + cfg.overviewSub + '</p>' +
         '<div class="hero-stats">' +
           '<span class="stat"><b>' + chapters.length + '</b> 章</span>' +

@@ -6,8 +6,9 @@
     java: {
       key: "JAVA",
       accent: "#8FB8FF",
-      title: "Java 学科简介",
+      title: "Java 简介",
       tagline: "把语法、调试与 JDK 文档连成一条能交付的后端学习路线",
+      definition: "Java 是一门面向对象、跨平台的编程语言：源码编译成字节码，在 JVM 上运行。它强调类型安全、可维护性和工程化，常见于后端服务、Android 应用和企业系统。",
       summary: "Java 不是一张语法清单，而是一条从“读懂代码”到“交付可维护程序”的路线。这里用真实 javac 判题、50 课系统资料和 JDK 26 文档，把语法、调试、API 与工程视角串起来。",
       stats: [
         ["50", "课系统课程"],
@@ -40,8 +41,9 @@
     python: {
       key: "PYTHON",
       accent: "#C8A976",
-      title: "Python 学科简介",
+      title: "Python 简介",
       tagline: "用最少的语法摩擦，把想法快速跑成可验证的程序",
+      definition: "Python 是一门强调可读性和快速反馈的动态语言：用缩进组织代码，语法直接，适合脚本、数据处理、自动化和 AI 实验。",
       summary: "Python 的强项不是“语法少”，而是反馈快：一个想法可以很快变成能运行、能验证的脚本。这条线用 84 个改错模板、60 道输出题和 76 节课程，把“会读、会改、会从零写”分开训练，再接到真实 API。",
       stats: [
         ["76", "节系统课程"],
@@ -74,8 +76,9 @@
     cpp: {
       key: "C++",
       accent: "#7EA6FF",
-      title: "C++ 学科简介",
+      title: "C++ 简介",
       tagline: "把性能、对象生命周期和编译期约束拆成可观察的实验",
+      definition: "C++ 是一门静态类型、编译型的语言：既追求高性能，也提供类、模板和 RAII 等抽象能力，常用于系统软件、游戏引擎、推理部署和竞赛。",
       summary: "C++ 的难点不是语法数量，而是每个选择都有代价：值类别、对象生命周期、模板约束、内存序，都会在运行时或编译期显形。这里用 96 课、102 道改错、102 道输出题，以及 164 条站内 API，把这些代价拆成可观察的实验。",
       stats: [
         ["96", "课系统课程"],
@@ -110,8 +113,9 @@
     ai: {
       key: "AI",
       accent: "#C4B5FD",
-      title: "AI 学科简介",
+      title: "AI 简介",
       tagline: "把模型、算力与真实应用放在同一张地图上",
+      definition: "AI（人工智能）是让机器从数据中学习规律，并完成判断、生成和决策的领域；核心包括机器学习、深度学习、大模型以及支撑它们运行的算力与硬件。",
       summary: "AI 学科不把“模型”和“算力”分开讲：不理解参数、上下文、基准和硬件，就很难判断一个模型能不能落地；反过来，只背硬件参数也解释不了模型行为。三条线互相补位。",
       stats: [
         ["3", "条学习线"],
@@ -144,8 +148,9 @@
     javascript: {
       key: "JAVASCRIPT",
       accent: "#F7DF1E",
-      title: "JavaScript 学科简介",
+      title: "JavaScript 简介",
       tagline: "从能预测输出，到能交付一个真正跑得动的 Web 应用",
+      definition: "JavaScript 是浏览器原生的脚本语言，也能通过 Node.js 运行在服务端；它擅长 DOM、事件、异步 I/O 和 Web 应用，是前端与全栈的通用入口。",
       summary: "JavaScript 的独特性在于它同时存在于浏览器和 Node：同一门语言既要处理 DOM、事件和渲染，也要处理模块、异步 I/O 和工程化。五条入口分别练阅读、修复、从零实现、预测结果和查 API。",
       stats: [
         ["76", "节课程"],
@@ -204,8 +209,8 @@
     var mark = el("span", "si-launch-mark", "i");
     mark.setAttribute("aria-hidden", "true");
     var copy = el("span", "si-launch-copy");
-    copy.appendChild(el("b", "", "学科简介"));
-    copy.appendChild(el("small", "", "3 分钟了解这条学习路线"));
+    copy.appendChild(el("b", "", data.title));
+    copy.appendChild(el("small", "", "它是什么 · 怎么学 · 适合谁"));
     var arrow = el("span", "si-launch-arrow", "→");
     arrow.setAttribute("aria-hidden", "true");
     button.appendChild(mark);
@@ -271,6 +276,10 @@
     shell.appendChild(head);
 
     var body = el("div", "si-body");
+    var intro = el("section", "si-def");
+    intro.appendChild(el("div", "si-def-kicker", "WHAT IT IS"));
+    intro.appendChild(el("p", "si-def-text", data.definition));
+    body.appendChild(intro);
     body.appendChild(el("p", "si-summary", data.summary));
 
     var stats = el("div", "si-stats");
