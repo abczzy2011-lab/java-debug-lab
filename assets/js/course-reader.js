@@ -330,7 +330,7 @@
         '</div>' +
         '<div class="outcomes">' + outcomes + '</div>' +
       '</section>' +
-      '<div class="sec-title"><h2>' + (parts.length === 6 ? '六篇' : parts.length + ' 篇') + '课程目录</h2><span>' + chapters.length + ' CHAPTERS · ' + total + ' LESSONS</span></div>' +
+      '<div class="sec-title"><h2>' + (parts.length === 5 ? '五篇' : parts.length === 6 ? '六篇' : parts.length + ' 篇') + '课程目录</h2><span>' + chapters.length + ' CHAPTERS · ' + total + ' LESSONS</span></div>' +
       partSections +
       '<div class="reader-note">' + escapeHTML(cfg.routeNote) + '</div>' +
     '</div></div>';
