@@ -34,6 +34,69 @@
     return cfg && cfg.defaultSource || '教材综合改写';
   }
 
+  function precisionOf(chapter) {
+    if (chapter && chapter.precision) return chapter.precision;
+    if (!chapter) return null;
+    var lessons = chapter.lessons || [];
+    var rules = [];
+    var errors = [];
+    var code = '';
+    var output = '';
+    var lang = '';
+    lessons.forEach(function (lesson) {
+      (lesson.points || []).forEach(function (point) {
+        if (rules.length < 4 && rules.indexOf(point) < 0) rules.push(point);
+      });
+      (lesson.sections || []).forEach(function (section) {
+        if (!code && section.code) {
+          code = section.code;
+          output = section.output || '';
+          lang = section.lang || '';
+        }
+        if (section.tip && errors.length < 4 && errors.indexOf(section.tip) < 0) errors.push(section.tip);
+      });
+    });
+    if (!chapter.summary && !rules.length && !errors.length) return null;
+    return {
+      thesis: chapter.summary || '',
+      goals: chapter.goals || [],
+      rules: rules,
+      errors: errors,
+      code: code,
+      output: output,
+      lang: lang,
+      boundary: chapter.source || (cfg && cfg.sourceNote) || ''
+    };
+  }
+
+  function precisionText(p) {
+    if (!p) return '';
+    return [p.thesis || ''].concat(p.goals || [], p.rules || [], p.errors || [], [p.code || '', p.output || '', p.boundary || '']).join('');
+  }
+
+  function precisionHTML(chapter, open) {
+    var p = precisionOf(chapter);
+    if (!p) return '';
+    var goals = (p.goals || []).map(function (item) { return '<li>' + inline(item) + '</li>'; }).join('');
+    var rules = (p.rules || []).map(function (item) { return '<li>' + inline(item) + '</li>'; }).join('');
+    var errors = (p.errors || []).map(function (item) { return '<li>' + inline(item) + '</li>'; }).join('');
+    var code = p.code
+      ? '<div class="cp-code"><pre><code>' + escapeHTML(p.code) + '</code></pre>' +
+        (p.output ? '<div class="cp-out"><span>运行结果</span><pre>' + escapeHTML(p.output) + '</pre></div>' : '') + '</div>'
+      : '';
+    return '<details class="chapter-precision"' + (open ? ' open' : '') + '>' +
+      '<summary><span>PRECISION</span><b>本章精度手册</b><i>术语 · 规则 · 排错</i></summary>' +
+      '<div class="cp-body">' +
+        (p.thesis ? '<p class="cp-thesis">' + inline(p.thesis) + '</p>' : '') +
+        (goals ? '<div class="cp-block"><h4>学完必须能解释</h4><ol>' + goals + '</ol></div>' : '') +
+        (rules ? '<div class="cp-block"><h4>精确规则</h4><ul>' + rules + '</ul></div>' : '') +
+        code +
+        (errors ? '<div class="cp-block cp-errors"><h4>常见失败</h4><ul>' + errors + '</ul></div>' : '') +
+        (p.boundary ? '<p class="cp-boundary"><b>边界：</b>' + inline(p.boundary) + '</p>' : '') +
+      '</div>' +
+    '</details>';
+  }
+
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
@@ -192,6 +255,7 @@
           });
         });
       });
+      total += precisionText(precisionOf(chapter)).length;
     });
     return total;
   }
@@ -333,6 +397,7 @@
       ? '<aside class="chapter-brief"><h2>本章要解决什么</h2><p>' + inline(chapter.summary) +
         (chapterGoals(chapter).length ? ' <b>学完本章，你应该能：</b>' + inline(chapterGoals(chapter).join('；')) + '。' : '') + '</p></aside>'
       : '';
+    var precision = precisionHTML(chapter, lessonIndex === 0);
     var prev = prevLesson(id);
     var next = nextLesson(id);
     var isDone = completed.has(id);
@@ -346,7 +411,7 @@
         '<p class="lesson-lead">' + inline(lesson.lead) + '</p>' +
         '<div class="lesson-meta"><span>所属章节 <b>' + escapeHTML(chapter.title) + '</b></span><span>' + sectionCount + ' 个小节</span><span>可运行代码</span><span>来源：' + escapeHTML(lesson.source || sourceLabel()) + '</span></div>' +
       '</header>' +
-      brief + sections + points +
+      brief + precision + sections + points +
       (lesson.practice ? '<div class="practice"><h2>本节练习 / 动手检查</h2><p>' + inline(lesson.practice) + '</p></div>' : '') +
       (lesson.source ? '<div class="source"><b>取材与改写：</b>' + escapeHTML(lesson.source) + '。' + escapeHTML(cfg.sourceNote || '正文为课程改写，不逐字复制原书段落。') + '</div>' : '') +
       (cfg.extraLessonHtml ? cfg.extraLessonHtml(lesson, chapter) : '') +
