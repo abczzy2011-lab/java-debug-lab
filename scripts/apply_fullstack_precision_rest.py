@@ -58,6 +58,15 @@ def first_sentence(text: str, limit: int = 150) -> str:
     return text[:limit].rstrip() + ('…' if len(text) > limit else '')
 
 
+def check_clause(text: str, limit: int = 120) -> str:
+    text = text.strip()
+    for marker in ('检查：', '先检查：'):
+        if marker in text:
+            text = text.split(marker, 1)[1]
+            break
+    return first_sentence(text, limit)
+
+
 def enrich(cfg, course, module, pack):
     used = 0
     for chapter in cfg['chapters']:
@@ -135,6 +144,12 @@ def enrich(cfg, course, module, pack):
                 f"交付证据：{drill}",
             ]
             lesson['practice'] = f"完成本课验证：{drill} 把命令、输出和失败提示写进 README 或测试。"
+        chapter['goals'] = [
+            f"能解释本章核心：{first_sentence(chapter_pack['thesis'], 96)}",
+            f"能跑通最小验证：{first_sentence(chapter_pack['drills'][0], 96)}",
+            f"能定位一类失败：{check_clause(chapter_pack['errors'][0], 96)}",
+            f"能交付章节产物：{first_sentence(cur_chapter['deliver'], 96)}",
+        ]
         chapter['precision'] = {
             'thesis': chapter_pack.get('thesis') or chapter.get('summary') or '',
             'goals': chapter.get('goals') or [],

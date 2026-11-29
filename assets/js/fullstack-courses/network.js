@@ -8,10 +8,10 @@ window.FS_COURSE_CFG = {
       "title": "一次请求的完整链路",
       "summary": "从地址栏回车到页面出现，中间至少经过浏览器缓存、DNS、TCP、TLS、HTTP、反向代理和后端服务。先建立完整地图，后面每一课才有位置。",
       "goals": [
-        "能用自己的话说清「浏览器缓存与地址栏」的输入、输出和失败条件。",
-        "能用自己的话说清「DNS 解析与 IP」的输入、输出和失败条件。",
-        "能用自己的话说清「TCP / TLS 建连」的输入、输出和失败条件。",
-        "用 curl -w 记录一次请求的 DNS、连接、TLS、首字节和总耗时，并标出最慢的一段。"
+        "能解释本章核心：从地址栏回车到页面出现，至少经过浏览器缓存、DNS、TCP、TLS、HTTP、反向代理和后端七层。",
+        "能跑通最小验证：在 DevTools 打开 Network，勾选 Disable cache，刷新同一页面两次，记录 Size 列的 from disk cache、304 与完整 200 三种情况，并写出各…",
+        "能定位一类失败：先用 curl -w 分层，DNS 失败看解析器，TCP 失败看端口/防火墙，TLS 失败看证书与 SNI，HTTP 5xx 才看应用。",
+        "能交付章节产物：用 curl -w 记录一次请求的 DNS、连接、TLS、首字节和总耗时，并标出最慢的一段。"
       ],
       "source": "HTTP 语义标准、MDN、Cloudflare 学习中心与 Wireshark 实践",
       "lessons": [
@@ -234,10 +234,10 @@ window.FS_COURSE_CFG = {
       "precision": {
         "thesis": "从地址栏回车到页面出现，至少经过浏览器缓存、DNS、TCP、TLS、HTTP、反向代理和后端七层。任何一层失败都可能显示为“打不开”，所以排障必须先分层取时间，而不是先重启服务。",
         "goals": [
-          "能用自己的话说清「浏览器缓存与地址栏」的输入、输出和失败条件。",
-          "能用自己的话说清「DNS 解析与 IP」的输入、输出和失败条件。",
-          "能用自己的话说清「TCP / TLS 建连」的输入、输出和失败条件。",
-          "用 curl -w 记录一次请求的 DNS、连接、TLS、首字节和总耗时，并标出最慢的一段。"
+          "能解释本章核心：从地址栏回车到页面出现，至少经过浏览器缓存、DNS、TCP、TLS、HTTP、反向代理和后端七层。",
+          "能跑通最小验证：在 DevTools 打开 Network，勾选 Disable cache，刷新同一页面两次，记录 Size 列的 from disk cache、304 与完整 200 三种情况，并写出各…",
+          "能定位一类失败：先用 curl -w 分层，DNS 失败看解析器，TCP 失败看端口/防火墙，TLS 失败看证书与 SNI，HTTP 5xx 才看应用。",
+          "能交付章节产物：用 curl -w 记录一次请求的 DNS、连接、TLS、首字节和总耗时，并标出最慢的一段。"
         ],
         "rules": [
           "浏览器缓存分强缓存和协商缓存：强缓存命中时浏览器根本不发请求，协商缓存会带 If-None-Match / If-Modified-Since 回源，服务器返回 304 才复用本地副本。",
@@ -263,10 +263,10 @@ window.FS_COURSE_CFG = {
       "title": "DNS、域名与解析",
       "summary": "DNS 把域名翻译成 IP，但缓存、TTL、CNAME 和权威服务器会让“刚改完为什么没生效”变成常见问题。",
       "goals": [
-        "能用自己的话说清「A / AAAA / CNAME / TXT」的输入、输出和失败条件。",
-        "能用自己的话说清「递归查询与权威服务器」的输入、输出和失败条件。",
-        "能用自己的话说清「TTL 与缓存传播」的输入、输出和失败条件。",
-        "用 dig 查一条域名的 A、CNAME 和 TTL，并解释为什么另一台机器可能还解析到旧 IP。"
+        "能解释本章核心：DNS 是一个带 TTL 的分布式缓存系统：记录类型决定语义，递归解析器负责代查，权威服务器持有真相。",
+        "能跑通最小验证：执行 `dig A course.example.com +short` 与 `dig AAAA course.example.com +short`，记录两条结果；",
+        "能定位一类失败：本地缓存、递归缓存、浏览器 DNS 缓存都按旧 TTL 存活，先用 dig 看剩余 TTL。",
+        "能交付章节产物：用 dig 查一条域名的 A、CNAME 和 TTL，并解释为什么另一台机器可能还解析到旧 IP。"
       ],
       "source": "HTTP 语义标准、MDN、Cloudflare 学习中心与 Wireshark 实践",
       "lessons": [
@@ -489,10 +489,10 @@ window.FS_COURSE_CFG = {
       "precision": {
         "thesis": "DNS 是一个带 TTL 的分布式缓存系统：记录类型决定语义，递归解析器负责代查，权威服务器持有真相。改记录、查记录、排解析问题，必须分别看这三层。",
         "goals": [
-          "能用自己的话说清「A / AAAA / CNAME / TXT」的输入、输出和失败条件。",
-          "能用自己的话说清「递归查询与权威服务器」的输入、输出和失败条件。",
-          "能用自己的话说清「TTL 与缓存传播」的输入、输出和失败条件。",
-          "用 dig 查一条域名的 A、CNAME 和 TTL，并解释为什么另一台机器可能还解析到旧 IP。"
+          "能解释本章核心：DNS 是一个带 TTL 的分布式缓存系统：记录类型决定语义，递归解析器负责代查，权威服务器持有真相。",
+          "能跑通最小验证：执行 `dig A course.example.com +short` 与 `dig AAAA course.example.com +short`，记录两条结果；",
+          "能定位一类失败：本地缓存、递归缓存、浏览器 DNS 缓存都按旧 TTL 存活，先用 dig 看剩余 TTL。",
+          "能交付章节产物：用 dig 查一条域名的 A、CNAME 和 TTL，并解释为什么另一台机器可能还解析到旧 IP。"
         ],
         "rules": [
           "A 记录返回 IPv4，AAAA 返回 IPv6，CNAME 把一个名字指向另一个名字，TXT 常用于域名验证、SPF/DKIM。",
@@ -518,10 +518,10 @@ window.FS_COURSE_CFG = {
       "title": "TCP、UDP 与端口",
       "summary": "HTTP 建立在 TCP 之上，实时和音视频又可能走 UDP。理解握手、端口和连接状态，才能看懂“连接被拒绝”和“连接超时”的区别。",
       "goals": [
-        "能用自己的话说清「三次握手与四次挥手」的输入、输出和失败条件。",
-        "能用自己的话说清「端口与服务监听」的输入、输出和失败条件。",
-        "能用自己的话说清「TCP 与 UDP 的取舍」的输入、输出和失败条件。",
-        "用 ss 找到本机 8080 的监听进程，并解释一次“连接被拒绝”应该先查哪一层。"
+        "能解释本章核心：TCP 提供可靠、有序、面向连接的字节流，UDP 只提供无连接的数据报。",
+        "能跑通最小验证：对一个本地服务执行 `ss -lntp | grep 8080`，确认监听地址是 0.0.0.0 还是 127.0.0.1；再从另一台机器 telnet 该端口。",
+        "能定位一类失败：目标端口没有进程监听，或监听在 127.0.0.1；先用 ss 看监听地址。",
+        "能交付章节产物：用 ss 找到本机 8080 的监听进程，并解释一次“连接被拒绝”应该先查哪一层。"
       ],
       "source": "HTTP 语义标准、MDN、Cloudflare 学习中心与 Wireshark 实践",
       "lessons": [
@@ -744,10 +744,10 @@ window.FS_COURSE_CFG = {
       "precision": {
         "thesis": "TCP 提供可靠、有序、面向连接的字节流，UDP 只提供无连接的数据报。端口标识服务，TIME_WAIT 保护旧连接不被新连接的迟到包污染。",
         "goals": [
-          "能用自己的话说清「三次握手与四次挥手」的输入、输出和失败条件。",
-          "能用自己的话说清「端口与服务监听」的输入、输出和失败条件。",
-          "能用自己的话说清「TCP 与 UDP 的取舍」的输入、输出和失败条件。",
-          "用 ss 找到本机 8080 的监听进程，并解释一次“连接被拒绝”应该先查哪一层。"
+          "能解释本章核心：TCP 提供可靠、有序、面向连接的字节流，UDP 只提供无连接的数据报。",
+          "能跑通最小验证：对一个本地服务执行 `ss -lntp | grep 8080`，确认监听地址是 0.0.0.0 还是 127.0.0.1；再从另一台机器 telnet 该端口。",
+          "能定位一类失败：目标端口没有进程监听，或监听在 127.0.0.1；先用 ss 看监听地址。",
+          "能交付章节产物：用 ss 找到本机 8080 的监听进程，并解释一次“连接被拒绝”应该先查哪一层。"
         ],
         "rules": [
           "三次握手是 SYN、SYN-ACK、ACK；四次挥手是双方各自 FIN 与 ACK。",
@@ -773,10 +773,10 @@ window.FS_COURSE_CFG = {
       "title": "TLS、HTTPS 与证书",
       "summary": "HTTPS 不只是加个小锁。证书链、SNI、握手和密钥交换决定浏览器是否信任你，也决定中间人能否偷看。",
       "goals": [
-        "能用自己的话说清「对称加密与非对称加密」的输入、输出和失败条件。",
-        "能用自己的话说清「证书链与 CA」的输入、输出和失败条件。",
-        "能用自己的话说清「SNI 与多域名」的输入、输出和失败条件。",
-        "用 openssl 检查一个 HTTPS 站点的证书主题、签发者、有效期和 SAN，并写出过期后的续期步骤。"
+        "能解释本章核心：TLS 解决三件事：身份可信、密钥协商、传输加密。",
+        "能跑通最小验证：执行 `openssl s_client -connect course.example.com:443 -servername course.example.com -showcerts`，…",
+        "能定位一类失败：链是否完整、系统 CA 是否包含根、时间是否正确；不要先加 -k。",
+        "能交付章节产物：用 openssl 检查一个 HTTPS 站点的证书主题、签发者、有效期和 SAN，并写出过期后的续期步骤。"
       ],
       "source": "HTTP 语义标准、MDN、Cloudflare 学习中心与 Wireshark 实践",
       "lessons": [
@@ -999,10 +999,10 @@ window.FS_COURSE_CFG = {
       "precision": {
         "thesis": "TLS 解决三件事：身份可信、密钥协商、传输加密。证书链、主机名、有效期、SNI 任一不匹配，浏览器都会拒绝，而 curl 的错误信息通常只指向最后一环。",
         "goals": [
-          "能用自己的话说清「对称加密与非对称加密」的输入、输出和失败条件。",
-          "能用自己的话说清「证书链与 CA」的输入、输出和失败条件。",
-          "能用自己的话说清「SNI 与多域名」的输入、输出和失败条件。",
-          "用 openssl 检查一个 HTTPS 站点的证书主题、签发者、有效期和 SAN，并写出过期后的续期步骤。"
+          "能解释本章核心：TLS 解决三件事：身份可信、密钥协商、传输加密。",
+          "能跑通最小验证：执行 `openssl s_client -connect course.example.com:443 -servername course.example.com -showcerts`，…",
+          "能定位一类失败：链是否完整、系统 CA 是否包含根、时间是否正确；不要先加 -k。",
+          "能交付章节产物：用 openssl 检查一个 HTTPS 站点的证书主题、签发者、有效期和 SAN，并写出过期后的续期步骤。"
         ],
         "rules": [
           "对称加密用同一把会话密钥加解密，速度快；非对称加密只用于握手阶段协商密钥和签名，不直接加密大段正文。",
@@ -1028,10 +1028,10 @@ window.FS_COURSE_CFG = {
       "title": "HTTP 报文、方法与内容协商",
       "summary": "HTTP 是“请求 + 响应”的文本协议。方法表达意图，头部表达条件，body 承载数据；看懂报文才能看懂接口。",
       "goals": [
-        "能用自己的话说清「请求行、状态行与头部」的输入、输出和失败条件。",
-        "能用自己的话说清「GET / POST / PUT / PATCH / DELETE」的输入、输出和失败条件。",
-        "能用自己的话说清「Content-Type 与 Accept」的输入、输出和失败条件。",
-        "用 curl 发一次带 JSON body 的 POST 和一次 PATCH，解释 Content-Type 缺失时服务端会怎样。"
+        "能解释本章核心：HTTP 是“请求行 + 头 + 可选正文”和“状态行 + 头 + 可选正文”的文本/二进制协议。",
+        "能跑通最小验证：用 `curl -v` 发一个 GET，再发一个带 JSON 的 POST，分别抄下请求行、Content-Type、Content-Length 和响应头。",
+        "能定位一类失败：请求是否幂等，是否带 Idempotency-Key，服务端是否按 key 去重。",
+        "能交付章节产物：用 curl 发一次带 JSON body 的 POST 和一次 PATCH，解释 Content-Type 缺失时服务端会怎样。"
       ],
       "source": "HTTP 语义标准、MDN、Cloudflare 学习中心与 Wireshark 实践",
       "lessons": [
@@ -1254,10 +1254,10 @@ window.FS_COURSE_CFG = {
       "precision": {
         "thesis": "HTTP 是“请求行 + 头 + 可选正文”和“状态行 + 头 + 可选正文”的文本/二进制协议。方法语义、Content-Type、Content-Length 与幂等性，决定了代理和客户端能否安全重试。",
         "goals": [
-          "能用自己的话说清「请求行、状态行与头部」的输入、输出和失败条件。",
-          "能用自己的话说清「GET / POST / PUT / PATCH / DELETE」的输入、输出和失败条件。",
-          "能用自己的话说清「Content-Type 与 Accept」的输入、输出和失败条件。",
-          "用 curl 发一次带 JSON body 的 POST 和一次 PATCH，解释 Content-Type 缺失时服务端会怎样。"
+          "能解释本章核心：HTTP 是“请求行 + 头 + 可选正文”和“状态行 + 头 + 可选正文”的文本/二进制协议。",
+          "能跑通最小验证：用 `curl -v` 发一个 GET，再发一个带 JSON 的 POST，分别抄下请求行、Content-Type、Content-Length 和响应头。",
+          "能定位一类失败：请求是否幂等，是否带 Idempotency-Key，服务端是否按 key 去重。",
+          "能交付章节产物：用 curl 发一次带 JSON body 的 POST 和一次 PATCH，解释 Content-Type 缺失时服务端会怎样。"
         ],
         "rules": [
           "请求行包含方法、目标、版本；状态行包含版本、状态码、原因短语。",
@@ -1283,10 +1283,10 @@ window.FS_COURSE_CFG = {
       "title": "状态码、缓存与条件请求",
       "summary": "状态码不是装饰，它决定客户端是重试、跳转、刷新还是放弃。缓存头则决定同一个 URL 能否复用旧响应。",
       "goals": [
-        "能用自己的话说清「2xx / 3xx / 4xx / 5xx 的语义」的输入、输出和失败条件。",
-        "能用自己的话说清「Cache-Control 与 max-age」的输入、输出和失败条件。",
-        "能用自己的话说清「ETag / Last-Modified」的输入、输出和失败条件。",
-        "为静态资源和 API 分别设计缓存策略，并解释一次 304 响应需要哪些请求头。"
+        "能解释本章核心：状态码表达结果语义，缓存头表达“能不能复用、复用多久、什么时候必须回源”。",
+        "能跑通最小验证：对一个静态资源连续请求两次，记录第一次 200 的 Cache-Control、ETag，第二次的 304 与请求头 If-None-Match。",
+        "能定位一类失败：响应是否缺 Vary、Cache-Control 是否 public 且未按用户隔离。",
+        "能交付章节产物：为静态资源和 API 分别设计缓存策略，并解释一次 304 响应需要哪些请求头。"
       ],
       "source": "HTTP 语义标准、MDN、Cloudflare 学习中心与 Wireshark 实践",
       "lessons": [
@@ -1509,10 +1509,10 @@ window.FS_COURSE_CFG = {
       "precision": {
         "thesis": "状态码表达结果语义，缓存头表达“能不能复用、复用多久、什么时候必须回源”。304 不是错误，是协商缓存命中的正常回包。",
         "goals": [
-          "能用自己的话说清「2xx / 3xx / 4xx / 5xx 的语义」的输入、输出和失败条件。",
-          "能用自己的话说清「Cache-Control 与 max-age」的输入、输出和失败条件。",
-          "能用自己的话说清「ETag / Last-Modified」的输入、输出和失败条件。",
-          "为静态资源和 API 分别设计缓存策略，并解释一次 304 响应需要哪些请求头。"
+          "能解释本章核心：状态码表达结果语义，缓存头表达“能不能复用、复用多久、什么时候必须回源”。",
+          "能跑通最小验证：对一个静态资源连续请求两次，记录第一次 200 的 Cache-Control、ETag，第二次的 304 与请求头 If-None-Match。",
+          "能定位一类失败：响应是否缺 Vary、Cache-Control 是否 public 且未按用户隔离。",
+          "能交付章节产物：为静态资源和 API 分别设计缓存策略，并解释一次 304 响应需要哪些请求头。"
         ],
         "rules": [
           "2xx 成功、3xx 重定向/缓存、4xx 客户端错误、5xx 服务端错误。",
@@ -1538,10 +1538,10 @@ window.FS_COURSE_CFG = {
       "title": "HTTP/2、HTTP/3 与传输性能",
       "summary": "HTTP/2 用多路复用减少连接数，HTTP/3 把传输层换到 QUIC。协议升级解决旧问题，也带来新的排障视角。",
       "goals": [
-        "能用自己的话说清「多路复用与流」的输入、输出和失败条件。",
-        "能用自己的话说清「HPACK 头部压缩」的输入、输出和失败条件。",
-        "能用自己的话说清「队头阻塞与优先级」的输入、输出和失败条件。",
-        "用 curl 分别强制 HTTP/1.1、HTTP/2 和 HTTP/3 请求同一页面，记录版本与耗时差异。"
+        "能解释本章核心：HTTP/2 用二进制帧和多路复用解决 HTTP/1.1 的队头阻塞；HTTP/3 用 QUIC 把可靠传输移到 UDP 上，减少握手和丢包恢复延迟。",
+        "能跑通最小验证：在 DevTools Protocol 列查看 h2 或 h3；用 `curl --http2 -v` 观察 ALPN 协商结果。",
+        "能定位一类失败：是否把大量小资源塞进同一连接、服务端是否频繁 RST_STREAM。",
+        "能交付章节产物：用 curl 分别强制 HTTP/1.1、HTTP/2 和 HTTP/3 请求同一页面，记录版本与耗时差异。"
       ],
       "source": "HTTP 语义标准、MDN、Cloudflare 学习中心与 Wireshark 实践",
       "lessons": [
@@ -1764,10 +1764,10 @@ window.FS_COURSE_CFG = {
       "precision": {
         "thesis": "HTTP/2 用二进制帧和多路复用解决 HTTP/1.1 的队头阻塞；HTTP/3 用 QUIC 把可靠传输移到 UDP 上，减少握手和丢包恢复延迟。",
         "goals": [
-          "能用自己的话说清「多路复用与流」的输入、输出和失败条件。",
-          "能用自己的话说清「HPACK 头部压缩」的输入、输出和失败条件。",
-          "能用自己的话说清「队头阻塞与优先级」的输入、输出和失败条件。",
-          "用 curl 分别强制 HTTP/1.1、HTTP/2 和 HTTP/3 请求同一页面，记录版本与耗时差异。"
+          "能解释本章核心：HTTP/2 用二进制帧和多路复用解决 HTTP/1.1 的队头阻塞；HTTP/3 用 QUIC 把可靠传输移到 UDP 上，减少握手和丢包恢复延迟。",
+          "能跑通最小验证：在 DevTools Protocol 列查看 h2 或 h3；用 `curl --http2 -v` 观察 ALPN 协商结果。",
+          "能定位一类失败：是否把大量小资源塞进同一连接、服务端是否频繁 RST_STREAM。",
+          "能交付章节产物：用 curl 分别强制 HTTP/1.1、HTTP/2 和 HTTP/3 请求同一页面，记录版本与耗时差异。"
         ],
         "rules": [
           "HTTP/2 一条连接可并发多个 stream，每个 stream 有独立 ID；帧类型包括 HEADERS、DATA、SETTINGS、RST_STREAM。",
@@ -1793,10 +1793,10 @@ window.FS_COURSE_CFG = {
       "title": "代理、Nginx 与 CDN",
       "summary": "真实入口通常不是应用服务器，而是 Nginx、负载均衡和 CDN。转发头、缓存键和超时设置会把问题放大或缩小。",
       "goals": [
-        "能用自己的话说清「正向代理与反向代理」的输入、输出和失败条件。",
-        "能用自己的话说清「Nginx upstream 与 location」的输入、输出和失败条件。",
-        "能用自己的话说清「X-Forwarded-For / Proto」的输入、输出和失败条件。",
-        "画出一条 Nginx → 后端 → 数据库的请求链路，标出每一层超时和转发头。"
+        "能解释本章核心：代理是链路上的“中间人”：正向代理替客户端出网，反向代理替服务器接客。",
+        "能跑通最小验证：用 `curl -v` 直接访问上游和经过 Nginx 的同一路径，比较响应头中 Server、Via、X-Forwarded-* 的差异。",
+        "能定位一类失败：代理是否设置 X-Forwarded-For，应用是否信任代理链。",
+        "能交付章节产物：画出一条 Nginx → 后端 → 数据库的请求链路，标出每一层超时和转发头。"
       ],
       "source": "HTTP 语义标准、MDN、Cloudflare 学习中心与 Wireshark 实践",
       "lessons": [
@@ -2019,10 +2019,10 @@ window.FS_COURSE_CFG = {
       "precision": {
         "thesis": "代理是链路上的“中间人”：正向代理替客户端出网，反向代理替服务器接客。Nginx/CDN 的缓存键、转发头、超时和重试，决定故障到底发生在哪一跳。",
         "goals": [
-          "能用自己的话说清「正向代理与反向代理」的输入、输出和失败条件。",
-          "能用自己的话说清「Nginx upstream 与 location」的输入、输出和失败条件。",
-          "能用自己的话说清「X-Forwarded-For / Proto」的输入、输出和失败条件。",
-          "画出一条 Nginx → 后端 → 数据库的请求链路，标出每一层超时和转发头。"
+          "能解释本章核心：代理是链路上的“中间人”：正向代理替客户端出网，反向代理替服务器接客。",
+          "能跑通最小验证：用 `curl -v` 直接访问上游和经过 Nginx 的同一路径，比较响应头中 Server、Via、X-Forwarded-* 的差异。",
+          "能定位一类失败：代理是否设置 X-Forwarded-For，应用是否信任代理链。",
+          "能交付章节产物：画出一条 Nginx → 后端 → 数据库的请求链路，标出每一层超时和转发头。"
         ],
         "rules": [
           "正向代理代表客户端访问外部资源，反向代理代表服务器接收请求；两者都可能改写 Host、X-Forwarded-For、X-Forwarded-Proto。",
@@ -2048,10 +2048,10 @@ window.FS_COURSE_CFG = {
       "title": "WebSocket、SSE 与实时通道",
       "summary": "不是所有实时都用 WebSocket。SSE 单向推送更简单，WebSocket 双向但要处理心跳、重连和鉴权。",
       "goals": [
-        "能用自己的话说清「HTTP Upgrade 与 101」的输入、输出和失败条件。",
-        "能用自己的话说清「WebSocket 帧与心跳」的输入、输出和失败条件。",
-        "能用自己的话说清「SSE 的 text/event-stream」的输入、输出和失败条件。",
-        "分别用 SSE 和 WebSocket 做一个最小推送，记录断线后的重连行为和鉴权方式。"
+        "能解释本章核心：WebSocket 是全双工长连接，SSE 是服务器到客户端的单向流。",
+        "能跑通最小验证：用浏览器 WebSocket 客户端连接测试服务，在 DevTools 的 Messages 里观察 101 响应与帧；再断开网络，记录 close code。",
+        "能定位一类失败：Nginx/负载均衡是否配置 Upgrade/Connection 头与读超时。",
+        "能交付章节产物：分别用 SSE 和 WebSocket 做一个最小推送，记录断线后的重连行为和鉴权方式。"
       ],
       "source": "HTTP 语义标准、MDN、Cloudflare 学习中心与 Wireshark 实践",
       "lessons": [
@@ -2274,10 +2274,10 @@ window.FS_COURSE_CFG = {
       "precision": {
         "thesis": "WebSocket 是全双工长连接，SSE 是服务器到客户端的单向流。两者都建立在 HTTP 升级或流式响应上，但鉴权、重连、心跳和背压策略完全不同。",
         "goals": [
-          "能用自己的话说清「HTTP Upgrade 与 101」的输入、输出和失败条件。",
-          "能用自己的话说清「WebSocket 帧与心跳」的输入、输出和失败条件。",
-          "能用自己的话说清「SSE 的 text/event-stream」的输入、输出和失败条件。",
-          "分别用 SSE 和 WebSocket 做一个最小推送，记录断线后的重连行为和鉴权方式。"
+          "能解释本章核心：WebSocket 是全双工长连接，SSE 是服务器到客户端的单向流。",
+          "能跑通最小验证：用浏览器 WebSocket 客户端连接测试服务，在 DevTools 的 Messages 里观察 101 响应与帧；再断开网络，记录 close code。",
+          "能定位一类失败：Nginx/负载均衡是否配置 Upgrade/Connection 头与读超时。",
+          "能交付章节产物：分别用 SSE 和 WebSocket 做一个最小推送，记录断线后的重连行为和鉴权方式。"
         ],
         "rules": [
           "WebSocket 通过 HTTP Upgrade 请求切换协议，服务端返回 101；之后帧不再走 HTTP 语义，代理必须支持 upgrade 透传。",
@@ -2303,10 +2303,10 @@ window.FS_COURSE_CFG = {
       "title": "curl、DevTools 与超时排障",
       "summary": "排障的核心不是工具多，而是分层。先确认 DNS，再确认连接和 TLS，再看首字节和后端日志，最后才怀疑代码。",
       "goals": [
-        "能用自己的话说清「curl -v / -w 的读法」的输入、输出和失败条件。",
-        "能用自己的话说清「DevTools 网络面板」的输入、输出和失败条件。",
-        "能用自己的话说清「tcpdump 抓包边界」的输入、输出和失败条件。",
-        "对一个慢请求做分层计时，写出 DNS、连接、TLS、TTFB、总耗时，并给出下一步排查方向。"
+        "能解释本章核心：排障的顺序比工具更重要：先用 curl -w 分层拿时间，再用 DevTools 看浏览器侧，再抓包确认链路上的字节，最后才看应用日志。",
+        "能跑通最小验证：对一个线上 URL 执行 `curl -w` 分层计时，连续跑 5 次，记录 P50/P95 与最慢阶段。",
+        "能定位一类失败：先看 DNS 与连接阶段；如果 DNS 占比高，查解析器与 TTL，不要先优化 SQL。",
+        "能交付章节产物：对一个慢请求做分层计时，写出 DNS、连接、TLS、TTFB、总耗时，并给出下一步排查方向。"
       ],
       "source": "HTTP 语义标准、MDN、Cloudflare 学习中心与 Wireshark 实践",
       "lessons": [
@@ -2529,10 +2529,10 @@ window.FS_COURSE_CFG = {
       "precision": {
         "thesis": "排障的顺序比工具更重要：先用 curl -w 分层拿时间，再用 DevTools 看浏览器侧，再抓包确认链路上的字节，最后才看应用日志。",
         "goals": [
-          "能用自己的话说清「curl -v / -w 的读法」的输入、输出和失败条件。",
-          "能用自己的话说清「DevTools 网络面板」的输入、输出和失败条件。",
-          "能用自己的话说清「tcpdump 抓包边界」的输入、输出和失败条件。",
-          "对一个慢请求做分层计时，写出 DNS、连接、TLS、TTFB、总耗时，并给出下一步排查方向。"
+          "能解释本章核心：排障的顺序比工具更重要：先用 curl -w 分层拿时间，再用 DevTools 看浏览器侧，再抓包确认链路上的字节，最后才看应用日志。",
+          "能跑通最小验证：对一个线上 URL 执行 `curl -w` 分层计时，连续跑 5 次，记录 P50/P95 与最慢阶段。",
+          "能定位一类失败：先看 DNS 与连接阶段；如果 DNS 占比高，查解析器与 TTL，不要先优化 SQL。",
+          "能交付章节产物：对一个慢请求做分层计时，写出 DNS、连接、TLS、TTFB、总耗时，并给出下一步排查方向。"
         ],
         "rules": [
           "curl -v 显示请求头、响应头与连接过程；-w 用变量输出 dns/connect/tls/ttfb/total，适合做可复现的分层基线。",
