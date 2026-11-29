@@ -15,7 +15,7 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   };
 
-  var SUBJECTS = TRACK.modules.map(function (mod) {
+  var SUBJECTS = TRACK.modules.filter(function (mod) { return mod.exam !== false; }).map(function (mod) {
     return {
       id: mod.id, no: mod.no, title: mod.title, summary: mod.summary,
       course: mod.course || null,

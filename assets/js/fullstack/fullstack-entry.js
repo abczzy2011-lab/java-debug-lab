@@ -10,7 +10,7 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   };
   var shortState = function (mod) {
-    if (mod.course) return mod.course.lessons + ' 课已上线';
+    if (mod.course) return (mod.special ? '专项必修 · ' : '') + mod.course.lessons + ' 课已上线';
     return mod.status === 'partial' ? '已有底座' : '待建设';
   };
   var stageClass = function (stage) {

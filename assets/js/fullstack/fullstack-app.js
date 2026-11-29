@@ -33,7 +33,9 @@
   setText('statMissing', stats.missing);
   setText('statLessons', stats.lessons);
   setText('statTopics', stats.topics);
-  setText('fsSummary', stats.modules + ' 大科目 · ' + stats.lessons + ' 课 · ' + track.graduation.length + ' 条毕业验收');
+  var coreCount = track.modules.filter(function (mod) { return !mod.special; }).length;
+  var specialCount = track.modules.filter(function (mod) { return mod.special; }).length;
+  setText('fsSummary', coreCount + ' 个核心科目 + ' + specialCount + ' 个专项必修 · ' + stats.lessons + ' 课 · ' + track.graduation.length + ' 条毕业验收');
 
   var bases = $('fsBases');
   if (bases && track.bases) {
