@@ -20,7 +20,7 @@ window.FULLSTACK_TRACK = {
     {
       id: 'foundation', no: '01', stage: 'base', title: '工程基础与 Git', en: 'ENGINEERING FOUNDATION',
       status: 'ready', statusLabel: '55 课已上线 · 六篇 11 章',
-      course: { href: 'foundation-course.html?v=20261127z93n', lessons: 55, chapters: 11 },
+      course: { href: 'foundation-course.html?v=20261128z123', lessons: 55, chapters: 11 },
       summary: '会写代码不等于会协作。先把 Git、Linux、调试、代码规范和需求拆解补齐，后续每个项目才有可重复的工程流程。',
       topics: ['Git 分支 / 合并 / 冲突 / 回滚', 'Linux 文件、权限、进程、端口与日志', '断点调试、堆栈阅读与日志分级', '目录结构、代码规范与 Code Review', '需求拆解、任务估算与技术文档'],
       deliverable: '用 Git 管理一个多人仓库：能开分支、提 PR、处理冲突、回滚版本，并留下可复现的 README。',
