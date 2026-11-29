@@ -8,7 +8,7 @@ import { renderAnswer, validateCitations } from './src/citations.js';
 import { evaluateEnvironment, withBenchmark } from './src/perf-check.js?v=20261121c';
 import { runBenchmark } from './src/perf-benchmark.js?v=20261121b';
 import { admission, downloadDone, DECI } from './src/gatekeeper.js';
-import { createAssistant, MODELS, DEFAULT_MODEL_KEY, recommendModelKey, MODEL_FIT, inspectModelCache } from './src/assistant.js?v=20261129z126';
+import { createAssistant, MODELS, DEFAULT_MODEL_KEY, recommendModelKey, MODEL_FIT, inspectModelCache } from './src/assistant.js?v=20261129z127';
 import { checkHealth, askCloud } from './src/cloud-client.js?v=20261122b';
 import { analyzeQuestion } from './src/query.js?v=20261123a';
 import { answerSiteQuestion } from './src/site-answer.js?v=20261122c';
@@ -1496,10 +1496,12 @@ async function probeCloud({ allowCloudOnly = false } = {}) {
 }
 
 async function refreshCloud() {
-  if (!state.gate?.ok) {
+  // 未通过 GPU 门禁但用户明确选择“仅云端”时，也要允许重新探活；
+  // 否则云端掉线后无法通过刷新恢复，只能退回本地。
+  if (!state.gate?.ok && !state.cloudOnly) {
     state.cloudReady = false; state.activeSource = 'local'; return false;
   }
-  const ok = await probeCloud();
+  const ok = await probeCloud({ allowCloudOnly: state.cloudOnly });
   state.activeSource = ok && (!state.modelReady || state.preferredSource !== 'local') ? 'cloud' : 'local';
   renderHeader();
   return ok;
@@ -2149,7 +2151,6 @@ async function answerCloud(q, ai, seq, history = []) {
     try {
       cloud = await askCloud({ question: q, history, direct: true, base: CLOUD_BASE, timeout: 45000, signal: ac.signal });
     } finally { clearTimeout(slowTimer); }
-    if (seq !== state.answerSeq || state.stopRequested) return false;
     if (seq !== state.answerSeq || state.stopRequested) return false;
     const clean = compactAnswer((cloud.answer || '').replace(/\[[PCS]\d+\]/g, '').trim(), q);
     if (cloud.ok && clean.length > 0) {
