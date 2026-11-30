@@ -618,6 +618,65 @@ html.fx-palette-open .fx-quick-trigger{opacity:0;pointer-events:none;transform:t
   .fx-palette-foot{padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));font-size:9.5px}
   .fx-palette-keys{display:none}
 }
+/* z136 · 细节层：回顶进度环、章节进度线、细滚动条、等宽数字、锚点留白、彩蛋 */
+.fx-top-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.fx-top-ring circle{
+  fill:none;stroke:var(--accent,#C8A976);stroke-width:1.6;stroke-linecap:round;opacity:.92;
+  transition:stroke-dashoffset .12s linear;
+}
+
+.ch-head{position:relative}
+.ch-bar{display:block;height:2px;margin:-1px 9px 7px;border-radius:2px;background:rgba(244,239,230,.07);overflow:hidden}
+.ch-bar b{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,rgba(200,169,118,.5),rgba(228,196,140,.95));transition:width .45s var(--fx-ease)}
+html[data-theme="light"] .ch-bar{background:rgba(30,30,30,.08)}
+html[data-theme="light"] .ch-bar b{background:linear-gradient(90deg,rgba(176,138,69,.45),#B08A45)}
+
+#sidebar,.code-card pre,.cp-code pre,.exam-dialog{scrollbar-width:thin;scrollbar-color:rgba(200,169,118,.30) transparent}
+#sidebar::-webkit-scrollbar,.code-card pre::-webkit-scrollbar,.cp-code pre::-webkit-scrollbar,.exam-dialog::-webkit-scrollbar{width:9px;height:9px}
+#sidebar::-webkit-scrollbar-track,.code-card pre::-webkit-scrollbar-track,.cp-code pre::-webkit-scrollbar-track,.exam-dialog::-webkit-scrollbar-track{background:transparent}
+#sidebar::-webkit-scrollbar-thumb,.code-card pre::-webkit-scrollbar-thumb,.cp-code pre::-webkit-scrollbar-thumb,.exam-dialog::-webkit-scrollbar-thumb{
+  background:rgba(200,169,118,.26);border:2px solid transparent;background-clip:content-box;border-radius:99px;
+}
+#sidebar::-webkit-scrollbar-thumb:hover,.code-card pre::-webkit-scrollbar-thumb:hover,.cp-code pre::-webkit-scrollbar-thumb:hover,.exam-dialog::-webkit-scrollbar-thumb:hover{
+  background:rgba(200,169,118,.48);background-clip:content-box;
+}
+
+:where(#sidebar,.chapter-grid,.part-block,.lesson-toc,.rail-count,.rail-tip,.foot-hint,.lesson-meta,.lesson-eyebrow,.ch-card-foot,.fx-egg-toast){font-variant-numeric:tabular-nums}
+
+#content .section,#content [id^="sec-"],.part-block,.ch-card,.les,.ch-head{scroll-margin-top:88px}
+
+.rail-dot:active>i{width:9px;background:rgba(244,239,230,.8)}
+.rail-dot.is-current:active>i{width:14px}
+
+.fx-egg-bit{
+  position:fixed;z-index:1300;pointer-events:none;border-radius:2px;
+  background:var(--accent,#C8A976);box-shadow:0 0 10px rgba(200,169,118,.45);
+  will-change:transform,opacity;
+}
+.fx-egg-bit.is-glyph{
+  background:none;box-shadow:none;
+  font:800 13px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--accent,#C8A976);text-shadow:0 0 12px rgba(200,169,118,.5);
+}
+.fx-egg-toast{
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%,14px);z-index:1400;
+  max-width:min(540px,calc(100vw - 36px));
+  padding:11px 16px;border-radius:12px;
+  border:1px solid rgba(200,169,118,.34);
+  background:rgba(9,13,15,.93);color:#F5F0E6;
+  font-size:12.5px;line-height:1.62;letter-spacing:.01em;
+  box-shadow:0 18px 46px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  opacity:0;pointer-events:none;
+  transition:opacity .22s ease,transform .32s var(--fx-ease);
+}
+.fx-egg-toast.show{opacity:1;transform:translate(-50%,0)}
+html[data-theme="light"] .fx-egg-toast{
+  background:rgba(255,255,255,.97);color:#22282B;
+  border-color:rgba(176,138,69,.38);box-shadow:0 18px 40px rgba(64,52,28,.18);
+}
+
 @media (hover:none){
   .fx-tilt:hover,.fx-tilt:active{transform:none!important}
   .fx-cursor{display:none!important}
@@ -636,6 +695,7 @@ html.fx-palette-open .fx-quick-trigger{opacity:0;pointer-events:none;transform:t
   .fx-tilt:hover,.fx-tilt:active,.fx-tilt:focus-visible{transform:none!important}
   .fx-progress{transition:none}
   .fx-top,.fx-skip,.lesson-toc summary i{transition:none!important}
+  .fx-egg-toast{transition:none!important}
    .fx-quick-trigger,.fx-palette-scrim,.fx-palette-panel{transition:none!important}
 }
 @media print{

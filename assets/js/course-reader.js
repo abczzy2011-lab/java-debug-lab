@@ -242,6 +242,8 @@
         prefix = '<div class="part-label"><b>PART ' + String(part).padStart(2, '0') + '</b><span>' + escapeHTML(meta.title) + '</span></div>';
         lastPart = part;
       }
+      var lessonTotal = (chapter.lessons || []).length;
+      var pct = lessonTotal ? Math.round(done / lessonTotal * 100) : 0;
       var lessons = (chapter.lessons || []).map(function (lesson, lessonIndex) {
         var isDone = completed.has(lesson.id);
         var isActive = lesson.id === currentId;
@@ -256,6 +258,7 @@
           '<span class="ch-no">' + escapeHTML(chapterNo(chapter, index)) + '</span>' +
           '<span class="ch-name">' + escapeHTML(chapter.title) + '<span>' + done + ' / ' + (chapter.lessons || []).length + ' ' + lessonWord() + '完成</span></span>' +
         '</a>' +
+        '<i class="ch-bar" aria-hidden="true"><b style="width:' + pct + '%"></b></i>' +
         '<div class="lessons">' + lessons + '</div>' +
       '</div>';
     }).join('');
@@ -482,8 +485,19 @@
     var precision = precisionHTML(chapter, lessonIndex === 0);
     var prev = prevLesson(id);
     var next = nextLesson(id);
+    var prevInfo = prev ? lessonById(prev) : null;
+    var nextInfo = next ? lessonById(next) : null;
+    var prevTitle = prevInfo ? ' title="上一' + lessonWord() + '：' + escapeHTML(displayTitle(prevInfo.lesson)) + '"' : '';
+    var nextTitle = nextInfo ? ' title="下一' + lessonWord() + '：' + escapeHTML(displayTitle(nextInfo.lesson)) + '"' : '';
     var isDone = completed.has(id);
     var sectionCount = (lesson.sections || []).length || lesson.sectionsCount || 0;
+    /* 字数只统计正文与要点，不含代码，给读者一个“这课有多长”的直觉 */
+    var charCount = String(lesson.lead || '').length;
+    (lesson.sections || []).forEach(function (sec) {
+      charCount += String(sec.h || '').length + String(sec.p || '').length + String(sec.tip || '').length;
+    });
+    (lesson.points || []).forEach(function (point) { charCount += String(point).length; });
+    var charLabel = charCount >= 300 ? String(Math.round(charCount / 100) * 100).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' 字' : '';
     var toc = (lesson.sections && lesson.sections.length > 3)
       ? '<details class="lesson-toc"><summary><span>本课目录</span><b>' + sectionCount + ' 个小节</b><i aria-hidden="true"></i></summary><ol>' +
         lesson.sections.map(function (item, i) {
@@ -497,7 +511,7 @@
         '<div class="lesson-eyebrow"><span>第 ' + String(chapterIndex + 1).padStart(2, '0') + ' 章</span><span>第 ' + String(lessonIndex + 1) + ' ' + lessonWord() + '</span><span>' + escapeHTML(lesson.minutes || 25) + ' 分钟</span></div>' +
         '<h1>' + escapeHTML(displayTitle(lesson)) + '</h1>' +
         '<p class="lesson-lead">' + inline(lesson.lead) + '</p>' +
-        '<div class="lesson-meta"><span>所属章节 <b>' + escapeHTML(chapter.title) + '</b></span><span>' + sectionCount + ' 个小节</span><span>可运行代码</span><span>来源：' + escapeHTML(lesson.source || sourceLabel()) + '</span></div>' +
+        '<div class="lesson-meta"><span>所属章节 <b>' + escapeHTML(chapter.title) + '</b></span><span>' + sectionCount + ' 个小节</span>' + (charLabel ? '<span>约 ' + charLabel + '</span>' : '') + '<span>可运行代码</span><span>来源：' + escapeHTML(lesson.source || sourceLabel()) + '</span></div>' +
       '</header>' +
       toc + brief + precision + sections + points +
       (lesson.practice ? '<div class="practice"><h2>本节练习 / 动手检查</h2><p>' + inline(lesson.practice) + '</p></div>' : '') +
@@ -506,8 +520,8 @@
       '<footer class="lesson-foot">' +
         '<div class="foot-links">' +
           '<a class="foot-btn" href="#overview"><span aria-hidden="true">←</span> 总览</a>' +
-          '<a class="foot-btn" ' + (prev ? 'href="#' + escapeHTML(prev) + '"' : 'aria-disabled="true"') + '><span aria-hidden="true">←</span> 上一' + lessonWord() + '</a>' +
-          '<a class="foot-btn" id="nextLesson" ' + (next ? 'href="#' + escapeHTML(next) + '"' : 'aria-disabled="true"') + '>下一' + lessonWord() + ' <span aria-hidden="true">→</span></a>' +
+          '<a class="foot-btn" ' + (prev ? 'href="#' + escapeHTML(prev) + '"' + prevTitle : 'aria-disabled="true"') + '><span aria-hidden="true">←</span> 上一' + lessonWord() + '</a>' +
+          '<a class="foot-btn" id="nextLesson" ' + (next ? 'href="#' + escapeHTML(next) + '"' + nextTitle : 'aria-disabled="true"') + '>下一' + lessonWord() + ' <span aria-hidden="true">→</span></a>' +
           '<span class="foot-hint" aria-hidden="true">键盘 <kbd>←</kbd><kbd>→</kbd> 切换</span>' +
         '</div>' +
         '<button class="done-btn' + (isDone ? ' is-done' : '') + '" type="button" id="markDone" ' + (isDone ? 'disabled' : '') + '>' +
@@ -678,7 +692,7 @@
       var text = decodeURIComponent(copy.getAttribute('data-copy') || '');
       copyText(text).then(function () {
         copy.classList.add('ok');
-        copy.textContent = '已复制';
+        copy.textContent = '✓ 已复制';
         showToast('代码已复制到剪贴板');
         window.setTimeout(function () { copy.classList.remove('ok'); copy.textContent = '复制'; }, 1600);
       }).catch(function () {

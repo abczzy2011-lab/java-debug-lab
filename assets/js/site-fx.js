@@ -47,6 +47,111 @@
     bindEnvironment();
     bindPointer();
     initQuickNav();
+    initEgg();
+  }
+
+  /* z136 · 彩蛋：控制台留一句提示，在页面里（不在输入框）敲 javis，
+     会散出一把金色代码碎片，并弹一句 Javis 的话。减少动画时只留提示。 */
+  var eggSeenKey = 'javaLabEggSeen';
+  var eggToastTimer = 0;
+
+  function eggToast(message){
+    var toast = document.getElementById('fxEggToast');
+    if(!toast){
+      toast = document.createElement('div');
+      toast.id = 'fxEggToast';
+      toast.className = 'fx-egg-toast';
+      toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add('show');
+    window.clearTimeout(eggToastTimer);
+    eggToastTimer = window.setTimeout(function(){ toast.classList.remove('show'); }, 3600);
+  }
+
+  function eggBurst(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce || !window.Element || !Element.prototype.animate) return;
+    var glyphs = ['{', '}', '</>', ';', '#', '(', ')', '<', '>', '=>'];
+    var colors = ['rgba(200,169,118,.95)', 'rgba(153,246,228,.85)', 'rgba(232,201,146,.95)'];
+    for(var i = 0; i < 34; i += 1){
+      var bit = document.createElement('i');
+      var glyph = i % 3 === 0;
+      bit.className = 'fx-egg-bit' + (glyph ? ' is-glyph' : '');
+      if(glyph){ bit.textContent = glyphs[i % glyphs.length]; }
+      else {
+        var size = 3.5 + Math.random() * 4;
+        bit.style.width = size + 'px';
+        bit.style.height = size + 'px';
+        bit.style.background = colors[i % colors.length];
+      }
+      bit.style.left = (46 + Math.random() * 8) + '%';
+      bit.style.top = (66 + Math.random() * 6) + '%';
+      document.body.appendChild(bit);
+      flyBit(bit, i);
+    }
+  }
+
+  function flyBit(bit, seed){
+    var angle = (-172 + Math.random() * 164) * Math.PI / 180;
+    var dist = 120 + Math.random() * 210;
+    var dx = Math.cos(angle) * dist;
+    var dy = Math.sin(angle) * dist;
+    var spin = Math.round(Math.random() * 220 - 110);
+    var anim;
+    try {
+      anim = bit.animate([
+        { transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 },
+        { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: 0.16 },
+        { transform: 'translate(calc(-50% + ' + dx.toFixed(0) + 'px),calc(-50% + ' + dy.toFixed(0) + 'px)) scale(.25) rotate(' + spin + 'deg)', opacity: 0 }
+      ], { duration: 1000 + Math.random() * 700, easing: 'cubic-bezier(.16,.84,.28,1)' });
+    } catch(err) {
+      if(bit.parentNode) bit.parentNode.removeChild(bit);
+      return;
+    }
+    anim.onfinish = function(){ if(bit.parentNode) bit.parentNode.removeChild(bit); };
+    anim.oncancel = anim.onfinish;
+    if(seed % 5 === 0){
+      /* 兜底：动画被浏览器暂停或页面切走时也要收干净 */
+      window.setTimeout(function(){ if(bit.parentNode) bit.parentNode.removeChild(bit); }, 2600);
+    }
+  }
+
+  function fireEgg(){
+    var again = false;
+    try { again = window.localStorage.getItem(eggSeenKey) === '1'; window.localStorage.setItem(eggSeenKey, '1'); } catch(err) {}
+    eggBurst();
+    eggToast(again
+      ? '彩蛋 · 又见面了。Javis 说：这次别停在第三课。'
+      : '彩蛋 · 你找到了 Javis。它只重复一句：别只收藏，去把这一课跑一遍。');
+  }
+
+  function initEgg(){
+    if(window.self !== window.top) return;
+    try {
+      if(window.console && console.log){
+        console.log('%cJAVA DEBUG LAB', 'font:800 22px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#C8A976;text-shadow:0 0 18px rgba(200,169,118,.35)');
+        console.log('%c618 课都在这里。彩蛋：不在输入框里，敲 javis。', 'color:#8FA6A0;font-size:12px;letter-spacing:.02em');
+      }
+    } catch(err) {}
+    var buffer = '';
+    var last = 0;
+    window.addEventListener('keydown', function(event){
+      if(event.metaKey || event.ctrlKey || event.altKey) return;
+      var node = event.target;
+      var tag = (node && node.tagName || '').toLowerCase();
+      if(tag === 'input' || tag === 'textarea' || tag === 'select' || (node && node.isContentEditable)) return;
+      if(!event.key || event.key.length !== 1) return;
+      var now = Date.now();
+      if(now - last > 1600) buffer = '';
+      last = now;
+      buffer = (buffer + event.key.toLowerCase()).slice(-12);
+      if(buffer.indexOf('javis') >= 0){
+        buffer = '';
+        fireEgg();
+      }
+    });
   }
 
   function addProgress(){
@@ -109,8 +214,12 @@
     btn.className = 'fx-top';
     btn.setAttribute('aria-label', '回到页面顶部');
     btn.title = '回到顶部';
-    btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 19V6M6 12l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    btn.innerHTML = '<svg class="fx-top-ring" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="20.5"></circle></svg>' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 19V6M6 12l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     document.body.appendChild(btn);
+    var ring = btn.querySelector('.fx-top-ring circle');
+    var ringLen = 2 * Math.PI * 20.5;
+    if(ring){ ring.style.strokeDasharray = ringLen.toFixed(1); ring.style.strokeDashoffset = ringLen.toFixed(1); }
 
     function markOrb(){
       if(document.querySelector('.jv-orb') || document.querySelector('.jv-launcher')){
@@ -127,8 +236,16 @@
     var rafId = 0;
     function sync(){
       rafId = 0;
-      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var doc = document.documentElement;
+      var y = window.pageYOffset || doc.scrollTop || 0;
       btn.classList.toggle('is-on', y > Math.max(560, (window.innerHeight || 720) * 0.6));
+      /* 进度环：滚到底正好补满一圈 */
+      if(ring){
+        var max = Math.max(1, (doc.scrollHeight || 0) - (window.innerHeight || 0));
+        var p = Math.max(0, Math.min(1, y / max));
+        ring.style.strokeDashoffset = (ringLen * (1 - p)).toFixed(1);
+        btn.setAttribute('aria-label', '回到页面顶部（已读 ' + Math.round(p * 100) + '%）');
+      }
     }
     function schedule(){ if(!rafId) rafId = window.requestAnimationFrame(sync); }
     window.addEventListener('scroll', schedule, { passive: true });
