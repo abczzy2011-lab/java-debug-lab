@@ -1,5 +1,5 @@
 window.FULLSTACK_TRACK = {
-  "version": "20261129z131",
+  "version": "20261130z132",
   "title": "全栈开发",
   "kicker": "CAREER TRACK · FULL STACK · 10 SUBJECTS",
   "lead": "从语言基础走到能独立交付、部署和维护一个真实产品。",
@@ -341,7 +341,7 @@ window.FULLSTACK_TRACK = {
       "status": "ready",
       "statusLabel": "30 课已上线 · 六篇 6 章 · 专项必修",
       "course": {
-        "href": "node-course.html?v=20261129z131",
+        "href": "node-course.html?v=20261130z132",
         "lessons": 30,
         "chapters": 6
       },
@@ -366,7 +366,7 @@ window.FULLSTACK_TRACK = {
       "status": "ready",
       "statusLabel": "30 课已上线 · 六篇 6 章 · 专项必修",
       "course": {
-        "href": "websocket-course.html?v=20261129z131",
+        "href": "websocket-course.html?v=20261130z132",
         "lessons": 30,
         "chapters": 6
       },
