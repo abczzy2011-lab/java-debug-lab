@@ -701,3 +701,63 @@ html[data-theme="light"] .fx-egg-toast{
 @media print{
   .fx-quick-trigger,.fx-palette,.fx-top,.fx-skip,.fx-cursor{display:none!important}
 }
+
+/* z137 · 更多彩蛋：Konami 代码雨、debug 布局检查、mvn 构建成功 */
+.fx-egg-bit.is-rain{will-change:transform,opacity}
+.fx-egg-bit.is-rain.is-glyph{font-size:12px;font-weight:700;opacity:.9}
+.fx-debug-badge{
+  position:fixed;right:18px;top:82px;z-index:1450;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 11px;border-radius:999px;pointer-events:none;
+  border:1px solid rgba(153,246,228,.42);
+  background:rgba(8,12,14,.9);color:#99F6E4;
+  font:700 9.5px/1 "SF Mono",Menlo,Consolas,monospace;letter-spacing:.16em;
+  box-shadow:0 10px 30px rgba(0,0,0,.38),0 0 0 1px rgba(153,246,228,.08) inset;
+}
+.fx-debug-badge::before{
+  content:"";width:5px;height:5px;border-radius:50%;
+  background:#99F6E4;box-shadow:0 0 8px rgba(153,246,228,.9);
+}
+html.fx-debug .panel,html.fx-debug .section,html.fx-debug .code-card,
+html.fx-debug .output,html.fx-debug .tip,html.fx-debug .points,
+html.fx-debug .practice,html.fx-debug #sidebar,html.fx-debug .lesson-rail,
+html.fx-debug .ch-card,html.fx-debug .les,html.fx-debug .lesson-toc,
+html.fx-debug .chapter-brief,html.fx-debug .lesson-head{
+  outline:1px dashed rgba(200,169,118,.42);outline-offset:5px;
+}
+html.fx-debug .code-card,html.fx-debug .output,html.fx-debug .tip{outline-color:rgba(153,246,228,.4)}
+html.fx-debug .lesson-rail{outline-offset:12px}
+html.fx-debug .lesson-head{outline-offset:8px}
+html[data-theme="light"] .fx-debug-badge{
+  background:rgba(255,255,255,.96);color:#0E7C66;border-color:rgba(14,124,102,.35);
+  box-shadow:0 10px 24px rgba(31,58,50,.14);
+}
+html[data-theme="light"] .fx-debug-badge::before{background:#0E7C66;box-shadow:0 0 6px rgba(14,124,102,.5)}
+body.fx-build-ok .fx-progress{
+  background:linear-gradient(90deg,#7FE3B0,#B9F5D8 60%,#7FE3B0);
+  box-shadow:0 0 26px rgba(127,227,176,.55);
+}
+.fx-egg-toast.is-konami{border-color:rgba(232,201,146,.55)}
+.fx-egg-toast.is-debug{
+  border-color:rgba(153,246,228,.42);
+  box-shadow:0 18px 46px rgba(0,0,0,.42),0 0 0 1px rgba(153,246,228,.1) inset;
+}
+.fx-egg-toast.is-build{border-color:rgba(127,227,176,.55);color:#DDFBEE}
+html[data-theme="light"] .fx-egg-toast.is-build{color:#0B3D2E;border-color:rgba(23,122,86,.4)}
+@media (max-width:760px){
+  .fx-debug-badge{right:12px;top:74px;font-size:9px;padding:6px 10px}
+}
+@media print{ .fx-debug-badge{display:none!important} }
+.fx-build-flash{
+  position:fixed;left:0;top:0;z-index:990;width:100%;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,#7FE3B0,#D8FBEC 55%,#7FE3B0);
+  box-shadow:0 0 26px rgba(127,227,176,.7);
+  transform:scaleX(0);transform-origin:0 50%;
+  animation:fxBuildSweep 1.05s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes fxBuildSweep{
+  0%{transform:scaleX(0);opacity:1}
+  55%{transform:scaleX(1);opacity:1}
+  100%{transform:scaleX(1);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.fx-build-flash{display:none}}

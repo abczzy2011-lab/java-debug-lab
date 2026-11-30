@@ -55,15 +55,15 @@
   var eggSeenKey = 'javaLabEggSeen';
   var eggToastTimer = 0;
 
-  function eggToast(message){
+  function eggToast(message, variant){
     var toast = document.getElementById('fxEggToast');
     if(!toast){
       toast = document.createElement('div');
       toast.id = 'fxEggToast';
-      toast.className = 'fx-egg-toast';
       toast.setAttribute('role', 'status');
       document.body.appendChild(toast);
     }
+    toast.className = 'fx-egg-toast' + (variant ? ' ' + variant : '');
     toast.textContent = message;
     toast.classList.add('show');
     window.clearTimeout(eggToastTimer);
@@ -127,31 +127,144 @@
       : '彩蛋 · 你找到了 Javis。它只重复一句：别只收藏，去把这一课跑一遍。');
   }
 
+  /* 代码雨：从视口顶部落下，给 Konami 用。 */
+  function rainBit(bit, seed){
+    var drift = Math.round(Math.random() * 140 - 70);
+    var spin = Math.round(Math.random() * 460 - 230);
+    var delay = Math.round(Math.random() * 420);
+    var dur = 1800 + Math.round(Math.random() * 1200);
+    var anim;
+    try {
+      anim = bit.animate([
+        { transform: 'translate(-50%,0) rotate(0deg)', opacity: 0 },
+        { opacity: .86, offset: .12 },
+        { transform: 'translate(calc(-50% + ' + drift + 'px),108vh) rotate(' + spin + 'deg)', opacity: 0 }
+      ], { duration: dur, delay: delay, easing: 'linear', fill: 'both' });
+    } catch(err) {
+      if(bit.parentNode) bit.parentNode.removeChild(bit);
+      return;
+    }
+    anim.onfinish = function(){ if(bit.parentNode) bit.parentNode.removeChild(bit); };
+    anim.oncancel = anim.onfinish;
+    if(seed % 6 === 0){
+      window.setTimeout(function(){ if(bit.parentNode) bit.parentNode.removeChild(bit); }, dur + delay + 700);
+    }
+  }
+
+  function glyphRain(count){
+    if(!canMove() || !window.Element || !Element.prototype.animate) return;
+    var glyphs = ['{', '}', '</>', ';', '#', '()', '=>', '01', '[]'];
+    for(var i = 0; i < count; i += 1){
+      var bit = document.createElement('i');
+      var glyph = i % 2 === 0;
+      bit.className = 'fx-egg-bit is-rain' + (glyph ? ' is-glyph' : '');
+      if(glyph){ bit.textContent = glyphs[i % glyphs.length]; }
+      else {
+        var size = 2.5 + Math.random() * 3;
+        bit.style.width = size + 'px';
+        bit.style.height = size + 'px';
+        bit.style.background = i % 4 === 0 ? 'rgba(153,246,228,.8)' : 'rgba(200,169,118,.9)';
+      }
+      bit.style.left = (Math.random() * 96 + 2) + '%';
+      bit.style.top = '-3vh';
+      document.body.appendChild(bit);
+      rainBit(bit, i);
+    }
+  }
+
+  function konamiEgg(){
+    eggToast('↑↑↓↓←→←→BA · 30 条命不发了，618 课管够。', 'is-konami');
+    glyphRain(72);
+  }
+
+  var debugBadge = null;
+  function debugEgg(){
+    var on = document.documentElement.classList.toggle('fx-debug');
+    if(on){
+      if(!debugBadge){
+        debugBadge = document.createElement('div');
+        debugBadge.id = 'fxDebugBadge';
+        debugBadge.className = 'fx-debug-badge';
+        debugBadge.setAttribute('aria-hidden', 'true');
+        debugBadge.textContent = 'DEBUG · 布局检查';
+      }
+      document.body.appendChild(debugBadge);
+      eggToast('调试视图：所有盒子现形。再敲一次 debug 关掉。', 'is-debug');
+    } else {
+      if(debugBadge && debugBadge.parentNode) debugBadge.parentNode.removeChild(debugBadge);
+      eggToast('调试视图已关，页面回到干净状态。', 'is-debug');
+    }
+  }
+
+  var buildFlashTimer = 0;
+  function buildEgg(){
+    eggToast('BUILD SUCCESSFUL · 0.42s · 618 课已编译', 'is-build');
+    document.body.classList.add('fx-build-ok');
+    window.clearTimeout(buildFlashTimer);
+    buildFlashTimer = window.setTimeout(function(){ document.body.classList.remove('fx-build-ok'); }, 2200);
+    if(canMove()){
+      var flash = document.createElement('div');
+      flash.className = 'fx-build-flash';
+      flash.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(flash);
+      window.setTimeout(function(){ if(flash.parentNode) flash.parentNode.removeChild(flash); }, 1500);
+    }
+  }
+
   function initEgg(){
     if(window.self !== window.top) return;
     try {
       if(window.console && console.log){
         console.log('%cJAVA DEBUG LAB', 'font:800 22px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#C8A976;text-shadow:0 0 18px rgba(200,169,118,.35)');
-        console.log('%c618 课都在这里。彩蛋：不在输入框里，敲 javis。', 'color:#8FA6A0;font-size:12px;letter-spacing:.02em');
+        console.log('%c618 课都在这里。彩蛋：不在输入框里，敲 javis、debug、mvn，或者试试 ↑↑↓↓←→←→BA。', 'color:#8FA6A0;font-size:12px;letter-spacing:.02em');
       }
     } catch(err) {}
     var buffer = '';
     var last = 0;
+    var seq = [];
+    var konami = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+    function tailMatches(count){
+      if(seq.length < count) return false;
+      for(var i = 0; i < count; i += 1){
+        if(seq[seq.length - count + i] !== konami[i]) return false;
+      }
+      return true;
+    }
+    /* 捕获阶段监听：课程页用 ←/→ 翻课，Konami 的左/右必须在这里截住，
+       否则会把当前课时切走。只在序列确实对得上时拦截，不影响正常翻课。 */
     window.addEventListener('keydown', function(event){
       if(event.metaKey || event.ctrlKey || event.altKey) return;
       var node = event.target;
       var tag = (node && node.tagName || '').toLowerCase();
       if(tag === 'input' || tag === 'textarea' || tag === 'select' || (node && node.isContentEditable)) return;
-      if(!event.key || event.key.length !== 1) return;
+      var key = event.key || '';
+      if(!key) return;
+      var lower = key.toLowerCase();
+      seq.push(lower);
+      if(seq.length > konami.length) seq.shift();
+      if((lower === 'arrowleft' && (tailMatches(5) || tailMatches(7))) ||
+         (lower === 'arrowright' && (tailMatches(6) || tailMatches(8)))){
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+      if(seq.length === konami.length && tailMatches(konami.length)){
+        seq = [];
+        konamiEgg();
+        return;
+      }
+      if(key.length !== 1) return;
       var now = Date.now();
       if(now - last > 1600) buffer = '';
       last = now;
-      buffer = (buffer + event.key.toLowerCase()).slice(-12);
-      if(buffer.indexOf('javis') >= 0){
+      buffer = (buffer + lower).slice(-12);
+      var hit = buffer.match(/(javis|debug|mvn)$/);
+      if(hit){
         buffer = '';
-        fireEgg();
+        if(hit[1] === 'javis') fireEgg();
+        else if(hit[1] === 'debug') debugEgg();
+        else buildEgg();
       }
-    });
+    }, true);
   }
 
   function addProgress(){
