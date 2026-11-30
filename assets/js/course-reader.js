@@ -253,10 +253,13 @@
           '<span class="txt">' + escapeHTML(displayTitle(lesson)) + '</span>' +
           '<span class="ok" aria-label="已完成">✓</span></a>';
       }).join('');
-      return prefix + '<div class="ch">' +
-        '<a class="ch-head" href="#' + escapeHTML(firstLesson(chapter)) + '">' +
+      var chapterTotal = (chapter.lessons || []).length;
+      var hasActive = (chapter.lessons || []).some(function (lesson) { return lesson.id === currentId; });
+      var chapterDoneAll = chapterTotal > 0 && done === chapterTotal;
+      return prefix + '<div class="ch' + (hasActive ? ' is-current' : '') + '">' +
+        '<a class="ch-head" href="#' + escapeHTML(firstLesson(chapter)) + '"' + (hasActive ? ' aria-current="true"' : '') + '>' +
           '<span class="ch-no">' + escapeHTML(chapterNo(chapter, index)) + '</span>' +
-          '<span class="ch-name">' + escapeHTML(chapter.title) + '<span>' + done + ' / ' + (chapter.lessons || []).length + ' ' + lessonWord() + '完成</span></span>' +
+          '<span class="ch-name">' + escapeHTML(chapter.title) + (chapterDoneAll ? '<em class="ch-done" aria-label="本章已完成">✓</em>' : '') + '<span>' + done + ' / ' + chapterTotal + ' ' + lessonWord() + '完成</span></span>' +
         '</a>' +
         '<i class="ch-bar" aria-hidden="true"><b style="width:' + pct + '%"></b></i>' +
         '<div class="lessons">' + lessons + '</div>' +
@@ -309,21 +312,27 @@
       var cards = group.chapters.map(function (entry) {
         var chapter = entry.chapter, index = entry.index;
         var doneCount = chapterDone(chapter);
+        var chapterTotal = (chapter.lessons || []).length;
+        var chapterPct = chapterTotal ? Math.round(doneCount / chapterTotal * 100) : 0;
+        var statusText = doneCount === chapterTotal && chapterTotal ? '已完成' : (doneCount > 0 ? '进行中' : '已上线');
+        var statusClass = doneCount === chapterTotal && chapterTotal ? ' is-done' : (doneCount > 0 ? ' is-progress' : '');
         var lessons = (chapter.lessons || []).map(function (lesson, lessonIndex) {
           return '<span><b>' + escapeHTML(chapterNo(chapter, index)) + '.' + String(lessonIndex + 1) + '</b>' + escapeHTML(displayTitle(lesson)) + '</span>';
         }).join('');
         return '<a class="ch-card" href="#' + escapeHTML(firstLesson(chapter)) + '">' +
           '<div class="ch-card-top"><span class="ch-card-no">CHAPTER ' + escapeHTML(chapterNo(chapter, index)) + '</span>' +
-            '<span class="ch-card-status">' + (doneCount === (chapter.lessons || []).length ? '已完成' : '已上线') + '</span></div>' +
+            '<span class="ch-card-status' + statusClass + '">' + statusText + '</span></div>' +
           '<h3>' + escapeHTML(chapter.title) + '</h3>' +
           '<p>' + inline(chapter.summary) + '</p>' +
           '<div class="ch-card-list">' + lessons + '</div>' +
-          '<div class="ch-card-foot"><span>' + doneCount + ' / ' + (chapter.lessons || []).length + ' ' + lessonWord() + '完成</span><span aria-hidden="true">→</span></div>' +
+          '<div class="ch-card-foot"><span>' + doneCount + ' / ' + chapterTotal + ' ' + lessonWord() + '完成</span><span aria-hidden="true">→</span></div>' +
+          '<i class="ch-card-bar" aria-hidden="true"><b style="width:' + chapterPct + '%"></b></i>' +
         '</a>';
       }).join('');
+      var partHeading = '第' + ['一','二','三','四','五'][group.part - 1] + '篇' + (group.meta.title ? ' · ' + escapeHTML(group.meta.title) : '');
       return '<section class="part-block" id="part-' + group.part + '">' +
         '<div class="part-title"><div><div class="part-kicker">PART ' + String(group.part).padStart(2, '0') + '</div>' +
-        '<h2>第' + ['一','二','三','四','五'][group.part - 1] + '篇 · ' + escapeHTML(group.meta.title) + '</h2></div>' +
+        '<h2>' + partHeading + '</h2></div>' +
         '<p>' + escapeHTML(group.meta.note) + '</p></div>' +
         '<div class="chapter-grid">' + cards + '</div>' +
       '</section>';
@@ -374,7 +383,7 @@
       paragraphs(section.p);
     if (section.code) {
       out += '<div class="code-card">' +
-        '<div class="code-head"><span>' + escapeHTML((section && section.lang) || cfg.languageLabel || 'code') + '</span><button class="copy" type="button" data-copy="' + escapeHTML(encodeURIComponent(section.code)) + '" aria-label="复制这段代码">复制</button></div>' +
+        '<div class="code-head"><span>' + escapeHTML((section && section.lang) || cfg.languageLabel || 'code') + '<em class="code-lines"> · ' + String(section.code).replace(/\n+$/, '').split('\n').length + ' 行</em></span><button class="copy" type="button" data-copy="' + escapeHTML(encodeURIComponent(section.code)) + '" aria-label="复制这段代码">复制</button></div>' +
         '<pre><code>' + escapeHTML(section.code) + '</code></pre>' +
       '</div>';
     }
@@ -418,6 +427,8 @@
     }
     var count = railEl.querySelector('.rail-count b');
     if (count) count.textContent = String(index + 1).padStart(2, '0');
+    var tocPos = document.getElementById('tocPos');
+    if (tocPos) tocPos.textContent = String(index + 1).padStart(2, '0');
     var toc = document.querySelectorAll('.lesson-toc [data-jump]');
     for (var k = 0; k < toc.length; k += 1) {
       toc[k].classList.toggle('is-current', Number(toc[k].getAttribute('data-jump')) === index);
@@ -499,7 +510,7 @@
     (lesson.points || []).forEach(function (point) { charCount += String(point).length; });
     var charLabel = charCount >= 300 ? String(Math.round(charCount / 100) * 100).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' 字' : '';
     var toc = (lesson.sections && lesson.sections.length > 3)
-      ? '<details class="lesson-toc"><summary><span>本课目录</span><b>' + sectionCount + ' 个小节</b><i aria-hidden="true"></i></summary><ol>' +
+      ? '<details class="lesson-toc"><summary><span>本课目录</span><b class="toc-count"><span id="tocPos">01</span> / ' + sectionCount + ' 小节</b><i aria-hidden="true"></i></summary><ol>' +
         lesson.sections.map(function (item, i) {
           return '<li><button type="button" data-jump="' + i + '"><b>' + String(i + 1).padStart(2, '0') + '</b><span>' + inline(item.h) + '</span></button></li>';
         }).join('') + '</ol></details>'

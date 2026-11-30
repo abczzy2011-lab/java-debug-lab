@@ -358,6 +358,7 @@
         var p = Math.max(0, Math.min(1, y / max));
         ring.style.strokeDashoffset = (ringLen * (1 - p)).toFixed(1);
         btn.setAttribute('aria-label', '回到页面顶部（已读 ' + Math.round(p * 100) + '%）');
+        btn.title = '回到顶部 · 已读 ' + Math.round(p * 100) + '%';
       }
     }
     function schedule(){ if(!rafId) rafId = window.requestAnimationFrame(sync); }

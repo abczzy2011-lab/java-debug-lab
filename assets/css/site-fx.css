@@ -761,3 +761,42 @@ html[data-theme="light"] .fx-egg-toast.is-build{color:#0B3D2E;border-color:rgba(
   100%{transform:scaleX(1);opacity:0}
 }
 @media (prefers-reduced-motion:reduce){.fx-build-flash{display:none}}
+
+/* z138 · 细节续：当前章节、卡片进度、目录位置、代码行数、选区色 */
+.ch.is-current .ch-head{
+  background:linear-gradient(90deg,rgba(200,169,118,.10),rgba(200,169,118,.02) 72%,transparent);
+  box-shadow:inset 2px 0 0 rgba(200,169,118,.62);
+}
+.ch.is-current .ch-head .ch-name{color:#F4EFE6}
+.ch.is-current .ch-head .ch-no{
+  border-color:rgba(200,169,118,.55);
+  box-shadow:0 0 0 3px rgba(200,169,118,.08);
+}
+.ch-done{display:inline-block;margin-left:5px;font-style:normal;font-size:9px;color:#99F6E4;vertical-align:1px}
+.ch-card-status.is-progress{color:#F3E88F;border-color:rgba(200,169,118,.36);background:rgba(200,169,118,.08)}
+.ch-card-status.is-done{color:#99F6E4;border-color:rgba(94,234,212,.36)}
+.ch-card-bar{display:block;height:2px;margin-top:9px;border-radius:2px;background:rgba(244,239,230,.07);overflow:hidden}
+.ch-card-bar b{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,rgba(200,169,118,.5),rgba(228,196,140,.95));transition:width .45s var(--fx-ease)}
+.code-lines{font-style:normal;font-weight:700;color:rgba(199,216,243,.55);letter-spacing:.02em}
+.toc-count #tocPos{color:#F0DF83;font-weight:800}
+::selection{background:rgba(200,169,118,.30)}
+html[data-theme="light"] ::selection{background:rgba(176,138,69,.24)}
+html[data-theme="light"] .ch.is-current .ch-head{
+  background:linear-gradient(90deg,rgba(176,138,69,.10),rgba(176,138,69,.02) 72%,transparent);
+  box-shadow:inset 2px 0 0 rgba(176,138,69,.55);
+}
+html[data-theme="light"] .ch.is-current .ch-head .ch-name{color:#20262A}
+html[data-theme="light"] .ch.is-current .ch-head .ch-no{border-color:rgba(176,138,69,.55);box-shadow:0 0 0 3px rgba(176,138,69,.10)}
+html[data-theme="light"] .ch-done{color:#0E7C66}
+html[data-theme="light"] .ch-card-status.is-progress{color:#7A5A22;border-color:rgba(176,138,69,.45);background:rgba(176,138,69,.10)}
+html[data-theme="light"] .ch-card-bar{background:rgba(30,30,30,.08)}
+html[data-theme="light"] .ch-card-bar b{background:linear-gradient(90deg,rgba(176,138,69,.45),#B08A45)}
+html[data-theme="light"] .code-lines{color:rgba(40,60,80,.55)}
+@media (max-width:760px){
+  .breadcrumb{flex-wrap:nowrap;white-space:nowrap;overflow:hidden;gap:5px}
+  .breadcrumb a:first-child{flex:0 0 auto}
+  .breadcrumb a:not(:first-child){display:none}
+  .breadcrumb i{flex:0 0 auto}
+  .breadcrumb i:first-of-type{display:none}
+  .breadcrumb span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
