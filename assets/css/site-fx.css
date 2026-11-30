@@ -219,6 +219,76 @@ html[data-theme="light"] .lesson-toc button:hover{background:rgba(0,0,0,.04)}
   .lesson-toc ol{grid-template-columns:1fr}
 }
 
+.lesson-toc button.is-current{
+  background:rgba(200,169,118,.10);
+  border-color:rgba(200,169,118,.30);
+  color:var(--text);
+}
+.lesson-toc button.is-current b{color:rgba(232,201,146,.95)}
+html[data-theme="light"] .lesson-toc button.is-current{background:rgba(176,138,69,.12);border-color:rgba(176,138,69,.32)}
+html[data-theme="light"] .lesson-toc button.is-current b{color:#8A6520}
+
+/* z135 · 桌面长课时的右侧小节导轨：滚动时标出读到哪一节，点击直达。 */
+.lesson-rail{
+  position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:60;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  padding:9px 6px;border-radius:999px;
+  background:rgba(16,20,21,.68);border:1px solid rgba(244,239,230,.10);
+  -webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1);
+  box-shadow:0 12px 32px rgba(0,0,0,.26);
+  opacity:0;animation:fx-rail-in .46s var(--fx-ease) .08s both;
+}
+@keyframes fx-rail-in{
+  from{opacity:0;transform:translateY(-50%) translateX(10px)}
+  to{opacity:1;transform:translateY(-50%) translateX(0)}
+}
+.rail-count{
+  display:flex;flex-direction:column;align-items:center;
+  font-size:8.5px;line-height:1.25;letter-spacing:.06em;
+  color:rgba(244,239,230,.42);font-variant-numeric:tabular-nums;margin-bottom:5px;
+}
+.rail-count b{font-size:10.5px;font-weight:800;color:var(--accent,#C8A976)}
+.rail-count i{font-style:normal;opacity:.45}
+.rail-dot{
+  position:relative;display:grid;place-items:center;
+  width:22px;height:16px;padding:0;border:0;background:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.rail-dot>i{
+  display:block;width:11px;height:2px;border-radius:2px;
+  background:rgba(244,239,230,.24);
+  transition:width .22s var(--fx-ease),height .22s var(--fx-ease),background .22s ease;
+}
+.rail-dot:hover>i,.rail-dot:focus-visible>i{width:17px;background:rgba(244,239,230,.55)}
+.rail-dot.is-current>i{width:19px;height:3px;background:var(--accent,#C8A976)}
+.rail-dot:focus-visible{outline:2px solid color-mix(in srgb,var(--accent,#C8A976) 55%,transparent);outline-offset:2px;border-radius:7px}
+.rail-tip{
+  position:absolute;right:calc(100% + 12px);top:50%;
+  transform:translateY(-50%) translateX(6px);
+  display:flex;align-items:center;gap:7px;white-space:nowrap;
+  padding:6px 10px;border-radius:9px;font-size:12px;line-height:1.35;letter-spacing:0;
+  color:rgba(250,246,238,.98);background:rgba(12,15,16,.96);
+  border:1px solid rgba(244,239,230,.10);box-shadow:0 10px 24px rgba(0,0,0,.32);
+  opacity:0;pointer-events:none;
+  transition:opacity .16s ease,transform .18s var(--fx-ease);
+}
+.rail-tip b{color:var(--accent,#C8A976);font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.rail-dot:hover .rail-tip,.rail-dot:focus-visible .rail-tip{opacity:1;transform:translateY(-50%) translateX(0)}
+html[data-theme="light"] .lesson-rail{
+  background:rgba(255,255,255,.80);border-color:rgba(30,30,30,.10);
+  box-shadow:0 12px 28px rgba(70,56,30,.14);
+}
+html[data-theme="light"] .rail-count{color:rgba(30,30,30,.48)}
+html[data-theme="light"] .rail-count b{color:#8A6520}
+html[data-theme="light"] .rail-dot>i{background:rgba(30,30,30,.20)}
+html[data-theme="light"] .rail-dot:hover>i,html[data-theme="light"] .rail-dot:focus-visible>i{background:rgba(30,30,30,.55)}
+html[data-theme="light"] .rail-dot.is-current>i{background:#B08A45}
+html[data-theme="light"] .rail-tip{background:rgba(24,28,30,.94);color:#F6F2E9;border-color:rgba(24,28,30,.12);box-shadow:0 10px 24px rgba(30,30,30,.24)}
+html[data-theme="light"] .rail-tip b{color:#E8C992}
+@media (max-width:1259px){.lesson-rail{display:none}}
+@media (prefers-reduced-motion:reduce){.lesson-rail{animation:none;opacity:1}.rail-dot>i{transition:none}}
+@media print{.lesson-rail{display:none}}
+
 /* 从课时目录跳转后，目标小节闪一下，确认落到哪里。 */
 .reader [id^="sec-"].is-flash,
 .section.is-flash{border-radius:10px;animation:fx-sec-flash 1.2s ease}

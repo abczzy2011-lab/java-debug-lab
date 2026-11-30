@@ -284,6 +284,7 @@
   function renderOverview() {
     renderSeq += 1;
     currentId = '';
+    clearRail();
     var done = allLessons.filter(function (lesson) { return completed.has(lesson.id); }).length;
     var last = '';
     try { last = localStorage.getItem(LAST_KEY) || ''; } catch (err) {}
@@ -384,11 +385,66 @@
     return out;
   }
 
+  /* 桌面长课时：右侧小节导轨，滚动时标出当前小节，点击直达。 */
+  var railEl = null;
+  var railIndex = -1;
+
+  function clearRail() {
+    if (railEl && railEl.parentNode) railEl.parentNode.removeChild(railEl);
+    railEl = null;
+    railIndex = -1;
+    var toc = document.querySelectorAll('.lesson-toc [data-jump]');
+    for (var i = 0; i < toc.length; i += 1) toc[i].classList.remove('is-current');
+  }
+
+  function syncRail(force) {
+    if (!railEl) return;
+    var dots = railEl.querySelectorAll('.rail-dot');
+    if (!dots.length) return;
+    var index = 0;
+    var line = Math.min((window.innerHeight || 800) * 0.32, 280);
+    for (var i = 0; i < dots.length; i += 1) {
+      var sec = document.getElementById('sec-' + i);
+      if (sec && sec.getBoundingClientRect().top <= line) index = i;
+    }
+    if (!force && index === railIndex) return;
+    railIndex = index;
+    for (var j = 0; j < dots.length; j += 1) {
+      if (j === index) dots[j].classList.add('is-current');
+      else dots[j].classList.remove('is-current');
+    }
+    var count = railEl.querySelector('.rail-count b');
+    if (count) count.textContent = String(index + 1).padStart(2, '0');
+    var toc = document.querySelectorAll('.lesson-toc [data-jump]');
+    for (var k = 0; k < toc.length; k += 1) {
+      toc[k].classList.toggle('is-current', Number(toc[k].getAttribute('data-jump')) === index);
+    }
+  }
+
+  function buildRail(sections) {
+    clearRail();
+    if (!sections || sections.length <= 3) return;
+    var rail = document.createElement('nav');
+    rail.className = 'lesson-rail';
+    rail.setAttribute('aria-label', '本课小节导航');
+    var html = '<span class="rail-count" aria-hidden="true"><b>01</b><i>/</i><em>' + String(sections.length).padStart(2, '0') + '</em></span>';
+    for (var i = 0; i < sections.length; i += 1) {
+      var label = String(sections[i].h || '').replace(/<[^>]+>/g, '');
+      html += '<button type="button" class="rail-dot" data-jump="' + i + '" aria-label="第 ' + (i + 1) + ' 节：' + escapeHTML(label) + '">' +
+        '<i></i><span class="rail-tip"><b>' + String(i + 1).padStart(2, '0') + '</b>' + inline(sections[i].h) + '</span></button>';
+    }
+    rail.innerHTML = html;
+    document.body.appendChild(rail);
+    railEl = rail;
+    syncRail(true);
+  }
+
   async function renderLesson(id, opts) {
     opts = opts || {};
     var seq = ++renderSeq;
     var found = lessonById(id);
     if (!found) { renderOverview(); return; }
+    clearRail();
     var chapter = found.chapter;
     var lesson = found.lesson;
     var chapterIndex = found.chapterIndex;
@@ -461,6 +517,7 @@
       '<div class="reader-note">读完一' + lessonWord() + '再标记完成；进度只保存在本机浏览器，不上传服务器。' + (total ? ' 当前共 ' + total + ' ' + lessonWord() + '。' : '') + '</div>' +
     '</div></div>';
 
+    buildRail(lesson.sections || []);
     var doneBtn = $('#markDone');
     if (doneBtn && !isDone) {
       doneBtn.addEventListener('click', function () {
@@ -561,6 +618,11 @@
     if (toggle) toggle.addEventListener('click', function () { setNav(!navOpen); });
     var scrim = $('#scrim');
     if (scrim) scrim.addEventListener('click', function () { setNav(false); });
+    var railRaf = 0;
+    window.addEventListener('scroll', function () {
+      if (!railEl || railRaf) return;
+      railRaf = window.requestAnimationFrame(function () { railRaf = 0; syncRail(false); });
+    }, { passive: true });
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && navOpen) { setNav(false); return; }
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.isComposing) return;
