@@ -229,6 +229,19 @@
     if (bar) bar.style.width = pct + '%';
   }
 
+  function alignSidebarActive() {
+    var sidebar = $('#sidebar');
+    var nav = $('#courseNav');
+    if (!sidebar || !nav) return;
+    var active = nav.querySelector('.les.active');
+    if (!active) return;
+    // 对齐到当前章节顶部，而不是把课时居中；否则顶上会露出半行上一章。
+    var chapter = active.closest ? active.closest('.ch') : null;
+    var target = chapter || active;
+    var top = target.getBoundingClientRect().top - sidebar.getBoundingClientRect().top + sidebar.scrollTop;
+    sidebar.scrollTop = Math.max(0, top - 8);
+  }
+
   function renderNav() {
     var nav = $('#courseNav');
     if (!nav) return;
@@ -265,10 +278,7 @@
         '<div class="lessons">' + lessons + '</div>' +
       '</div>';
     }).join('');
-    var active = nav.querySelector('.les.active');
-    if (active && active.scrollIntoView) {
-      try { active.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch (err) {}
-    }
+    alignSidebarActive();
   }
 
   function totalContentChars(list) {
@@ -522,7 +532,7 @@
         '<div class="lesson-eyebrow"><span>第 ' + String(chapterIndex + 1).padStart(2, '0') + ' 章</span><span>第 ' + String(lessonIndex + 1) + ' ' + lessonWord() + '</span><span>' + escapeHTML(lesson.minutes || 25) + ' 分钟</span></div>' +
         '<h1>' + escapeHTML(displayTitle(lesson)) + '</h1>' +
         '<p class="lesson-lead">' + inline(lesson.lead) + '</p>' +
-        '<div class="lesson-meta"><span>所属章节 <b>' + escapeHTML(chapter.title) + '</b></span><span>' + sectionCount + ' 个小节</span>' + (charLabel ? '<span>约 ' + charLabel + '</span>' : '') + '<span>可运行代码</span><span>来源：' + escapeHTML(lesson.source || sourceLabel()) + '</span></div>' +
+        '<div class="lesson-meta"><span>所属章节 <b>' + escapeHTML(chapter.title) + '</b></span><span>' + sectionCount + ' 个小节</span>' + (charLabel ? '<span>约 ' + charLabel + '</span>' : '') + '<span>可运行代码 · 来源：' + escapeHTML(lesson.source || sourceLabel()) + '</span></div>' +
       '</header>' +
       toc + brief + precision + sections + points +
       (lesson.practice ? '<div class="practice"><h2>本节练习 / 动手检查</h2><p>' + inline(lesson.practice) + '</p></div>' : '') +
@@ -542,6 +552,7 @@
       '<div class="reader-note">读完一' + lessonWord() + '再标记完成；进度只保存在本机浏览器，不上传服务器。' + (total ? ' 当前共 ' + total + ' ' + lessonWord() + '。' : '') + '</div>' +
     '</div></div>';
 
+    markCodeOverflow();
     buildRail(lesson.sections || []);
     var doneBtn = $('#markDone');
     if (doneBtn && !isDone) {
@@ -572,6 +583,27 @@
       if (!reducedMotion() && y > 0 && y < 720) window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
       else scrollTopInstant();
     }
+  }
+
+  function markCodeOverflow() {
+    if (!window.__fxCodeFadeResize) {
+      window.__fxCodeFadeResize = 1;
+      window.addEventListener('resize', function () { markCodeOverflow(); }, { passive: true });
+    }
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.code-card'));
+    cards.forEach(function (card) {
+      var pre = card.querySelector('pre');
+      if (!pre) return;
+      function sync() {
+        var more = pre.scrollWidth - pre.clientWidth - pre.scrollLeft > 2;
+        card.classList.toggle('is-scrollable', more);
+      }
+      if (!pre.dataset.fxCodeFade) {
+        pre.dataset.fxCodeFade = '1';
+        pre.addEventListener('scroll', sync, { passive: true });
+      }
+      sync();
+    });
   }
 
   function showToast(message) {
@@ -614,7 +646,7 @@
       var active = sidebar.querySelector('.les.active') || sidebar.querySelector('.ch-head');
       if (active) {
         active.focus({ preventScroll: true });
-        try { active.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch (err) {}
+        alignSidebarActive();
       }
     } else {
       toggle.focus({ preventScroll: true });

@@ -33,9 +33,9 @@ body.fs-course .fs-logo{ display:grid; place-items:center; flex:none; width:27px
   body.fs-course .fs-logo{ width:24px; height:24px; font-size:8px; }
 }
 @media (max-width:640px){
-  body.fs-course .hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:16px}
+  body.fs-course .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:16px}
   body.fs-course .hero-stats .stat{min-height:34px;justify-content:center;padding:0 8px}
-  body.fs-course .hero-stats .stat:last-child{grid-column:1/-1}
+  body.fs-course .hero-stats .stat:last-child{grid-column:auto}
   body.fs-course .hero-stats .stat-note{display:none}
   body.fs-course .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:16px}
   body.fs-course .hero-actions .btn:first-child{grid-column:1/-1}

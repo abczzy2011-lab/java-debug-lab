@@ -284,6 +284,7 @@ html[data-theme="light"] .copy{
 html[data-theme="light"] .copy:hover{border-color:rgba(41,65,92,.44);background:#fff}
 html[data-theme="light"] .copy.ok{border-color:color-mix(in srgb,var(--mint) 42%,transparent);background:color-mix(in srgb,var(--mint) 8%,white);color:var(--mint)}
 html[data-theme="light"] .code-card pre{color:#252B31}
+html[data-theme="light"] .code-card.is-scrollable::after{background:linear-gradient(90deg,rgba(243,240,232,0),rgba(243,240,232,.96))}
 html[data-theme="light"] .output{
   border-color:color-mix(in srgb,var(--mint) 25%,transparent);
   background:color-mix(in srgb,var(--mint) 6%,white);
