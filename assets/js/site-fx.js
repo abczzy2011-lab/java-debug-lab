@@ -1,9 +1,10 @@
 /* ============================================================
-   z95 · 全站光影与滚动节奏（z101 打磨版）
+   z95 · 全站光影与滚动节奏（z133 体验打磨版）
    - 首页 / 学科入口 / 课程目录 / 终端 / 考试页的轻量入场
    - IntersectionObserver 滚动揭示，动画完即清理类，恢复原有 hover
    - 桌面精细指针下的卡片微倾
    - 顶部阅读进度条
+   - z133：指针柔光与环形高亮、回到顶部、跳到主要内容
    只使用 transform / opacity；减少动画时不挂载。
    ============================================================ */
 (function(){
@@ -38,7 +39,10 @@
   }
 
   function boot(){
+    addSkipLink();
     addProgress();
+    addBackTop();
+    initCursor();
     try { initMotion(); } catch (err) { root.classList.remove('fx-motion'); }
     bindEnvironment();
     bindPointer();
@@ -68,6 +72,164 @@
     window.addEventListener('resize', schedule, { passive: true });
     window.addEventListener('load', schedule, { once: true });
     update();
+  }
+
+  /* z133 · 跳到主要内容：键盘用户按 Tab 的第一个落点，平时不占布局。 */
+  function addSkipLink(){
+    if(window.self !== window.top) return;
+    if(!document.body || document.getElementById('fxSkip')) return;
+    var main = document.querySelector('main, [role="main"], #content, #subject, .hub, .entry-shell');
+    if(!main) return;
+    if(!main.id) main.id = 'fxMain';
+    var link = document.createElement('a');
+    link.id = 'fxSkip';
+    link.className = 'fx-skip';
+    link.href = '#' + main.id;
+    link.textContent = '跳到主要内容';
+    link.addEventListener('click', function(event){
+      /* 不真的改 hash：课程页把 hash 当作课时号，跳过去会把当前课时冲掉 */
+      event.preventDefault();
+      if(!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var y = Math.max(0, Math.round(main.getBoundingClientRect().top + window.pageYOffset - 74));
+      try { window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); } catch (err) { window.scrollTo(0, y); }
+      try { main.focus({ preventScroll: true }); } catch (err) {}
+    });
+    document.body.insertBefore(link, document.body.firstChild);
+  }
+
+  /* z133 · 回到顶部：长文与深色页面里的固定出口。
+     有 Javis 悬浮球的页面自动上移，避免叠在一起。 */
+  function addBackTop(){
+    if(window.self !== window.top) return;
+    if(!document.body || document.getElementById('fxTop')) return;
+    var btn = document.createElement('button');
+    btn.id = 'fxTop';
+    btn.type = 'button';
+    btn.className = 'fx-top';
+    btn.setAttribute('aria-label', '回到页面顶部');
+    btn.title = '回到顶部';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 19V6M6 12l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    document.body.appendChild(btn);
+
+    function markOrb(){
+      if(document.querySelector('.jv-orb') || document.querySelector('.jv-launcher')){
+        document.body.classList.add('fx-has-orb');
+      }
+    }
+    markOrb();
+    if(window.MutationObserver){
+      var watcher = new MutationObserver(markOrb);
+      try { watcher.observe(document.body, { childList: true, subtree: true }); } catch (err) {}
+      window.setTimeout(function(){ watcher.disconnect(); }, 9000);
+    }
+
+    var rafId = 0;
+    function sync(){
+      rafId = 0;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      btn.classList.toggle('is-on', y > Math.max(560, (window.innerHeight || 720) * 0.6));
+    }
+    function schedule(){ if(!rafId) rafId = window.requestAnimationFrame(sync); }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    sync();
+
+    btn.addEventListener('click', function(){
+      var main = document.querySelector('main, [role="main"], #content, #subject');
+      window.scrollTo({ top: 0, left: 0, behavior: canMove() ? 'smooth' : 'auto' });
+      if(main){
+        if(!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+        try { main.focus({ preventScroll: true }); } catch (err) {}
+      }
+    });
+  }
+
+  /* z133 · 指针光效：一层跟随鼠标的柔光 + 环形高亮。
+     光斑慢半拍、圆环跟手；悬停可点元素时放大，按下时收拢，
+     静止 2.6 秒后自动变淡。触屏与减少动画时完全不挂载。 */
+  function initCursor(){
+    if(window.self !== window.top) return;
+    if(!canMove() || !window.matchMedia) return;
+    if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if(document.getElementById('fxCursor')) return;
+    var layer = document.createElement('div');
+    layer.id = 'fxCursor';
+    layer.className = 'fx-cursor';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML = '<i class="fx-cursor-glow"><b></b></i><i class="fx-cursor-ring"><b></b></i>';
+    document.body.appendChild(layer);
+    var glow = layer.firstChild;
+    var ring = layer.lastChild;
+    var HOT = 'a,button,[role="button"],[role="link"],summary,label,select,input,textarea,' +
+      '.les,.ch-head,.fx-palette-row,.fx-quick-trigger,.theme-toggle,.nav-toggle,.foot-btn,.done-btn';
+    var tx = (window.innerWidth || 0) / 2, ty = (window.innerHeight || 0) / 2;
+    var gx = tx, gy = ty, rx = tx, ry = ty;
+    var rafId = 0, idleTimer = 0, shown = false;
+
+    function frame(){
+      rafId = 0;
+      var dx = tx - gx, dy = ty - gy;
+      gx += dx * 0.14; gy += dy * 0.14;
+      var ex = tx - rx, ey = ty - ry;
+      rx += ex * 0.46; ry += ey * 0.46;
+      glow.style.setProperty('--fx-x', gx.toFixed(2) + 'px');
+      glow.style.setProperty('--fx-y', gy.toFixed(2) + 'px');
+      ring.style.setProperty('--fx-x', rx.toFixed(2) + 'px');
+      ring.style.setProperty('--fx-y', ry.toFixed(2) + 'px');
+      if(Math.abs(dx) + Math.abs(dy) > 0.35 || Math.abs(ex) + Math.abs(ey) > 0.5){
+        rafId = window.requestAnimationFrame(frame);
+      }
+    }
+    function wake(){
+      layer.classList.remove('is-idle');
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(function(){ layer.classList.add('is-idle'); }, 2600);
+    }
+    function show(){
+      if(shown) return;
+      shown = true;
+      layer.classList.add('is-on');
+    }
+    function hide(){
+      shown = false;
+      layer.classList.remove('is-on', 'is-hot', 'is-text', 'is-down', 'is-drag');
+      window.clearTimeout(idleTimer);
+    }
+    function move(event){
+      if(event.pointerType === 'touch') return;
+      tx = event.clientX; ty = event.clientY;
+      if(!shown){
+        gx = rx = tx; gy = ry = ty;
+        show();
+      }
+      wake();
+      if(!rafId) rafId = window.requestAnimationFrame(frame);
+    }
+    function over(event){
+      var target = event.target;
+      if(!target || !target.closest) return;
+      layer.classList.toggle('is-hot', !!target.closest(HOT));
+      layer.classList.toggle('is-text', !!target.closest('input,textarea,select,[contenteditable="true"]'));
+    }
+
+    document.addEventListener('pointermove', move, { passive: true });
+    document.addEventListener('pointerover', over, { passive: true });
+    document.addEventListener('pointerdown', function(event){
+      if(event.pointerType === 'touch') return;
+      layer.classList.add('is-down');
+      wake();
+    }, { passive: true });
+    document.addEventListener('pointerup', function(){
+      layer.classList.remove('is-down', 'is-drag');
+    }, { passive: true });
+    document.addEventListener('pointermove', function(event){
+      if(event.buttons && layer.classList.contains('is-down')) layer.classList.add('is-drag');
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', hide, { passive: true });
+    document.documentElement.addEventListener('pointerenter', show, { passive: true });
+    window.addEventListener('blur', hide);
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) hide(); });
   }
 
   function initMotion(){
@@ -363,8 +525,11 @@
       var handler = function(){
         if(reduceQuery.matches){
           clearMotion();
+          var cursor = document.getElementById('fxCursor');
+          if(cursor && cursor.parentNode) cursor.parentNode.removeChild(cursor);
         } else {
           try { initMotion(); } catch (err) { root.classList.remove('fx-motion'); }
+          try { initCursor(); } catch (err) {}
         }
       };
       if(reduceQuery.addEventListener) reduceQuery.addEventListener('change', handler);

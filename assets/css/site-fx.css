@@ -90,6 +90,165 @@ html.fx-motion .fx-tilt:hover .fx-glint{opacity:.92;will-change:opacity}
 }
 .fx-progress.fx-on{opacity:.92}
 
+/* z133 · 指针光效：柔光慢半拍、圆环跟手。
+   悬停可点元素时放大，按下收拢，静止后自动变淡；
+   触屏、窄屏与减少动画时不渲染，也不接管任何点击。 */
+.fx-cursor{
+  position:fixed;left:0;top:0;width:100%;height:100%;
+  z-index:869;pointer-events:none;
+  opacity:0;transition:opacity .34s ease;
+}
+.fx-cursor.is-on{opacity:1}
+.fx-cursor i{position:absolute;left:0;top:0;display:block;pointer-events:none;will-change:transform}
+.fx-cursor i b{display:block;width:100%;height:100%;border-radius:50%}
+.fx-cursor-glow{
+  width:560px;height:560px;margin:-280px 0 0 -280px;
+  transform:translate3d(var(--fx-x,0px),var(--fx-y,0px),0);
+}
+.fx-cursor-glow b{
+  background:
+    radial-gradient(circle at 50% 50%,rgba(255,249,238,.17),rgba(255,238,204,.10) 14%,rgba(200,169,118,.095) 32%,rgba(156,201,184,.06) 54%,transparent 74%);
+  mix-blend-mode:screen;
+  opacity:.95;
+  transition:opacity .5s ease,transform .45s var(--fx-ease);
+}
+.fx-cursor-ring{
+  width:26px;height:26px;margin:-13px 0 0 -13px;
+  transform:translate3d(var(--fx-x,0px),var(--fx-y,0px),0);
+}
+.fx-cursor-ring b{
+  border:1.2px solid rgba(244,239,230,.46);
+  box-shadow:0 0 0 1px rgba(5,10,16,.2),0 0 18px rgba(200,169,118,.2);
+  transition:transform .26s var(--fx-ease),border-color .2s ease,box-shadow .2s ease,opacity .2s ease;
+}
+.fx-cursor.is-hot .fx-cursor-ring b{transform:scale(1.7);border-color:rgba(200,169,118,.75);box-shadow:0 0 20px rgba(200,169,118,.28)}
+.fx-cursor.is-hot .fx-cursor-glow b{transform:scale(1.06);opacity:1}
+.fx-cursor.is-text .fx-cursor-ring b{transform:scale(.62);border-radius:5px;border-color:rgba(156,201,184,.55)}
+.fx-cursor.is-down .fx-cursor-ring b{transform:scale(.78);transition-duration:.1s}
+.fx-cursor.is-drag .fx-cursor-ring b{opacity:.35;transform:scale(.9)}
+.fx-cursor.is-idle .fx-cursor-glow b{opacity:.3}
+.fx-cursor.is-idle .fx-cursor-ring b{opacity:.55}
+
+html[data-theme="light"] .fx-cursor-glow{width:420px;height:420px;margin:-210px 0 0 -210px}
+html[data-theme="light"] .fx-cursor-glow b{
+  background:radial-gradient(circle at 50% 50%,rgba(224,178,102,.26),rgba(224,178,102,.14) 34%,rgba(224,178,102,.05) 62%,transparent 80%);
+  mix-blend-mode:multiply;opacity:.95;
+}
+html[data-theme="light"] .fx-cursor-ring b{
+  border-color:rgba(150,110,50,.48);
+  box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 16px rgba(180,140,80,.18);
+}
+
+/* z133 · 回到顶部：长页面阅读出口，有 Javis 的页面自动上移。 */
+.fx-top{
+  position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));
+  z-index:870;display:grid;place-items:center;
+  width:44px;height:44px;padding:0;border-radius:50%;
+  border:1px solid rgba(244,239,230,.16);
+  background:rgba(10,18,28,.66);
+  color:rgba(244,239,230,.78);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  backdrop-filter:blur(14px) saturate(150%);
+  box-shadow:0 10px 26px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07);
+  opacity:0;transform:translate3d(0,10px,0) scale(.9);
+  pointer-events:none;
+  transition:opacity .24s ease,transform .24s var(--fx-ease),border-color .18s,color .18s;
+}
+.fx-top.is-on{opacity:1;transform:none;pointer-events:auto}
+.fx-top:hover{border-color:rgba(200,169,118,.55);color:#FFF6E4;transform:translate3d(0,-2px,0)}
+.fx-top:active{transform:scale(.94)}
+.fx-top svg{display:block}
+body.fx-has-orb .fx-top,
+body:has(.jv-orb) .fx-top{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+html[data-theme="light"] .fx-top{
+  background:rgba(252,249,242,.84);color:rgba(48,40,30,.72);
+  border-color:rgba(60,48,32,.14);
+  box-shadow:0 10px 24px rgba(90,70,40,.14),inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+/* z133 · 跳到主要内容：只有键盘聚焦时出现。 */
+.fx-skip{
+  position:fixed;left:14px;top:10px;z-index:1200;
+  display:inline-flex;align-items:center;height:42px;padding:0 16px;
+  border-radius:12px;border:1px solid rgba(200,169,118,.5);
+  background:#0B1622;color:#F7F1E3;
+  font-size:13px;font-weight:800;text-decoration:none;
+  box-shadow:0 12px 30px rgba(0,0,0,.4);
+  transform:translate3d(0,-150%,0);
+  transition:transform .18s var(--fx-ease);
+}
+.fx-skip:focus{transform:none;outline:2px solid rgba(200,169,118,.85);outline-offset:2px}
+
+/* z133 · 课时目录：10 小节的长课先看结构，点一下直达。 */
+.lesson-toc{
+  max-width:var(--reader);
+  margin:16px 0 0;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:rgba(255,255,255,.025);
+  overflow:hidden;
+}
+.lesson-toc summary{
+  display:flex;align-items:center;gap:9px;
+  min-height:44px;padding:0 14px;
+  cursor:pointer;list-style:none;
+  font-size:11.5px;font-weight:800;color:var(--muted);
+}
+.lesson-toc summary::-webkit-details-marker{display:none}
+.lesson-toc summary span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase}
+.lesson-toc summary b{color:var(--text);font-weight:800}
+.lesson-toc summary i{
+  margin-left:auto;width:7px;height:7px;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);transition:transform .2s ease;
+}
+.lesson-toc[open] summary i{transform:rotate(-135deg)}
+.lesson-toc summary:hover{color:var(--text)}
+.lesson-toc ol{list-style:none;margin:0;padding:2px 6px 8px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.lesson-toc button{
+  display:flex;align-items:center;gap:9px;width:100%;
+  padding:8px 9px;border:1px solid transparent;border-radius:9px;
+  background:none;color:var(--muted);text-align:left;font-size:12px;line-height:1.45;
+}
+.lesson-toc button b{flex:none;font-size:9px;letter-spacing:.04em;color:rgba(200,169,118,.8)}
+.lesson-toc button span{display:block;min-width:0}
+.lesson-toc button:hover{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--text)}
+html[data-theme="light"] .lesson-toc{background:rgba(255,255,255,.5)}
+html[data-theme="light"] .lesson-toc button:hover{background:rgba(0,0,0,.04)}
+@media (max-width:760px){
+  .lesson-toc ol{grid-template-columns:1fr}
+}
+
+/* 从课时目录跳转后，目标小节闪一下，确认落到哪里。 */
+.reader [id^="sec-"].is-flash,
+.section.is-flash{border-radius:10px;animation:fx-sec-flash 1.2s ease}
+@keyframes fx-sec-flash{
+  0%{background-color:rgba(200,169,118,.30);box-shadow:0 0 0 7px rgba(200,169,118,.12)}
+  55%{background-color:rgba(200,169,118,.14);box-shadow:0 0 0 7px rgba(200,169,118,.05)}
+  100%{background-color:rgba(200,169,118,0);box-shadow:0 0 0 7px rgba(200,169,118,0)}
+}
+html[data-theme="light"] .reader [id^="sec-"].is-flash,
+html[data-theme="light"] .section.is-flash{animation-name:fx-sec-flash-light}
+@keyframes fx-sec-flash-light{
+  0%{background-color:rgba(196,150,72,.24);box-shadow:0 0 0 7px rgba(196,150,72,.08)}
+  55%{background-color:rgba(196,150,72,.10);box-shadow:0 0 0 7px rgba(196,150,72,.03)}
+  100%{background-color:rgba(196,150,72,0);box-shadow:0 0 0 7px rgba(196,150,72,0)}
+}
+
+/* z133 · 课时页脚的键盘提示：只在有鼠标的宽屏出现。 */
+.foot-hint{
+  display:none;align-items:center;gap:4px;
+  color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.02em;opacity:.72;
+}
+.foot-hint kbd{
+  display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;
+  border-radius:5px;border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.04);font-family:var(--mono);font-size:9.5px;line-height:1;
+}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){
+  .foot-hint{display:inline-flex;margin-left:4px}
+}
+
 /* z118 · 全站快速跳转：左下入口与 ⌘K 面板。
    只负责导航层，不覆盖页面自身弹窗、Toast 或 Javis。 */
 .fx-quick-trigger{
@@ -391,8 +550,10 @@ html.fx-palette-open .fx-quick-trigger{opacity:0;pointer-events:none;transform:t
 }
 @media (hover:none){
   .fx-tilt:hover,.fx-tilt:active{transform:none!important}
+  .fx-cursor{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){
+  .fx-cursor{display:none!important}
   .fx-glint{display:none!important}
   html.fx-motion .fx-intro,
   html.fx-motion .fx-intro.fx-in,
@@ -404,8 +565,9 @@ html.fx-palette-open .fx-quick-trigger{opacity:0;pointer-events:none;transform:t
   }
   .fx-tilt:hover,.fx-tilt:active,.fx-tilt:focus-visible{transform:none!important}
   .fx-progress{transition:none}
+  .fx-top,.fx-skip,.lesson-toc summary i{transition:none!important}
    .fx-quick-trigger,.fx-palette-scrim,.fx-palette-panel{transition:none!important}
 }
 @media print{
-  .fx-quick-trigger,.fx-palette{display:none!important}
+  .fx-quick-trigger,.fx-palette,.fx-top,.fx-skip,.fx-cursor{display:none!important}
 }

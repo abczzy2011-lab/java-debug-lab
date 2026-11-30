@@ -33,6 +33,27 @@
   function sourceLabel() {
     return cfg && cfg.defaultSource || '教材综合改写';
   }
+  function reducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  // 课程页全局开了 scroll-behavior:smooth，深课时切换时平滑回顶会拖很久。
+  // 需要瞬时回顶时临时关掉平滑，滚动完成再恢复。
+  function scrollTopInstant() {
+    var root = document.documentElement;
+    var old = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    if (old) root.style.scrollBehavior = old;
+    else root.style.removeProperty('scroll-behavior');
+  }
+  function scrollToYInstant(y) {
+    var root = document.documentElement;
+    var old = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, y);
+    if (old) root.style.scrollBehavior = old;
+    else root.style.removeProperty('scroll-behavior');
+  }
 
   function precisionOf(chapter) {
     if (chapter && chapter.precision) return chapter.precision;
@@ -363,7 +384,8 @@
     return out;
   }
 
-  async function renderLesson(id) {
+  async function renderLesson(id, opts) {
+    opts = opts || {};
     var seq = ++renderSeq;
     var found = lessonById(id);
     if (!found) { renderOverview(); return; }
@@ -406,6 +428,12 @@
     var next = nextLesson(id);
     var isDone = completed.has(id);
     var sectionCount = (lesson.sections || []).length || lesson.sectionsCount || 0;
+    var toc = (lesson.sections && lesson.sections.length > 3)
+      ? '<details class="lesson-toc"><summary><span>本课目录</span><b>' + sectionCount + ' 个小节</b><i aria-hidden="true"></i></summary><ol>' +
+        lesson.sections.map(function (item, i) {
+          return '<li><button type="button" data-jump="' + i + '"><b>' + String(i + 1).padStart(2, '0') + '</b><span>' + inline(item.h) + '</span></button></li>';
+        }).join('') + '</ol></details>'
+      : '';
 
     $('#content').innerHTML = '<div class="panel"><div class="reader">' +
       '<div class="breadcrumb"><a href="#overview">课程总览</a><i>/</i><a href="#' + escapeHTML(firstLesson(chapter)) + '">' + escapeHTML(chapter.title) + '</a><i>/</i><span>' + escapeHTML(displayTitle(lesson)) + '</span></div>' +
@@ -415,7 +443,7 @@
         '<p class="lesson-lead">' + inline(lesson.lead) + '</p>' +
         '<div class="lesson-meta"><span>所属章节 <b>' + escapeHTML(chapter.title) + '</b></span><span>' + sectionCount + ' 个小节</span><span>可运行代码</span><span>来源：' + escapeHTML(lesson.source || sourceLabel()) + '</span></div>' +
       '</header>' +
-      brief + precision + sections + points +
+      toc + brief + precision + sections + points +
       (lesson.practice ? '<div class="practice"><h2>本节练习 / 动手检查</h2><p>' + inline(lesson.practice) + '</p></div>' : '') +
       (lesson.source ? '<div class="source"><b>取材与改写：</b>' + escapeHTML(lesson.source) + '。' + escapeHTML(cfg.sourceNote || '正文为课程改写，不逐字复制原书段落。') + '</div>' : '') +
       (cfg.extraLessonHtml ? cfg.extraLessonHtml(lesson, chapter) : '') +
@@ -423,7 +451,8 @@
         '<div class="foot-links">' +
           '<a class="foot-btn" href="#overview"><span aria-hidden="true">←</span> 总览</a>' +
           '<a class="foot-btn" ' + (prev ? 'href="#' + escapeHTML(prev) + '"' : 'aria-disabled="true"') + '><span aria-hidden="true">←</span> 上一' + lessonWord() + '</a>' +
-          '<a class="foot-btn" ' + (next ? 'href="#' + escapeHTML(next) + '"' : 'aria-disabled="true"') + '>下一' + lessonWord() + ' <span aria-hidden="true">→</span></a>' +
+          '<a class="foot-btn" id="nextLesson" ' + (next ? 'href="#' + escapeHTML(next) + '"' : 'aria-disabled="true"') + '>下一' + lessonWord() + ' <span aria-hidden="true">→</span></a>' +
+          '<span class="foot-hint" aria-hidden="true">键盘 <kbd>←</kbd><kbd>→</kbd> 切换</span>' +
         '</div>' +
         '<button class="done-btn' + (isDone ? ' is-done' : '') + '" type="button" id="markDone" ' + (isDone ? 'disabled' : '') + '>' +
           (isDone ? '✓ 本' + lessonWord() + '已完成' : '标记本' + lessonWord() + '完成') +
@@ -435,19 +464,32 @@
     var doneBtn = $('#markDone');
     if (doneBtn && !isDone) {
       doneBtn.addEventListener('click', function () {
+        var keep = window.pageYOffset || document.documentElement.scrollTop || 0;
         completed.add(id);
         saveJSON(STORE_KEY, Array.from(completed));
         showToast('已完成：' + displayTitle(lesson));
-        renderLesson(id);
-        renderNav();
-        updateProgress();
+        renderLesson(id, { keepScroll: keep, focusDone: true });
       });
     }
 
     renderNav();
     updateProgress();
     document.title = displayTitle(lesson) + ' · ' + (cfg.lessonDocSuffix || cfg.overviewTitle);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof opts.keepScroll === 'number') {
+      scrollToYInstant(opts.keepScroll);
+      if (opts.focusDone) {
+        var focusTarget = document.getElementById('nextLesson');
+        if (!focusTarget || !focusTarget.getAttribute('href')) {
+          focusTarget = document.querySelector('.foot-links a[href="#overview"]');
+        }
+        if (!focusTarget) focusTarget = $('#markDone');
+        if (focusTarget) { try { focusTarget.focus({ preventScroll: true }); } catch (err) {} }
+      }
+    } else {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (!reducedMotion() && y > 0 && y < 720) window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+      else scrollTopInstant();
+    }
   }
 
   function showToast(message) {
@@ -520,7 +562,53 @@
     var scrim = $('#scrim');
     if (scrim) scrim.addEventListener('click', function () { setNav(false); });
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && navOpen) setNav(false);
+      if (event.key === 'Escape' && navOpen) { setNav(false); return; }
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.isComposing) return;
+      if (navOpen || !currentId) return;
+      var node = event.target;
+      var tag = (node && node.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (node && node.isContentEditable)) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      var targetId = event.key === 'ArrowLeft' ? prevLesson(currentId) : nextLesson(currentId);
+      if (!targetId) return;
+      event.preventDefault();
+      location.hash = targetId;
+    });
+    // 课时目录：按钮直达小节，不走 hash，避免和课时路由冲突。
+    // 远距离平滑滚动要 1 秒左右，起点的闪烁用户看不到，落点再补一次。
+    var pulseToken = 0, pulseTimer = 0;
+    function pulseSection(el, token) {
+      if (token !== pulseToken) return;
+      el.classList.remove('is-flash');
+      void el.offsetWidth;
+      el.classList.add('is-flash');
+      window.clearTimeout(pulseTimer);
+      pulseTimer = window.setTimeout(function () {
+        if (token === pulseToken) el.classList.remove('is-flash');
+      }, 1200);
+    }
+    document.addEventListener('click', function (event) {
+      var jump = event.target && event.target.closest ? event.target.closest('[data-jump]') : null;
+      if (!jump) return;
+      var idx = parseInt(jump.getAttribute('data-jump'), 10);
+      var target = document.getElementById('sec-' + idx);
+      if (!target) return;
+      var top = target.getBoundingClientRect().top + (window.pageYOffset || 0) - 74;
+      if (reducedMotion()) scrollToYInstant(Math.max(0, top));
+      else window.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'smooth' });
+      pulseToken += 1;
+      var token = pulseToken;
+      pulseSection(target, token);
+      var retried = false;
+      var again = function () {
+        if (retried) return;
+        retried = true;
+        pulseSection(target, token);
+      };
+      if (!reducedMotion() && 'onscrollend' in window) window.addEventListener('scrollend', again, { once: true });
+      window.setTimeout(again, 950);
+      var details = jump.closest('details');
+      if (details && window.innerWidth <= 760) details.open = false;
     });
     document.addEventListener('click', function (event) {
       var copy = event.target.closest('[data-copy]');
