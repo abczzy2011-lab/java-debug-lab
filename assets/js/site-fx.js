@@ -388,27 +388,23 @@
     layer.id = 'fxCursor';
     layer.className = 'fx-cursor';
     layer.setAttribute('aria-hidden', 'true');
-    layer.innerHTML = '<i class="fx-cursor-glow"><b></b></i><i class="fx-cursor-ring"><b></b></i>';
+    /* 只保留一层很淡的跟随光，不再画圆环：圆环在大屏上太像一个“球”。 */
+    layer.innerHTML = '<i class="fx-cursor-glow"><b></b></i>';
     document.body.appendChild(layer);
     var glow = layer.firstChild;
-    var ring = layer.lastChild;
     var HOT = 'a,button,[role="button"],[role="link"],summary,label,select,input,textarea,' +
       '.les,.ch-head,.fx-palette-row,.fx-quick-trigger,.theme-toggle,.nav-toggle,.foot-btn,.done-btn';
     var tx = (window.innerWidth || 0) / 2, ty = (window.innerHeight || 0) / 2;
-    var gx = tx, gy = ty, rx = tx, ry = ty;
+    var gx = tx, gy = ty;
     var rafId = 0, idleTimer = 0, shown = false;
 
     function frame(){
       rafId = 0;
       var dx = tx - gx, dy = ty - gy;
-      gx += dx * 0.14; gy += dy * 0.14;
-      var ex = tx - rx, ey = ty - ry;
-      rx += ex * 0.46; ry += ey * 0.46;
+      gx += dx * 0.16; gy += dy * 0.16;
       glow.style.setProperty('--fx-x', gx.toFixed(2) + 'px');
       glow.style.setProperty('--fx-y', gy.toFixed(2) + 'px');
-      ring.style.setProperty('--fx-x', rx.toFixed(2) + 'px');
-      ring.style.setProperty('--fx-y', ry.toFixed(2) + 'px');
-      if(Math.abs(dx) + Math.abs(dy) > 0.35 || Math.abs(ex) + Math.abs(ey) > 0.5){
+      if(Math.abs(dx) + Math.abs(dy) > 0.35){
         rafId = window.requestAnimationFrame(frame);
       }
     }
@@ -424,14 +420,14 @@
     }
     function hide(){
       shown = false;
-      layer.classList.remove('is-on', 'is-hot', 'is-text', 'is-down', 'is-drag');
+      layer.classList.remove('is-on', 'is-hot');
       window.clearTimeout(idleTimer);
     }
     function move(event){
       if(event.pointerType === 'touch') return;
       tx = event.clientX; ty = event.clientY;
       if(!shown){
-        gx = rx = tx; gy = ry = ty;
+        gx = tx; gy = ty;
         show();
       }
       wake();
@@ -441,22 +437,10 @@
       var target = event.target;
       if(!target || !target.closest) return;
       layer.classList.toggle('is-hot', !!target.closest(HOT));
-      layer.classList.toggle('is-text', !!target.closest('input,textarea,select,[contenteditable="true"]'));
     }
 
     document.addEventListener('pointermove', move, { passive: true });
     document.addEventListener('pointerover', over, { passive: true });
-    document.addEventListener('pointerdown', function(event){
-      if(event.pointerType === 'touch') return;
-      layer.classList.add('is-down');
-      wake();
-    }, { passive: true });
-    document.addEventListener('pointerup', function(){
-      layer.classList.remove('is-down', 'is-drag');
-    }, { passive: true });
-    document.addEventListener('pointermove', function(event){
-      if(event.buttons && layer.classList.contains('is-down')) layer.classList.add('is-drag');
-    }, { passive: true });
     document.documentElement.addEventListener('pointerleave', hide, { passive: true });
     document.documentElement.addEventListener('pointerenter', show, { passive: true });
     window.addEventListener('blur', hide);
