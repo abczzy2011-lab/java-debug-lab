@@ -159,7 +159,7 @@ html[data-theme="light"] .fx-cursor-ring b{
 .fx-top:active{transform:scale(.94)}
 .fx-top svg{display:block}
 body.fx-has-orb .fx-top,
-body:has(.jv-orb) .fx-top{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body:has(.jv-orb) .fx-top{bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 html[data-theme="light"] .fx-top{
   background:rgba(252,249,242,.84);color:rgba(48,40,30,.72);
   border-color:rgba(60,48,32,.14);
