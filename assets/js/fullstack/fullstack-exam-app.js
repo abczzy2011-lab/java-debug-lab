@@ -141,7 +141,7 @@
     }).join('');
   };
 
-  var questionCard = function (q, subject) {
+  var questionCard = function (q, subject, index) {
     var selected = chosen(q);
     var tp = titleParts(q.title);
     var submitted = state.submitted;
@@ -179,7 +179,7 @@
 
     return '<article class="' + cls + '" id="q-' + esc(q.id) + '" data-q="' + esc(q.id) + '">' +
       '<div class="exam-q-head">' +
-        '<span class="exam-type">' + (q.type === 'debug' ? '代码改错' : q.type === 'command' ? '终端指令' : '知识选择') + ' · ' + q.points + ' 分' + (tp.variant ? ' · 变式 ' + esc(tp.variant) : '') + '</span>' +
+        '<span class="exam-type">Q ' + String(index).padStart(2, '0') + ' · ' + (q.type === 'debug' ? '代码改错' : q.type === 'command' ? '终端指令' : '知识选择') + ' · ' + q.points + ' 分' + (tp.variant ? ' · 变式 ' + esc(tp.variant) : '') + '</span>' +
         '<span class="exam-q-flag">' + esc(flag) + '</span>' +
       '</div>' +
       '<h3>' + esc(tp.title) + '</h3>' +
@@ -199,8 +199,8 @@
   var renderSheet = function () {
     if (!els.sheet) return;
     els.sheet.innerHTML = SUBJECTS.map(function (subject) {
-      var questions = subject.questions.map(function (q) {
-        return questionCard(q, subject);
+      var questions = subject.questions.map(function (q, index) {
+        return questionCard(q, subject, index + 1);
       }).join('');
       var course = subject.course
         ? '<a href="./' + esc(subject.course.href) + '">课程复习 →</a>'
