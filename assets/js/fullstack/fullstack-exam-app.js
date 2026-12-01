@@ -94,18 +94,18 @@
       }, 0);
       return {
         id: subject.id, no: subject.no, title: subject.title,
-        course: subject.course, score: score, total: 10,
+        course: subject.course, score: Math.round(score * 10) / 10, total: 10,
         correct: subject.questions.filter(function (q) { return chosen(q) === q.answer; }).length,
         count: subject.questions.length
       };
     });
-    var score = subjects.reduce(function (sum, s) { return sum + s.score; }, 0);
-    var choiceScore = ALL.filter(function (q) { return q.type === 'choice' && chosen(q) === q.answer; })
-      .reduce(function (sum, q) { return sum + q.points; }, 0);
-    var commandScore = ALL.filter(function (q) { return q.type === 'command' && chosen(q) === q.answer; })
-      .reduce(function (sum, q) { return sum + q.points; }, 0);
-    var debugScore = ALL.filter(function (q) { return q.type === 'debug' && chosen(q) === q.answer; })
-      .reduce(function (sum, q) { return sum + q.points; }, 0);
+    var score = Math.round(subjects.reduce(function (sum, s) { return sum + s.score; }, 0) * 10) / 10;
+    var choiceScore = Math.round(ALL.filter(function (q) { return q.type === 'choice' && chosen(q) === q.answer; })
+      .reduce(function (sum, q) { return sum + q.points; }, 0) * 10) / 10;
+    var commandScore = Math.round(ALL.filter(function (q) { return q.type === 'command' && chosen(q) === q.answer; })
+      .reduce(function (sum, q) { return sum + q.points; }, 0) * 10) / 10;
+    var debugScore = Math.round(ALL.filter(function (q) { return q.type === 'debug' && chosen(q) === q.answer; })
+      .reduce(function (sum, q) { return sum + q.points; }, 0) * 10) / 10;
     var grade = gradeFor(score);
     var weak = subjects.filter(function (s) { return s.score < 7; });
     return {
@@ -203,7 +203,7 @@
         '<header class="exam-subject-head">' +
           '<span class="exam-sub-no">' + esc(subject.no) + '</span>' +
           '<div class="exam-sub-title"><h2>' + esc(subject.title) + '</h2>' +
-            '<p>2 分知识选择 + 2 分终端指令 + 6 分代码改错' + (course ? ' · ' + course : '') + '</p>' +
+            '<p>100 题 · 2 分知识选择 + 2 分终端指令 + 6 分代码改错' + (course ? ' · ' + course : '') + '</p>' +
           '</div>' +
           '<div class="exam-sub-score"><b>' + esc(subjectScore(subject.id)) + '</b><span>/ 10</span></div>' +
         '</header>' +
@@ -379,7 +379,7 @@
   renderSheet();
   renderDock();
 
-  if (window.console && ALL.length !== 60) {
-    console.warn('[fullstack-exam] expected 60 questions, got ' + ALL.length);
+  if (window.console && ALL.length !== 1000) {
+    console.warn('[fullstack-exam] expected 1000 questions, got ' + ALL.length);
   }
 })();

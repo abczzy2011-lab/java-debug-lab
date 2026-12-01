@@ -6,7 +6,7 @@ window.JS_PRACTICE_LEVELS = [
     label: '基础',
     en: 'FOUNDATIONS',
     title: '语法、类型与比较',
-    summary: '先把值、类型、相等比较和真假值判断稳住。这 18 题只考运行结果，不背名词。'
+    summary: '先把值、类型、相等比较和真假值判断稳住。这一档 334 题只考运行结果，不背名词。'
   },
   {
     id: 'core',

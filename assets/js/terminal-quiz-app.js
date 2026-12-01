@@ -29,7 +29,7 @@
     linux: 'Linux',
     windows: 'Windows',
   };
-  const PLATFORM_GLYPH = { all: '75', macos: '⌘', linux: '>_', windows: 'PS' };
+  const PLATFORM_GLYPH = { all: String(DATA.total || allQuestions.length), macos: '⌘', linux: '>_', windows: 'PS' };
 
   const state = {
     platform: 'all',

@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<title>全栈结业考试 · 10 科 60 题 · 100 分</title>
-<meta name="description" content="全栈开发 10 个科目的结业考试：每科两道知识选择题、两道终端指令题、两道代码改错题，共 60 题 100 分。提交后自动给出整体评分、等级、分科成绩和薄弱科目。">
+<title>全栈结业考试 · 10 科 1000 题 · 100 分</title>
+<meta name="description" content="全栈开发 10 个科目的结业考试：每科 20 道知识选择题、20 道终端指令题、60 道代码改错题，共 1000 题 100 分。提交后自动给出整体评分、等级、分科成绩和薄弱科目。">
 <link rel="icon" type="image/png" href="../assets/icons/fullstack.png?v=20261126z86">
 <link rel="stylesheet" href="../assets/css/liquid-glass.css?v=20261123z47">
 <link rel="stylesheet" href="../assets/css/fullstack.css?v=20261126z85">
@@ -20,7 +20,7 @@
   <a class="home" href="./fullstack.html?v=20261126z85"><span aria-hidden="true">←</span>全栈路线</a>
   <div class="brand"><span class="brand-mark" aria-hidden="true">EX</span><b>全栈结业考试</b></div>
   <div class="spacer"></div>
-  <div class="tip">10 科 · 60 题 · 100 分 · 自动评分</div>
+  <div class="tip">10 科 · 1000 题 · 100 分 · 自动评分</div>
 </header>
 
 <main class="wrap exam-wrap">
@@ -28,12 +28,12 @@
     <div class="exam-mark" aria-hidden="true"><span>100</span></div>
     <div class="kicker">FULL STACK · FINAL EXAM · 10 SUBJECTS</div>
     <h1 id="examTitle">全栈结业考试</h1>
-    <p id="examLead">10 个核心科目，每科 6 题：两道知识选择题 + 两道终端指令题 + 两道代码改错题。不只背概念，还要会用命令定位问题、修掉真实工程里的错误。</p>
+    <p id="examLead">10 个核心科目，每科 100 题：20 道知识选择题 + 20 道终端指令题 + 60 道代码改错题。不只背概念，还要会用命令定位问题、修掉真实工程里的错误。</p>
     <div class="exam-stats" aria-label="考试规模">
       <div><b>10</b><span>科目</span></div>
-      <div><b>60</b><span>题</span></div>
+      <div><b>1000</b><span>题</span></div>
       <div><b>100</b><span>总分</span></div>
-      <div><b>120</b><span>分钟建议</span></div>
+      <div><b>100</b><span>题 / 科</span></div>
     </div>
     <div class="hero-actions">
       <a class="pill-link primary" href="#examDock" id="examStart"><span>开始答题</span><i aria-hidden="true">↓</i></a>
@@ -45,10 +45,10 @@
   <section class="exam-blueprint" aria-labelledby="blueprintTitle">
     <div class="exam-section-head">
       <div>
-        <div class="section-kicker">EXAM BLUEPRINT · 10 × 10</div>
+        <div class="section-kicker">EXAM BLUEPRINT · 10 × 100</div>
         <h2 id="blueprintTitle">考试范围与配分</h2>
       </div>
-      <span class="exam-section-note">每科 10 分 · 选择 2 + 指令 2 + 改错 2 · 共 6 题</span>
+      <span class="exam-section-note">每科 10 分 · 选择 20 + 指令 20 + 改错 60 · 共 100 题</span>
     </div>
     <div class="exam-scope" id="examBlueprint"></div>
   </section>
@@ -56,11 +56,11 @@
   <section class="exam-dock" id="examDock" aria-label="答题进度与提交">
     <div class="exam-dock-copy">
       <span class="exam-dock-kicker">ANSWER SHEET</span>
-      <b><span id="examAnswered">0</span> <i>/</i> 60 已答</b>
+      <b><span id="examAnswered">0</span> <i>/</i> 1000 已答</b>
     </div>
     <div class="exam-dock-meter">
       <div class="exam-meter"><i id="examAnsweredBar"></i></div>
-      <span id="examRemaining">还剩 60 题</span>
+      <span id="examRemaining">还剩 1000 题</span>
     </div>
     <button class="exam-submit" id="examSubmit" type="button">提交并评分 <span aria-hidden="true">→</span></button>
   </section>
@@ -89,7 +89,8 @@
 <script src="../assets/js/fullstack/fullstack-data.js?v=20261130z132"></script>
 <script src="../assets/js/fullstack/fullstack-exam-data.js?v=20261126z87g"></script>
 <script src="../assets/js/fullstack/fullstack-exam-z87.js?v=20261126z87g"></script>
-<script src="../assets/js/fullstack/fullstack-exam-app.js?v=20261201z144"></script>
+<script src="../assets/js/fullstack/fullstack-exam-z146.js?v=20261201z146"></script>
+<script src="../assets/js/fullstack/fullstack-exam-app.js?v=20261201z146"></script>
 <script defer src="../assets/js/site-fx.js?v=20261201z144"></script>
 </body>
 </html>
