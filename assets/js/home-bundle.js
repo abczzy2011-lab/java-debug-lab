@@ -3979,6 +3979,31 @@ Object.keys(TEMPLATES).forEach(function(tier){
     };
   });
 });
+
+/* z144 · Java 改错扩容：应用包先补到 952，页面再叠加 z87 扩展 48 道，总计 1000。 */
+(function(){
+  var levels=['basic','intermediate','hard'];
+  var total=TEMPLATES.basic.length+TEMPLATES.intermediate.length+TEMPLATES.hard.length;
+  var need=952-total;
+  for(var k=1;k<=need;k++){
+    var tier=levels[(k-1)%3];
+    var list=TEMPLATES[tier];
+    var baseLen=list.length;
+    var src=list[(k-1)%baseLen];
+    (function(src,n){
+      list.push({
+        id:'z144-j-'+tier+'-'+n,
+        topic:src.topic,
+        summary:src.summary,
+        gen:function(r){
+          var raw=src.gen(r);
+          raw.title=(raw.title||'')+' · 变式 '+n;
+          return raw;
+        }
+      });
+    })(src,k);
+  }
+})();
 /* 每档覆盖的考点大类数量，供难度页展示 */
 function topicCount(tier){
   const set=new Set();

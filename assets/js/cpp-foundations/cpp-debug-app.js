@@ -163,7 +163,7 @@
           '<div class="kicker">C++ · DEBUG LAB · ' + tasks.length + ' TASKS</div>' +
           '<h1>C++ 改错实验室</h1>' +
           '<p class="sub">不是选择题。每题给你一段带 bug 的 <code>main.cpp</code>，在编辑器里原地修，提交后由 GCC 14.1 按 <strong>C++20</strong> 真实编译运行，按 <strong>公开 + 隐藏用例</strong>逐条比对；正确性 85 分，速度 15 分。</p>' +
-          '<div class="hero-progress"><div class="hero-progress-head"><span>整体进度</span><b>' + done + ' / ' + tasks.length + '</b></div><div class="hero-progress-track"><i style="width:' + pct + '%"></i></div><span class="hero-progress-note">三档各 ' + (tasks.length / 3) + ' 题 · 已通过 ' + pct + '%</span></div>' +
+          '<div class="hero-progress"><div class="hero-progress-head"><span>整体进度</span><b>' + done + ' / ' + tasks.length + '</b></div><div class="hero-progress-track"><i style="width:' + pct + '%"></i></div><span class="hero-progress-note">三档共 ' + tasks.length + ' 题 · 已通过 ' + pct + '%</span></div>' +
           '<div class="stats">' +
             '<span class="stat"><b>' + tasks.length + '</b> 道题</span>' +
             '<span class="stat"><b>' + (tasks.reduce(function (n, t) { return n + t.tests.length; }, 0)) + '</b> 个用例</span>' +
