@@ -816,6 +816,8 @@
     {r:'subjects/devops-course.html', n:'DevOps 与云部署', d:'Linux / Docker / Nginx / K8s', c:'课程', b:'OPS', h:'fs', t:'devops 云部署 linux docker nginx k8s 课程'},
     {r:'subjects/security-performance-course.html', n:'安全、性能与架构', d:'OWASP / XSS / CSRF / 性能', c:'课程', b:'SEC', h:'fs', t:'安全 性能 架构 owasp xss csrf 课程'},
     {r:'subjects/capstone-course.html', n:'全栈项目实战', d:'从选题、PRD 到部署与监控', c:'课程', b:'CAP', h:'fs', t:'全栈 项目 实战 capstone 部署 监控 课程'},
+    {r:'subjects/node-course.html', n:'Node.js 服务端', d:'运行时 / Stream / Express / Fastify / 数据库与部署 · 30 课', c:'课程', b:'NODE', h:'fs', t:'node nodejs 服务端 后端 express fastify stream 事件循环 课程'},
+    {r:'subjects/websocket-course.html', n:'WebSocket 实时通信', d:'握手 / 帧 / 心跳 / 断线重连 / 集群 · 30 课', c:'课程', b:'WS', h:'fs', t:'websocket 实时 通信 ws 握手 心跳 重连 集群 课程'},
     {r:'subjects/terminal.html', n:'终端指令全集', d:'3,095 条三平台命令与 45 道题', c:'速查', b:'TERM', h:'term', t:'终端 terminal 命令 三平台 macos linux windows 速查'},
     {r:'subjects/terminal-guide.html', n:'终端入门教程', d:'macOS / Linux / Windows 手把手 8 节', c:'课程', b:'TERM', h:'term', t:'终端 terminal 教程 入门 macos linux windows'},
     {r:'subjects/terminal-quiz.html', n:'终端指令题库', d:'45 道三平台场景单选题', c:'题库', b:'TERM', h:'term', t:'终端 terminal 指令 题库 45题 单选'}
@@ -1007,7 +1009,7 @@
     quickWrap.innerHTML = '<div class="fx-palette-scrim" data-fx-palette-close></div>' +
       '<section class="fx-palette-panel" role="dialog" aria-modal="true" aria-labelledby="fxPaletteTitle">' +
         '<header class="fx-palette-head">' +
-          '<div class="fx-palette-heading"><span class="fx-palette-kicker">QUICK NAV · 43 PAGES</span><h2 id="fxPaletteTitle">全站快速跳转</h2></div>' +
+          '<div class="fx-palette-heading"><span class="fx-palette-kicker">QUICK NAV · ' + NAV_PAGES.length + ' PAGES</span><h2 id="fxPaletteTitle">全站快速跳转</h2></div>' +
           '<button class="fx-palette-close" type="button" data-fx-palette-close aria-label="关闭快速跳转"><span>关闭</span><kbd>ESC</kbd></button>' +
         '</header>' +
         '<div class="fx-palette-search">' +
