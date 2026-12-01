@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080A0E">
+<script src="./assets/js/site-theme.js?v=20261201z150"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
@@ -419,6 +420,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 </style>
 <link rel="stylesheet" href="./assets/css/liquid-glass.css?v=20261125z70">
 <link rel="stylesheet" href="./assets/css/site-fx.css?v=20261201z144">
+<link rel="stylesheet" href="./assets/css/site-theme.css?v=20261201z150">
 </head>
 <body>
 
@@ -849,6 +851,7 @@ function startLevel(level) {
   document.getElementById('landing').hidden = true;
   document.getElementById('practice').hidden = false;
   document.getElementById('levelPill').textContent = LEVEL_INFO[level].name;
+  if (window.SiteTheme && SiteTheme.place) SiteTheme.place();
   renderProblem();
   updateEngineUI();
   detectEngine();
@@ -858,6 +861,7 @@ function backToLanding() {
   if (S.running) return;
   document.getElementById('practice').hidden = true;
   document.getElementById('landing').hidden = false;
+  if (window.SiteTheme && SiteTheme.place) SiteTheme.place();
   renderLandingStats();
 }
 function nextProblem() {
@@ -1405,6 +1409,7 @@ function retryWrong(i) {
   document.getElementById('landing').hidden = true;
   document.getElementById('practice').hidden = false;
   document.getElementById('levelPill').textContent = LEVEL_INFO[w.level] ? LEVEL_INFO[w.level].name : w.level;
+  if (window.SiteTheme && SiteTheme.place) SiteTheme.place();
   renderProblem();
   toast('已载入错题 · 从初始错误版本重做', 'info');
 }
