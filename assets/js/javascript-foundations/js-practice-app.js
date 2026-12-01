@@ -26,6 +26,11 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  function titleParts(value) {
+    var match = String(value || '').match(/^(.*?) · 变式 (\d+)$/);
+    return match ? { title: match[1], variant: match[2] } : { title: String(value || ''), variant: '' };
+  }
+
   function getJSON(key, fallback) {
     try {
       var value = JSON.parse(localStorage.getItem(key) || 'null');
@@ -132,9 +137,10 @@
     var cards = groups.map(function (level) {
       var list = filtered.filter(function (q) { return q.level === level.id; }).map(function (q, i) {
         var isSolved = stats.solved[q.id] === true;
+        var tp = titleParts(q.title);
         return '<button class="q-card' + (isSolved ? ' solved' : '') + '" type="button" data-id="' + esc(q.id) + '">' +
-          '<span class="q-card-no">' + esc(level.label) + ' · ' + String(i + 1).padStart(2, '0') + '</span>' +
-          '<span class="q-card-title">' + esc(q.title) + '</span>' +
+          '<span class="q-card-no">' + esc(level.label) + ' · ' + String(i + 1).padStart(2, '0') + (tp.variant ? ' · 变式 ' + esc(tp.variant) : '') + '</span>' +
+          '<span class="q-card-title">' + esc(tp.title) + '</span>' +
           '<span class="q-card-foot"><span>输出预测 · ' + q.options.length + ' 个选项</span><span class="q-state">' + (isSolved ? '✓ 已答对' : '开始 →') + '</span></span>' +
         '</button>';
       }).join('');
@@ -148,7 +154,7 @@
 
     $('#app').innerHTML = '<div class="panel">' +
       '<section class="practice-hero">' +
-        '<div class="kicker">JAVASCRIPT · PRACTICE · ' + questions.length + ' QUESTIONS</div>' +
+        '<div class="kicker">JAVASCRIPT · ' + questions.length + ' QUESTIONS</div>' +
         '<h1>把“看懂”变成“答对”</h1>' +
         '<p class="sub">3 档、' + questions.length + ' 道输出预测题。选择答案后立即判分，给出运行结果、原因和一条可迁移的结论；不执行你输入的代码，也不依赖后端。</p>' +
         '<div class="hero-stats">' +
@@ -193,6 +199,7 @@
     var q = byId[session.order[session.idx]];
     if (!q) { renderResult(); return; }
     var level = levelById[q.level] || { label: q.level, title: '' };
+    var tp = titleParts(q.title);
     var answer = session.answers[q.id];
     var answered = typeof answer === 'number';
     var correctCount = session.order.reduce(function (count, id) {
@@ -218,8 +225,8 @@
         '<div class="quiz-progress"><span>第 <b>' + (session.idx + 1) + '</b> / ' + session.order.length + ' 题</span><span>已答对 <b>' + correctCount + '</b></span></div>' +
       '</div>' +
       '<div class="quiz-body">' +
-        '<div class="quiz-meta"><span class="level-tag">' + esc(level.label) + '</span><span class="q-no">Q ' + String(questions.indexOf(q) + 1).padStart(2, '0') + '</span><span>' + esc(session.title) + '</span></div>' +
-        '<h1 class="quiz-title">' + esc(q.title) + '</h1>' +
+        '<div class="quiz-meta"><span class="level-tag">' + esc(level.label) + '</span><span class="q-no">Q ' + String(questions.indexOf(q) + 1).padStart(2, '0') + '</span>' + (tp.variant ? '<span class="q-no">变式 ' + esc(tp.variant) + '</span>' : '') + '<span>' + esc(session.title) + '</span></div>' +
+        '<h1 class="quiz-title">' + esc(tp.title) + '</h1>' +
         '<p class="quiz-prompt">' + esc(q.prompt) + '</p>' +
         '<div class="code-card quiz-code"><div class="code-head"><span>javascript</span><button class="copy" type="button" data-copy="' + esc(encodeURIComponent(q.code)) + '">复制</button></div><pre><code>' + esc(q.code) + '</code></pre></div>' +
         '<div class="options" role="group" aria-label="选项">' + optionHtml + '</div>' +
@@ -247,7 +254,7 @@
     });
     updateHeader();
     window.scrollTo(0, 0);
-    document.title = q.title + ' · JavaScript 练习';
+    document.title = tp.title + ' · JavaScript 练习';
   }
 
   function bindQuiz() {
@@ -327,7 +334,7 @@
     var wrongList = wrong.length
       ? '<div class="wrong-list">' + wrong.map(function (id, index) {
           var q = byId[id];
-          return '<button class="wrong-row" type="button" data-single="' + esc(id) + '"><span class="wrong-no">' + String(index + 1).padStart(2, '0') + '</span><span class="wrong-title">' + esc(q.title) + '</span><span class="wrong-answer">正确：' + String.fromCharCode(65 + q.answer) + '</span></button>';
+          return '<button class="wrong-row" type="button" data-single="' + esc(id) + '"><span class="wrong-no">' + String(index + 1).padStart(2, '0') + '</span><span class="wrong-title">' + esc(titleParts(q.title).title) + '</span><span class="wrong-answer">正确：' + String.fromCharCode(65 + q.answer) + '</span></button>';
         }).join('') + '</div>'
       : '<div class="all-right"><b>全对。</b> 这一轮没有错题；可以直接加难度或去课程里复习对应小节。</div>';
 
@@ -401,7 +408,7 @@
       btn.addEventListener('click', function () {
         var id = btn.getAttribute('data-id');
         var q = byId[id];
-        start([id], 'single', q ? q.title : '单题练习');
+        start([id], 'single', q ? titleParts(q.title).title : '单题练习');
       });
     });
   }
@@ -453,6 +460,7 @@
     window.addEventListener('hashchange', function () {
       if (session && session.finished === false) {
         if (location.hash === '#overview') {
+          if (Object.keys(session.answers).length) finishSession();
           session = null;
           saveSession();
         }

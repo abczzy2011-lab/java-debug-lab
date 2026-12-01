@@ -134,7 +134,7 @@
 
   const updateProgress = () => {
     renderMeta();
-    els.progress.innerHTML = `<b>${answeredCount()}</b><i>/</i><span>${state.list.length}</span><em>已答</em>`;
+    els.progress.innerHTML = `<b>${answeredCount()}</b><i> / </i><span>${state.list.length}</span><em> 已答</em>`;
     const answered = Boolean(answerOf(state.list[state.idx]));
     els.next.disabled = !answered || !state.list.length;
     els.prev.disabled = state.idx <= 0;
@@ -149,10 +149,16 @@
     return ' is-muted';
   };
 
+  const promptParts = (value) => {
+    const match = String(value || '').match(/^(.*?)（变式 (\d+)）$/);
+    return match ? { prompt: match[1], variant: match[2] } : { prompt: String(value || ''), variant: '' };
+  };
+
   const renderQuestion = () => {
     if (state.finished || !state.list.length) return;
     const q = state.list[state.idx];
     if (!q) return;
+    const tp = promptParts(q.prompt);
     const answer = answerOf(q);
     const platform = PLATFORM_LABEL[q.platform] || q.platform;
     const options = q.options.map((text, index) => `
@@ -173,9 +179,10 @@
           <span class="quiz-chip platform-${esc(q.platform)}">${esc(platform)}</span>
           <span class="quiz-chip ghost">${esc(q.group)}</span>
           ${state.mode === 'retry' ? '<span class="quiz-chip">错题重练</span>' : ''}
+          ${tp.variant ? `<span class="quiz-chip ghost">变式 ${esc(tp.variant)}</span>` : ''}
           <span class="quiz-qno">${String(state.idx + 1).padStart(2, '0')} / ${String(state.list.length).padStart(2, '0')}</span>
         </div>
-        <p class="quiz-prompt">${esc(q.prompt)}</p>
+        <p class="quiz-prompt">${esc(tp.prompt)}</p>
         <p class="quiz-hint">选出最准确的一条；作答后会立即显示解析，答错也能继续下一题。</p>
         <div class="quiz-options" role="group" aria-label="选项">${options}</div>
         ${feedback}

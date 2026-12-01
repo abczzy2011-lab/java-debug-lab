@@ -15,6 +15,11 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   };
 
+  var titleParts = function (value) {
+    var match = String(value || '').match(/^(.*?) · 变式 (\d+)$/);
+    return match ? { title: match[1], variant: match[2] } : { title: String(value || ''), variant: '' };
+  };
+
   var SUBJECTS = TRACK.modules.filter(function (mod) { return mod.exam !== false; }).map(function (mod) {
     return {
       id: mod.id, no: mod.no, title: mod.title, summary: mod.summary,
@@ -138,6 +143,7 @@
 
   var questionCard = function (q, subject) {
     var selected = chosen(q);
+    var tp = titleParts(q.title);
     var submitted = state.submitted;
     var correct = submitted && selected === q.answer;
     var wrong = submitted && selected !== null && selected !== q.answer;
@@ -173,10 +179,10 @@
 
     return '<article class="' + cls + '" id="q-' + esc(q.id) + '" data-q="' + esc(q.id) + '">' +
       '<div class="exam-q-head">' +
-        '<span class="exam-type">' + (q.type === 'debug' ? '代码改错' : q.type === 'command' ? '终端指令' : '知识选择') + ' · ' + q.points + ' 分</span>' +
+        '<span class="exam-type">' + (q.type === 'debug' ? '代码改错' : q.type === 'command' ? '终端指令' : '知识选择') + ' · ' + q.points + ' 分' + (tp.variant ? ' · 变式 ' + esc(tp.variant) : '') + '</span>' +
         '<span class="exam-q-flag">' + esc(flag) + '</span>' +
       '</div>' +
-      '<h3>' + esc(q.title) + '</h3>' +
+      '<h3>' + esc(tp.title) + '</h3>' +
       '<p class="exam-prompt">' + esc(q.prompt) + '</p>' +
       (q.code ? '<pre class="exam-code">' + esc(q.code) + '</pre>' : '') +
       '<div class="exam-options" role="radiogroup" aria-label="' + esc(subject.title + '：' + q.title) + '">' + options + '</div>' +
@@ -284,7 +290,7 @@
         '<div class="result-actions">' +
           (wrongCount ? '<button type="button" class="result-btn" data-exam-review>查看失分题 · ' + wrongCount + '</button>' : '') +
           '<button type="button" class="result-btn primary" data-exam-retry>重新考试</button>' +
-          '<a class="result-btn" href="./fullstack.html?v=20261126z85">回到全栈路线</a>' +
+          '<a class="result-btn" href="./fullstack.html?v=20261201z146">回到全栈路线</a>' +
         '</div>' +
       '</div>';
 

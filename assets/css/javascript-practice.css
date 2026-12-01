@@ -158,3 +158,21 @@
   .result-card{padding:18px 15px}
   .wrong-title{white-space:normal;line-height:1.45}
 }
+
+
+/* z146 polish · 1000 题题库在窄屏下的标题与统计 */
+@media (max-width:520px){
+  .subbar .home{width:42px;min-width:42px;padding:0;gap:0;font-size:0;flex:none}
+  .subbar .home span{font-size:18px}
+  .subbar .brand b{max-width:190px}
+}
+@media (max-width:380px){
+  .hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .stat{justify-content:center}
+}
+
+.brand-short{display:none}
+@media (max-width:380px){
+  .brand-full{display:none}
+  .brand-short{display:inline}
+}
