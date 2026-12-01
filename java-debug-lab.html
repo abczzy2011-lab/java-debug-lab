@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<title>学科地图 · Java / Python / JavaScript / AI · 全栈 · 终端 3,095 条 · 题库 75 题 · 结业考试</title>
+<title>学科地图 · Java / Python / JavaScript / AI · 全栈 · 终端 3,095 条 · 题库 1000 题 · 结业考试</title>
 <link rel="icon" type="image/png" href="./assets/icons/java.png">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -613,7 +613,7 @@ html,body{height:100%;background:var(--bg-canvas);color:var(--text-primary);font
 #study-hub,#study-course,#wrongbook{display:none;flex-direction:column;min-height:100vh;min-height:100dvh;padding:32px 20px;overflow-y:auto;align-items:center}
 /* ============ Java API 文档窗口 ============ */
 #api-docs{display:none;flex-direction:column;width:100%;height:100%;background:var(--bg-canvas)}
-.api-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg-panel);border-bottom:1px solid var(--border);flex-wrap:wrap;flex:0 0 auto}
+.api-bar{position:relative;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg-panel);border-bottom:1px solid var(--border);flex-wrap:wrap;flex:0 0 auto}
 .api-title{font-size:15px;font-weight:700;white-space:nowrap}
 .api-search-wrap{position:relative;flex:1 1 320px;min-width:220px;max-width:620px}
 .api-search{width:100%;height:34px;padding:0 34px 0 12px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-elevated);color:var(--text-primary);font-size:13px;font-family:inherit;outline:none}
@@ -621,7 +621,7 @@ html,body{height:100%;background:var(--bg-canvas);color:var(--text-primary);font
 .api-search::placeholder{color:var(--text-muted)}
 .api-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:20px;height:20px;border:none;background:transparent;color:var(--text-muted);cursor:pointer;font-size:15px;line-height:1;display:none}
 .api-clear:hover{color:var(--text-primary)}
-.api-results{position:absolute;top:38px;left:0;right:0;max-height:60vh;overflow-y:auto;background:var(--bg-elevated);border:1px solid var(--border-strong);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.55);z-index:60;display:none}
+.api-results{position:absolute;top:38px;left:0;right:0;max-height:60vh;overflow-y:auto;background:var(--bg-elevated);border:1px solid var(--border-strong);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.55);z-index:40;display:none}
 .api-results.on{display:block}
 .api-item{padding:8px 12px;cursor:pointer;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:2px}
 .api-item:last-child{border-bottom:none}
@@ -786,7 +786,7 @@ span.apiref:hover{color:var(--accent);border-bottom-color:var(--accent)}
 <!-- ==================== 学科选择 ==================== -->
 <div id="subject">
   <div class="brand"><div class="brand-dot"></div><div class="brand-name">学科地图</div></div>
-  <div class="landing-sub">5 个语言/领域学科 + 10 个全栈核心科目 + 2 个专项必修 + 终端 3,095 条（含 75 道题） + 全栈结业考试 —— 全栈 12 个科目已全部上线：从网络、数据库、后端、Node.js、前端、API 到 WebSocket 实时通信、测试、DevOps、安全架构与项目实战，共 618 课。</div>
+  <div class="landing-sub">5 个语言/领域学科 + 10 个全栈核心科目 + 2 个专项必修 + 终端 3,095 条（含 1000 道题） + 全栈结业考试 —— 全栈 12 个科目已全部上线：从网络、数据库、后端、Node.js、前端、API 到 WebSocket 实时通信、测试、DevOps、安全架构与项目实战，共 618 课。</div>
   <div class="subject-actions">
     <button class="btn btn-default btn-lg study-cta" onclick="openStudyHub()"><img class="ui-ico ui-ico-btn" src="./assets/icons/study.webp" alt="" loading="lazy" decoding="async">学习中心 · 系统课程</button>
     <button class="btn btn-default btn-lg wrongbook-cta" onclick="openWrongbook()"><img class="ui-ico ui-ico-btn" src="./assets/icons/wrongbook.webp" alt="" loading="lazy" decoding="async">错题本 <span id="wb-badge2">0</span></button>
@@ -851,24 +851,24 @@ span.apiref:hover{color:var(--accent);border-bottom-color:var(--accent)}
   </div>
   <div class="utility-cards" aria-label="终端与全栈考试入口">
     <a class="subject-card utility-card" style="--card-accent:#5EEAD4" href="subjects/terminal.html?v=20261201z144">
-      <span class="utility-flag">3,095 条全量 · 75 道题</span>
+      <span class="utility-flag">3,095 条全量 · 1000 道题</span>
       <div class="subject-icon"><img class="ui-ico ui-ico-subject" src="./assets/icons/terminal.webp" alt="" decoding="async"></div>
       <div class="subject-name">终端指令全集</div>
-      <div class="subject-desc">macOS 1,103 · Linux 1,069 · Windows 923：三平台全量命令库，按 15 个真实场景整理；从 pwd、grep 到 launchctl、systemctl、PowerShell 和 winget，每条都有可复制示例与避坑提示，配套 24 节三平台手把手教程与 75 道终端指令题。</div>
+      <div class="subject-desc">macOS 1,103 · Linux 1,069 · Windows 923：三平台全量命令库，按 15 个真实场景整理；从 pwd、grep 到 launchctl、systemctl、PowerShell 和 winget，每条都有可复制示例与避坑提示，配套 24 节三平台手把手教程与 1000 道终端指令题。</div>
       <div class="subject-meta">
         <span>macOS 1,103 · Linux 1,069 · Windows 923 · 15 分组</span>
-        <span>75 道终端题 · 即时判分</span>
+        <span>1000 道终端题 · 即时判分</span>
         <span>24 节教程 / 搜索 / 掌握进度</span>
       </div>
       <div class="subject-cta"><span>打开命令库 · 教程 · 题库</span><span aria-hidden="true">→</span></div>
     </a>
-    <a class="subject-card utility-card" style="--card-accent:#C8A976" href="subjects/fullstack-exam.html?v=20261126z87g">
-      <span class="utility-flag">60 题 · 自动评分</span>
+    <a class="subject-card utility-card" style="--card-accent:#C8A976" href="subjects/fullstack-exam.html?v=20261201z147">
+      <span class="utility-flag">1000 题 · 自动评分</span>
       <div class="subject-icon"><img class="ui-ico ui-ico-subject" src="./assets/icons/fullstack.webp" alt="" decoding="async"></div>
       <div class="subject-name">全栈结业考试</div>
-      <div class="subject-desc">覆盖 10 个核心科目的知识选择、终端指令与代码改错，60 题 100 分；提交后自动给出整体评分、分科成绩和薄弱科目。</div>
+      <div class="subject-desc">覆盖 10 个核心科目的知识选择、终端指令与代码改错，1000 题 100 分；提交后自动给出整体评分、分科成绩和薄弱科目。</div>
       <div class="subject-meta">
-        <span>10 科 · 60 题 · 100 分</span>
+        <span>10 科 · 1000 题 · 100 分</span>
         <span>选择 2 + 指令 2 + 改错 2 · 每科 10 分</span>
         <span>S / A / B / C / D 等级</span>
       </div>
@@ -883,7 +883,7 @@ span.apiref:hover{color:var(--accent);border-bottom-color:var(--accent)}
         <p>现有五学科是语言/领域底座；全栈开发拆成下面 <strong>10 个核心科目 + 2 个专项必修</strong>，现已全部上线：<b id="fsSubjectReady">12</b> 个科目、共 618 课（数据库 63 课，9 个核心科目各 55 课，Node.js 与 WebSocket 各 30 课）。</p>
       </div>
       <div class="fs-head-links">
-        <a class="fs-plan-link fs-exam-link" href="subjects/fullstack-exam.html?v=20261126z87g">全栈结业考试 · 60 题 / 100 分 <span aria-hidden="true">→</span></a>
+        <a class="fs-plan-link fs-exam-link" href="subjects/fullstack-exam.html?v=20261201z147">全栈结业考试 · 1000 题 / 100 分 <span aria-hidden="true">→</span></a>
         <a class="fs-plan-link" href="subjects/fullstack.html?v=20261128z124">培养方案与毕业标准 <span aria-hidden="true">→</span></a>
       </div>
     </div>
