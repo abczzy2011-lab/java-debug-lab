@@ -171,3 +171,15 @@ body.quiz-page{overflow-x:hidden}
   .quiz-progress-link{min-height:40px;padding:8px 0;margin-top:7px}
   .quiz-progress-link + .quiz-progress-link{margin-left:0;margin-left:4px}
 }
+
+
+/* z147 mobile hero · 手机端先进入题库，不重复展示装饰终端 */
+@media(max-width:640px){
+  .quiz-window{display:none}
+  .quiz-hero{padding-bottom:18px}
+}
+
+@media(max-width:380px){
+  .quiz-meta-bar{display:block;line-height:1.7}
+  .quiz-meta-bar .quiz-score{display:block;margin-top:2px}
+}

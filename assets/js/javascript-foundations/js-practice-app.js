@@ -12,6 +12,7 @@
   var STATS_KEY = 'jsPractice.stats.v1';
   var WRONG_KEY = 'jsPractice.wrong.v1';
   var filter = 'all';
+  var visibleByFilter = {};
   var session = loadSession();
   var stats = loadStats();
   var wrongIds = loadWrong();
@@ -123,11 +124,19 @@
     else location.hash = hash;
   }
 
+  function initialVisibleCount() {
+    return window.matchMedia && window.matchMedia('(max-width: 640px)').matches ? 24 : 1000;
+  }
+
+  function visibleLimit(levelId) {
+    return visibleByFilter[filter + ':' + levelId] || initialVisibleCount();
+  }
+
   function questionOrderForLevel(levelId) {
     return questions.filter(function (q) { return q.level === levelId; }).map(function (q) { return q.id; });
   }
 
-  function renderOverview() {
+  function renderOverview(keepScroll) {
     filter = filter || 'all';
     var filtered = filter === 'all' ? questions : questions.filter(function (q) { return q.level === filter; });
     var groups = levels.filter(function (level) { return filter === 'all' || level.id === filter; });
@@ -135,7 +144,9 @@
     var solved = solvedCount();
     var pct = accuracy();
     var cards = groups.map(function (level) {
-      var list = filtered.filter(function (q) { return q.level === level.id; }).map(function (q, i) {
+      var items = filtered.filter(function (q) { return q.level === level.id; });
+      var visible = items.slice(0, visibleLimit(level.id));
+      var list = visible.map(function (q, i) {
         var isSolved = stats.solved[q.id] === true;
         var tp = titleParts(q.title);
         return '<button class="q-card' + (isSolved ? ' solved' : '') + '" type="button" data-id="' + esc(q.id) + '">' +
@@ -144,11 +155,15 @@
           '<span class="q-card-foot"><span>输出预测 · ' + q.options.length + ' 个选项</span><span class="q-state">' + (isSolved ? '✓ 已答对' : '开始 →') + '</span></span>' +
         '</button>';
       }).join('');
-      return '<section class="level-block">' +
+      var remaining = items.length - visible.length;
+      var more = remaining > 0
+        ? '<div class="level-more-wrap"><button class="level-more" type="button" data-more-level="' + esc(level.id) + '">展开更多 <span>还剩 ' + remaining + ' 道</span></button></div>'
+        : '';
+      return '<section class="level-block" data-level-block="' + esc(level.id) + '">' +
         '<div class="level-head"><div><span class="level-kicker">' + esc(level.en) + '</span><h2>' + esc(level.label) + ' · ' + esc(level.title) + '</h2>' +
         '<p>' + esc(level.summary) + '</p></div>' +
         '<button class="level-start" type="button" data-start-level="' + esc(level.id) + '">练这一档 <span aria-hidden="true">→</span></button></div>' +
-        '<div class="q-grid">' + list + '</div>' +
+        '<div class="q-grid">' + list + '</div>' + more +
       '</section>';
     }).join('');
 
@@ -190,7 +205,7 @@
 
     bindOverview();
     updateHeader();
-    window.scrollTo(0, 0);
+    if (!keepScroll) window.scrollTo(0, 0);
     document.title = 'JavaScript 练习场 · ' + questions.length + ' 题';
   }
 
@@ -380,6 +395,7 @@
     $all('[data-filter]', $('#app')).forEach(function (btn) {
       btn.addEventListener('click', function () {
         filter = btn.getAttribute('data-filter');
+        visibleByFilter = {};
         renderOverview();
       });
     });
@@ -395,6 +411,16 @@
         } else if (mode === 'wrong') {
           start(wrongIds.slice(), 'wrong', '错题重练');
         }
+      });
+    });
+    $all('[data-more-level]', $('#app')).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var levelId = btn.getAttribute('data-more-level');
+        var key = filter + ':' + levelId;
+        visibleByFilter[key] = (visibleByFilter[key] || initialVisibleCount()) + initialVisibleCount();
+        var y = window.scrollY;
+        renderOverview(true);
+        window.scrollTo(0, y);
       });
     });
     $all('[data-start-level]', $('#app')).forEach(function (btn) {

@@ -176,3 +176,19 @@
   .brand-full{display:none}
   .brand-short{display:inline}
 }
+
+
+/* z146 mobile list · 手机端先展示一屏，按需展开 */
+.level-more-wrap{display:flex;justify-content:center;padding:12px 0 2px}
+.level-more{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 15px;border-radius:999px;border:1px solid rgba(247,223,30,.24);background:rgba(247,223,30,.055);color:#F0DF83;font-size:10.5px;font-weight:800;transition:border-color .16s,background .16s}
+.level-more span{color:var(--dim);font-weight:700}
+.level-more:hover{border-color:rgba(247,223,30,.48);background:rgba(247,223,30,.10)}
+@media (max-width:640px){
+  .outcomes{display:none}
+  .level-more{width:100%;min-height:44px}
+}
+
+@media (max-width:380px){
+  .filter-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .filter-tabs button{justify-content:center}
+}

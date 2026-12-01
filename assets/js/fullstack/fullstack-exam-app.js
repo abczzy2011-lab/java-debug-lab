@@ -59,7 +59,9 @@
   var state = {
     answers: loadAnswers(),
     submitted: false,
-    result: null
+    result: null,
+    activeSubject: SUBJECTS.length ? SUBJECTS[0].id : '',
+    mobileVisible: 30
   };
 
   var els = {
@@ -72,10 +74,41 @@
     remaining: $('examRemaining'),
     submit: $('examSubmit'),
     sheet: $('examSheet'),
+    mobileSubject: $('examMobileSubject'),
     result: $('examResult'),
     dialog: $('examDialog'),
     dialogCount: $('examDialogCount'),
     dialogText: $('examDialogText')
+  };
+
+  var isMobile = function () {
+    return !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
+  };
+
+  var renderMobileSubject = function () {
+    if (!els.mobileSubject) return;
+    if (!els.mobileSubject.options.length) {
+      els.mobileSubject.innerHTML = SUBJECTS.map(function (subject) {
+        return '<option value="' + esc(subject.id) + '">' + esc(subject.no + ' ' + subject.title) + '</option>';
+      }).join('');
+    }
+    var exists = SUBJECTS.some(function (subject) { return subject.id === state.activeSubject; });
+    if (!exists && SUBJECTS.length) state.activeSubject = SUBJECTS[0].id;
+    els.mobileSubject.value = state.activeSubject;
+  };
+
+  var scrollToActiveSubject = function () {
+    var target = document.getElementById('subject-' + state.activeSubject);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  var jumpTo = function (element, block) {
+    if (!element) return;
+    var root = document.documentElement;
+    var previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    element.scrollIntoView({ block: block || 'start' });
+    root.style.scrollBehavior = previous;
   };
 
   var chosen = function (q) {
@@ -124,9 +157,12 @@
   var renderHero = function () {
     if (els.lead) els.lead.textContent = DATA.subtitle;
     if (els.rules) {
-      els.rules.innerHTML = '<ul>' + DATA.rules.map(function (rule) {
+      var rules = DATA.rules.map(function (rule) {
         return '<li>' + esc(rule) + '</li>';
-      }).join('') + '</ul>';
+      }).join('');
+      els.rules.innerHTML = isMobile()
+        ? '<details class="exam-rules-fold"><summary>考试规则 · ' + DATA.rules.length + ' 条 <span>展开</span></summary><ul>' + rules + '</ul></details>'
+        : '<ul>' + rules + '</ul>';
     }
   };
 
@@ -198,10 +234,20 @@
 
   var renderSheet = function () {
     if (!els.sheet) return;
-    els.sheet.innerHTML = SUBJECTS.map(function (subject) {
-      var questions = subject.questions.map(function (q, index) {
+    var mobile = isMobile();
+    var subjects = mobile
+      ? SUBJECTS.filter(function (subject) { return subject.id === state.activeSubject; })
+      : SUBJECTS;
+    els.sheet.innerHTML = subjects.map(function (subject) {
+      var total = subject.questions.length;
+      var shown = mobile ? subject.questions.slice(0, state.mobileVisible) : subject.questions;
+      var questions = shown.map(function (q, index) {
         return questionCard(q, subject, index + 1);
       }).join('');
+      var remaining = total - shown.length;
+      var loadMore = mobile && remaining > 0
+        ? '<button class="exam-load-more" type="button" data-exam-more>继续显示 ' + Math.min(30, remaining) + ' 道<span>还剩 ' + remaining + ' 道</span></button>'
+        : '';
       var course = subject.course
         ? '<a href="./' + esc(subject.course.href) + '">课程复习 →</a>'
         : '';
@@ -209,13 +255,14 @@
         '<header class="exam-subject-head">' +
           '<span class="exam-sub-no">' + esc(subject.no) + '</span>' +
           '<div class="exam-sub-title"><h2>' + esc(subject.title) + '</h2>' +
-            '<p>100 题 · 2 分知识选择 + 2 分终端指令 + 6 分代码改错' + (course ? ' · ' + course : '') + '</p>' +
+            '<p>' + total + ' 题 · 2 分知识选择 + 2 分终端指令 + 6 分代码改错' + (course ? ' · ' + course : '') + '</p>' +
           '</div>' +
           '<div class="exam-sub-score"><b>' + esc(subjectScore(subject.id)) + '</b><span>/ 10</span></div>' +
         '</header>' +
-        '<div class="exam-subject-grid">' + questions + '</div>' +
+        '<div class="exam-subject-grid">' + questions + '</div>' + loadMore +
       '</section>';
     }).join('');
+    renderMobileSubject();
   };
 
   var renderDock = function () {
@@ -306,7 +353,8 @@
     renderSheet();
     renderDock();
     window.setTimeout(function () {
-      if (els.result) els.result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (els.result && isMobile()) jumpTo(els.result, 'start');
+      else if (els.result) els.result.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 60);
   };
 
@@ -326,6 +374,8 @@
     state.answers = {};
     state.submitted = false;
     state.result = null;
+    state.activeSubject = SUBJECTS.length ? SUBJECTS[0].id : '';
+    state.mobileVisible = 30;
     try { localStorage.removeItem(KEY); localStorage.removeItem(SUBMITTED_KEY); } catch (error) {}
     if (els.result) { els.result.hidden = true; els.result.innerHTML = ''; }
     renderSheet();
@@ -334,8 +384,22 @@
   };
 
   var reviewWrong = function () {
+    if (isMobile()) {
+      var wrong = ALL.find(function (q) { return chosen(q) !== q.answer; });
+      if (wrong) {
+        var active = SUBJECTS.find(function (subject) { return subject.id === wrong.subject; });
+        var index = active ? active.questions.indexOf(wrong) : -1;
+        state.activeSubject = wrong.subject;
+        state.mobileVisible = Math.max(30, Math.ceil((index + 1) / 30) * 30);
+        renderSheet();
+        renderMobileSubject();
+      }
+    }
     var first = els.sheet && (els.sheet.querySelector('.exam-q.is-wrong') || els.sheet.querySelector('.exam-q:not(.is-correct)'));
-    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (first) {
+      if (isMobile()) jumpTo(first, 'center');
+      else first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   };
 
   if (els.sheet) {
@@ -347,6 +411,39 @@
       var card = input.closest('.exam-q');
       if (card) card.classList.add('has-answer');
       renderDock();
+    });
+  }
+
+  if (els.mobileSubject) {
+    els.mobileSubject.addEventListener('change', function () {
+      if (!isMobile()) return;
+      state.activeSubject = els.mobileSubject.value;
+      state.mobileVisible = 30;
+      renderSheet();
+      scrollToActiveSubject();
+    });
+  }
+
+  if (els.blueprint) {
+    els.blueprint.addEventListener('click', function (event) {
+      if (!isMobile()) return;
+      var chip = event.target.closest('[data-scope]');
+      if (!chip) return;
+      event.preventDefault();
+      state.activeSubject = chip.getAttribute('data-scope');
+      state.mobileVisible = 30;
+      renderSheet();
+      scrollToActiveSubject();
+    });
+  }
+
+  if (els.sheet) {
+    els.sheet.addEventListener('click', function (event) {
+      if (!event.target.closest('[data-exam-more]') || !isMobile()) return;
+      state.mobileVisible += 30;
+      var y = window.scrollY;
+      renderSheet();
+      window.scrollTo(0, y);
     });
   }
 
@@ -370,6 +467,19 @@
 
   if (els.result) {
     els.result.addEventListener('click', function (event) {
+      var subjectLink = event.target.closest('a[href^="#subject-"]');
+      if (subjectLink && isMobile()) {
+        event.preventDefault();
+        var subjectId = subjectLink.getAttribute('href').replace('#subject-', '');
+        if (SUBJECTS.some(function (subject) { return subject.id === subjectId; })) {
+          state.activeSubject = subjectId;
+          state.mobileVisible = 30;
+          renderSheet();
+          renderMobileSubject();
+          scrollToActiveSubject();
+        }
+        return;
+      }
       if (event.target.closest('[data-exam-retry]')) { reset(); return; }
       if (event.target.closest('[data-exam-review]')) reviewWrong();
     });
@@ -377,6 +487,7 @@
 
   renderHero();
   renderBlueprint();
+  renderMobileSubject();
   state.submitted = loadSubmitted();
   if (state.submitted) {
     state.result = calculate();
