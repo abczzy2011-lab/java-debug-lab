@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#04070D">
+<meta name="color-scheme" content="dark">
+<title>竞技场 · 极光 Aurora | 1V1 编程竞技</title>
+<link rel="icon" type="image/png" href="./assets/icons/target.png">
+<link rel="preload" href="./assets/css/arena.css?v=20261202z157" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261202z157">
+</head>
+<body>
+<div class="arena-bg" aria-hidden="true">
+  <div class="aurora-beam beam-1"></div>
+  <div class="aurora-beam beam-2"></div>
+  <div class="aurora-beam beam-3"></div>
+</div>
+<div class="arena-noise" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="回到竞技场首页">
+    <div class="brand-mark">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2" opacity=".8"/>
+        <path d="M20 9 29.5 14.5v11L20 31l-9.5-5.5v-11L20 9Z" stroke="#E9C98B" stroke-width="1" opacity=".75"/>
+        <path d="M20 9v22M10.5 14.5 29.5 25.5M29.5 14.5 10.5 25.5" stroke="#6EF7DF" stroke-width=".8" opacity=".35"/>
+        <circle cx="20" cy="20" r="2.4" fill="#EAFFF9"/>
+        <circle cx="20" cy="20" r="6" stroke="#6EF7DF" stroke-width=".7" opacity=".5"/>
+      </svg>
+    </div>
+    <div class="brand-text"><b>ARENA</b><small>极光竞技场</small></div>
+  </div>
+  <button class="season-pill" id="seasonPill" type="button" data-view="board" title="查看赛季排行">
+    <span class="dot"></span><span id="seasonPillText">S1 · 「极光」Aurora</span>
+  </button>
+  <nav class="top-nav" aria-label="主导航">
+    <button class="nav-btn active" data-view="home" type="button">竞技场</button>
+    <button class="nav-btn" data-view="board" type="button">排行榜</button>
+    <button class="nav-btn" data-view="sounds" type="button">音效库</button>
+    <button class="nav-btn" data-view="profile" type="button">个人主页</button>
+  </nav>
+  <div class="auth-slot" id="authSlot">
+    <button class="btn btn-ghost btn-sm" id="loginBtn" type="button">登录</button>
+    <button class="btn btn-primary btn-sm" id="registerBtn" type="button">注册</button>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== 首页 ==================== -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="season-dot"></span><span id="heroSeason">SEASON 01 · AURORA</span><span class="line"></span></div>
+        <h1><span class="grad">把代码，</span><span class="grad">打成一场竞技。</span><span class="thin">1V1 PROGRAMMING ARENA</span></h1>
+        <p class="hero-sub">四种语言，两种赛制。极速答题拼反应，输出实现拼硬实力。<b>连续答对</b>会点燃击杀音效与专属横幅；断连就从第一声重新开始。登录后匹配真人，游客也能继续使用普通练习。</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" id="heroMatchBtn" type="button">开始 1V1 匹配 <span class="arw">→</span></button>
+          <button class="btn btn-ghost btn-lg" data-view="board" type="button">查看天梯</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>4</b><span>Languages</span></div>
+          <div class="hero-stat"><b>2</b><span>Game Modes</span></div>
+          <div class="hero-stat"><b>7 / 3</b><span>Questions</span></div>
+          <div class="hero-stat"><b id="heroOnline">S1</b><span>Season</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-grid"></div>
+        <div class="tess-ring ring-a"></div>
+        <div class="tess-ring ring-b"></div>
+        <div class="tesseract-stage">
+          <div class="tesseract">
+            <div class="cube outer">
+              <div class="face f1"></div><div class="face f2"></div><div class="face f3"></div>
+              <div class="face f4"></div><div class="face f5"></div><div class="face f6"></div>
+            </div>
+            <div class="cube inner">
+              <div class="face f1"></div><div class="face f2"></div><div class="face f3"></div>
+              <div class="face f4"></div><div class="face f5"></div><div class="face f6"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tess-core"></div>
+        <div class="hud-tag tag-a">SEASON <b>S1</b></div>
+        <div class="hud-tag tag-b">MATCH <b>READY</b></div>
+        <div class="hud-tag tag-c">PING <b>12ms</b></div>
+        <div class="hero-badge"><div class="rank-en">CURRENT RANK</div><div class="rank-zh" id="heroRank">未定级</div></div>
+      </div>
+    </div>
+
+    <div class="home-grid">
+      <div>
+        <div class="glass panel">
+          <div class="section-head">
+            <div><h2>选择赛制 <span class="en">GAME MODE</span></h2><p>两种完全不同的胜负逻辑。</p></div>
+            <span class="mono" style="font-size:9px;color:var(--a-muted)">01 / 02</span>
+          </div>
+          <div class="mode-strip">
+            <button class="mode-card" data-mode="quiz" type="button">
+              <span class="mode-arrow">↗</span>
+              <div class="mode-ico">⚡</div>
+              <h3>极速答题</h3>
+              <p>7 道选择 / 填空，15 秒一题。答对得 100 分 + 最多 50 速度奖励，连对触发击杀音效。</p>
+              <div class="mode-en">QUIZ RUSH · 7 ROUNDS</div>
+            </button>
+            <button class="mode-card" data-mode="code" type="button">
+              <span class="mode-arrow">↗</span>
+              <div class="mode-ico">⌘</div>
+              <h3>输出实现</h3>
+              <p>3 道题，看目标输出从零写代码。真实运行 + 结构评分，3 题总分定胜负。</p>
+              <div class="mode-en">OUTPUT DUEL · 3 ROUNDS</div>
+            </button>
+          </div>
+          <div class="quick-langs">
+            <div class="quick-label"><span>QUICK MATCH / 选择语言直接匹配</span><span>登录后可用</span></div>
+            <div class="lang-grid" id="homeLangs"></div>
+          </div>
+        </div>
+
+        <div class="glass you-card" id="homeYou">
+          <div class="yc-bg"></div>
+          <div id="homeYouInner"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="glass panel">
+          <div class="section-head">
+            <div><h2>赛季天梯 <span class="en">LEADERBOARD</span></h2><p id="homeBoardSub">S1 · 极光 · 实时排名</p></div>
+            <button class="btn btn-text" data-view="board" type="button">全部 →</button>
+          </div>
+          <div class="board-mini" id="homeBoard"><div class="loading"><span class="spin"></span>加载赛季排行</div></div>
+        </div>
+
+        <div class="glass panel sound-preview">
+          <div class="section-head">
+            <div><h2>击杀音效 <span class="en">KILL SOUNDS</span></h2><p>选一套，连杀时逐级点燃。</p></div>
+            <button class="btn btn-text" data-view="sounds" type="button">音效库 →</button>
+          </div>
+          <div class="sound-mini" id="homeSounds"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 个人主页 ==================== -->
+  <section id="view-profile" class="view">
+    <div class="section-head">
+      <div><h2>个人主页 <span class="en">PLAYER CARD</span></h2><p>你的名片、段位与这个赛季的全部战绩。</p></div>
+      <button class="btn btn-ghost btn-sm" id="profileRefreshBtn" type="button">刷新数据</button>
+    </div>
+    <div id="profileGuest" class="glass panel hidden" style="text-align:center;padding:50px 20px">
+      <div class="eyebrow" style="justify-content:center">PLAYER PROFILE</div>
+      <h2 style="font-size:28px;margin:12px 0 8px">先登录，才有名片。</h2>
+      <p class="muted" style="font-size:12.5px;line-height:1.8;max-width:460px;margin:0 auto 20px">游客可以浏览题库、查看排行榜和试听音效；竞技匹配、战绩与名片需要账号。用户名 + 密码即可注册。</p>
+      <button class="btn btn-primary btn-md" data-auth="register" type="button">创建账号</button>
+      <button class="btn btn-ghost btn-md" data-auth="login" type="button" style="margin-left:6px">已有账号登录</button>
+    </div>
+    <div class="profile-layout" id="profileContent">
+      <div>
+        <div class="glass identity-card card-aurora" id="identityCard">
+          <div class="id-bg"></div>
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="id-top">
+            <div class="id-avatar-wrap"><img class="id-avatar" id="profileAvatar" src="./assets/img/arena/avatars/aurora-1.svg" alt="头像"><span class="id-level" id="profileLevel">Lv.1</span></div>
+            <div class="id-season"><div class="s-en">SEASON <span id="profileSeasonIndex">01</span></div><div class="s-name" id="profileSeasonName">「极光」Aurora</div></div>
+          </div>
+          <div class="id-main">
+            <h2 id="profileName">未登录</h2>
+            <div class="username" id="profileUsername">@guest</div>
+            <div class="tagline" id="profileTagline">登录后写下你的竞技宣言。</div>
+            <div class="id-badges">
+              <span class="badge rank" id="profileRankBadge">未定级</span>
+              <span class="badge season" id="profileSeasonBadge">S1 · 极光</span>
+              <span class="badge live" id="profileStreakBadge">0 连胜</span>
+            </div>
+          </div>
+          <div class="id-stats">
+            <div class="id-stat"><b id="pRating">—</b><span>RATING / 评分</span></div>
+            <div class="id-stat"><b class="up" id="pPoints">—</b><span>SEASON PTS / 赛季积分</span></div>
+            <div class="id-stat"><b id="pWins">—</b><span>WINS / 胜场</span></div>
+            <div class="id-stat"><b id="pLosses">—</b><span>LOSSES / 负场</span></div>
+          </div>
+          <div class="id-actions">
+            <button class="btn btn-gold btn-sm" id="editProfileBtn" type="button">编辑名片</button>
+            <button class="btn btn-ghost btn-sm" data-view="sounds" type="button">更换击杀音效</button>
+            <button class="btn btn-ghost btn-sm" id="profileMatchBtn" type="button">打一局</button>
+          </div>
+        </div>
+
+        <div class="glass match-history">
+          <div class="section-head" style="margin-bottom:4px"><div><h2 style="font-size:17px">最近对局 <span class="en">MATCH HISTORY</span></h2></div></div>
+          <div id="historyList"><div class="empty">登录后查看你的对局记录。</div></div>
+        </div>
+      </div>
+
+      <div class="glass edit-panel" id="editPanel">
+        <h3>编辑名片 <span class="mono" style="font-size:8px;color:var(--a-muted);letter-spacing:.14em">CUSTOMIZE</span></h3>
+        <div class="panel-desc">修改后点击保存，会同步到服务器与所有对局。</div>
+        <div class="form-error" id="profileError"></div>
+        <div class="form-success" id="profileSuccess">已保存。</div>
+        <div class="field"><label for="editNickname">昵称 / NICKNAME</label><input id="editNickname" maxlength="18" placeholder="给自己一个战场代号"></div>
+        <div class="field"><label for="editTagline">签名 / TAGLINE</label><textarea id="editTagline" maxlength="60" placeholder="一句话，让对手记住你"></textarea></div>
+        <div class="field"><label>头像 / AVATAR</label><div class="avatar-picker" id="avatarPicker"></div></div>
+        <div class="field"><label>名片样式 / CARD</label><div class="card-picker" id="cardPicker"></div></div>
+        <div class="sound-equip" id="equippedSound">
+          <img id="equippedSoundImg" src="./assets/img/arena/kills/default.png" alt="">
+          <div class="se-info"><b id="equippedSoundName">默认 Default</b><small>击杀音效包 · 5 连音</small></div>
+          <button class="btn btn-ghost" data-view="sounds" type="button">更换</button>
+        </div>
+        <div class="edit-actions">
+          <button class="btn btn-primary btn-md" id="saveProfileBtn" type="button">保存名片</button>
+          <button class="btn btn-ghost btn-md" id="logoutBtn" type="button">退出登录</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 音效库 ==================== -->
+  <section id="view-sounds" class="view">
+    <div class="glass sounds-hero">
+      <div>
+        <div class="eyebrow">KILL SOUND ARSENAL</div>
+        <h1>击杀音效库</h1>
+        <p>每套 5 个音效，对应 1 连到 5 连。连续答对时按顺序播放；答错立即断连，再从第一声开始。第 5 连及以后固定使用第 5 个音效。点击任意横幅可试听。</p>
+      </div>
+      <div class="equipped"><small>当前装备 / EQUIPPED</small><b id="soundEquippedName">默认 Default</b></div>
+    </div>
+    <div class="sound-grid" id="soundGrid"></div>
+    <div class="glass panel" style="margin-top:16px;padding:16px 18px">
+      <div class="mono" style="font-size:9px;color:var(--a-muted);line-height:1.9">
+        STREAK LOGIC / 连杀判定：答对 → streak + 1 → 播放第 min(streak, 5) 个音效与同编号击杀图；答错或超时 → streak = 0。音效只在登录后的竞技对局中自动播放；游客可试听。
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 排行榜 ==================== -->
+  <section id="view-board" class="view">
+    <div class="glass board-hero">
+      <div class="eyebrow">SEASON LADDER</div>
+      <h1>天梯排行</h1>
+      <p id="boardHeroSub">S1「极光」Aurora · 按评分排序。赢下 1V1 提升评分与赛季积分；赛季结束后积分清零，段位按新赛季重新定级。</p>
+    </div>
+    <div class="board-page">
+      <div class="glass board-table">
+        <div class="board-table-head"><span>#</span><span>PLAYER</span><span>NAME</span><span>RATING</span><span>WINS</span><span style="text-align:right">PTS</span></div>
+        <div id="leaderboardTable"><div class="loading"><span class="spin"></span>加载排行榜</div></div>
+      </div>
+      <div>
+        <div class="glass rank-hero-card">
+          <div class="rh-rank">YOUR RANK / 当前段位</div>
+          <div class="rh-big" id="rankBig">—</div>
+          <div class="rh-name" id="rankName">登录后查看你的天梯位置</div>
+          <div class="rank-progress"><span id="rankBar" style="width:0%"></span></div>
+          <div class="rank-next"><span id="rankCurrent">0</span><span id="rankNext">1000</span></div>
+          <div class="rank-tiers" id="rankTiers"></div>
+        </div>
+        <div class="glass panel" style="margin-top:14px;padding:18px">
+          <div class="eyebrow" style="font-size:8px">SEASON INFO</div>
+          <div id="seasonInfo" style="font-size:11px;color:var(--a-sub);line-height:1.9;margin-top:10px">正在读取赛季信息…</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 对局 ==================== -->
+  <section id="view-game" class="view game-view">
+    <div class="game-shell">
+      <div class="match-hud" id="matchHud">
+        <div class="hud-player"><img id="hudMeAvatar" src="./assets/img/arena/avatars/aurora-1.svg" alt=""><div class="hp-name"><b id="hudMeName">你</b><small id="hudMeSub">PLAYER 1</small></div><span class="hud-score" id="hudMeScore">0</span></div>
+        <div class="hud-center"><div class="round-label" id="hudRoundLabel">ROUND 1 / 7</div><div class="match-clock" id="hudClock">15</div><div class="match-progress" id="hudProgress"></div></div>
+        <div class="hud-player right"><img id="hudOppAvatar" src="./assets/img/arena/avatars/aurora-2.svg" alt=""><div class="hp-name"><b id="hudOppName">对手</b><small id="hudOppSub">PLAYER 2</small></div><span class="hud-score" id="hudOppScore">0</span></div>
+      </div>
+      <div class="game-body" id="gameBody"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 匹配弹窗 -->
+<div class="modal-backdrop" id="matchModal" role="dialog" aria-modal="true" aria-labelledby="matchModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div class="eyebrow">MATCHMAKING</div><h2 id="matchModalTitle">创建一场 1V1</h2><p>选择语言、赛制与题型。系统会优先匹配真人；等待过久可召唤 AI 镜像，不扣赛季积分。</p></div>
+      <button class="modal-close" id="matchModalClose" type="button" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="matchModalBody"></div>
+  </div>
+</div>
+
+<!-- 登录 / 注册 -->
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal auth-modal">
+    <div class="modal-head">
+      <div><div class="auth-brandline"><div class="brand-mark"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2"/><path d="M20 9 29.5 14.5v11L20 31l-9.5-5.5v-11L20 9Z" stroke="#E9C98B" stroke-width="1"/><circle cx="20" cy="20" r="2.4" fill="#EAFFF9"/></svg></div><b>ARENA ID</b><span>· 极光赛季</span></div><h2 id="authTitle">登录竞技场</h2><p id="authSub">账号只用于竞技匹配与战绩，不登录也能继续使用普通练习功能。</p></div>
+      <button class="modal-close" id="authModalClose" type="button" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login" type="button">登录</button><button class="auth-tab" data-auth-tab="register" type="button">注册</button></div>
+      <div class="form-error" id="authError"></div>
+      <form id="authForm" autocomplete="on">
+        <div class="field"><label for="authUsername">用户名 / USERNAME</label><input id="authUsername" name="username" autocomplete="username" maxlength="24" placeholder="3–24 位字母、数字或下划线" required></div>
+        <div class="field" id="nicknameField" style="display:none"><label for="authNickname">昵称 / NICKNAME <span style="opacity:.6">可选</span></label><input id="authNickname" name="nickname" maxlength="18" placeholder="不填就用用户名"></div>
+        <div class="field"><label for="authPassword">密码 / PASSWORD</label><input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="72" placeholder="至少 6 位" required></div>
+        <button class="btn btn-primary auth-submit" id="authSubmit" type="submit">进入竞技场</button>
+      </form>
+      <div class="auth-switch" id="authSwitch">还没有账号？<button type="button" data-auth-tab="register">用用户名 + 密码注册</button></div>
+      <div class="auth-guest"><span>只想看看？游客可以浏览题库、排行榜和音效库，但不能进入 1V1 匹配。</span><button class="btn btn-ghost" id="guestBtn" type="button">游客浏览</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- 击杀特效 -->
+<div class="kill-flash" id="killFlash" aria-hidden="true">
+  <div class="kf-bg"></div><div class="kf-line l1"></div><div class="kf-line l2"></div>
+  <div class="kf-pack" id="kfPack">DEFAULT · KILL SOUND</div>
+  <img class="kf-img" id="kfImg" src="./assets/img/arena/kills/default.png" alt="">
+  <div class="kf-count" id="kfCount">1<small>KILL</small></div>
+</div>
+
+<!-- 结算 -->
+<div class="result-overlay" id="resultOverlay" role="dialog" aria-modal="true">
+  <div class="result-card" id="resultCard">
+    <div class="result-rays"></div>
+    <div id="resultInner"></div>
+  </div>
+</div>
+
+<div id="toast-root" aria-live="polite"></div>
+
+<script src="./assets/js/arena-data.js?v=20261202z157" defer></script>
+<script src="./assets/js/arena-api.js?v=20261202z157" defer></script>
+<script src="./assets/js/arena-app.js?v=20261202z157" defer></script>
+</body>
+</html>

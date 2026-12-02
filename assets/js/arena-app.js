@@ -1,0 +1,1454 @@
+/* ============================================================
+   ARENA · 极光竞技场  z157
+   页面状态机 / 匹配 / 答题 / 输出实现 / 结算
+   ============================================================ */
+(function () {
+  'use strict';
+  const D = window.ArenaData;
+  const API = window.ArenaAPI;
+  if (!D || !API) { console.error('Arena modules missing'); return; }
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const num = (n, fallback = 0) => { const v = Number(n); return Number.isFinite(v) ? v : fallback; };
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+  const DEFAULT_SEASON = { id: 'aurora', index: 1, nameZh: '极光', nameEn: 'Aurora' };
+  const RANKS = [
+    { name: '青铜', en: 'BRONZE', min: 0, color: '#b08d6a' },
+    { name: '白银', en: 'SILVER', min: 800, color: '#c8d2db' },
+    { name: '黄金', en: 'GOLD', min: 1000, color: '#e9c98b' },
+    { name: '铂金', en: 'PLATINUM', min: 1200, color: '#8df9e4' },
+    { name: '钻石', en: 'DIAMOND', min: 1400, color: '#9fb7ff' },
+    { name: '星耀', en: 'ASCENDANT', min: 1600, color: '#c4a7ff' },
+    { name: '极光', en: 'AURORA', min: 1800, color: '#b8ff7a' }
+  ];
+
+  const state = {
+    view: 'home',
+    user: null,
+    season: DEFAULT_SEASON,
+    leaderboard: [],
+    boardLoaded: false,
+    authMode: 'login',
+    pendingMatch: null,
+    edit: { avatar: 'aurora-1', card: 'aurora' },
+    matchSetup: { language: 'java', mode: 'quiz', quizType: 'mixed' },
+    queue: { ticketId: null, timer: null, poll: null, started: 0, seconds: 0, autoBotAt: 0, cancelled: false },
+    match: null,
+    game: null,
+    serverOnline: null,
+    soundAudio: null,
+    killTimer: null,
+    toastCount: 0
+  };
+
+  /* ---------------- 基础渲染 ---------------- */
+  function rankOf(rating) {
+    const r = num(rating, 1000);
+    let cur = RANKS[0], next = null;
+    for (let i = 0; i < RANKS.length; i++) {
+      if (r >= RANKS[i].min) cur = RANKS[i];
+      if (r < RANKS[i].min) { next = RANKS[i]; break; }
+    }
+    return { current: cur, next, rating: r };
+  }
+  function rankName(rating) {
+    const r = rankOf(rating);
+    return r.current.name + ' ' + r.current.en;
+  }
+  function seasonLabel(s) {
+    s = s || DEFAULT_SEASON;
+    return 'S' + num(s.index, 1) + ' · 「' + (s.nameZh || '极光') + '」' + (s.nameEn || 'Aurora');
+  }
+  function seasonName(s) {
+    s = s || DEFAULT_SEASON;
+    return '「' + (s.nameZh || '极光') + '」' + (s.nameEn || 'Aurora');
+  }
+  function avatarOf(u) { return D.avatarPath(u && u.avatar); }
+  function cardOf(u) { return 'card-' + (D.CARDS.some(c => c.id === (u && u.card)) ? u.card : 'aurora'); }
+  function soundOf(u) { return D.soundPack(u && u.soundPack); }
+  function userDisplay(u) { return (u && (u.nickname || u.username)) || '未登录'; }
+
+  function normUser(raw) {
+    if (!raw) return null;
+    const u = raw.user || raw;
+    return {
+      id: u.id || u.userId || u.user_id || '',
+      username: u.username || '',
+      nickname: u.nickname || u.username || 'Player',
+      tagline: u.tagline || '',
+      avatar: u.avatar || 'aurora-1',
+      card: u.card || 'aurora',
+      soundPack: u.soundPack || u.sound_pack || 'default',
+      rating: num(u.rating, 1000),
+      seasonPoints: num(u.seasonPoints != null ? u.seasonPoints : u.season_points, 0),
+      wins: num(u.wins, 0),
+      losses: num(u.losses, 0),
+      streak: num(u.streak, 0),
+      bestStreak: num(u.bestStreak != null ? u.bestStreak : u.best_streak, 0),
+      matches: num(u.matches, 0)
+    };
+  }
+  function normSeason(raw) {
+    if (!raw) return { ...DEFAULT_SEASON };
+    const s = raw.season || raw;
+    return {
+      id: s.id || 'aurora',
+      index: num(s.index, 1),
+      nameZh: s.nameZh || s.name_zh || '极光',
+      nameEn: s.nameEn || s.name_en || 'Aurora',
+      startsAt: s.startsAt || s.starts_at || null,
+      endsAt: s.endsAt || s.ends_at || null
+    };
+  }
+  function unwrapMatch(raw) {
+    if (!raw) return null;
+    const m = raw.match || raw.data || raw;
+    if (!m || !m.id) return null;
+    return m;
+  }
+
+  function toast(message, type = '') {
+    const root = $('#toast-root');
+    if (!root) return;
+    const el = document.createElement('div');
+    el.className = 'toast ' + type;
+    el.textContent = message;
+    root.appendChild(el);
+    setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 240); }, 3600);
+  }
+  function showError(el, msg) {
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('show', !!msg);
+  }
+
+  /* ---------------- 视图与导航 ---------------- */
+  function setView(name) {
+    if (state.game && state.game.active && name !== 'game') {
+      toast('对局进行中，先完成这一局或认输退出。', 'error');
+      return;
+    }
+    if (!['home', 'profile', 'sounds', 'board', 'game'].includes(name)) name = 'home';
+    state.view = name;
+    $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+    $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+    try { history.replaceState(null, '', '#' + name); } catch (e) {}
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (name === 'profile') renderProfile();
+    if (name === 'board') loadLeaderboard();
+    if (name === 'sounds') renderSounds();
+  }
+
+  function openAuth(mode, pending) {
+    state.authMode = mode === 'register' ? 'register' : 'login';
+    state.pendingMatch = pending || null;
+    syncAuthTab();
+    $('#authError').classList.remove('show');
+    $('#authUsername').value = '';
+    $('#authPassword').value = '';
+    $('#authNickname').value = '';
+    $('#authModal').classList.add('open');
+    document.body.classList.add('no-scroll');
+    setTimeout(() => $('#authUsername').focus(), 120);
+  }
+  function closeAuth() {
+    $('#authModal').classList.remove('open');
+    if (!$('#matchModal').classList.contains('open')) document.body.classList.remove('no-scroll');
+  }
+  function syncAuthTab() {
+    const reg = state.authMode === 'register';
+    $$('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.authTab === state.authMode));
+    $('#authTitle').textContent = reg ? '创建竞技场账号' : '登录竞技场';
+    $('#authSub').textContent = reg ? '用户名 + 密码即可注册。昵称之后可以在个人主页修改。' : '账号只用于竞技匹配与战绩，不登录也能继续使用普通练习功能。';
+    $('#nicknameField').style.display = reg ? '' : 'none';
+    $('#authSubmit').textContent = reg ? '创建账号并进入' : '进入竞技场';
+    $('#authPassword').setAttribute('autocomplete', reg ? 'new-password' : 'current-password');
+    $('#authSwitch').innerHTML = reg
+      ? '已经有账号？<button type="button" data-auth-tab="login">直接登录</button>'
+      : '还没有账号？<button type="button" data-auth-tab="register">用用户名 + 密码注册</button>';
+    $('#authError').classList.remove('show');
+  }
+
+  async function submitAuth(e) {
+    e.preventDefault();
+    const username = $('#authUsername').value.trim();
+    const password = $('#authPassword').value;
+    const nickname = $('#authNickname').value.trim();
+    if (!/^[A-Za-z0-9_]{3,24}$/.test(username)) { showError($('#authError'), '用户名需为 3–24 位字母、数字或下划线。'); return; }
+    if (password.length < 6) { showError($('#authError'), '密码至少 6 位。'); return; }
+    const btn = $('#authSubmit');
+    btn.disabled = true;
+    const old = btn.textContent;
+    btn.innerHTML = '<span class="spin"></span> 连接中…';
+    try {
+      const data = state.authMode === 'register'
+        ? await API.register(username, password, nickname)
+        : await API.login(username, password);
+      if (!data || !data.token) throw new Error('服务器没有返回登录凭证');
+      API.setToken(data.token);
+      state.user = normUser(data.user || data);
+      state.season = normSeason(data.season || state.season);
+      closeAuth();
+      renderAll();
+      toast(state.authMode === 'register' ? '账号创建成功，欢迎进入极光赛季。' : '登录成功，竞技场已就绪。', 'gold');
+      const pending = state.pendingMatch;
+      state.pendingMatch = null;
+      if (pending) setTimeout(() => openMatch(pending.mode, pending.language, pending.quizType), 260);
+      else if (state.view === 'profile') renderProfile();
+    } catch (err) {
+      showError($('#authError'), err.message || '登录失败');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = old;
+    }
+  }
+
+  async function loadMe(silent) {
+    if (!API.loggedIn) { state.user = null; updateAuthUI(); return; }
+    try {
+      const data = await API.me();
+      state.user = normUser(data.user || data);
+      if (data.season) state.season = normSeason(data.season);
+      updateAuthUI();
+      renderProfile();
+    } catch (err) {
+      if (err.status === 401) {
+        API.clearToken();
+        state.user = null;
+        updateAuthUI();
+        if (!silent) toast('登录已过期，请重新登录。', 'error');
+      } else if (!silent) {
+        toast(err.message || '读取账号信息失败', 'error');
+      }
+    }
+  }
+
+  async function logout() {
+    await API.logout();
+    API.clearToken();
+    state.user = null;
+    state.leaderboard = [];
+    updateAuthUI();
+    renderProfile();
+    renderHomeYou();
+    setView('home');
+    toast('已退出登录。游客仍可继续使用普通练习。');
+  }
+
+  function updateAuthUI() {
+    const slot = $('#authSlot');
+    if (!slot) return;
+    if (state.user) {
+      const r = rankOf(state.user.rating);
+      slot.innerHTML = '<button class="user-chip" id="userChip" type="button" title="打开个人主页">'
+        + '<img src="' + esc(avatarOf(state.user)) + '" alt="">'
+        + '<b>' + esc(userDisplay(state.user)) + '</b>'
+        + '<span class="rating">' + esc(r.rating) + '</span></button>';
+      $('#userChip').addEventListener('click', () => setView('profile'));
+    } else {
+      slot.innerHTML = '<button class="btn btn-ghost btn-sm" id="loginBtn" type="button">登录</button>'
+        + '<button class="btn btn-primary btn-sm" id="registerBtn" type="button">注册</button>';
+      $('#loginBtn').addEventListener('click', () => openAuth('login'));
+      $('#registerBtn').addEventListener('click', () => openAuth('register'));
+    }
+  }
+
+  function renderSeason() {
+    const label = seasonLabel(state.season);
+    $('#seasonPillText').textContent = label;
+    $('#heroSeason').textContent = 'SEASON ' + pad2(state.season.index) + ' · ' + String(state.season.nameEn || 'AURORA').toUpperCase();
+    $('#profileSeasonIndex').textContent = pad2(state.season.index);
+    $('#profileSeasonName').textContent = seasonName(state.season);
+    $('#boardHeroSub').textContent = seasonLabel(state.season) + ' · 按评分排序。赢下 1V1 提升评分与赛季积分；赛季结束后积分清零，段位按新赛季重新定级。';
+    $('#homeBoardSub').textContent = 'S' + state.season.index + ' · ' + (state.season.nameZh || '极光') + ' · 实时排名';
+    $('#seasonInfo').innerHTML = '<b style="color:var(--a-gold)">' + esc(seasonLabel(state.season)) + '</b><br>'
+      + '赛季制：每个大版本开启一个新赛季，段位与积分重置。当前赛季的每一场 1V1 都会写入你的档案。<br>'
+      + (state.season.startsAt ? '开始：' + esc(fmtDate(state.season.startsAt)) + '<br>' : '')
+      + (state.season.endsAt ? '结束：' + esc(fmtDate(state.season.endsAt)) : '状态：进行中');
+  }
+  function fmtDate(ts) {
+    const n = Number(ts);
+    if (!Number.isFinite(n)) return String(ts);
+    const d = new Date(n < 1e12 ? n * 1000 : n);
+    if (isNaN(d.getTime())) return String(ts);
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+  }
+
+  /* ---------------- 首页 ---------------- */
+  function renderHomeLangs() {
+    const box = $('#homeLangs');
+    box.innerHTML = D.LANGUAGES.map(l =>
+      '<button class="lang-tile" data-lang="' + l.id + '" type="button" style="--tile-color:' + l.color + '">'
+      + '<img src="' + l.icon + '" alt=""><b>' + l.name + '</b><small>' + esc(l.en) + '</small></button>'
+    ).join('');
+  }
+  function renderHomeYou() {
+    const box = $('#homeYouInner');
+    if (!box) return;
+    if (state.user) {
+      const u = state.user, r = rankOf(u.rating), total = u.wins + u.losses;
+      box.innerHTML = '<div class="you-head"><img src="' + esc(avatarOf(u)) + '" alt=""><div><h3>' + esc(userDisplay(u)) + '</h3><p>@' + esc(u.username) + ' · ' + esc(rankName(u.rating)) + '</p></div>'
+        + '<div class="you-rank"><b>S' + state.season.index + '</b><small>' + esc(seasonName(state.season)) + '</small></div></div>'
+        + '<div class="you-stats"><div class="you-stat"><b>' + r.rating + '</b><span>RATING</span></div>'
+        + '<div class="you-stat"><b style="color:var(--a-gold)">' + u.seasonPoints + '</b><span>SEASON PTS</span></div>'
+        + '<div class="you-stat"><b>' + u.wins + '</b><span>WINS</span></div>'
+        + '<div class="you-stat"><b>' + (total ? Math.round(u.wins / total * 100) : 0) + '%</b><span>WIN RATE</span></div></div>'
+        + '<button class="btn btn-primary btn-md" id="homePlayBtn" type="button">继续匹配 <span class="arw">→</span></button>';
+      $('#homePlayBtn').addEventListener('click', () => openMatch('quiz'));
+    } else {
+      box.innerHTML = '<div class="you-head"><img src="./assets/img/arena/avatars/aurora-1.svg" alt=""><div><h3>游客模式</h3><p>普通练习可用 · 竞技匹配需要账号</p></div>'
+        + '<div class="you-rank"><b>GUEST</b><small>未登录</small></div></div>'
+        + '<div class="you-stats"><div class="you-stat"><b>4</b><span>LANGUAGES</span></div><div class="you-stat"><b>2</b><span>MODES</span></div><div class="you-stat"><b>∞</b><span>PRACTICE</span></div><div class="you-stat"><b>0</b><span>RANKED</span></div></div>'
+        + '<div style="display:flex;gap:8px;margin-top:14px;position:relative;z-index:1"><button class="btn btn-primary btn-md" data-auth="register" type="button" style="flex:1">注册并参赛</button><button class="btn btn-ghost btn-md" data-auth="login" type="button">登录</button></div>';
+    }
+  }
+  function renderHomeSounds() {
+    const box = $('#homeSounds');
+    if (!box) return;
+    const equipped = state.user ? soundOf(state.user).id : 'default';
+    box.innerHTML = D.SOUND_PACKS.slice(0, 3).map(p =>
+      '<button class="sound-mini-card ' + (p.id === equipped ? 'selected' : '') + '" data-view="sounds" type="button">'
+      + '<img src="assets/img/arena/kills/' + p.id + '.png" alt="' + esc(p.name) + '">'
+      + '<div class="eq"><i></i><i></i><i></i></div>'
+      + '<div class="sm-name">' + esc(p.name) + '<span>' + esc(p.en) + '</span></div></button>'
+    ).join('');
+  }
+  function boardRows(list, limit, compact) {
+    if (!list || !list.length) return '<div class="board-empty">这个赛季还没有记录。<br>成为第一个登上天梯的人。</div>';
+    return list.slice(0, limit).map((u, i) => {
+      const id = u.id || u.userId || '';
+      const me = state.user && (id === state.user.id || u.username === state.user.username);
+      const r = rankOf(u.rating);
+      return '<div class="board-row ' + (me ? 'me' : '') + '">'
+        + '<span class="board-rank">' + pad2(i + 1) + '</span>'
+        + '<img class="board-ava" src="' + esc(D.avatarPath(u.avatar)) + '" alt="">'
+        + '<div class="board-name">' + esc(u.nickname || u.username || 'Player') + '<small>' + esc(r.current.name + ' · ' + (u.username ? '@' + u.username : '')) + '</small></div>'
+        + (compact ? '' : '<span class="board-rating">' + num(u.rating, 1000) + '</span><span class="board-wins">' + num(u.wins, 0) + 'W</span>')
+        + '<span class="board-pts">' + num(u.seasonPoints != null ? u.seasonPoints : u.season_points, 0) + '</span></div>';
+    }).join('');
+  }
+  function renderHomeBoard() {
+    const box = $('#homeBoard');
+    if (!box) return;
+    if (!state.boardLoaded) { box.innerHTML = '<div class="loading"><span class="spin"></span>加载赛季排行</div>'; return; }
+    box.innerHTML = boardRows(state.leaderboard, 5, true);
+  }
+  function renderHome() {
+    renderHomeLangs();
+    renderHomeYou();
+    renderHomeSounds();
+    renderHomeBoard();
+    if (state.user) $('#heroRank').textContent = rankName(state.user.rating);
+    else $('#heroRank').textContent = '未定级';
+  }
+
+  /* ---------------- 排行榜 ---------------- */
+  async function loadLeaderboard(force) {
+    if (state.boardLoaded && !force) { renderBoard(); return; }
+    try {
+      const data = await API.leaderboard(20);
+      const list = data.leaderboard || data.users || data.data || (Array.isArray(data) ? data : []);
+      state.leaderboard = Array.isArray(list) ? list.map(u => ({
+        id: u.id || u.userId || '',
+        username: u.username || '',
+        nickname: u.nickname || u.username || 'Player',
+        avatar: u.avatar || 'aurora-1',
+        rating: num(u.rating, 1000),
+        wins: num(u.wins, 0),
+        losses: num(u.losses, 0),
+        seasonPoints: num(u.seasonPoints != null ? u.seasonPoints : u.season_points, 0)
+      })) : [];
+      state.boardLoaded = true;
+      renderBoard();
+      renderHomeBoard();
+    } catch (err) {
+      state.boardLoaded = true;
+      state.leaderboard = [];
+      renderBoard(err.message || '排行榜暂时不可用');
+      renderHomeBoard();
+    }
+  }
+  function renderBoard(error) {
+    const table = $('#leaderboardTable');
+    if (!table) return;
+    if (error) {
+      table.innerHTML = '<div class="board-empty">' + esc(error) + '<br><button class="btn btn-ghost btn-sm" id="retryBoardBtn" type="button" style="margin-top:10px">重试</button></div>';
+      const b = $('#retryBoardBtn'); if (b) b.addEventListener('click', () => { state.boardLoaded = false; loadLeaderboard(true); });
+      return;
+    }
+    table.innerHTML = state.leaderboard.length ? state.leaderboard.map((u, i) => {
+      const me = state.user && (u.id === state.user.id || u.username === state.user.username);
+      return '<div class="board-row ' + (me ? 'me' : '') + '">'
+        + '<span class="board-rank">' + pad2(i + 1) + '</span>'
+        + '<img class="board-ava" src="' + esc(D.avatarPath(u.avatar)) + '" alt="">'
+        + '<div class="board-name">' + esc(u.nickname) + '<small>@' + esc(u.username) + ' · ' + esc(rankName(u.rating)) + '</small></div>'
+        + '<span class="board-rating">' + u.rating + '</span><span class="board-wins">' + u.wins + 'W</span>'
+        + '<span class="board-pts">' + u.seasonPoints + '</span></div>';
+    }).join('') : '<div class="board-empty">这个赛季还没有记录。<br>成为第一个登上天梯的人。</div>';
+    const rating = state.user ? state.user.rating : 1000;
+    const r = rankOf(rating);
+    $('#rankBig').textContent = r.current.name;
+    $('#rankName').textContent = state.user ? (rankName(rating) + ' · ' + (r.next ? '离 ' + r.next.name + ' 还差 ' + (r.next.min - rating) + ' 分' : '已达最高段位')) : '登录后查看你的天梯位置';
+    const cur = r.current.min;
+    const next = r.next ? r.next.min : cur + 200;
+    const pct = r.next ? clamp((rating - cur) / (next - cur) * 100, 0, 100) : 100;
+    $('#rankBar').style.width = pct + '%';
+    $('#rankCurrent').textContent = r.current.name + ' ' + cur;
+    $('#rankNext').textContent = r.next ? r.next.name + ' ' + next : 'AURORA MAX';
+    $('#rankTiers').innerHTML = RANKS.map(t => '<div class="rank-tier ' + (t.name === r.current.name ? 'active' : '') + '"><span class="rt-dot" style="background:' + t.color + '"></span><span>' + t.name + ' · ' + t.en + '</span><span class="rt-threshold">' + t.min + '</span></div>').join('');
+  }
+
+  /* ---------------- 音效库 ---------------- */
+  function renderSounds() {
+    const grid = $('#soundGrid');
+    if (!grid) return;
+    const eq = state.user ? soundOf(state.user).id : 'default';
+    $('#soundEquippedName').textContent = D.soundPack(eq).name + ' ' + D.soundPack(eq).en;
+    grid.innerHTML = D.SOUND_PACKS.map(p => {
+      const on = p.id === eq;
+      return '<div class="glass sound-pack ' + (on ? 'equipped' : '') + '" style="--pack-color:' + p.color + '">'
+        + '<div class="sp-head"><div class="sp-cover"><img src="assets/img/arena/kills/' + p.id + '.png" alt=""></div>'
+        + '<div class="sp-title"><h3>' + esc(p.name) + '</h3><div class="sp-en">' + esc(p.en) + '</div><p>' + esc(p.desc) + '</p></div>'
+        + '<span class="sp-check ' + (on ? '' : 'off') + '">' + (on ? '✓ 已装备' : '未装备') + '</span></div>'
+        + '<div class="sp-kills">' + [1, 2, 3, 4, 5].map(n =>
+          '<button class="kill-thumb" data-play-sound="' + p.id + '" data-sound-n="' + n + '" type="button" title="试听 ' + n + ' 连击杀">'
+          + '<img src="' + D.killImage(p.id, n) + '" alt="' + esc(p.name) + ' ' + n + ' 杀">'
+          + '<span class="kt-play">▶</span></button>').join('') + '</div>'
+        + '<div class="sp-foot"><span class="sp-hint">连续答对 ' + (on ? '时自动播放' : '，装备后生效') + ' · 第 5 连及以后固定第 5 声</span>'
+        + '<button class="btn ' + (on ? 'btn-ghost' : 'btn-primary') + '" data-equip="' + p.id + '" type="button">' + (on ? '试听' : '装备') + '</button></div></div>';
+    }).join('');
+  }
+  function playKill(pack, streak) {
+    const n = Math.max(1, Math.min(5, num(streak, 1)));
+    const p = D.soundPack(pack);
+    try {
+      if (state.soundAudio) { state.soundAudio.pause(); state.soundAudio.currentTime = 0; }
+      const audio = new Audio(D.packAudio(p.id, n));
+      audio.volume = 0.78;
+      state.soundAudio = audio;
+      audio.play().catch(() => {});
+    } catch (e) {}
+    const flash = $('#killFlash');
+    if (!flash) return;
+    const img = $('#kfImg'), count = $('#kfCount'), label = $('#kfPack');
+    if (img) img.src = D.killImage(p.id, n);
+    if (count) count.innerHTML = n + '<small>KILL</small>';
+    if (label) label.textContent = p.en.toUpperCase() + ' · KILL ' + n + ' / 5';
+    flash.classList.toggle('legend', n >= 5);
+    flash.classList.add('show');
+    if (state.killTimer) clearTimeout(state.killTimer);
+    state.killTimer = setTimeout(() => { const f = $('#killFlash'); if (f) f.classList.remove('show'); }, 1120);
+  }
+  function previewSound(pack, n) {
+    const p = D.soundPack(pack);
+    if (state.soundAudio) { try { state.soundAudio.pause(); } catch (e) {} }
+    const audio = new Audio(D.packAudio(p.id, n));
+    audio.volume = 0.7;
+    state.soundAudio = audio;
+    audio.play().catch(() => toast('浏览器拦截了自动播放，请再点一次。', 'error'));
+    toast('试听：' + p.name + ' · ' + Math.min(n, 5) + ' 连击杀', 'gold');
+  }
+  async function equipSound(pack) {
+    if (!state.user) { toast('登录后才能保存音效装备。游客可以试听。', 'error'); openAuth('login'); return; }
+    const old = state.user.soundPack;
+    state.user.soundPack = pack;
+    renderSounds(); renderHomeSounds(); renderProfile();
+    try {
+      const data = await API.patchProfile({ soundPack: pack });
+      if (data && data.user) state.user = normUser(data.user);
+      toast('已装备「' + D.soundPack(pack).name + '」击杀音效。', 'gold');
+    } catch (err) {
+      state.user.soundPack = old;
+      renderSounds(); renderHomeSounds(); renderProfile();
+      toast(err.message || '音效保存失败', 'error');
+    }
+  }
+
+  /* ---------------- 个人主页 ---------------- */
+  function renderProfile() {
+    const guest = $('#profileGuest'), content = $('#profileContent');
+    if (!state.user) {
+      guest.classList.remove('hidden'); content.classList.add('hidden');
+      return;
+    }
+    guest.classList.add('hidden'); content.classList.remove('hidden');
+    const u = state.user, r = rankOf(u.rating);
+    $('#profileAvatar').src = avatarOf(u);
+    $('#profileName').textContent = u.nickname;
+    $('#profileUsername').textContent = '@' + u.username;
+    $('#profileTagline').textContent = u.tagline || '这个玩家还没有写下竞技宣言。';
+    $('#profileRankBadge').textContent = rankName(u.rating);
+    $('#profileSeasonBadge').textContent = 'S' + state.season.index + ' · ' + (state.season.nameZh || '极光');
+    $('#profileStreakBadge').textContent = u.streak + ' 连胜';
+    $('#pRating').textContent = r.rating;
+    $('#pPoints').textContent = u.seasonPoints;
+    $('#pWins').textContent = u.wins;
+    $('#pLosses').textContent = u.losses;
+    $('#profileLevel').textContent = 'Lv.' + Math.max(1, Math.floor(r.rating / 100));
+    const card = $('#identityCard');
+    card.className = 'glass identity-card ' + cardOf(u);
+    $('#editNickname').value = u.nickname;
+    $('#editTagline').value = u.tagline || '';
+    state.edit.avatar = u.avatar; state.edit.card = u.card;
+    renderAvatarPicker(); renderCardPicker();
+    const sp = soundOf(u);
+    $('#equippedSoundImg').src = 'assets/img/arena/kills/' + sp.id + '.png';
+    $('#equippedSoundName').textContent = sp.name + ' ' + sp.en;
+    loadHistory();
+  }
+  function renderAvatarPicker() {
+    const box = $('#avatarPicker'); if (!box) return;
+    box.innerHTML = D.AVATARS.map(a => '<button class="avatar-opt ' + (a === state.edit.avatar ? 'selected' : '') + '" data-avatar="' + a + '" type="button" title="' + a + '"><img src="' + D.avatarPath(a) + '" alt=""></button>').join('');
+  }
+  function renderCardPicker() {
+    const box = $('#cardPicker'); if (!box) return;
+    box.innerHTML = D.CARDS.map(c => '<button class="card-opt c-' + c.id + ' ' + (c.id === state.edit.card ? 'selected' : '') + '" data-card="' + c.id + '" type="button" title="' + c.name + '"><span>' + c.name + '</span></button>').join('');
+  }
+  async function saveProfile() {
+    if (!state.user) return;
+    const nickname = $('#editNickname').value.trim();
+    if (nickname.length < 1) { showError($('#profileError'), '昵称不能为空。'); return; }
+    if (nickname.length > 18) { showError($('#profileError'), '昵称最多 18 个字符。'); return; }
+    showError($('#profileError'), '');
+    const btn = $('#saveProfileBtn'); btn.disabled = true; btn.textContent = '保存中…';
+    try {
+      const patch = { nickname, tagline: $('#editTagline').value.trim().slice(0, 60), avatar: state.edit.avatar, card: state.edit.card };
+      const data = await API.patchProfile(patch);
+      if (data && data.user) state.user = normUser(data.user);
+      else Object.assign(state.user, patch, { nickname, tagline: patch.tagline });
+      $('#profileSuccess').classList.add('show');
+      setTimeout(() => $('#profileSuccess').classList.remove('show'), 2200);
+      renderProfile(); renderHomeYou(); updateAuthUI();
+      toast('名片已保存。');
+    } catch (err) {
+      showError($('#profileError'), err.message || '保存失败');
+    } finally {
+      btn.disabled = false; btn.textContent = '保存名片';
+    }
+  }
+  async function loadHistory() {
+    const box = $('#historyList');
+    if (!state.user) { box.innerHTML = '<div class="empty">登录后查看你的对局记录。</div>'; return; }
+    box.innerHTML = '<div class="loading"><span class="spin"></span>读取对局记录</div>';
+    try {
+      const data = await API.history();
+      const list = data.history || data.matches || data.data || (Array.isArray(data) ? data : []);
+      if (!Array.isArray(list) || !list.length) { box.innerHTML = '<div class="empty">这个赛季还没有对局。<br>去打第一场 1V1。</div>'; return; }
+      box.innerHTML = list.slice(0, 8).map(m => {
+        const win = m.winnerId === state.user.id || m.winner_id === state.user.id;
+        const draw = !m.winnerId && !m.winner_id;
+        const myScore = m.me ? num(m.me.score, 0) : num(m.myScore != null ? m.myScore : m.my_score, 0);
+        const oppScore = m.opponent && m.opponent.score != null ? num(m.opponent.score, 0) : num(m.opponentScore != null ? m.opponentScore : m.opp_score, 0);
+        const delta = m.me ? num(m.me.delta, 0) : num(m.myDelta != null ? m.myDelta : m.my_delta != null ? m.my_delta : m.delta, 0);
+        const opp = m.opponent || m.opp || {};
+        return '<div class="history-row"><span class="history-dot ' + (win ? '' : draw ? 'draw' : 'loss') + '"></span>'
+          + '<span class="history-opp">' + (win ? '胜利' : draw ? '平局' : '失败') + ' · vs ' + esc(opp.nickname || opp.username || 'AI 镜像') + '</span>'
+          + '<span class="history-score">' + myScore + ' : ' + oppScore + '</span>'
+          + '<span class="history-delta ' + (delta < 0 ? 'neg' : '') + '">' + (delta > 0 ? '+' : '') + delta + '</span></div>';
+      }).join('');
+    } catch (err) {
+      box.innerHTML = '<div class="empty">' + esc(err.message || '对局记录读取失败') + '</div>';
+    }
+  }
+
+  /* ---------------- 匹配 ---------------- */
+  function openMatch(mode, language, quizType) {
+    if (mode) state.matchSetup.mode = mode;
+    if (language) state.matchSetup.language = language;
+    if (quizType) state.matchSetup.quizType = quizType;
+    if (state.matchSetup.mode === 'code') state.matchSetup.quizType = 'mixed';
+    renderMatchSetup();
+    $('#matchModal').classList.add('open');
+    document.body.classList.add('no-scroll');
+  }
+  function closeMatchModal() {
+    if (state.queue.ticketId) cancelQueue(true);
+    if (state.matchedTimer) { clearInterval(state.matchedTimer); state.matchedTimer = null; }
+    $('#matchModal').classList.remove('open');
+    if (!$('#authModal').classList.contains('open') && !(state.game && state.game.active)) document.body.classList.remove('no-scroll');
+  }
+  function selectedLanguage(id) { return D.language(id); }
+  function renderMatchSetup() {
+    const s = state.matchSetup;
+    const lang = selectedLanguage(s.language);
+    const type = s.mode === 'code' ? 'mixed' : s.quizType;
+    const typeName = s.mode === 'code' ? '输出实现' : D.QUIZ_TYPES[type].name;
+    const body = $('#matchModalBody');
+    body.innerHTML = '<div class="modal-sec"><div class="modal-sec-title"><b>选择语言 / LANGUAGE</b><span>4 AVAILABLE</span></div>'
+      + '<div class="choice-cards lang-choice">' + D.LANGUAGES.map(l =>
+        '<button class="choice-card ' + (l.id === s.language ? 'selected' : '') + '" data-set-lang="' + l.id + '" type="button">'
+        + '<span class="cc-check">✓</span><span class="cc-ico"><img src="' + l.icon + '" alt=""></span><b>' + l.name + '</b><small>' + esc(l.en) + '</small></button>').join('') + '</div></div>'
+      + '<div class="modal-sec"><div class="modal-sec-title"><b>选择赛制 / MODE</b><span>1V1 ONLY</span></div>'
+      + '<div class="choice-cards modes">' + Object.values(D.MODES).map(m =>
+        '<button class="choice-card ' + (m.id === s.mode ? 'selected' : '') + '" data-set-mode="' + m.id + '" type="button">'
+        + '<span class="cc-check">✓</span><span class="cc-ico" style="font-size:16px;color:var(--a-cyan)">' + m.icon + '</span>'
+        + '<span><b>' + m.name + '</b><small>' + esc(m.en) + ' · ' + m.questions + ' 题</small></span></button>').join('') + '</div></div>'
+      + (s.mode === 'quiz' ? '<div class="modal-sec"><div class="modal-sec-title"><b>选择题型 / QUESTION TYPE</b><span>MIXED RECOMMENDED</span></div>'
+        + '<div class="choice-cards type-choice">' + Object.values(D.QUIZ_TYPES).map(t =>
+          '<button class="choice-card ' + (t.id === type ? 'selected' : '') + '" data-set-type="' + t.id + '" type="button">'
+          + '<span class="cc-check">✓</span><b>' + t.name + '</b><small>' + esc(t.en) + '</small></button>').join('') + '</div></div>' : ''
+        + '<div class="code-side-note" style="margin-top:16px"><span>⌘</span> 输出实现会真实运行代码：JavaScript 在浏览器 Worker，Python / Java / C++ 通过在线判题；输出与结构共同评分。</div>')
+      + '<div class="modal-summary"><div><div class="ms-label">MATCH CONFIG</div><b>' + lang.name + ' · ' + D.MODES[s.mode].name + ' · ' + typeName + '</b></div>'
+      + '<button class="btn btn-primary btn-md" id="startQueueBtn" type="button">' + (state.user ? '开始匹配' : '登录并开始') + '</button></div>'
+      + '<button class="bot-link" id="botMatchBtn" type="button">' + (state.user ? '不想等？直接与 AI 镜像练一局 →' : '游客可先浏览；登录后解锁竞技匹配') + '</button>';
+    $('#matchModalTitle').textContent = '创建一场 1V1';
+  }
+  function setupClick(e) {
+    const langBtn = e.target.closest('[data-set-lang]');
+    if (langBtn) { state.matchSetup.language = langBtn.dataset.setLang; renderMatchSetup(); return; }
+    const modeBtn = e.target.closest('[data-set-mode]');
+    if (modeBtn) { state.matchSetup.mode = modeBtn.dataset.setMode; if (state.matchSetup.mode === 'code') state.matchSetup.quizType = 'mixed'; renderMatchSetup(); return; }
+    const typeBtn = e.target.closest('[data-set-type]');
+    if (typeBtn) { state.matchSetup.quizType = typeBtn.dataset.setType; renderMatchSetup(); return; }
+  }
+  async function startQueue() {
+    if (!state.user) { openAuth('login', { ...state.matchSetup }); return; }
+    const s = state.matchSetup;
+    const btn = $('#startQueueBtn');
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 入队中…'; }
+    state.queue.cancelled = false;
+    try {
+      const data = await API.startQueue(s.language, s.mode, s.quizType);
+      if (data && (data.matchId || data.match_id || data.match)) {
+        const mid = data.matchId || data.match_id || (data.match && data.match.id);
+        if (mid) { renderMatched(data.match || { id: mid }); return; }
+      }
+      const rawTicket = data && (data.ticketId || data.ticket_id || data.ticket || data.id);
+      const ticket = rawTicket && typeof rawTicket === 'object' ? (rawTicket.id || rawTicket.ticketId || rawTicket.ticket_id) : rawTicket;
+      if (!ticket) throw new Error('匹配队列没有返回 ticket');
+      state.queue.ticketId = ticket;
+      state.queue.started = Date.now();
+      state.queue.seconds = 0;
+      state.queue.autoBotAt = 20;
+      renderQueue();
+      pollQueue();
+    } catch (err) {
+      if (err.status === 401) { API.clearToken(); state.user = null; updateAuthUI(); openAuth('login', { ...s }); }
+      else toast(err.message || '进入匹配队列失败', 'error');
+      if (btn) { btn.disabled = false; btn.textContent = '开始匹配'; }
+    }
+  }
+  function renderQueue() {
+    const s = state.matchSetup, lang = selectedLanguage(s.language);
+    $('#matchModalTitle').textContent = '正在寻找对手';
+    $('#matchModalBody').innerHTML = '<div class="queue-wrap">'
+      + '<div class="radar"><div class="radar-sweep"></div><div class="radar-core"><img src="' + lang.icon + '" alt=""></div><span class="radar-dot d1"></span><span class="radar-dot d2"></span><span class="radar-dot d3"></span></div>'
+      + '<div class="queue-title">搜寻同段位对手</div>'
+      + '<div class="queue-sub">' + lang.name + ' · ' + D.MODES[s.mode].name + ' · ' + (s.mode === 'quiz' ? D.QUIZ_TYPES[s.quizType].name : '输出实现') + '<br>匹配成功后将有约 4.5 秒准备时间。</div>'
+      + '<div class="queue-meta"><div><b id="queueSeconds">00:00</b><span>WAITING</span></div><div><b>' + (state.user ? rankName(state.user.rating).split(' ')[0] : '—') + '</b><span>YOUR RANK</span></div><div><b>' + D.MODES[s.mode].questions + '</b><span>ROUNDS</span></div></div>'
+      + '<div class="queue-wait" id="queueWait">正在扫描队列…</div>'
+      + '<div class="queue-actions"><button class="btn btn-danger btn-sm" id="cancelQueueBtn" type="button">取消匹配</button><button class="btn btn-gold btn-sm hidden" id="botMatchBtn" type="button">与 AI 镜像对战</button></div>'
+      + '<div class="queue-tip">真人优先。若 20 秒内没有合适的对手，系统会自动用 AI 镜像补位，避免你一直空等；AI 对局仍计入战绩，但评分变化更保守。</div></div>';
+    if (state.queue.timer) clearInterval(state.queue.timer);
+    state.queue.timer = setInterval(() => {
+      if (!state.queue.ticketId) return;
+      state.queue.seconds = Math.floor((Date.now() - state.queue.started) / 1000);
+      const el = $('#queueSeconds'); if (el) el.textContent = pad2(Math.floor(state.queue.seconds / 60)) + ':' + pad2(state.queue.seconds % 60);
+      const w = $('#queueWait');
+      if (w && state.queue.seconds >= 8) w.textContent = '还在找… 可以继续等真人，或召唤 AI 镜像。';
+      const bot = $('#botMatchBtn'); if (bot && state.queue.seconds >= 8) bot.classList.remove('hidden');
+      if (state.queue.seconds >= state.queue.autoBotAt && !state.queue.cancelled) {
+        if (w) w.textContent = '真人队列等待较久，正在召唤 AI 镜像…';
+        startBot(true);
+      }
+    }, 1000);
+  }
+  async function pollQueue() {
+    if (!state.queue.ticketId || state.queue.cancelled) return;
+    try {
+      const data = await API.queueStatus(state.queue.ticketId);
+      if (state.queue.cancelled) return;
+      const mid = data && (data.matchId || data.match_id || (data.match && data.match.id) || (data.status === 'matched' ? data.id : null));
+      if (mid) { clearQueueTimers(); renderMatched(data.match || { id: mid }); return; }
+      if (data && (data.status === 'cancelled' || data.status === 'expired')) {
+        clearQueueTimers(); state.queue.ticketId = null; renderMatchSetup(); toast('匹配队列已失效，请重新开始。', 'error'); return;
+      }
+      state.queue.poll = setTimeout(pollQueue, 1600);
+    } catch (err) {
+      if (err.status === 404) {
+        clearQueueTimers(); state.queue.ticketId = null; renderMatchSetup(); toast('匹配队列已过期，请重试。', 'error'); return;
+      }
+      if (state.queue.seconds < 25) state.queue.poll = setTimeout(pollQueue, 2200);
+      else { const w = $('#queueWait'); if (w) w.textContent = '队列连接不稳定，可以取消后重试。'; }
+    }
+  }
+  function clearQueueTimers() {
+    if (state.queue.timer) { clearInterval(state.queue.timer); state.queue.timer = null; }
+    if (state.queue.poll) { clearTimeout(state.queue.poll); state.queue.poll = null; }
+  }
+  async function cancelQueue(silent) {
+    const ticket = state.queue.ticketId;
+    state.queue.cancelled = true;
+    clearQueueTimers();
+    state.queue.ticketId = null;
+    if (ticket) API.cancelQueue(ticket);
+    if (!silent) { renderMatchSetup(); toast('已取消匹配。'); }
+  }
+  async function startBot(auto) {
+    if (!state.user) { openAuth('login', { ...state.matchSetup }); return; }
+    const s = state.matchSetup;
+    if (state.queue.ticketId) await cancelQueue(true);
+    clearQueueTimers();
+    state.queue.cancelled = true;
+    const body = $('#matchModalBody');
+    body.innerHTML = '<div class="queue-wrap"><div class="radar"><div class="radar-sweep"></div><div class="radar-core"><span style="font-size:22px">⌁</span></div></div><div class="queue-title">正在生成 AI 镜像</div><div class="queue-sub">读取你的评分与语言偏好，构造一个同水平对手…</div><div class="queue-wait">SYNCING MIRROR</div></div>';
+    try {
+      const data = await API.startBot(s.language, s.mode, s.quizType);
+      let m = data.match || data;
+      const mid = data.matchId || data.match_id || (m && m.id);
+      if (!m || !m.id) {
+        if (mid) { m = normalizeMatch(await API.getMatch(mid)); }
+        else throw new Error('AI 对局创建失败');
+      }
+      if (auto) toast('等待较久，已为你匹配 AI 镜像。', 'gold');
+      renderMatched(m);
+    } catch (err) {
+      renderMatchSetup();
+      toast(err.message || 'AI 镜像创建失败', 'error');
+    }
+  }
+  function normalizeMatch(m) {
+    if (!m) return null;
+    const me = m.me || {};
+    const opp = m.opponent || m.opp || {};
+    return {
+      ...m,
+      id: m.id || m.matchId || m.match_id,
+      mySide: m.mySide || m.my_side || me.side || (m.player1_id === (state.user && state.user.id) ? 'player1' : m.player2_id === (state.user && state.user.id) ? 'player2' : 'player1'),
+      me: {
+        ...me,
+        profile: me.profile || me.user || { ...(state.user || {}), nickname: me.nickname || (state.user && state.user.nickname), username: me.username || (state.user && state.user.username), avatar: me.avatar || (state.user && state.user.avatar) },
+        score: num(me.score != null ? me.score : m.myScore, 0),
+        delta: num(me.delta != null ? me.delta : m.myDelta, 0)
+      },
+      opponent: {
+        ...opp,
+        profile: opp.profile || opp.user || { nickname: opp.nickname || (m.isBot || m.is_bot ? 'AI · 镜像' : '等待对手'), username: opp.username || '', avatar: opp.avatar || (m.isBot || m.is_bot ? 'aurora-8' : 'aurora-2'), rating: num(opp.rating, 1000) },
+        score: num(opp.score != null ? opp.score : m.oppScore, 0),
+        delta: num(opp.delta != null ? opp.delta : m.oppDelta, 0)
+      },
+      isBot: !!(m.isBot || m.is_bot || opp.isBot || opp.is_bot)
+    };
+  }
+  function renderMatched(matchLike) {
+    clearQueueTimers();
+    state.queue.cancelled = true;
+    state.queue.ticketId = null;
+    const m = normalizeMatch(matchLike);
+    if (!m || !m.id) { renderMatchSetup(); toast('对局信息不完整，请重试。', 'error'); return; }
+    const my = m.me.profile || state.user || {};
+    const opp = m.opponent.profile || {};
+    const lang = selectedLanguage(m.language || state.matchSetup.language);
+    const mode = D.MODES[m.mode || state.matchSetup.mode] || D.MODES.quiz;
+    const startAt = num(m.startedAt || m.started_at, 0) || (Date.now() + 4500);
+    $('#matchModalTitle').textContent = '对手已锁定';
+    $('#matchModalBody').innerHTML = '<div class="matched-wrap"><div class="eyebrow">MATCH FOUND</div>'
+      + '<div class="vs-line"><div class="vs-player"><img src="' + esc(avatarOf(my)) + '" alt=""><b>' + esc(userDisplay(my)) + '</b><small>' + esc(rankName(my.rating || 1000)) + '</small></div>'
+      + '<div class="vs-mid"><div class="vs-en">VERSUS</div><div class="vs-x">VS</div></div>'
+      + '<div class="vs-player right"><img src="' + esc(avatarOf(opp)) + '" alt=""><b>' + esc(userDisplay(opp)) + '</b><small>' + (m.isBot ? 'AI MIRROR' : esc(rankName(opp.rating || 1000))) + '</small></div></div>'
+      + '<div class="countdown" id="matchCountdown">' + Math.max(1, Math.ceil((startAt - Date.now()) / 1000)) + '</div><div class="countdown-label">准备进入战场</div>'
+      + '<div class="matched-meta"><span><i></i>' + lang.name + '</span><span><i></i>' + mode.name + '</span><span><i></i>' + mode.questions + ' 题</span><span><i></i>' + (m.isBot ? 'AI 镜像' : '真人对手') + '</span></div>'
+      + '<div class="queue-actions" style="margin-top:20px"><button class="btn btn-ghost btn-sm" id="matchedCancelBtn" type="button">退出本局</button></div></div>';
+    if (state.matchedTimer) clearInterval(state.matchedTimer);
+    let began = false;
+    const go = () => {
+      if (began) return;
+      began = true;
+      if (state.matchedTimer) { clearInterval(state.matchedTimer); state.matchedTimer = null; }
+      beginGame(m);
+    };
+    state.matchedTimer = setInterval(() => {
+      const left = Math.ceil((startAt - Date.now()) / 1000);
+      const el = $('#matchCountdown');
+      if (el) el.textContent = Math.max(0, left);
+      if (left <= 0) go();
+    }, 120);
+    setTimeout(go, 5600);
+  }
+
+  /* ---------------- 对局初始化 ---------------- */
+  function beginGame(rawMatch) {
+    if (state.matchedTimer) { clearInterval(state.matchedTimer); state.matchedTimer = null; }
+    const m = normalizeMatch(rawMatch);
+    if (!m) return;
+    $('#matchModal').classList.remove('open');
+    document.body.classList.remove('no-scroll');
+    state.match = m;
+    const mode = m.mode || state.matchSetup.mode;
+    const language = m.language || state.matchSetup.language;
+    const quizType = m.quizType || m.quiz_type || state.matchSetup.quizType;
+    const seed = m.seed || m.id;
+    const questions = mode === 'quiz' ? D.pickQuestions(language, quizType, seed, 7) : D.pickCode(language, seed, 3);
+    const isBot = m.isBot;
+    const botTarget = isBot ? makeBotScore(mode, seed) : 0;
+    state.game = {
+      active: true, mode, language, quizType, seed, questions,
+      match: m, isBot, botTarget,
+      index: 0, score: 0, opponentScore: m.opponent.score || 0,
+      streak: 0, maxStreak: 0, answers: [], results: [],
+      qStart: 0, timeLeft: mode === 'quiz' ? 15 : 90, duration: mode === 'quiz' ? 15 : 90,
+      timer: null, poll: null, botTimer: null, locked: false, done: false, finishing: false,
+      startedAt: Date.now(), submitted: {}, codeScores: []
+    };
+    setView('game');
+    state.game.active = true;
+    $('#hudMeAvatar').src = avatarOf(m.me.profile || state.user || {});
+    $('#hudMeName').textContent = userDisplay(m.me.profile || state.user || {});
+    $('#hudMeSub').textContent = m.isBot ? 'YOU · PLAYER' : 'YOU · ' + (state.user ? rankName(state.user.rating).split(' ')[0] : 'PLAYER');
+    $('#hudOppAvatar').src = avatarOf(m.opponent.profile || {});
+    $('#hudOppName').textContent = userDisplay(m.opponent.profile || {});
+    $('#hudOppSub').textContent = m.isBot ? 'AI MIRROR · BOT' : (m.opponent.profile && m.opponent.profile.rating ? 'RATING ' + m.opponent.profile.rating : 'OPPONENT');
+    updateHud();
+    startOpponentPolling();
+    if (mode === 'quiz') renderQuizQuestion(0);
+    else renderCodeQuestion(0);
+  }
+
+  function makeBotScore(mode, seed) {
+    const rand = D.rng('bot:' + seed);
+    if (mode === 'code') return 100 + Math.round(rand() * 150);
+    let total = 0;
+    for (let i = 0; i < 7; i++) {
+      if (rand() < 0.62) total += 100 + Math.round(rand() * 45);
+    }
+    return total;
+  }
+
+  function updateHud() {
+    const g = state.game; if (!g) return;
+    $('#hudMeScore').textContent = g.score;
+    $('#hudOppScore').textContent = g.opponentScore;
+    $('#hudRoundLabel').textContent = g.mode === 'quiz' ? 'ROUND ' + Math.min(g.index + 1, 7) + ' / 7' : 'TASK ' + Math.min(g.index + 1, 3) + ' / 3';
+    const total = g.mode === 'quiz' ? 7 : 3;
+    const dots = [];
+    for (let i = 0; i < total; i++) {
+      const a = g.answers[i];
+      dots.push('<i class="' + (a ? (a.correct ? 'on' : 'bad') : (i < g.index ? 'on' : '')) + '"></i>');
+    }
+    $('#hudProgress').innerHTML = dots.join('');
+  }
+  function startOpponentPolling() {
+    const g = state.game;
+    if (!g || g.isBot) {
+      if (g && g.isBot) {
+        g.botTimer = setInterval(() => {
+          if (!state.game || state.game.done) return;
+          const remain = Math.max(0, g.botTarget - g.opponentScore);
+          if (remain > 0) {
+            g.opponentScore = Math.min(g.botTarget, g.opponentScore + Math.max(1, Math.round(g.botTarget / 5)));
+            updateHud();
+          }
+        }, 2400);
+      }
+      return;
+    }
+    g.poll = setInterval(async () => {
+      if (!state.game || state.game.done || state.game.finishing) return;
+      try {
+        const data = await API.getMatch(g.match.id);
+        const m = normalizeMatch(data);
+        if (!m) return;
+        g.opponentScore = m.opponent.score;
+        updateHud();
+        if (m.status === 'finished' || m.winnerId || m.finishedAt || m.finished_at) {
+          clearGameTimers();
+          state.game.done = true;
+          showResult(m);
+        }
+      } catch (e) {}
+    }, 2600);
+  }
+  function clearGameTimers() {
+    const g = state.game;
+    if (!g) return;
+    if (g.timer) { clearInterval(g.timer); g.timer = null; }
+    if (g.botTimer) { clearInterval(g.botTimer); g.botTimer = null; }
+    if (g.poll) { clearInterval(g.poll); g.poll = null; }
+  }
+  function setClock(value, warn) {
+    const el = $('#hudClock');
+    if (!el) return;
+    el.textContent = Math.ceil(Math.max(0, value));
+    el.classList.toggle('warn', !!warn);
+  }
+  function timerTick(g, ring, onEnd) {
+    const left = Math.max(0, g.duration - (Date.now() - g.qStart) / 1000);
+    g.timeLeft = left;
+    setClock(left, left <= 5);
+    if (ring) {
+      const pct = clamp(left / g.duration * 100, 0, 100);
+      ring.style.setProperty('--p', pct + '%');
+      ring.classList.toggle('warn', left <= 5);
+    }
+    const t = $('#qTimeText'); if (t) t.textContent = Math.ceil(left) + 's';
+    if (left <= 0) { clearInterval(g.timer); g.timer = null; onEnd(); }
+  }
+
+  /* ---------------- 答题模式 ---------------- */
+  function sideHtml(g) {
+    const opp = g.match.opponent.profile || {};
+    const nodes = [1, 2, 3, 4, 5].map(n => '<div class="kill-mini ' + (g.streak >= n ? 'active' : '') + '"><img src="' + D.killImage(soundOf(state.user).id, n) + '" alt=""><span><b>' + n + ' KILL</b>' + (g.streak >= n ? '已点燃' : '待触发') + '</span></div>').join('');
+    return '<aside class="game-side">'
+      + '<div class="side-card"><h4>STREAK / 连杀音效</h4><div class="streak-rail">' + [1, 2, 3, 4, 5].map(n => '<span class="streak-node ' + (g.streak >= n ? 'on' : '') + '"></span>').join('') + '</div>'
+      + '<div class="streak-label"><span>当前连对</span><b>' + g.streak + ' / 5</b></div>'
+      + '<div class="kill-queue">' + nodes + '</div></div>'
+      + '<div class="side-card"><h4>OPPONENT / 对手状态</h4><div class="opp-avatar-row"><img src="' + esc(avatarOf(opp)) + '" alt=""><div><b>' + esc(userDisplay(opp)) + '</b><small>' + (g.isBot ? 'AI MIRROR' : 'LIVE OPPONENT') + '</small></div></div>'
+      + '<div class="opp-status"><span class="dot"></span><span>' + (g.isBot ? '镜像正在作答，分数会实时逼近' : '分数每 2.6 秒同步一次') + '</span></div>'
+      + '<div style="margin-top:11px"><button class="btn btn-danger btn-sm" id="forfeitBtn" type="button" style="width:100%">认输退出</button></div></div></aside>';
+  }
+  function renderQuizQuestion(index) {
+    const g = state.game; if (!g) return;
+    g.index = index; g.locked = false; g.qStart = Date.now(); g.timeLeft = g.duration = 15;
+    const q = g.questions[index];
+    if (!q) { finishMatch(); return; }
+    const isChoice = q.type !== 'fill';
+    const typeName = isChoice ? '选择题' : '填空题';
+    const lang = selectedLanguage(g.language);
+    const body = isChoice
+      ? '<div class="options">' + q.options.map((o, i) =>
+        '<button class="option" data-opt="' + i + '" type="button"><span class="opt-key">' + String.fromCharCode(65 + i) + '</span><span>' + esc(o) + '</span><span class="opt-mark">✓</span></button>').join('') + '</div>'
+      : '<div class="fill-wrap"><input id="fillInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入答案，回车提交"><button class="btn btn-primary" id="fillSubmit" type="button">提交</button></div>';
+    $('#gameBody').innerHTML = '<div class="game-grid"><div class="glass game-main">'
+      + '<div class="quiz-head"><div class="q-tags"><span class="q-tag lang">' + lang.name + '</span><span class="q-tag type">' + typeName + '</span><span class="q-tag">' + (q.difficulty || '极光题库') + '</span></div>'
+      + '<div class="q-index"><b>Q' + (index + 1) + '</b> / ' + pad2(g.questions.length) + '</div></div>'
+      + '<div class="question">' + esc(q.q).replace(/\n/g, '<br>') + '</div>' + body
+      + '<div class="answer-feedback" id="answerFeedback"></div>'
+      + '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:13px;border-top:1px solid rgba(126,226,215,.08)"><div class="question-timer"><span class="timer-ring" id="timerRing"></span><span id="qTimeText">15s</span></div><span class="mono" style="font-size:8px;color:var(--a-muted)">ANSWER FAST · BONUS UP TO +50</span></div>'
+      + '</div>' + sideHtml(g) + '</div>';
+    updateHud();
+    const ring = $('#timerRing');
+    g.timer = setInterval(() => timerTick(g, ring, () => {
+      if (g.locked) return;
+      g.locked = true;
+      const correctIdx = q.answer;
+      $$('.option', $('#gameBody')).forEach((el, i) => { if (i === correctIdx) el.classList.add('correct'); el.classList.add('disabled'); });
+      settleAnswer(false, q, null, true);
+    }), 100);
+  }
+  function answerChoice(i) {
+    const g = state.game; if (!g || g.locked) return;
+    g.locked = true; clearInterval(g.timer); g.timer = null;
+    const q = g.questions[g.index];
+    const correct = i === q.answer;
+    $$('.option', $('#gameBody')).forEach((el, idx) => {
+      el.classList.add('disabled');
+      if (idx === q.answer) el.classList.add('correct');
+      if (idx === i && !correct) el.classList.add('wrong');
+    });
+    settleAnswer(correct, q, i, false);
+  }
+  function answerFill() {
+    const g = state.game; if (!g || g.locked) return;
+    const input = $('#fillInput'); if (!input) return;
+    const val = input.value.trim();
+    if (!val) { input.focus(); return; }
+    g.locked = true; clearInterval(g.timer); g.timer = null;
+    const q = g.questions[g.index];
+    const correct = checkFill(q, val);
+    input.classList.toggle('correct', correct);
+    input.disabled = true;
+    settleAnswer(correct, q, val, false);
+  }
+  function checkFill(q, value) {
+    const norm = (s) => String(s).trim().toLowerCase().replace(/\s+/g, ' ');
+    const val = norm(value);
+    const list = Array.isArray(q.answer) ? q.answer : [q.answer];
+    return list.some(a => norm(a) === val);
+  }
+  function settleAnswer(correct, q, selected, timeout) {
+    const g = state.game; if (!g) return;
+    const timeMs = clamp(Date.now() - g.qStart, 0, g.duration * 1000);
+    const remain = Math.max(0, g.duration - timeMs / 1000);
+    let gained = 0;
+    if (correct) {
+      gained = Math.round(100 + 50 * (remain / g.duration));
+      g.score += gained;
+      g.streak += 1;
+      g.maxStreak = Math.max(g.maxStreak, g.streak);
+      playKill(soundOf(state.user).id, g.streak);
+    } else {
+      g.streak = 0;
+    }
+    g.answers[g.index] = { correct: !!correct, timeout: !!timeout, timeMs };
+    updateHud();
+    const fb = $('#answerFeedback');
+    if (fb) {
+      fb.className = 'answer-feedback show ' + (correct ? 'ok' : 'bad');
+      if (correct) fb.innerHTML = '<b>+ ' + gained + '</b> 分 · 速度奖励已计入 · 连对 <b>' + g.streak + '</b> 题';
+      else {
+        const answerText = q.type === 'choice' ? (q.options && q.options[q.answer] != null ? q.options[q.answer] : '') : (Array.isArray(q.answer) ? q.answer.join(' / ') : q.answer);
+        fb.innerHTML = (timeout ? '<b>时间到。</b>' : '<b>答错了。</b>') + ' 正确答案：<b>' + esc(answerText) + '</b><br>' + esc(q.explain || '');
+      }
+    }
+    // 服务端进度：失败不阻塞本地节奏
+    API.progress(g.match.id, { index: g.index, correct: !!correct, timeMs }).catch(() => {});
+    const next = () => {
+      if (!state.game || state.game.done) return;
+      if (g.index + 1 >= g.questions.length) finishMatch();
+      else renderQuizQuestion(g.index + 1);
+    };
+    g.nextTimer = setTimeout(next, correct ? 950 : 1450);
+  }
+
+  /* ---------------- 输出实现模式 ---------------- */
+  function renderCodeQuestion(index) {
+    const g = state.game; if (!g) return;
+    g.index = index; g.locked = false; g.qStart = Date.now(); g.timeLeft = g.duration = 90;
+    const task = g.questions[index];
+    if (!task) { finishMatch(); return; }
+    const lang = selectedLanguage(g.language);
+    const side = sideHtml(g);
+    $('#gameBody').innerHTML = '<div class="glass code-wrap">'
+      + '<div class="code-head"><div><div class="eyebrow" style="font-size:8px">OUTPUT DUEL · ' + esc(lang.en) + '</div><h2>' + esc(task.title) + ' <span class="mono" style="font-size:9px;color:var(--a-muted);font-weight:400">' + esc(task.difficulty) + '</span></h2></div>'
+      + '<div class="code-meta"><span class="q-tag lang">' + lang.name + '</span><span class="q-tag type">TASK ' + (index + 1) + ' / 3</span><span class="mono" style="font-size:9px;color:var(--a-muted)">STREAK ' + g.streak + '</span></div></div>'
+      + '<div class="code-body"><div class="code-left">'
+      + '<div class="code-prompt"><b>目标：</b>' + esc(task.prompt) + '</div>'
+      + '<div class="terminal"><div class="term-head"><span class="term-dots"><i></i><i></i><i></i></span><span class="term-title">EXPECTED OUTPUT / 目标输出</span></div><div class="term-body"><span class="prompt-sign">$</span>' + esc(task.target) + '</div></div>'
+      + '<div class="code-side-note"><span>⌘</span><span>输出需完全一致（忽略行尾空白）。通过一题会触发一次连杀音效；3 题全部提交后结算。</span></div>'
+      + '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-danger btn-sm" id="forfeitBtn" type="button">认输退出</button><span class="mono" style="font-size:8px;color:var(--a-muted);align-self:center">SCORE 0–100 / TASK</span></div>'
+      + '</div><div class="code-right"><div class="code-editor">'
+      + '<div class="ed-head"><span class="ed-file">' + esc(lang.ext) + '</span><span class="ed-lang">' + esc(lang.en) + ' · LIVE JUDGE</span></div>'
+      + '<textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off">' + esc(task.starter) + '</textarea>'
+      + '<div class="ed-foot"><span class="hint">先运行看输出，再提交。90 秒内完成，提前提交有速度分。</span><div class="ed-actions"><button class="btn btn-ghost" id="runCodeBtn" type="button">运行</button><button class="btn btn-primary" id="submitCodeBtn" type="button">提交本题</button></div></div>'
+      + '</div><div class="run-output" id="runOutput"></div></div></div></div>'
+      + '<div style="margin-top:15px">' + side + '</div>';
+    updateHud();
+    const ring = null;
+    g.timer = setInterval(() => timerTick(g, ring, () => {
+      if (g.locked) return;
+      if (g.codeSubmitting) return;
+      const ed = $('#codeEditor');
+      if (ed) submitCode(true);
+    }), 200);
+    $('#codeEditor').addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); runCode(); }
+      if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); submitCode(false); }
+    });
+  }
+  async function runCode() {
+    const g = state.game; if (!g || g.locked || g.codeSubmitting || g.done) return;
+    const ed = $('#codeEditor'); if (!ed) return;
+    const task = g.questions[g.index];
+    const btn = $('#runCodeBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '运行中…'; }
+    const out = $('#runOutput'); if (out) { out.className = 'run-output show'; out.textContent = '编译 / 运行中，请稍候…'; }
+    const ev = await judgeTask(task, ed.value, g);
+    if (!state.game || state.game !== g) return;
+    if (out) {
+      out.className = 'run-output show ' + (ev.outputMatch ? 'ok' : ev.run.ok ? '' : 'bad');
+      out.innerHTML = '<b>' + (ev.outputMatch ? '✓ 输出匹配' : ev.run.ok ? '输出不匹配' : '运行失败') + '</b> · 预估 ' + ev.score + ' / 100<br>'
+        + (ev.output ? 'stdout:<br>' + esc(ev.output) : '')
+        + (ev.run.error ? '<br><span style="color:var(--a-red)">' + esc(ev.run.error).slice(0, 420) + '</span>' : '')
+        + (ev.run.source === 'static' ? '<br><span style="color:var(--a-gold)">在线判题不可达，当前为结构评分预览，提交后仍会重试。</span>' : '');
+    }
+    if (btn) { btn.disabled = false; btn.textContent = '运行'; }
+  }
+  async function submitCode(auto) {
+    const g = state.game; if (!g || g.codeSubmitting || g.done) return;
+    if (g.locked && !auto) return;
+    const ed = $('#codeEditor'); if (!ed) return;
+    const task = g.questions[g.index];
+    g.codeSubmitting = true;
+    const btn = $('#submitCodeBtn'); if (btn) { btn.disabled = true; btn.textContent = '评分中…'; }
+    const ev = await judgeTask(task, ed.value, g);
+    if (!state.game || state.game !== g) return;
+    g.locked = true;
+    g.codeSubmitting = false;
+    if (g.timer) { clearInterval(g.timer); g.timer = null; }
+    g.codeScores[g.index] = ev.score;
+    g.results[g.index] = ev;
+    g.answers[g.index] = { correct: ev.score >= 70, score: ev.score, done: true };
+    g.score += ev.score;
+    if (ev.score >= 70) {
+      g.streak += 1;
+      g.maxStreak = Math.max(g.maxStreak, g.streak);
+      playKill(soundOf(state.user).id, g.streak);
+    } else {
+      g.streak = 0;
+    }
+    updateHud();
+    const out = $('#runOutput');
+    if (out) {
+      out.className = 'run-output show ' + (ev.score >= 70 ? 'ok' : 'bad');
+      out.innerHTML = '<b>' + (ev.score >= 70 ? '✓ 通过' : '未通过') + ' · 本题 ' + ev.score + ' / 100</b><br>'
+        + (ev.outputMatch ? '输出完全匹配。' : (ev.run.ok ? '输出不匹配：<br>' + esc(ev.output || '（空）') + '<br>期望：<br>' + esc(task.target) : '运行失败：' + esc(ev.run.error || '未知错误')))
+        + (ev.run.source === 'static' ? '<br><span style="color:var(--a-gold)">结构评分（在线判题不可达）</span>' : '');
+    }
+    API.progress(g.match.id, { index: g.index, score: ev.score, done: g.index + 1 >= g.questions.length }).catch(() => {});
+    if (btn) { btn.disabled = false; btn.textContent = '提交本题'; }
+    g.nextTimer = setTimeout(() => {
+      if (!state.game || state.game.done) return;
+      if (g.index + 1 >= g.questions.length) finishMatch();
+      else renderCodeQuestion(g.index + 1);
+    }, 1900);
+  }
+  function normalizeOut(s) {
+    return String(s == null ? '' : s).replace(/\r\n?/g, '\n').split('\n').map(l => l.replace(/[ \t]+$/g, '')).join('\n').trim();
+  }
+  function structureScore(code, task) {
+    const c = String(code || '');
+    const words = task.keywords || [];
+    const hit = words.filter(w => c.includes(w)).length;
+    let score = words.length ? Math.round(hit / words.length * 15) : 8;
+    if (c.length > String(task.starter || '').length + 20) score += 3;
+    if (!/TODO|pass\s*$/m.test(c) && c.trim().length > 40) score += 2;
+    return clamp(score, 0, 20);
+  }
+  async function judgeTask(task, code, g) {
+    const run = await runInEnvironment(g.language, code);
+    const outputMatch = run.ok && normalizeOut(run.output) === normalizeOut(task.target);
+    const structure = structureScore(code, task);
+    const runtimeScore = run.ok ? 10 : 0;
+    const speed = Math.round(10 * clamp((g.duration - (Date.now() - g.qStart) / 1000) / g.duration, 0, 1));
+    let score = (outputMatch ? 70 : 0) + structure + runtimeScore + speed;
+    if (run.source === 'static') score = structure + speed;
+    return { score: clamp(Math.round(score), 0, 100), outputMatch, structure, speed, run, output: run.output };
+  }
+  async function runInEnvironment(language, code) {
+    if (language === 'javascript') {
+      try {
+        const r = await runJavaScript(code);
+        if (r) return { ...r, source: 'worker' };
+      } catch (e) {}
+      try {
+        const r = await judge0(93, code);
+        return { ...r, source: 'judge0' };
+      } catch (e) {
+        return { ok: false, output: '', error: '浏览器执行与在线判题均不可用：' + (e.message || e), source: 'static' };
+      }
+    }
+    const ids = { python: 71, java: 91, cpp: 105 };
+    try {
+      const r = await judge0(ids[language] || 71, code);
+      return { ...r, source: 'judge0' };
+    } catch (e) {
+      return { ok: false, output: '', error: '在线判题不可达：' + (e.message || e) + '。已切换结构评分。', source: 'static' };
+    }
+  }
+  function runJavaScript(code) {
+    return new Promise((resolve, reject) => {
+      let worker;
+      const src = "self.onmessage=function(ev){var out=[];function fmt(v){try{if(typeof v==='string')return v;if(v===undefined)return 'undefined';if(v===null)return 'null';if(typeof v==='object')return JSON.stringify(v);return String(v)}catch(e){return String(v)}}var fake={log:function(){out.push(Array.prototype.map.call(arguments,fmt).join(' '))},error:function(){out.push(Array.prototype.map.call(arguments,fmt).join(' '))},warn:function(){out.push(Array.prototype.map.call(arguments,fmt).join(' '))}};try{var fn=new Function('console',ev.data);var r=fn(fake);if(r&&typeof r.then==='function'){r.then(function(){self.postMessage({ok:true,output:out.join('\\n')})},function(e){self.postMessage({ok:false,output:out.join('\\n'),error:String(e&&e.message||e)})})}else{self.postMessage({ok:true,output:out.join('\\n')})}}catch(e){self.postMessage({ok:false,output:out.join('\\n'),error:String(e&&e.message||e)})}};";
+      try {
+        const blob = new Blob([src], { type: 'text/javascript' });
+        worker = new Worker(URL.createObjectURL(blob));
+      } catch (e) { reject(e); return; }
+      const timer = setTimeout(() => { try { worker.terminate(); } catch (e) {} resolve({ ok: false, output: '', error: '运行超时（5 秒）' }); }, 5000);
+      worker.onmessage = (e) => { clearTimeout(timer); try { worker.terminate(); } catch (e) {} resolve(e.data || { ok: false, output: '', error: 'Worker 没有返回结果' }); };
+      worker.onerror = (e) => { clearTimeout(timer); try { worker.terminate(); } catch (x) {} resolve({ ok: false, output: '', error: e.message || 'Worker 运行错误' }); };
+      worker.postMessage(String(code));
+    });
+  }
+  async function judge0(languageId, code) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 25000);
+    let res;
+    try {
+      res = await fetch('https://ce.judge0.com/submissions?base64_encoded=false&wait=true', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ source_code: code, language_id: languageId, stdin: '' }),
+        signal: ctrl.signal
+      });
+    } catch (e) {
+      clearTimeout(timer);
+      throw new Error(e.name === 'AbortError' ? '判题超时' : '无法连接 Judge0');
+    }
+    clearTimeout(timer);
+    let data = null;
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok) throw new Error((data && (data.error || data.message)) || ('Judge0 HTTP ' + res.status));
+    const st = data.status || {};
+    const output = data.stdout || '';
+    const error = data.stderr || data.compile_output || data.message || '';
+    return { ok: st.id === 3 || st.description === 'Accepted', output, error, status: st.description || '', time: data.time };
+  }
+
+  /* ---------------- 结算 ---------------- */
+  async function finishMatch() {
+    const g = state.game; if (!g || g.finishing || g.done) return;
+    g.finishing = true;
+    clearGameTimers();
+    if (g.nextTimer) clearTimeout(g.nextTimer);
+    g.done = true;
+    const score = g.score;
+    const botScore = g.isBot ? g.botTarget : undefined;
+    const main = $('#gameBody');
+    if (main) {
+      main.innerHTML = '<div class="glass game-main" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:360px;text-align:center">'
+        + '<div class="loading" style="padding:0"><span class="spin"></span>正在结算对局</div>'
+        + '<div class="mono" style="font-size:9px;color:var(--a-muted);margin-top:14px">SYNCING RESULT · ' + esc(g.match.id.slice(0, 8)) + '</div></div>';
+    }
+    let m = null, error = '';
+    try {
+      const data = await API.finish(g.match.id, score, botScore);
+      m = unwrapMatch(data);
+      if (!m && data && (data.status || data.winnerId || data.winner_id || data.me)) m = normalizeMatch(Object.assign({}, g.match, data));
+      if (m && (m.status === 'active' || m.status === 'waiting' || m.waitingForOpponent) && !g.isBot) {
+        m = await waitForOpponent(m.id, 30);
+      }
+    } catch (err) {
+      error = err.message || '结算请求失败';
+    }
+    if (!m) m = localResult(score, error);
+    if (!state.game || state.game !== g) return;
+    showResult(m, error);
+  }
+  async function waitForOpponent(id, seconds) {
+    const started = Date.now();
+    while (Date.now() - started < seconds * 1000) {
+      await sleep(1800);
+      if (!state.game || state.game.done !== true) return null;
+      try {
+        const data = await API.getMatch(id);
+        const m = normalizeMatch(data);
+        if (m && (m.status === 'finished' || m.winnerId || m.finishedAt || m.finished_at)) return m;
+      } catch (e) {}
+    }
+    return localResult(state.game.score, '等待对手超时，已按当前分数本地结算');
+  }
+  function localResult(score, note) {
+    const g = state.game;
+    const opp = g ? g.opponentScore : 0;
+    const myId = state.user ? state.user.id : '';
+    const oppProfile = g ? g.match.opponent.profile : {};
+    const win = score > opp;
+    const draw = score === opp;
+    const delta = g && g.isBot ? (win ? 12 : draw ? 0 : -10) : (win ? 24 : draw ? 0 : -24);
+    return {
+      id: g ? g.match.id : '',
+      status: 'finished',
+      mode: g ? g.mode : 'quiz',
+      language: g ? g.language : 'java',
+      isBot: g ? g.isBot : false,
+      winnerId: draw ? null : (win ? myId : (oppProfile.id || 'opponent')),
+      me: { score, delta, profile: state.user || {}, seasonPointsDelta: win ? 30 : draw ? 10 : 5, local: true },
+      opponent: { score: opp, delta: -delta, profile: oppProfile },
+      note: note || ''
+    };
+  }
+  function showResult(m, error) {
+    const g = state.game;
+    if (!g) return;
+    g.active = false;
+    clearGameTimers();
+    const myProfile = (m.me && m.me.profile) || state.user || {};
+    const oppProfile = (m.opponent && m.opponent.profile) || {};
+    const myScore = num(m.me && m.me.score, g.score);
+    const oppScore = num(m.opponent && m.opponent.score, g.opponentScore);
+    const winnerId = m.winnerId || m.winner_id || '';
+    let outcome;
+    if (!winnerId) outcome = myScore === oppScore ? 'draw' : myScore > oppScore ? 'win' : 'loss';
+    else outcome = winnerId === (state.user && state.user.id) ? 'win' : 'loss';
+    if (m.winnerSide && m.winnerSide === g.mySide) outcome = 'win';
+    const label = outcome === 'win' ? 'VICTORY' : outcome === 'loss' ? 'DEFEAT' : 'DRAW';
+    const zh = outcome === 'win' ? '胜利' : outcome === 'loss' ? '惜败' : '平局';
+    let delta = m.me && m.me.delta != null ? num(m.me.delta, 0) : 0;
+    if (!delta && m.status === 'finished' && winnerId) delta = g.isBot ? (outcome === 'win' ? 12 : -10) : (outcome === 'win' ? 24 : -24);
+    let pts = m.me && (m.me.seasonPointsDelta != null ? m.me.seasonPointsDelta : m.me.pointsDelta);
+    if (pts == null) pts = outcome === 'win' ? 30 : outcome === 'draw' ? 10 : 5;
+    const mode = D.MODES[m.mode || g.mode] || D.MODES.quiz;
+    const lang = selectedLanguage(m.language || g.language);
+    const note = error ? '结算请求异常：' + error + '。本局以本地分数展示，可能未写入服务器。' : (m.me && m.me.local ? (m.note || '本局为本地结算。') : '本局已写入赛季战绩。');
+    const deltaCls = delta < 0 ? 'neg' : '';
+    $('#resultCard').className = 'result-card ' + (outcome === 'loss' ? 'defeat' : '');
+    $('#resultInner').innerHTML = '<div class="result-kicker">' + (m.isBot ? 'AI MIRROR MATCH' : 'RANKED 1V1') + ' · ' + esc(lang.name) + ' · ' + esc(mode.en) + '</div>'
+      + '<div class="result-title">' + label + '</div><div class="result-sub">' + zh + ' · ' + esc(mode.name) + ' · ' + (m.isBot ? 'AI 镜像' : '真人对手') + '</div>'
+      + '<div class="result-scoreline"><div class="rs-side"><img src="' + esc(avatarOf(myProfile)) + '" alt=""><div class="rs-name">' + esc(userDisplay(myProfile)) + '</div><div class="rs-score">' + myScore + '</div></div>'
+      + '<div class="rs-vs">VS</div>'
+      + '<div class="rs-side right"><img src="' + esc(avatarOf(oppProfile)) + '" alt=""><div class="rs-name">' + esc(userDisplay(oppProfile)) + '</div><div class="rs-score">' + oppScore + '</div></div></div>'
+      + '<div class="result-deltas"><div class="rd-chip"><span>RATING</span><b class="' + deltaCls + '">' + (delta > 0 ? '+' : '') + delta + '</b></div>'
+      + '<div class="rd-chip"><span>SEASON PTS</span><b class="gold">+' + pts + '</b></div>'
+      + '<div class="rd-chip"><span>MAX STREAK</span><b>' + g.maxStreak + '</b></div></div>'
+      + '<div class="result-actions"><button class="btn btn-primary btn-md" data-result-action="again" type="button">再来一局</button>'
+      + '<button class="btn btn-ghost btn-md" data-result-action="home" type="button">返回竞技场</button>'
+      + '<button class="btn btn-ghost btn-md" data-result-action="board" type="button">看排行</button></div>'
+      + '<div class="result-meta">' + esc(note) + '<br>' + esc(seasonLabel(state.season)) + ' · MATCH ' + esc(String(m.id || '').slice(0, 8)) + '</div>';
+    $('#resultOverlay').classList.add('open');
+    document.body.classList.add('no-scroll');
+    if (state.user && (!m.me || !m.me.local)) setTimeout(() => loadMe(true), 700);
+  }
+  function resetGame() {
+    clearGameTimers();
+    if (state.game && state.game.nextTimer) clearTimeout(state.game.nextTimer);
+    state.game = null; state.match = null;
+    $('#resultOverlay').classList.remove('open');
+    $('#gameBody').innerHTML = '';
+    document.body.classList.remove('no-scroll');
+  }
+  async function forfeitMatch() {
+    if (!state.game) return;
+    if (!window.confirm('认输并退出本局？本局会记为失败并结算。')) return;
+    const id = state.game.match.id;
+    clearGameTimers();
+    state.game.done = true;
+    await API.leave(id);
+    resetGame();
+    setView('home');
+    toast('已认输退出本局。', 'error');
+    loadMe(true);
+  }
+
+  /* ---------------- 事件 ---------------- */
+  function bindEvents() {
+    document.addEventListener('click', (e) => {
+      const viewBtn = e.target.closest('[data-view]');
+      if (viewBtn) { setView(viewBtn.dataset.view); return; }
+      const modeBtn = e.target.closest('[data-mode]');
+      if (modeBtn) { openMatch(modeBtn.dataset.mode); return; }
+      const langBtn = e.target.closest('[data-lang]');
+      if (langBtn) { openMatch('quiz', langBtn.dataset.lang); return; }
+      const authBtn = e.target.closest('[data-auth]');
+      if (authBtn) { openAuth(authBtn.dataset.auth); return; }
+      const tabBtn = e.target.closest('[data-auth-tab]');
+      if (tabBtn) { state.authMode = tabBtn.dataset.authTab; syncAuthTab(); return; }
+      const playBtn = e.target.closest('[data-play-sound]');
+      if (playBtn) { previewSound(playBtn.dataset.playSound, num(playBtn.dataset.soundN, 1)); return; }
+      const equipBtn = e.target.closest('[data-equip]');
+      if (equipBtn) {
+        const pack = D.soundPack(equipBtn.dataset.equip);
+        previewSound(pack.id, 1);
+        equipSound(pack.id);
+        return;
+      }
+      const avBtn = e.target.closest('[data-avatar]');
+      if (avBtn) { state.edit.avatar = avBtn.dataset.avatar; renderAvatarPicker(); return; }
+      const cardBtn = e.target.closest('[data-card]');
+      if (cardBtn) { state.edit.card = cardBtn.dataset.card; renderCardPicker(); return; }
+      const setLang = e.target.closest('[data-set-lang]');
+      if (setLang) { state.matchSetup.language = setLang.dataset.setLang; renderMatchSetup(); return; }
+      const setMode = e.target.closest('[data-set-mode]');
+      if (setMode) { state.matchSetup.mode = setMode.dataset.setMode; if (state.matchSetup.mode === 'code') state.matchSetup.quizType = 'mixed'; renderMatchSetup(); return; }
+      const setType = e.target.closest('[data-set-type]');
+      if (setType) { state.matchSetup.quizType = setType.dataset.setType; renderMatchSetup(); return; }
+      const startBtn = e.target.closest('#startQueueBtn');
+      if (startBtn) { startQueue(); return; }
+      const botBtn = e.target.closest('#botMatchBtn');
+      if (botBtn) { startBot(false); return; }
+      const cancelBtn = e.target.closest('#cancelQueueBtn');
+      if (cancelBtn) { cancelQueue(false); return; }
+      const matchedCancel = e.target.closest('#matchedCancelBtn');
+      if (matchedCancel) { resetMatched(); closeMatchModal(); return; }
+      const resultBtn = e.target.closest('[data-result-action]');
+      if (resultBtn) { resultAction(resultBtn.dataset.resultAction); return; }
+    });
+
+    $('#brandHome').addEventListener('click', () => setView('home'));
+    $('#brandHome').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') setView('home'); });
+    $('#heroMatchBtn').addEventListener('click', () => openMatch('quiz'));
+    $('#profileMatchBtn').addEventListener('click', () => openMatch('quiz'));
+    $('#loginBtn')?.addEventListener('click', () => openAuth('login'));
+    $('#registerBtn')?.addEventListener('click', () => openAuth('register'));
+    $('#authForm').addEventListener('submit', submitAuth);
+    $('#authModalClose').addEventListener('click', closeAuth);
+    $('#guestBtn').addEventListener('click', () => { closeAuth(); setView('home'); toast('游客模式：可浏览题库、排行与音效，竞技匹配需要登录。'); });
+    $('#matchModalClose').addEventListener('click', () => { if (state.game && state.game.active) return; resetMatched(); closeMatchModal(); });
+    $('#editProfileBtn').addEventListener('click', () => {
+      $('#editPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => $('#editNickname').focus(), 420);
+    });
+    $('#saveProfileBtn').addEventListener('click', saveProfile);
+    $('#logoutBtn').addEventListener('click', logout);
+    $('#profileRefreshBtn').addEventListener('click', () => { loadMe(); loadLeaderboard(true); toast('正在刷新…'); });
+    $('#gameBody').addEventListener('click', (e) => {
+      const opt = e.target.closest('[data-opt]');
+      if (opt) { answerChoice(num(opt.dataset.opt, 0)); return; }
+      if (e.target.closest('#fillSubmit')) { answerFill(); return; }
+      if (e.target.closest('#runCodeBtn')) { runCode(); return; }
+      if (e.target.closest('#submitCodeBtn')) { submitCode(false); return; }
+      if (e.target.closest('#forfeitBtn')) { forfeitMatch(); return; }
+    });
+    $('#gameBody').addEventListener('keydown', (e) => {
+      if (e.target.id === 'fillInput' && e.key === 'Enter') { e.preventDefault(); answerFill(); }
+    });
+    $('#resultInner').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-result-action]');
+      if (b) resultAction(b.dataset.resultAction);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if ($('#authModal').classList.contains('open')) { closeAuth(); return; }
+      if ($('#matchModal').classList.contains('open') && !(state.game && state.game.active)) { resetMatched(); closeMatchModal(); return; }
+      if ($('#resultOverlay').classList.contains('open')) return;
+    });
+    window.addEventListener('hashchange', () => {
+      const h = location.hash.replace('#', '');
+      if (['home', 'profile', 'sounds', 'board'].includes(h)) setView(h);
+    });
+  }
+  function resetMatched() {
+    if (state.matchedTimer) { clearInterval(state.matchedTimer); state.matchedTimer = null; }
+    state.queue.cancelled = true;
+    clearQueueTimers();
+    state.queue.ticketId = null;
+    if (state.game && !state.game.active) state.game = null;
+  }
+  function resultAction(action) {
+    if (action === 'again') {
+      const setup = state.match ? { language: state.match.language || state.matchSetup.language, mode: state.match.mode || state.matchSetup.mode, quizType: state.match.quizType || state.match.quiz_type || state.matchSetup.quizType } : { ...state.matchSetup };
+      resetGame();
+      setTimeout(() => openMatch(setup.mode, setup.language, setup.quizType), 180);
+    } else if (action === 'board') {
+      resetGame(); setView('board'); loadLeaderboard(true);
+    } else {
+      resetGame(); setView('home');
+    }
+  }
+
+  /* ---------------- 初始化 ---------------- */
+  async function loadSeason() {
+    try {
+      const data = await API.season();
+      if (data) state.season = normSeason(data);
+    } catch (e) {}
+    renderSeason();
+  }
+  function renderAll() {
+    renderSeason();
+    updateAuthUI();
+    renderHome();
+    if (state.view === 'profile') renderProfile();
+    if (state.view === 'sounds') renderSounds();
+  }
+  async function init() {
+    bindEvents();
+    renderSeason();
+    renderHome();
+    updateAuthUI();
+    renderBoard();
+    if (location.hash) {
+      const h = location.hash.replace('#', '');
+      if (['home', 'profile', 'sounds', 'board'].includes(h)) {
+        state.view = h;
+        $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + h));
+        $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === h));
+      }
+    }
+    loadSeason();
+    loadLeaderboard(true);
+    await loadMe(true);
+    renderHome();
+    if (state.view === 'profile') renderProfile();
+    if (state.view === 'sounds') renderSounds();
+    // 后台健康检查，不打扰用户；仅用于确认服务器状态
+    API.health().then(() => { state.serverOnline = true; }).catch(() => { state.serverOnline = false; });
+  }
+
+  window.Arena = {
+    state,
+    openMatch,
+    openAuth,
+    setView,
+    startQueue,
+    startBot,
+    renderAll,
+    rankOf
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
