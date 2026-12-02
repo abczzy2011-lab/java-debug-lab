@@ -1028,32 +1028,10 @@
   mix-blend-mode:screen;
   transition:opacity .75s ease;
 }
-.jv-activation.is-holding .jv-act-ambient{
-  opacity:.9;
-  animation:jv-act-ambient-breathe 6s ease-in-out infinite;
-}
-@keyframes jv-act-ambient-breathe{
-  0%,100%{opacity:.66}
-  50%{opacity:.96}
-}
-.jv-edge-halo.on.is-holding{
-  animation:jv-edge-halo-hold 5.6s ease-in-out infinite;
-  opacity:.48;
-  transform:scale(1.004);
-}
-.jv-edge-halo.on.is-holding::before{animation:jv-edge-hue 8s ease-in-out infinite alternate}
 .jv-edge-halo.is-ending{
   animation:none;
   opacity:0;
-  transition:opacity .42s ease;
-}
-@keyframes jv-edge-halo-hold{
-  0%,100%{opacity:.36;transform:scale(1.002)}
-  50%{opacity:.56;transform:scale(1.006)}
-}
-@media(prefers-reduced-motion:reduce){
-  .jv-act-ambient{display:none!important}
-  .jv-edge-halo.on.is-holding{animation:none;opacity:.32}
+  transition:opacity .26s ease;
 }
 
 /* 滚动时球体收缩成小方块，减少遮挡；停止滚动约 360ms 后恢复。 */
@@ -2278,8 +2256,8 @@
 .jv-edge-halo.on{animation:jv-edge-halo-settle .82s cubic-bezier(.22,.61,.36,1) both}
 @keyframes jv-edge-halo-settle{
   0%{opacity:0;transform:scale(.996)}
-  18%{opacity:.76}
-  58%{opacity:.42}
+  16%{opacity:.94}
+  55%{opacity:.58}
   100%{opacity:0;transform:scale(1.008)}
 }
 .jv-edge-halo::before{opacity:.68!important}
@@ -2771,7 +2749,7 @@
 }
 
 /* ============================================================
-   z155 · Javis 星核光效 v=20261202z155
+   z156 · Javis 星核光效 + 一次性全屏光 v=20261202z156
    把“玉与香槟”的静态宝石推进成会呼吸的星核：
    1) 球缘外是一圈中心透明的光冠，不是一团雾；
    2) 香槟 / 玉色双星沿球缘反向巡游，带短尾迹；
@@ -3139,6 +3117,7 @@ html[data-theme="light"] .jv-orb-glass::before{opacity:.42;filter:blur(1.2px) sa
   .jv-orb.is-activating .jv-orb-aura,
   .jv-orb.is-activating .jv-orb-halo,
   .jv-orb.is-activating .jv-orb-core{animation:none!important}
+  .jv-edge-halo.on{animation:none!important;opacity:0!important}
 }
 
 /* ---- 全屏激活光：比 z45 soft 版更亮，但仍短促、不长时间压住面板 ---- */
@@ -3188,19 +3167,8 @@ html[data-theme="light"] .jv-orb-glass::before{opacity:.42;filter:blur(1.2px) sa
   100%{transform:scale(1.65);opacity:0}
 }
 
-/* 全屏边缘光：一道更亮的金线绕屏一周，再让暖晕收束 */
-.jv-edge-halo.on::before{animation:jv-edge-orbit 1.16s cubic-bezier(.22,.61,.36,1) both!important}
-.jv-edge-halo.on::after{animation:jv-edge-bloom 1.24s cubic-bezier(.22,.61,.36,1) both}
-@keyframes jv-edge-orbit{
-  0%{transform:rotate(0deg);opacity:0}
-  18%{opacity:1}
-  100%{transform:rotate(168deg);opacity:0}
-}
-@keyframes jv-edge-bloom{
-  0%{opacity:0;transform:scale(1.002)}
-  24%{opacity:.95}
-  100%{opacity:0;transform:scale(1.012)}
-}
+/* 全屏边缘光：只保留柔和的外缘呼吸，不旋转整块矩形，避免斜线扫过页面 */
+.jv-edge-halo::before{padding:6px!important;filter:blur(3px) saturate(140%) brightness(1.45)!important;opacity:.82!important}
 
 /* ---- 最小化圆钮：收进同一套玉 / 香槟光语言 ---- */
 .jv-orb-min::before{

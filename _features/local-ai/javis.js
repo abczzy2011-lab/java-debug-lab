@@ -688,25 +688,25 @@ function openPanel() {
   if (!state.gate && !state.gateRunning) setTimeout(() => { if (state.panelOpen) runGate(); }, (reduced ? 0 : (narrow ? 120 : 160)) + (reduced ? 0 : 560));
 }
 
-const activationTimers = { edge: 0, hide: 0, edgeHide: 0 };
+const activationTimers = { edge: 0, hide: 0, edgeHide: 0, edgeClean: 0 };
 
 function playEdgeHalo() {
   const el = $('#jv-edge-halo');
   if (!el) return;
   clearTimeout(activationTimers.edgeHide);
+  clearTimeout(activationTimers.edgeClean);
   el.classList.remove('on', 'is-holding', 'is-ending');
   void el.offsetWidth;
   el.classList.add('on');
+  // 全屏边缘光只负责“开灯”这一下：动画结束就清掉类名，绝不留常驻层。
+  activationTimers.edgeClean = setTimeout(() => {
+    el.classList.remove('on');
+    el.classList.add('is-ending');
+    activationTimers.edgeHide = setTimeout(() => el.classList.remove('is-ending'), 260);
+  }, 900);
 }
 
-// 面板内每次按按钮都重播一次全屏边缘光；它和面板同层级，改为压过面板，
-// 不能再只亮面板四周的缝。
-document.addEventListener('pointerdown', (e) => {
-  if (!state.panelOpen) return;
-  const button = e.target && e.target.closest ? e.target.closest('.jv-panel button') : null;
-  if (!button || button.disabled) return;
-  playEdgeHalo();
-}, { passive: true });
+// 面板内按钮不再重播全屏边缘光；全屏光只跟“打开 Javis”绑定。
 
 function playActivation() {
   const el = $('#jv-activation');
@@ -714,6 +714,7 @@ function playActivation() {
   clearTimeout(activationTimers.edge);
   clearTimeout(activationTimers.hide);
   clearTimeout(activationTimers.edgeHide);
+  clearTimeout(activationTimers.edgeClean);
   const r = orb.getBoundingClientRect();
   el.style.left = (r.left + r.width / 2) + 'px';
   el.style.top = (r.top + r.height / 2) + 'px';
@@ -731,28 +732,29 @@ function playActivation() {
     activationTimers.hide = setTimeout(() => {
       el.hidden = true;
       el.classList.remove('on', 'is-ending');
-    }, 320);
-  }, 1120);
+    }, 240);
+  }, 900);
 }
 
 function stopActivation() {
   clearTimeout(activationTimers.edge);
+  clearTimeout(activationTimers.edgeClean);
   const el = $('#jv-activation');
   if (el) {
-    el.classList.remove('on');
+    el.classList.remove('on', 'is-holding');
     el.classList.add('is-ending');
     clearTimeout(activationTimers.hide);
     activationTimers.hide = setTimeout(() => {
       el.hidden = true;
       el.classList.remove('is-ending');
-    }, 420);
+    }, 240);
   }
   const edge = $('#jv-edge-halo');
   if (edge) {
-    edge.classList.remove('on');
+    edge.classList.remove('on', 'is-holding');
     edge.classList.add('is-ending');
     clearTimeout(activationTimers.edgeHide);
-    activationTimers.edgeHide = setTimeout(() => edge.classList.remove('is-ending'), 480);
+    activationTimers.edgeHide = setTimeout(() => edge.classList.remove('is-ending'), 260);
   }
 }
 
