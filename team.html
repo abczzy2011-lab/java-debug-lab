@@ -7,9 +7,9 @@
 <meta name="color-scheme" content="dark">
 <title>2V2 团队战 · 极光 Aurora | 编程竞技</title>
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
-<link rel="preload" href="./assets/css/arena.css?v=20261203z164" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z164">
-<link rel="stylesheet" href="./assets/css/team.css?v=20261203z164">
+<link rel="preload" href="./assets/css/arena.css?v=20261203z165" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z165">
+<link rel="stylesheet" href="./assets/css/team.css?v=20261203z165">
 </head>
 <body class="team-page">
 <div class="arena-bg" aria-hidden="true">
@@ -20,7 +20,7 @@
 <div class="arena-noise" aria-hidden="true"></div>
 
 <header class="topbar">
-  <a class="brand" href="./arena.html?v=20261203z164" aria-label="回到竞技场首页">
+  <a class="brand" href="./arena.html?v=20261203z165" aria-label="回到竞技场首页">
     <div class="brand-mark">
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2" opacity=".8"/>
@@ -33,13 +33,18 @@
   </a>
   <div class="team-season-pill"><span class="dot"></span>SEASON 01 · AURORA</div>
   <nav class="top-nav" aria-label="主导航">
-    <a class="nav-btn" href="./arena.html?v=20261203z164">1V1 竞技场</a>
-    <a class="nav-btn active" href="./team.html?v=20261203z164">2V2 团队战</a>
-    <a class="nav-btn" href="./arena.html?v=20261203z164#board">排行榜</a>
+    <a class="nav-btn" href="./arena.html?v=20261203z165">1V1 竞技场</a>
+    <a class="nav-btn active" href="./team.html?v=20261203z165">2V2 团队战</a>
+    <a class="nav-btn" href="./arena.html?v=20261203z165#board">排行榜</a>
   </nav>
-  <button class="btn btn-ghost btn-sm team-friends-entry hidden" id="teamFriendsBtn" type="button" aria-haspopup="dialog">
-    <span class="friend-label">好友</span><span class="friend-badge" id="teamFriendBadge" hidden>0</span>
-  </button>
+  <div class="team-social-actions">
+    <button class="btn btn-ghost btn-sm team-clubs-entry hidden" id="teamClubsBtn" type="button" aria-haspopup="dialog">
+      <span class="club-entry-label">战队</span>
+    </button>
+    <button class="btn btn-ghost btn-sm team-friends-entry hidden" id="teamFriendsBtn" type="button" aria-haspopup="dialog">
+      <span class="friend-label">好友</span><span class="friend-badge" id="teamFriendBadge" hidden>0</span>
+    </button>
+  </div>
   <div class="auth-slot" id="teamAuthSlot">
     <button class="btn btn-ghost btn-sm" id="teamLoginBtn" type="button">登录</button>
     <button class="btn btn-primary btn-sm" id="teamRegisterBtn" type="button">注册</button>
@@ -230,6 +235,23 @@
   </div>
 </div>
 
+<!-- 战队 / 工作室 -->
+<div class="modal-backdrop" id="teamClubsModal" role="dialog" aria-modal="true" aria-labelledby="teamClubsTitle">
+  <div class="modal clubs-modal">
+    <div class="modal-head clubs-modal-head">
+      <div>
+        <div class="eyebrow">STUDIO LINK / TEAM RANKED</div>
+        <h2 id="teamClubsTitle">战队工作室</h2>
+        <p>创建或加入一支战队，自由分配首发与替补，以战队身份排队打 2V2。</p>
+      </div>
+      <button class="modal-close" id="teamClubsClose" type="button" aria-label="关闭战队面板">✕</button>
+    </div>
+    <div class="modal-body clubs-body" id="teamClubsBody">
+      <div class="clubs-loading">正在读取工作室…</div>
+    </div>
+  </div>
+</div>
+
 <!-- 登录 / 注册 -->
 <div class="modal-backdrop" id="teamAuthModal" role="dialog" aria-modal="true" aria-labelledby="teamAuthTitle">
   <div class="modal auth-modal">
@@ -253,8 +275,8 @@
 
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261203z164" defer></script>
-<script src="./assets/js/arena-api.js?v=20261203z164" defer></script>
-<script src="./assets/js/team-app.js?v=20261203z164" defer></script>
+<script src="./assets/js/arena-data.js?v=20261203z165" defer></script>
+<script src="./assets/js/arena-api.js?v=20261203z165" defer></script>
+<script src="./assets/js/team-app.js?v=20261203z165" defer></script>
 </body>
 </html>

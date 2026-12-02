@@ -18,11 +18,17 @@
     authTab: 'login',
     pendingStart: false,
     pendingFriends: false,
+    pendingClubs: false,
     friends: {
       open: false, loading: false, searchQ: '', results: [],
       list: { friends: [], incoming: [], outgoing: [], incomingCount: 0 },
       invites: { incoming: [], outgoing: [], incomingCount: 0 },
       poll: null, lastEnteredMatchId: '', refreshAgain: false, version: 0, searchSeq: 0,
+    },
+    clubs: {
+      open: false, loading: false, data: null, ladder: [],
+      config: { language: 'java', mode: 'solo', difficulty: 'standard' },
+      poll: null, queuePoll: null, ticketId: null, lastEnteredMatchId: '', error: '', queueMeta: null,
     },
     queue: { ticketId: null, poll: null, seconds: 0, players: 1 },
     match: null,
@@ -79,7 +85,7 @@
     if (!slot) return;
     if (state.user) {
       const name = state.user.nickname || state.user.username || 'PLAYER';
-      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z164" title="打开 1V1 个人主页">'
+      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z165" title="打开 1V1 个人主页">'
         + '<img src="' + esc(avatar(state.user)) + '" alt="">'
         + '<div><b>' + esc(name) + '</b><small>2V2 READY</small></div></a>'
         + '<button class="btn btn-ghost btn-sm" id="teamLogoutBtn" type="button">退出</button>';
@@ -89,9 +95,14 @@
         API.clearToken();
         state.user = null;
         stopFriendPolling();
+        stopClubPolling();
         closeFriends();
+        closeClubs();
         state.friends.list = { friends: [], incoming: [], outgoing: [], incomingCount: 0 };
         state.friends.invites = { incoming: [], outgoing: [], incomingCount: 0 };
+        state.clubs.data = null;
+        state.clubs.ladder = [];
+        state.clubs.ticketId = null;
         renderAuthSlot();
         renderSetup();
         toast('已退出账号');
@@ -102,6 +113,7 @@
       bindAuthButtons();
     }
     renderFriendsEntry();
+    renderClubsEntry();
   }
   function bindAuthButtons() {
     const login = $('#teamLoginBtn');
@@ -160,6 +172,8 @@
       renderSetup();
       startFriendPolling();
       loadFriendData({ silent: true });
+      startClubPolling();
+      loadClubData({ silent: true });
       toast(state.authTab === 'register' ? '账号已创建，开始组队' : '已登录，开始组队');
       if (state.pendingStart) {
         state.pendingStart = false;
@@ -168,6 +182,10 @@
       if (state.pendingFriends) {
         state.pendingFriends = false;
         openFriends();
+      }
+      if (state.pendingClubs) {
+        state.pendingClubs = false;
+        openClubs();
       }
     } catch (e2) {
       if (err) { err.textContent = e2.message || '登录失败，请重试。'; err.classList.add('show'); }
@@ -518,6 +536,396 @@
     }
   }
 
+  /* ---------------- studio / team ranked ---------------- */
+  function renderClubsEntry() {
+    const btn = $('#teamClubsBtn');
+    if (btn) btn.classList.toggle('hidden', !state.user);
+  }
+  function openClubs() {
+    if (!state.user) {
+      state.pendingClubs = true;
+      openAuth('login');
+      return;
+    }
+    const modal = $('#teamClubsModal');
+    if (!modal) return;
+    state.clubs.open = true;
+    modal.classList.add('open');
+    renderClubPanel();
+    loadClubData({ silent: true });
+    loadClubLadder();
+  }
+  function closeClubs() {
+    state.clubs.open = false;
+    const modal = $('#teamClubsModal');
+    if (modal) modal.classList.remove('open');
+    stopClubQueuePolling();
+  }
+  function stopClubQueuePolling() {
+    if (state.clubs.queuePoll) {
+      clearInterval(state.clubs.queuePoll);
+      state.clubs.queuePoll = null;
+    }
+  }
+  function stopClubPolling() {
+    if (state.clubs.poll) {
+      clearInterval(state.clubs.poll);
+      state.clubs.poll = null;
+    }
+    stopClubQueuePolling();
+  }
+  function startClubPolling() {
+    if (state.clubs.poll) clearInterval(state.clubs.poll);
+    if (!state.user) return;
+    state.clubs.poll = setInterval(() => {
+      if (!document.hidden) loadClubData({ silent: true });
+    }, 6000);
+  }
+  async function loadClubData(opts) {
+    if (!state.user) return;
+    if (state.clubs.loading) return;
+    state.clubs.loading = true;
+    try {
+      const data = await API.clubMine();
+      state.clubs.data = data.team || null;
+      state.clubs.error = '';
+      state.clubs.loading = false;
+      if (state.clubs.open) renderClubPanel();
+      const team = state.clubs.data;
+      if (team && team.activeMatchId && state.view !== 'game' && state.view !== 'result'
+        && team.activeMatchId !== state.clubs.lastEnteredMatchId) {
+        state.clubs.lastEnteredMatchId = team.activeMatchId;
+        await enterClubMatch(team.activeMatchId, '战队对局已开始');
+        return;
+      }
+      if (team && team.queue && team.queue.ticketId) startClubQueuePoll(team.queue.ticketId);
+      else {
+        stopClubQueuePolling();
+        state.clubs.ticketId = null;
+      }
+    } catch (e) {
+      if (e.status === 401) {
+        state.user = null;
+        API.clearToken();
+        stopClubPolling();
+        closeClubs();
+        renderAuthSlot();
+        renderSetup();
+        toast('登录已过期，请重新登录');
+      } else if (!opts || !opts.silent) {
+        state.clubs.error = e.message || '战队读取失败';
+        toast(state.clubs.error);
+      }
+    } finally {
+      state.clubs.loading = false;
+    }
+  }
+  async function loadClubLadder() {
+    try {
+      const data = await API.clubLeaderboard(5);
+      state.clubs.ladder = data.teams || [];
+      if (state.clubs.open) renderClubPanel();
+    } catch (e) {}
+  }
+  async function enterClubMatch(matchId, message) {
+    if (!matchId) return false;
+    try {
+      const data = await API.teamMatch(matchId);
+      if (!data.match || data.match.status === 'finished') {
+        if (message) toast('这局战队对局已经结束');
+        return false;
+      }
+      closeClubs();
+      enterMatch(data.match);
+      if (message) toast(message);
+      return true;
+    } catch (e) {
+      toast(e.message || '无法进入战队对局');
+      return false;
+    }
+  }
+  function clubQueueStatusText(team) {
+    if (team.activeMatch) {
+      if (team.activeMatchId) return '对局进行中 · 正在进入';
+      const side = team.activeMatch.side === 1 ? 'TEAM A' : 'TEAM B';
+      return '首发正在 ' + side + ' 对局 · 你是替补，等待下一局';
+    }
+    if (team.queue) {
+      const meta = state.clubs.queueMeta || {};
+      const seconds = Number(meta.seconds || 0);
+      const teams = Number(meta.teams || 1);
+      return '排队中 · ' + fmtClock(seconds) + ' · ' + teams + ' 支战队';
+    }
+    return '';
+  }
+  function clubPositionLabel(position) {
+    if (position === 'starter1') return '首发 1';
+    if (position === 'starter2') return '首发 2';
+    return '替补';
+  }
+  function renderClubPanel() {
+    const box = $('#teamClubsBody');
+    if (!box) return;
+    const team = state.clubs.data;
+    if (state.clubs.loading && !team) {
+      box.innerHTML = '<div class="clubs-loading">正在读取工作室…</div>';
+      return;
+    }
+    if (!team) {
+      box.innerHTML = '<div class="club-empty">'
+        + '<div class="club-empty-head"><div class="club-kicker">STUDIO / TWO STARTERS + SUBSTITUTES</div>'
+        + '<h3>把几个人，变成一支战队。</h3>'
+        + '<p>一支战队最多 6 人。队长可以自由分配一号首发、二号首发和替补；排位时由两名首发上场，其余成员在工作室等待轮换。</p></div>'
+        + '<div class="club-empty-grid">'
+        + '<form class="club-entry-card" id="clubCreateForm"><h4>创建战队</h4><p>给工作室一个名字和标签，生成邀请码。</p>'
+        + '<div class="club-form-row"><label class="club-field"><span>战队名</span><input id="clubCreateName" maxlength="18" placeholder="例如 极光工作室" required></label>'
+        + '<label class="club-field"><span>标签</span><input id="clubCreateTag" maxlength="6" placeholder="AURORA" required></label></div>'
+        + '<label class="club-field"><span>一句话公告</span><input id="clubCreateMotto" maxlength="48" placeholder="一起把代码写出来"></label>'
+        + '<button class="btn btn-primary" type="submit">创建并进入工作室</button></form>'
+        + '<form class="club-entry-card" id="clubJoinForm"><h4>加入战队</h4><p>输入队长分享的 6 位邀请码。加入后默认成为二号首发，满员则进入替补席。</p>'
+        + '<label class="club-field"><span>战队邀请码</span><input id="clubJoinCode" maxlength="6" placeholder="6 位字母 / 数字" style="text-transform:uppercase;letter-spacing:.2em" required></label>'
+        + '<button class="btn btn-ghost" type="submit">用邀请码加入</button></form>'
+        + '</div><div class="club-note">战队排位是 2V2：两名首发上场，6 秒内没有另一支战队应战，AI 补位。战队 rating 独立计算。</div></div>';
+      return;
+    }
+    const t = team;
+    const members = t.members || [];
+    const starter = t.lineup || {};
+    const memberRows = members.map(item => {
+      const u = item.user || {};
+      const isMe = u.id === (state.user && state.user.id);
+      const isStarter = item.position === 'starter1' || item.position === 'starter2';
+      const controls = t.canManage
+        ? '<div class="club-member-actions">'
+          + ['starter1', 'starter2', 'sub'].map(pos => '<button class="btn btn-ghost btn-sm ' + (item.position === pos ? 'active' : '') + '" type="button" data-club-action="position" data-user-id="' + esc(u.id) + '" data-position="' + pos + '">' + clubPositionLabel(pos) + '</button>').join('')
+          + (isMe ? '' : '<button class="btn btn-ghost btn-sm danger" type="button" data-club-action="kick" data-user-id="' + esc(u.id) + '">移出</button>')
+          + '</div>'
+        : '';
+      return '<div class="club-member ' + (isStarter ? 'starter' : 'sub') + '">'
+        + '<img src="' + esc(avatar(u)) + '" alt="">'
+        + '<div class="club-member-meta"><b>' + esc(u.nickname || u.username || 'PLAYER') + (isMe ? ' · 你' : '') + '</b>'
+        + '<small>@' + esc(u.username || '') + ' · ' + (item.role === 'owner' ? 'OWNER' : 'MEMBER') + ' · R ' + Number(u.rating || 1000) + '</small></div>'
+        + '<span class="club-member-pos">' + clubPositionLabel(item.position) + '</span>'
+        + controls + '</div>';
+    }).join('');
+    const starter1 = starter.starter1 ? (starter.starter1.nickname || starter.starter1.username) : '待分配';
+    const starter2 = starter.starter2 ? (starter.starter2.nickname || starter.starter2.username) : '待分配';
+    const queueText = clubQueueStatusText(t);
+    const queued = Boolean(t.queue || state.clubs.ticketId);
+    const config = state.clubs.config;
+    const langOptions = AD.LANGUAGES.map(x => '<option value="' + x.id + '"' + (config.language === x.id ? ' selected' : '') + '>' + esc(x.name) + ' / ' + esc(x.en) + '</option>').join('');
+    const diffOptions = AD.BOT_DIFFICULTIES.map(x => '<option value="' + x.id + '"' + (config.difficulty === x.id ? ' selected' : '') + '>' + esc(x.name) + ' / ' + esc(x.en) + '</option>').join('');
+    const ladder = (state.clubs.ladder || []).slice(0, 5);
+    box.innerHTML = '<div class="club-hero">'
+      + '<div class="club-monogram">' + esc(t.team.tag || 'ST') + '</div>'
+      + '<div class="club-identity"><div class="club-kicker">STUDIO / SEASON 01 · ' + esc(t.team.memberCount + '/' + t.team.maxMembers) + ' MEMBERS</div>'
+      + '<h3>' + esc(t.team.name) + '</h3><p>' + esc(t.team.motto || '一块屏幕，几个人，把代码写出来。') + '</p></div>'
+      + '<div class="club-rating"><span>TEAM RATING</span><b>' + Number(t.team.rating || 1000) + '</b><small>' + Number(t.team.wins || 0) + 'W · ' + Number(t.team.losses || 0) + 'L · ' + Number(t.team.matches || 0) + ' MATCHES</small></div>'
+      + '</div>'
+      + '<div class="club-toolbar"><div class="club-code"><span>JOIN CODE</span><b>' + esc(t.team.joinCode) + '</b></div>'
+      + '<button class="btn btn-ghost btn-sm" type="button" data-club-action="copy-code">复制邀请码</button>'
+      + (t.canManage ? '<button class="btn btn-ghost btn-sm" type="button" data-club-action="rotate-code">换一个</button>' : '')
+      + (t.isOwner ? '<button class="btn btn-ghost btn-sm danger" type="button" data-club-action="disband">解散战队</button>' : '<button class="btn btn-ghost btn-sm danger" type="button" data-club-action="leave">退出战队</button>')
+      + '</div>'
+      + '<div class="club-layout"><section class="club-panel"><div class="club-panel-head"><b>工作室名册</b><span>2 STARTERS + SUBS</span></div>'
+      + '<div class="club-lineup-banner">首发阵容：<b>' + esc(starter1) + '</b> + <b>' + esc(starter2) + '</b>'
+      + (starter.complete ? ' · 已就位' : ' · 还需要一名首发') + '</div>'
+      + '<div class="club-member-list">' + (memberRows || '<div class="club-ladder-empty">还没有成员。</div>') + '</div></section>'
+      + '<aside class="club-side"><div class="club-queue-card"><h4>战队排位</h4><p>两名首发进入 2V2。等待 6 秒仍没有另一支战队，AI 补位。换人会取消等待中的排位。</p>'
+      + '<div class="club-config"><label class="club-field wide"><span>语言</span><select id="clubLanguage">' + langOptions + '</select></label>'
+      + '<label class="club-field"><span>玩法</span><select id="clubMode"><option value="solo"' + (config.mode === 'solo' ? ' selected' : '') + '>各自输出</option><option value="coop"' + (config.mode === 'coop' ? ' selected' : '') + '>合作共写</option></select></label>'
+      + '<label class="club-field"><span>AI 强度</span><select id="clubDifficulty">' + diffOptions + '</select></label></div>'
+      + '<div class="club-queue-actions"><button class="btn btn-primary" id="clubQueueBtn" type="button" data-club-action="queue"' + (queued || !starter.complete ? ' disabled' : '') + '>' + (!starter.complete ? '先安排两名首发' : '开始战队排位') + '</button>'
+      + (queued ? '<button class="btn btn-ghost" type="button" data-club-action="cancel-queue">取消排队</button>' : '') + '</div>'
+      + (queueText ? '<div class="club-queue-status show" id="clubQueueStatus">' + esc(queueText) + '</div>' : '<div class="club-queue-status" id="clubQueueStatus"></div>')
+      + '</div>'
+      + '<div class="club-ladder"><div class="club-ladder-head"><b>战队天梯</b><span>TOP 5</span></div>'
+      + (ladder.length ? ladder.map(x => '<div class="club-ladder-row"><i>' + x.rank + '</i><b>[' + esc(x.tag) + '] ' + esc(x.name) + '</b><span>' + x.rating + '</span></div>').join('') : '<div class="club-ladder-empty">还没有战队上榜，赢下第一场排位。</div>')
+      + '</div></aside></div>'
+      + '<div class="club-note"><b>自由分配：</b>队长可以把任意成员设为一号首发、二号首发或替补。位置变化会自动取消尚未开局的排位队列；比赛中途不能换人。</div>';
+  }
+  function startClubQueuePoll(ticketId) {
+    if (state.clubs.ticketId === ticketId && state.clubs.queuePoll) return;
+    state.clubs.ticketId = ticketId;
+    stopClubQueuePolling();
+    pollClubQueue();
+    state.clubs.queuePoll = setInterval(pollClubQueue, 1500);
+  }
+  async function pollClubQueue() {
+    const ticketId = state.clubs.ticketId;
+    if (!ticketId || !state.user) return;
+    try {
+      const data = await API.clubQueueStatus(ticketId);
+      state.clubs.queueMeta = { seconds: data.seconds, teams: data.teams, isStarter: data.isStarter };
+      if (data.matchId) {
+        stopClubQueuePolling();
+        state.clubs.ticketId = null;
+        if (data.isStarter) {
+          state.clubs.lastEnteredMatchId = data.matchId;
+          await enterClubMatch(data.matchId, '战队排位已开局');
+        } else {
+          loadClubData({ silent: true });
+        }
+        return;
+      }
+      if (state.clubs.open) renderClubPanel();
+    } catch (e) {
+      if (e.status === 410 || e.status === 404) {
+        stopClubQueuePolling();
+        state.clubs.ticketId = null;
+        loadClubData({ silent: true });
+      }
+    }
+  }
+  async function startClubQueue() {
+    const t = state.clubs.data;
+    if (!t) return;
+    if (!t.lineup || !t.lineup.complete) { toast('先把两名首发安排好'); return; }
+    const cfg = state.clubs.config;
+    try {
+      const data = await API.clubQueue(cfg.language, cfg.mode, cfg.difficulty);
+      if (data.matchId) {
+        state.clubs.lastEnteredMatchId = data.matchId;
+        await enterClubMatch(data.matchId, '战队排位已开局');
+        return;
+      }
+      state.clubs.ticketId = data.ticketId || null;
+      state.clubs.queueMeta = { seconds: data.seconds || 0, teams: data.teams || 1 };
+      if (state.clubs.ticketId) startClubQueuePoll(state.clubs.ticketId);
+      await loadClubData({ silent: true });
+      if (state.clubs.open) renderClubPanel();
+      toast('战队已进入排位队列');
+    } catch (e) {
+      toast(e.message || '战队排位失败');
+    }
+  }
+  async function cancelClubQueue() {
+    const ticket = state.clubs.ticketId || (state.clubs.data && state.clubs.data.queue && state.clubs.data.queue.ticketId);
+    stopClubQueuePolling();
+    state.clubs.ticketId = null;
+    if (ticket) await API.clubCancelQueue(ticket);
+    await loadClubData({ silent: true });
+    if (state.clubs.open) renderClubPanel();
+    toast('已取消战队排位');
+  }
+  async function copyClubCode() {
+    const code = state.clubs.data && state.clubs.data.team && state.clubs.data.team.joinCode;
+    if (!code) return;
+    try {
+      await navigator.clipboard.writeText(code);
+      toast('邀请码已复制：' + code);
+    } catch (e) {
+      toast('邀请码：' + code);
+    }
+  }
+  async function onClubAction(event) {
+    const trigger = event.target.closest('[data-club-action]');
+    if (!trigger) return;
+    const action = trigger.dataset.clubAction;
+    if (action === 'copy-code') { await copyClubCode(); return; }
+    if (action === 'queue') {
+      trigger.disabled = true;
+      const old = trigger.textContent;
+      trigger.textContent = '排队中…';
+      try { await startClubQueue(); } finally {
+        if (trigger.isConnected) { trigger.disabled = false; trigger.textContent = old; }
+      }
+      return;
+    }
+    if (action === 'cancel-queue') {
+      trigger.disabled = true;
+      const old = trigger.textContent;
+      trigger.textContent = '取消中…';
+      try { await cancelClubQueue(); } finally {
+        if (trigger.isConnected) { trigger.disabled = false; trigger.textContent = old; }
+      }
+      return;
+    }
+    if (trigger.disabled) return;
+    trigger.disabled = true;
+    try {
+      if (action === 'rotate-code') {
+        const data = await API.clubRotateCode();
+        state.clubs.data = data.team;
+        renderClubPanel();
+        toast('邀请码已更新');
+      } else if (action === 'position') {
+        const data = await API.clubSetPosition(trigger.dataset.userId, trigger.dataset.position);
+        state.clubs.data = data.team;
+        renderClubPanel();
+        toast('位置已调整');
+      } else if (action === 'kick') {
+        const data = await API.clubKick(trigger.dataset.userId);
+        state.clubs.data = data.team;
+        renderClubPanel();
+        toast('已移出成员');
+      } else if (action === 'leave') {
+        await API.clubLeave();
+        state.clubs.data = null;
+        state.clubs.ticketId = null;
+        stopClubQueuePolling();
+        renderClubPanel();
+        loadClubLadder();
+        toast('已退出战队');
+      } else if (action === 'disband') {
+        if (!window.confirm('确定解散这支战队？成员会全部离开。')) { trigger.disabled = false; return; }
+        await API.clubDisband();
+        state.clubs.data = null;
+        state.clubs.ticketId = null;
+        stopClubQueuePolling();
+        renderClubPanel();
+        loadClubLadder();
+        toast('战队已解散');
+      }
+    } catch (e) {
+      toast(e.message || '战队操作失败');
+    } finally {
+      if (trigger.isConnected) trigger.disabled = false;
+    }
+  }
+  async function submitClubCreate(event) {
+    event.preventDefault();
+    const name = String(($('#clubCreateName') || {}).value || '').trim();
+    const tag = String(($('#clubCreateTag') || {}).value || '').trim();
+    const motto = String(($('#clubCreateMotto') || {}).value || '').trim();
+    const btn = event.target.querySelector('button[type="submit"]');
+    if (btn) { btn.disabled = true; btn.textContent = '创建中…'; }
+    try {
+      const data = await API.clubCreate({ name, tag, motto });
+      state.clubs.data = data.team;
+      renderClubPanel();
+      loadClubLadder();
+      toast('战队已创建，邀请码已生成');
+    } catch (e) {
+      toast(e.message || '战队创建失败');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '创建并进入工作室'; }
+    }
+  }
+  async function submitClubJoin(event) {
+    event.preventDefault();
+    const code = String(($('#clubJoinCode') || {}).value || '').trim().toUpperCase();
+    const btn = event.target.querySelector('button[type="submit"]');
+    if (btn) { btn.disabled = true; btn.textContent = '加入中…'; }
+    try {
+      const data = await API.clubJoin(code);
+      state.clubs.data = data.team;
+      renderClubPanel();
+      loadClubLadder();
+      toast('已加入战队');
+    } catch (e) {
+      toast(e.message || '加入战队失败');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '用邀请码加入'; }
+    }
+  }
+  function onClubConfigChange(event) {
+    const id = event.target.id;
+    if (id === 'clubLanguage') state.clubs.config.language = event.target.value;
+    if (id === 'clubMode') state.clubs.config.mode = event.target.value;
+    if (id === 'clubDifficulty') state.clubs.config.difficulty = event.target.value;
+  }
+
   /* ---------------- setup ---------------- */
   function renderSetup() {
     const langGrid = $('#teamLanguageGrid');
@@ -822,7 +1230,9 @@
         + '<div><b>' + esc((p.profile && (p.profile.nickname || p.profile.username)) || 'PLAYER') + '</b><span class="sb-pts">' + (match.mode === 'coop' ? (p.isBot ? 'REVIEW' : 'SHARED') : Number(p.score || 0) + ' pts') + '</span></div>'
         + (p.isBot && match.mode !== 'coop' ? '<span class="ai-tag">AI</span>' : '') + '</div>';
     }).join('');
+    const club = (match.clubs || {})[team.team] || (match.clubs || {})[String(team.team)] || null;
     el.innerHTML = '<div class="sb-team-label">TEAM ' + label + (mine ? ' · YOUR TEAM' : '') + '</div>'
+      + (club ? '<div class="sb-club-name">[' + esc(club.tag || '') + '] ' + esc(club.name || '') + '</div>' : '')
       + '<div class="sb-score">' + Number(team.score || 0) + '</div>'
       + '<div class="sb-roster">' + players + '</div>';
     const other = match.teams.find(t => Number(t.team) !== Number(team.team)) || { score: 0 };
@@ -1166,10 +1576,11 @@
       + '<h1 class="result-title ' + (won ? '' : 'lose') + '">' + (draw ? '团队平局' : won ? '团队胜利' : '团队落败') + '</h1>'
       + '<p class="result-sub">' + (draw ? '两边咬得很紧，谁也没让出这一分。' : won ? '你和队友把团队分打到了对面前面。' : '对面团队分更高，但下一局还可以打回来。') + '</p>'
       + '<div class="result-scoreline">'
-      + '<div class="result-team a ' + (m.winnerTeam === 1 ? 'win' : '') + '"><div class="rt-label">TEAM A</div><div class="rt-score">' + Number(t1.score || 0) + '</div></div>'
+      + '<div class="result-team a ' + (m.winnerTeam === 1 ? 'win' : '') + '"><div class="rt-label">TEAM A' + (m.clubs && m.clubs[1] ? ' · ' + esc(m.clubs[1].tag) : '') + '</div><div class="rt-score">' + Number(t1.score || 0) + '</div></div>'
       + '<div class="result-vs">VS</div>'
-      + '<div class="result-team b ' + (m.winnerTeam === 2 ? 'win' : '') + '"><div class="rt-label">TEAM B</div><div class="rt-score">' + Number(t2.score || 0) + '</div></div>'
+      + '<div class="result-team b ' + (m.winnerTeam === 2 ? 'win' : '') + '"><div class="rt-label">TEAM B' + (m.clubs && m.clubs[2] ? ' · ' + esc(m.clubs[2].tag) : '') + '</div><div class="rt-score">' + Number(t2.score || 0) + '</div></div>'
       + '</div>'
+      + (m.clubs ? '<div class="result-club-line">STUDIO MATCH' + (m.teamDeltas && m.teamDeltas[myTeam] != null ? ' · 战队积分 ' + (Number(m.teamDeltas[myTeam]) > 0 ? '+' : '') + Number(m.teamDeltas[myTeam]) : '') + '</div>' : '')
       + '<div class="result-players">' + ordered.map(p => {
         const team = Number(p.team) === 1 ? t1 : t2;
         const score = m.mode === 'coop' ? '—' : Number(p.score || 0);
@@ -1183,7 +1594,7 @@
       }).join('') + '</div>'
       + '<div class="result-actions"><button class="btn btn-primary" id="teamRematchBtn" type="button">再来一局 2V2</button>'
       + '<button class="btn btn-ghost" id="teamBackBtn" type="button">返回配置</button>'
-      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z164">回到 1V1</a></div>'
+      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z165">回到 1V1</a></div>'
       + '<p class="result-note">团队结算：胜 +25 赛季分 / 平 +8 / 负 +3；个人 rating 胜 +10 / 负 -8。合作共写的团队分已包含 AI 协审加成（如有）。</p>';
     const again = $('#teamRematchBtn');
     if (again) again.addEventListener('click', () => {
@@ -1265,6 +1676,23 @@
       });
     }
 
+    const clubsBtn = $('#teamClubsBtn');
+    if (clubsBtn) clubsBtn.addEventListener('click', openClubs);
+    const clubsClose = $('#teamClubsClose');
+    if (clubsClose) clubsClose.addEventListener('click', closeClubs);
+    const clubsModal = $('#teamClubsModal');
+    if (clubsModal) {
+      clubsModal.addEventListener('click', (event) => {
+        if (event.target === clubsModal) closeClubs();
+        else onClubAction(event);
+      });
+      clubsModal.addEventListener('submit', (event) => {
+        if (event.target.closest('#clubCreateForm')) submitClubCreate(event);
+        else if (event.target.closest('#clubJoinForm')) submitClubJoin(event);
+      });
+      clubsModal.addEventListener('change', onClubConfigChange);
+    }
+
     const ed = $('#teamCodeEditor');
     if (ed) {
       ed.addEventListener('input', () => {
@@ -1317,6 +1745,8 @@
     if (state.user) {
       startFriendPolling();
       loadFriendData({ silent: true });
+      startClubPolling();
+      loadClubData({ silent: true });
     }
     const params = new URLSearchParams(location.search);
     const matchId = params.get('match');
@@ -1329,6 +1759,10 @@
       }
     }
     if (state.user && params.get('friends') === '1') openFriends();
+    if (params.get('clubs') === '1') {
+      if (state.user) openClubs();
+      else { state.pendingClubs = true; openAuth('login'); }
+    }
     if (!state.user && params.get('auth') === '1') openAuth('login');
   }
 

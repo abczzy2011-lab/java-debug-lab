@@ -113,6 +113,24 @@
     teamDraft(id, team, qIndex) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/draft?team=' + team + '&qIndex=' + qIndex); }
     teamDraftSave(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/draft', { method: 'POST', body: payload }); }
 
+    /* Studio mode */
+    clubMine() { return this.request('/api/teams/mine'); }
+    clubCreate(payload) { return this.request('/api/teams', { method: 'POST', body: payload }); }
+    clubJoin(code) { return this.request('/api/teams/join', { method: 'POST', body: { code } }); }
+    clubRotateCode() { return this.request('/api/teams/mine/code', { method: 'POST' }); }
+    clubSetPosition(userId, position) {
+      return this.request('/api/teams/mine/members/' + encodeURIComponent(userId), { method: 'PATCH', body: { position } });
+    }
+    clubKick(userId) { return this.request('/api/teams/mine/members/' + encodeURIComponent(userId), { method: 'DELETE' }); }
+    clubLeave() { return this.request('/api/teams/mine/leave', { method: 'POST' }); }
+    clubDisband() { return this.request('/api/teams/mine', { method: 'DELETE' }); }
+    clubLeaderboard(limit = 20) { return this.request('/api/teams/leaderboard?limit=' + encodeURIComponent(limit), { auth: false }); }
+    clubQueue(language, mode, difficulty) {
+      return this.request('/api/teams/mine/queue', { method: 'POST', body: { language, mode, difficulty }, timeout: 16000 });
+    }
+    clubQueueStatus(ticketId) { return this.request('/api/teams/mine/queue/' + encodeURIComponent(ticketId), { timeout: 16000 }); }
+    clubCancelQueue(ticketId) { return this.request('/api/teams/mine/queue/' + encodeURIComponent(ticketId), { method: 'DELETE' }).catch(() => null); }
+
     /* Friend mode */
     friendSearch(q) { return this.request('/api/friends/search?q=' + encodeURIComponent(q)); }
     friendList() { return this.request('/api/friends'); }
