@@ -702,7 +702,7 @@
     const body = $('#matchModalBody');
     body.innerHTML = '<div class="match-kind">'
       + '<button class="match-kind-btn ' + (!isBot ? 'active' : '') + '" data-set-opponent="human" type="button"><span class="mk-en">RANKED</span><b>真人匹配</b><small>ELO · 赛季积分</small></button>'
-      + '<button class="match-kind-btn ' + (isBot ? 'active' : '') + '" data-set-opponent="bot" type="button"><span class="mk-en">AI PRACTICE</span><b>人机对战</b><small>4 档 AI 难度</small></button></div>'
+      + '<button class="match-kind-btn ' + (isBot ? 'active' : '') + '" data-set-opponent="bot" type="button"><span class="mk-en">AI DUEL</span><b>人机对战</b><small>4 档 AI 难度</small></button></div>'
       + '<div class="modal-sec"><div class="modal-sec-title"><b>选择语言 / LANGUAGE</b><span>4 AVAILABLE</span></div>'
       + '<div class="choice-cards lang-choice">' + D.LANGUAGES.map(l =>
         '<button class="choice-card ' + (l.id === s.language ? 'selected' : '') + '" data-set-lang="' + l.id + '" type="button">'
@@ -726,7 +726,7 @@
     const sub = $('#matchModalSub');
     if (sub) sub.textContent = isBot
       ? '选择语言、赛制、题型与 AI 难度。人机对战立即开始，会计入战绩，评分变化更保守。'
-      : '选择语言、赛制与题型。系统会优先匹配真人；等待过久可召唤 AI 镜像，不扣赛季积分。';
+      : '选择语言、赛制与题型。系统会优先匹配真人；等待过久可召唤 AI 镜像，AI 对局仍计入战绩。';
   }
   function setupClick(e) {
     const kindBtn = e.target.closest('[data-set-opponent]');
