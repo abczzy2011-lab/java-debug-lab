@@ -810,3 +810,10 @@ html[data-theme] body::before{
   filter:none!important;
   animation:none!important;
 }
+/* z151 · Javis 悬浮球的背景折射走 SVG backdrop-filter，
+   滚动时每个帧都要重算球体后的整块背景；球体本身已有近乎
+   不透明的渐变与高光，关掉折射视觉几乎不变，滚动恢复跟手。 */
+.jv-orb{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
