@@ -1189,7 +1189,7 @@
       const data = await API.finish(g.match.id, score, botScore);
       m = unwrapMatch(data);
       if (!m && data && (data.status || data.winnerId || data.winner_id || data.me)) m = normalizeMatch(Object.assign({}, g.match, data));
-      if (m && (m.status === 'active' || m.status === 'waiting' || m.waitingForOpponent) && !g.isBot) {
+      if (m && (m.status === 'playing' || m.status === 'ready' || m.status === 'active' || m.status === 'waiting' || m.waitingForOpponent) && !g.isBot) {
         m = await waitForOpponent(m.id, 30);
       }
     } catch (err) {
@@ -1206,7 +1206,7 @@
       if (!state.game || state.game.done !== true) return null;
       try {
         const data = await API.getMatch(id);
-        const m = normalizeMatch(data);
+        const m = normalizeMatch(unwrapMatch(data) || data);
         if (m && (m.status === 'finished' || m.winnerId || m.finishedAt || m.finished_at)) return m;
       } catch (e) {}
     }
