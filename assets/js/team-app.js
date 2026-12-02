@@ -85,7 +85,7 @@
     if (!slot) return;
     if (state.user) {
       const name = state.user.nickname || state.user.username || 'PLAYER';
-      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z165" title="打开 1V1 个人主页">'
+      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z166" title="打开 1V1 个人主页">'
         + '<img src="' + esc(avatar(state.user)) + '" alt="">'
         + '<div><b>' + esc(name) + '</b><small>2V2 READY</small></div></a>'
         + '<button class="btn btn-ghost btn-sm" id="teamLogoutBtn" type="button">退出</button>';
@@ -590,7 +590,9 @@
       state.clubs.data = data.team || null;
       state.clubs.error = '';
       state.clubs.loading = false;
-      if (state.clubs.open) renderClubPanel();
+      const typingJoin = !state.clubs.data && document.activeElement
+        && document.activeElement.closest && document.activeElement.closest('#clubCreateForm,#clubJoinForm');
+      if (state.clubs.open && !typingJoin) renderClubPanel();
       const team = state.clubs.data;
       if (team && team.activeMatchId && state.view !== 'game' && state.view !== 'result'
         && team.activeMatchId !== state.clubs.lastEnteredMatchId) {
@@ -624,7 +626,7 @@
     try {
       const data = await API.clubLeaderboard(5);
       state.clubs.ladder = data.teams || [];
-      if (state.clubs.open) renderClubPanel();
+      if (state.clubs.open && state.clubs.data) renderClubPanel();
     } catch (e) {}
   }
   async function enterClubMatch(matchId, message) {
@@ -1594,7 +1596,7 @@
       }).join('') + '</div>'
       + '<div class="result-actions"><button class="btn btn-primary" id="teamRematchBtn" type="button">再来一局 2V2</button>'
       + '<button class="btn btn-ghost" id="teamBackBtn" type="button">返回配置</button>'
-      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z165">回到 1V1</a></div>'
+      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z166">回到 1V1</a></div>'
       + '<p class="result-note">团队结算：胜 +25 赛季分 / 平 +8 / 负 +3；个人 rating 胜 +10 / 负 -8。合作共写的团队分已包含 AI 协审加成（如有）。</p>';
     const again = $('#teamRematchBtn');
     if (again) again.addEventListener('click', () => {
