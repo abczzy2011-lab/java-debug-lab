@@ -794,8 +794,176 @@ span.apiref:hover{color:var(--accent);border-bottom-color:var(--accent)}
 <link rel="stylesheet" href="./assets/css/java-doc.css?v=20261125z57">
 <link rel="stylesheet" href="./assets/css/site-fx.css?v=20261202z154">
 <link rel="stylesheet" href="./assets/css/site-theme.css?v=20261201z150">
+
+<style id="entryGateStyle">
+/* z167 · dual entry portal. Keep the learning page itself untouched. */
+body.entry-lock{overflow:hidden!important}
+.entry-gate{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#05080d;color:#EAF3F4;overflow:auto;isolation:isolate;opacity:1;transition:opacity .32s ease,visibility .32s ease}
+.entry-gate.closing{opacity:0;visibility:hidden;pointer-events:none}
+.entry-gate *{box-sizing:border-box}
+.entry-gate::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:
+  radial-gradient(62% 54% at 12% 8%,rgba(110,247,223,.14),transparent 62%),
+  radial-gradient(50% 44% at 92% 16%,rgba(184,255,122,.10),transparent 64%),
+  radial-gradient(70% 58% at 50% 108%,rgba(167,139,250,.10),transparent 66%),#05080d}
+.entry-gate::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.35;
+  background-image:linear-gradient(rgba(110,247,223,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(110,247,223,.045) 1px,transparent 1px);
+  background-size:58px 58px;mask-image:radial-gradient(ellipse at 50% 42%,#000 0,transparent 74%)}
+.entry-topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;max-width:1240px;margin:0 auto;padding:22px 30px 0;flex-shrink:0}
+.entry-brand{display:flex;align-items:center;gap:11px;font-family:"JetBrains Mono","SF Mono",monospace;font-size:10px;letter-spacing:.18em;color:#BFD3D7}
+.entry-brand-mark{width:26px;height:26px;display:grid;place-items:center;border:1px solid rgba(110,247,223,.5);border-radius:8px;color:#6EF7DF;font-size:11px;box-shadow:0 0 18px rgba(110,247,223,.12),inset 0 0 14px rgba(110,247,223,.06);transform:rotate(45deg)}
+.entry-brand-mark span{transform:rotate(-45deg)}
+.entry-status{display:flex;align-items:center;gap:8px;font-family:"JetBrains Mono","SF Mono",monospace;font-size:8px;letter-spacing:.14em;color:#71878E}
+.entry-status i{width:5px;height:5px;border-radius:50%;background:#B8FF7A;box-shadow:0 0 10px rgba(184,255,122,.9);animation:entryPulse 2.6s ease-in-out infinite}
+.entry-shell{width:100%;max-width:1240px;margin:auto;padding:44px 30px 36px;display:flex;flex-direction:column;gap:30px;flex:1;justify-content:center}
+.entry-head{max-width:780px}
+.entry-kicker{display:inline-flex;align-items:center;gap:9px;font-family:"JetBrains Mono","SF Mono",monospace;font-size:8px;letter-spacing:.22em;color:#6EF7DF}
+.entry-kicker::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,rgba(110,247,223,.8),transparent)}
+.entry-head h1{margin-top:18px;font-size:clamp(38px,5vw,64px);line-height:1.06;letter-spacing:-.055em;font-weight:760;color:#F3FBFA}
+.entry-head h1 span{display:block;background:linear-gradient(100deg,#6EF7DF,#E9C98B 52%,#B8FF7A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.entry-head p{max-width:650px;margin-top:16px;color:#8DA2AA;font-size:13px;line-height:1.8}
+.entry-head p b{color:#DCEBEA;font-weight:650}
+.entry-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:16px;align-items:stretch}
+.entry-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:354px;padding:26px;border:1px solid rgba(110,247,223,.17);border-radius:24px;background:linear-gradient(145deg,rgba(13,29,37,.86),rgba(4,10,17,.92));color:#EEF8F7;text-align:left;text-decoration:none;overflow:hidden;cursor:pointer;font-family:inherit;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s}
+.entry-card::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(rgba(110,247,223,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(110,247,223,.055) 1px,transparent 1px);
+  background-size:32px 32px;mask-image:linear-gradient(180deg,#000 0 66%,transparent 100%);opacity:.7;pointer-events:none}
+.entry-card::after{content:"";position:absolute;width:340px;height:340px;right:-96px;top:-112px;border-radius:50%;background:radial-gradient(circle,var(--entry-glow,rgba(110,247,223,.2)),transparent 68%);filter:blur(6px);opacity:.8;pointer-events:none;transition:transform .45s ease,opacity .45s}
+.entry-card:hover{transform:translateY(-5px);border-color:var(--entry-edge,rgba(110,247,223,.55));box-shadow:0 28px 80px rgba(0,0,0,.5),0 0 42px var(--entry-soft,rgba(110,247,223,.07))}
+.entry-card:hover::after{transform:scale(1.12);opacity:1}
+.entry-card:focus-visible{outline:3px solid rgba(184,255,122,.7);outline-offset:4px}
+.entry-card.arena{--entry-glow:rgba(110,247,223,.28);--entry-edge:rgba(110,247,223,.65);--entry-soft:rgba(110,247,223,.1);border-color:rgba(110,247,223,.34)}
+.entry-card.learn{--entry-glow:rgba(184,255,122,.22);--entry-edge:rgba(184,255,122,.56);--entry-soft:rgba(184,255,122,.08);border-color:rgba(184,255,122,.22);background:linear-gradient(145deg,rgba(20,31,22,.86),rgba(4,10,9,.92))}
+.entry-card.learn::before{background-image:linear-gradient(rgba(184,255,122,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(184,255,122,.05) 1px,transparent 1px)}
+.entry-card-top{position:absolute;left:24px;right:24px;top:22px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;z-index:2}
+.entry-index{font-family:"JetBrains Mono","SF Mono",monospace;font-size:10px;letter-spacing:.16em;color:rgba(225,244,240,.42)}
+.entry-tag{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid rgba(110,247,223,.22);border-radius:999px;font-family:"JetBrains Mono","SF Mono",monospace;font-size:7px;letter-spacing:.12em;color:#6EF7DF;background:rgba(110,247,223,.04)}
+.entry-tag.warm{color:#E9C98B;border-color:rgba(233,201,139,.25);background:rgba(233,201,139,.04)}
+.entry-watermark{position:absolute;right:18px;bottom:66px;font-family:"JetBrains Mono","SF Mono",monospace;font-size:clamp(48px,6.6vw,78px);line-height:.8;font-weight:800;letter-spacing:-.09em;color:rgba(110,247,223,.055);user-select:none;z-index:1;pointer-events:none}
+.entry-card.learn .entry-watermark{color:rgba(184,255,122,.05)}
+.entry-orbit{position:absolute;width:196px;height:196px;right:20px;top:42px;border:1px dashed rgba(110,247,223,.19);border-radius:50%;z-index:1;pointer-events:none;animation:entryOrbit 22s linear infinite}
+.entry-orbit::before,.entry-orbit::after{content:"";position:absolute;border:1px solid rgba(110,247,223,.13);border-radius:50%}
+.entry-orbit::before{inset:22px}
+.entry-orbit::after{inset:50px;border-style:dotted;border-color:rgba(233,201,139,.16)}
+.entry-orbit i{position:absolute;width:6px;height:6px;border-radius:50%;background:#6EF7DF;box-shadow:0 0 12px rgba(110,247,223,.9);top:12px;left:46px}
+.entry-card.learn .entry-orbit{border-color:rgba(184,255,122,.16);animation-direction:reverse}
+.entry-card.learn .entry-orbit::before,.entry-card.learn .entry-orbit::after{border-color:rgba(184,255,122,.1)}
+.entry-card.learn .entry-orbit i{background:#B8FF7A;box-shadow:0 0 12px rgba(184,255,122,.8)}
+.entry-card-main{position:relative;z-index:3;max-width:340px}
+.entry-card-kicker{font-family:"JetBrains Mono","SF Mono",monospace;font-size:8px;letter-spacing:.18em;color:rgba(110,247,223,.8)}
+.entry-card.learn .entry-card-kicker{color:rgba(184,255,122,.8)}
+.entry-card h2{margin-top:9px;font-size:27px;line-height:1.12;letter-spacing:-.04em;font-weight:750;color:#F2FCFA}
+.entry-card.learn h2{color:#F5FCEC}
+.entry-card p{margin-top:9px;color:#8FA6AA;font-size:11.5px;line-height:1.75}
+.entry-card.learn p{color:#9AAE95}
+.entry-card p b{color:#D9EFE9;font-weight:650}
+.entry-card.learn p b{color:#E4F6C9}
+.entry-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.entry-chip{padding:4px 7px;border:1px solid rgba(126,226,215,.16);border-radius:6px;font-family:"JetBrains Mono","SF Mono",monospace;font-size:7px;letter-spacing:.1em;color:#93B1B4;background:rgba(255,255,255,.025)}
+.entry-card.learn .entry-chip{border-color:rgba(184,255,122,.14);color:#A5B99A}
+.entry-javis{display:flex;width:max-content;max-width:100%;align-items:center;gap:6px;margin-top:13px;padding:5px 8px;border:1px solid rgba(184,255,122,.18);border-radius:999px;font-family:"JetBrains Mono","SF Mono",monospace;font-size:7px;letter-spacing:.1em;color:#C9F7A0;background:rgba(184,255,122,.045)}
+.entry-javis i{font-style:normal;font-size:11px;line-height:1;color:#B8FF7A;text-shadow:0 0 12px rgba(184,255,122,.7)}
+.entry-enter{display:flex;width:max-content;align-items:center;gap:9px;margin-top:19px;font-family:"JetBrains Mono","SF Mono",monospace;font-size:9px;letter-spacing:.13em;color:#DFFFFA;transition:gap .2s}
+.entry-enter em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid rgba(110,247,223,.35);border-radius:50%;color:#6EF7DF;transition:transform .2s,background .2s}
+.entry-card:hover .entry-enter em{transform:translateX(3px);background:rgba(110,247,223,.1)}
+.entry-card.learn .entry-enter{color:#F0FFDC}
+.entry-card.learn .entry-enter em{border-color:rgba(184,255,122,.34);color:#B8FF7A}
+.entry-card.learn:hover .entry-enter em{background:rgba(184,255,122,.08)}
+.entry-corner{position:absolute;width:20px;height:20px;border-color:rgba(110,247,223,.38);pointer-events:none;z-index:4}
+.entry-corner.tl{left:13px;top:13px;border-left:1px solid;border-top:1px solid;border-radius:6px 0 0}
+.entry-corner.tr{right:13px;top:13px;border-right:1px solid;border-top:1px solid;border-radius:0 6px 0 0}
+.entry-corner.bl{left:13px;bottom:13px;border-left:1px solid;border-bottom:1px solid;border-radius:0 0 0 6px}
+.entry-corner.br{right:13px;bottom:13px;border-right:1px solid;border-bottom:1px solid;border-radius:0 0 6px}
+.entry-card.learn .entry-corner{border-color:rgba(184,255,122,.26)}
+.entry-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:"JetBrains Mono","SF Mono",monospace;font-size:8px;letter-spacing:.1em;color:#61767D}
+.entry-skip{border:0;background:none;padding:4px 0;color:#8AA3A8;font-family:inherit;font-size:8px;letter-spacing:.1em;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.entry-skip:hover{color:#D7ECE8}
+.entry-foot kbd{border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:2px 5px;font-family:inherit;font-size:7px;color:#9CB3B6;background:rgba(255,255,255,.035)}
+@keyframes entryOrbit{to{transform:rotate(360deg)}}
+@keyframes entryPulse{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
+@media (max-width:900px){
+  .entry-shell{padding:34px 22px 28px;gap:22px}
+  .entry-topbar{padding:18px 22px 0}
+  .entry-grid{grid-template-columns:1fr;gap:12px}
+  .entry-card{min-height:278px;padding:22px}
+  .entry-head h1{font-size:clamp(35px,8vw,52px)}
+  .entry-head p{font-size:12px}
+  .entry-orbit{width:160px;height:160px;right:8px;top:28px}
+  .entry-watermark{bottom:52px}
+  .entry-foot{flex-wrap:wrap;gap:8px}
+}
+@media (max-width:560px){
+  .entry-gate{overflow:auto}
+  .entry-topbar{padding:14px 16px 0}
+  .entry-brand{font-size:8px}
+  .entry-status{font-size:7px}
+  .entry-shell{padding:26px 16px 22px;justify-content:flex-start}
+  .entry-head h1{margin-top:13px;font-size:36px}
+  .entry-head p{margin-top:11px;font-size:11.5px}
+  .entry-card{min-height:252px;padding:19px;border-radius:18px}
+  .entry-card-top{left:18px;right:18px;top:17px}
+  .entry-card h2{font-size:23px}
+  .entry-card p{font-size:10.5px}
+  .entry-card-main{max-width:270px}
+  .entry-orbit{width:132px;height:132px;top:22px;right:2px}
+  .entry-watermark{display:none}
+  .entry-corner{width:15px;height:15px}
+  .entry-foot{font-size:7px}
+}
+@media (prefers-reduced-motion:reduce){
+  .entry-gate *,.entry-gate *::before,.entry-gate *::after{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
+
+<!-- z167 · 入口选择：竞技场 / 上一版学习页（学习页原样保留，Javis 仍在） -->
+<div class="entry-gate" id="entryGate" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+  <div class="entry-topbar">
+    <div class="entry-brand"><span class="entry-brand-mark"><span>J</span></span><span>JAVA DEBUG LAB / GATEWAY</span></div>
+    <div class="entry-status"><i></i>SYSTEM READY · SELECT A DESTINATION</div>
+  </div>
+  <main class="entry-shell">
+    <header class="entry-head">
+      <div class="entry-kicker">SELECT DESTINATION / 选择入口</div>
+      <h1 id="entryTitle">两条路径，<span>同一个代码世界。</span></h1>
+      <p>去竞技场打一场，或回到<b>上一版学习页</b>继续刷课。学习页保持原样，<b>Javis 仍在</b>。</p>
+    </header>
+    <div class="entry-grid">
+      <a class="entry-card arena" href="./arena.html?v=20261203z167" aria-label="进入极光竞技场">
+        <span class="entry-corner tl"></span><span class="entry-corner tr"></span><span class="entry-corner bl"></span><span class="entry-corner br"></span>
+        <div class="entry-card-top"><span class="entry-index">01 / ARENA</span><span class="entry-tag">S1 · RANKED</span></div>
+        <div class="entry-orbit"><i></i></div>
+        <div class="entry-watermark">ARENA</div>
+        <div class="entry-card-main">
+          <div class="entry-card-kicker">COMPETITIVE / 实时对战</div>
+          <h2>进入竞技场</h2>
+          <p>1V1 极速答题、输出实现，或去 2V2 和队友共写代码。<b>段位跨赛季保留</b>，每一场都算数。</p>
+          <div class="entry-chips"><span class="entry-chip">1 V 1</span><span class="entry-chip">2 V 2</span><span class="entry-chip">RANKED</span><span class="entry-chip">永久段位</span></div>
+          <span class="entry-enter">ENTER ARENA <em>→</em></span>
+        </div>
+      </a>
+      <button class="entry-card learn" id="entryLearnBtn" type="button">
+        <span class="entry-corner tl"></span><span class="entry-corner tr"></span><span class="entry-corner bl"></span><span class="entry-corner br"></span>
+        <div class="entry-card-top"><span class="entry-index">02 / LEARN</span><span class="entry-tag warm">上一版 · 原样保留</span></div>
+        <div class="entry-orbit"><i></i></div>
+        <div class="entry-watermark">LEARN</div>
+        <div class="entry-card-main">
+          <div class="entry-card-kicker">STUDY / 学科地图</div>
+          <h2>进入学习页</h2>
+          <p>回到上一版学科地图：Java、Python、JavaScript、AI、全栈与终端。<b>内容、入口和 Javis 都保持原样。</b></p>
+          <div class="entry-chips"><span class="entry-chip">SUBJECTS</span><span class="entry-chip">COURSES</span><span class="entry-chip">PRACTICE</span></div>
+          <span class="entry-javis"><i>✦</i>JAVIS 随行 · 学习页内可用</span>
+          <span class="entry-enter">ENTER LEARNING <em>→</em></span>
+        </div>
+      </button>
+    </div>
+    <div class="entry-foot">
+      <button class="entry-skip" id="entrySkip" type="button">跳过选择，直接进入学习页</button>
+      <span><kbd>ESC</kbd> 进入学习页 · 学习页不经过任何修改</span>
+    </div>
+  </main>
+</div>
+<noscript><style>#entryGate{display:none!important}</style></noscript>
 
 <!-- ==================== 学科选择 ==================== -->
 <div id="subject">
@@ -805,8 +973,8 @@ span.apiref:hover{color:var(--accent);border-bottom-color:var(--accent)}
     <button class="btn btn-default btn-lg study-cta" onclick="openStudyHub()"><img class="ui-ico ui-ico-btn" src="./assets/icons/study.webp" alt="" loading="lazy" decoding="async">学习中心 · 系统课程</button>
     <button class="btn btn-default btn-lg wrongbook-cta" onclick="openWrongbook()"><img class="ui-ico ui-ico-btn" src="./assets/icons/wrongbook.webp" alt="" loading="lazy" decoding="async">错题本 <span id="wb-badge2">0</span></button>
     <button class="btn btn-default btn-lg kit-cta" type="button" onclick="window.Javis&&window.Javis.kit()" title="打开 Javis 锦囊：卡住时的求助页"><span aria-hidden="true">✦</span>卡住了？打开锦囊</button>
-    <a class="btn btn-default btn-lg arena-cta" href="./arena.html?v=20261203z166" title="进入极光竞技场：1V1 编程对战"><img class="ui-ico ui-ico-btn" src="./assets/icons/target.png" alt="" loading="lazy" decoding="async">竞技场 · 1V1 <span class="arena-s1">S1</span></a>
-    <a class="btn btn-default btn-lg arena-cta" href="./team.html?v=20261203z166" title="进入 2V2 团队战：两人一队"><img class="ui-ico ui-ico-btn" src="./assets/icons/target.png" alt="" loading="lazy" decoding="async">2V2 团队战 <span class="arena-s1">DUO</span></a>
+    <a class="btn btn-default btn-lg arena-cta" href="./arena.html?v=20261203z167" title="进入极光竞技场：1V1 编程对战"><img class="ui-ico ui-ico-btn" src="./assets/icons/target.png" alt="" loading="lazy" decoding="async">竞技场 · 1V1 <span class="arena-s1">S1</span></a>
+    <a class="btn btn-default btn-lg arena-cta" href="./team.html?v=20261203z167" title="进入 2V2 团队战：两人一队"><img class="ui-ico ui-ico-btn" src="./assets/icons/target.png" alt="" loading="lazy" decoding="async">2V2 团队战 <span class="arena-s1">DUO</span></a>
   </div>
   <div class="subject-cards">
     <div class="subject-card" style="--card-accent:#8FB8FF" onclick="location.href='subjects/java-hub.html?v=20261201z147'">
@@ -1600,5 +1768,52 @@ window.__JAVIS_CLOUD_BASE__ = window.__JAVIS_CLOUD_BASE__ || (function(){
 <script defer src="./assets/js/site-fx.js?v=20261202z154"></script>
 <script defer src="./assets/js/fullstack/fullstack-data.js?v=20261130z132"></script>
 <script defer src="./assets/js/fullstack/fullstack-entry.js?v=20261201z144"></script>
+
+<script id="entryGateScript">
+(function () {
+  var gate = document.getElementById('entryGate');
+  if (!gate) return;
+  var learn = document.getElementById('entryLearnBtn');
+  var skip = document.getElementById('entrySkip');
+  var arena = gate.querySelector('.entry-card.arena');
+  var body = document.body;
+  var params = new URLSearchParams(location.search);
+  var force = params.get('gate') === '1';
+  var skipByQuery = params.get('gate') === '0' || params.get('entry') === 'learn';
+  var seen = false;
+  try { seen = sessionStorage.getItem('auroraEntrySeen') === '1'; } catch (e) {}
+  if (!force && (skipByQuery || seen)) { gate.remove(); return; }
+  body.classList.add('entry-lock');
+  function remember() {
+    try { sessionStorage.setItem('auroraEntrySeen', '1'); } catch (e) {}
+  }
+  function closeGate() {
+    remember();
+    gate.classList.add('closing');
+    body.classList.remove('entry-lock');
+    if (params.has('gate') || params.has('entry')) {
+      try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+    }
+    window.setTimeout(function () { gate.remove(); }, 340);
+  }
+  if (learn) learn.addEventListener('click', closeGate);
+  if (skip) skip.addEventListener('click', closeGate);
+  if (arena) arena.addEventListener('click', function () {
+    remember();
+    body.classList.remove('entry-lock');
+  });
+  gate.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') { event.preventDefault(); closeGate(); return; }
+    if (event.key !== 'Tab') return;
+    var items = Array.prototype.slice.call(gate.querySelectorAll('a[href],button:not([disabled])'));
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  window.setTimeout(function () { if (learn) learn.focus(); }, 80);
+})();
+</script>
+
 </body>
 </html>

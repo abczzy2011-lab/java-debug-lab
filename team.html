@@ -7,9 +7,9 @@
 <meta name="color-scheme" content="dark">
 <title>2V2 团队战 · 极光 Aurora | 编程竞技</title>
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
-<link rel="preload" href="./assets/css/arena.css?v=20261203z166" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z166">
-<link rel="stylesheet" href="./assets/css/team.css?v=20261203z166">
+<link rel="preload" href="./assets/css/arena.css?v=20261203z167" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z167">
+<link rel="stylesheet" href="./assets/css/team.css?v=20261203z167">
 </head>
 <body class="team-page">
 <div class="arena-bg" aria-hidden="true">
@@ -20,7 +20,7 @@
 <div class="arena-noise" aria-hidden="true"></div>
 
 <header class="topbar">
-  <a class="brand" href="./arena.html?v=20261203z166" aria-label="回到竞技场首页">
+  <a class="brand" href="./arena.html?v=20261203z167" aria-label="回到竞技场首页">
     <div class="brand-mark">
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2" opacity=".8"/>
@@ -33,9 +33,9 @@
   </a>
   <div class="team-season-pill"><span class="dot"></span>SEASON 01 · AURORA</div>
   <nav class="top-nav" aria-label="主导航">
-    <a class="nav-btn" href="./arena.html?v=20261203z166">1V1 竞技场</a>
-    <a class="nav-btn active" href="./team.html?v=20261203z166">2V2 团队战</a>
-    <a class="nav-btn" href="./arena.html?v=20261203z166#board">排行榜</a>
+    <a class="nav-btn" href="./arena.html?v=20261203z167">1V1 竞技场</a>
+    <a class="nav-btn active" href="./team.html?v=20261203z167">2V2 团队战</a>
+    <a class="nav-btn" href="./arena.html?v=20261203z167#board">排行榜</a>
   </nav>
   <div class="team-social-actions">
     <button class="btn btn-ghost btn-sm team-clubs-entry hidden" id="teamClubsBtn" type="button" aria-haspopup="dialog">
@@ -65,16 +65,26 @@
           <div class="hero-stat"><b>3</b><span>Code Rounds</span></div>
           <div class="hero-stat"><b>AI</b><span>Fill Ready</span></div>
         </div>
+        <div class="rank-lockup" id="teamRankLockup" data-rank="unranked">
+          <span class="rank-hex" id="teamRankHex">—</span>
+          <div class="rank-copy"><small>PERSISTENT RANK / 个人段位</small><b id="teamRankName">未定级 · UNRANKED</b></div>
+          <span class="rank-lock"><i></i>跨赛季保留</span>
+        </div>
       </div>
       <div class="duo-visual" aria-hidden="true">
+        <div class="duo-aurora"></div>
         <div class="duo-grid"></div>
         <div class="duo-ring r1"></div><div class="duo-ring r2"></div>
-        <div class="duo-core"><span>2</span><small>V</small><span>2</span></div>
+        <div class="duo-ring r3"></div><div class="duo-ring r4"></div>
+        <div class="duo-scan"></div>
+        <span class="duo-bracket b1"></span><span class="duo-bracket b2"></span><span class="duo-bracket b3"></span><span class="duo-bracket b4"></span>
+        <div class="duo-core"><div class="duo-core-inner"><span>2</span><small>V</small><span>2</span></div><span class="duo-core-label">DUO CORE</span></div>
         <div class="duo-node node-a"><b>YOU</b><span>PLAYER 01</span></div>
         <div class="duo-node node-b"><b>MATE</b><span>PLAYER 02</span></div>
         <div class="duo-node node-c"><b>RIVAL</b><span>PLAYER 03</span></div>
         <div class="duo-node node-d"><b>RIVAL</b><span>PLAYER 04</span></div>
         <div class="duo-line l-a"></div><div class="duo-line l-b"></div><div class="duo-line l-c"></div><div class="duo-line l-d"></div>
+        <div class="duo-readout"><span><i></i>LINK STABLE</span><b>98.4%</b><span>4 SLOTS / AI READY</span></div>
       </div>
     </div>
 
@@ -127,7 +137,7 @@
             <div><span class="panel-kicker">MATCHMAKING</span><h3>正在寻找队友与对手</h3></div>
             <div class="queue-timer"><b id="teamQueueTime">00:00</b><span>WAITING</span></div>
           </div>
-          <div class="queue-radar"><span class="radar-core"></span><span class="radar-wave"></span><span class="radar-wave w2"></span></div>
+          <div class="queue-radar"><span class="radar-sweep"></span><span class="radar-core"></span><span class="radar-wave"></span><span class="radar-wave w2"></span></div>
           <div class="queue-slots" id="teamQueueSlots"></div>
           <div class="queue-meta"><span id="teamQueueCount">队列中 1 人</span><span id="teamQueueMode">JAVA · SOLO</span></div>
           <button class="btn btn-ghost" id="teamFillBtn" type="button">人数不够？立即 AI 补位</button>
@@ -275,8 +285,8 @@
 
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261203z166" defer></script>
-<script src="./assets/js/arena-api.js?v=20261203z166" defer></script>
-<script src="./assets/js/team-app.js?v=20261203z166" defer></script>
+<script src="./assets/js/arena-data.js?v=20261203z167" defer></script>
+<script src="./assets/js/arena-api.js?v=20261203z167" defer></script>
+<script src="./assets/js/team-app.js?v=20261203z167" defer></script>
 </body>
 </html>

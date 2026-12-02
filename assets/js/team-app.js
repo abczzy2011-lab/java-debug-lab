@@ -10,6 +10,15 @@
   const AD = window.ArenaData;
   const ROUND_SECONDS = 90;
   const TEAM_SIZE = 4;
+  const RANKS = [
+    { name: '青铜', en: 'BRONZE', min: 0, color: '#b08d6a', soft: 'rgba(176,141,106,.18)', glyph: '铜' },
+    { name: '白银', en: 'SILVER', min: 800, color: '#c8d2db', soft: 'rgba(200,210,219,.16)', glyph: '银' },
+    { name: '黄金', en: 'GOLD', min: 1000, color: '#e9c98b', soft: 'rgba(233,201,139,.18)', glyph: '金' },
+    { name: '铂金', en: 'PLATINUM', min: 1200, color: '#8df9e4', soft: 'rgba(141,249,228,.16)', glyph: '铂' },
+    { name: '钻石', en: 'DIAMOND', min: 1400, color: '#9fb7ff', soft: 'rgba(159,183,255,.16)', glyph: '钻' },
+    { name: '星耀', en: 'ASCENDANT', min: 1600, color: '#c4a7ff', soft: 'rgba(196,167,255,.16)', glyph: '耀' },
+    { name: '极光', en: 'AURORA', min: 1800, color: '#b8ff7a', soft: 'rgba(184,255,122,.16)', glyph: '光' }
+  ];
 
   const state = {
     user: null,
@@ -52,6 +61,42 @@
     const s = Math.max(0, Math.ceil(seconds));
     return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   }
+  function rankOf(rating) {
+    const r = Number(rating);
+    const value = Number.isFinite(r) ? r : 1000;
+    let current = RANKS[0], next = null;
+    for (let i = 0; i < RANKS.length; i++) {
+      if (value >= RANKS[i].min) current = RANKS[i];
+      if (value < RANKS[i].min) { next = RANKS[i]; break; }
+    }
+    return { current, next, rating: value };
+  }
+  function rankName(rating) {
+    const rank = rankOf(rating);
+    return rank.current.name + ' ' + rank.current.en;
+  }
+  function renderRankLockup() {
+    const lockup = $('#teamRankLockup');
+    const hex = $('#teamRankHex');
+    const name = $('#teamRankName');
+    if (!lockup || !hex || !name) return;
+    if (!state.user) {
+      lockup.dataset.rank = 'unranked';
+      lockup.style.setProperty('--rank-color', 'rgba(126,226,215,.34)');
+      lockup.style.setProperty('--rank-soft', 'rgba(110,247,223,.08)');
+      hex.textContent = '—';
+      name.textContent = '未定级 · UNRANKED';
+      lockup.title = '登录后读取个人永久段位';
+      return;
+    }
+    const rank = rankOf(state.user.rating);
+    lockup.dataset.rank = rank.current.en.toLowerCase();
+    lockup.style.setProperty('--rank-color', rank.current.color);
+    lockup.style.setProperty('--rank-soft', rank.current.soft);
+    hex.textContent = rank.current.glyph;
+    name.textContent = rankName(state.user.rating);
+    lockup.title = '个人段位由 rating 决定，跨赛季长期保留 · 当前 ' + rank.rating;
+  }
   function avatar(profile) {
     return AD.avatarPath(profile && profile.avatar ? profile.avatar : 'aurora-1');
   }
@@ -85,9 +130,9 @@
     if (!slot) return;
     if (state.user) {
       const name = state.user.nickname || state.user.username || 'PLAYER';
-      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z166" title="打开 1V1 个人主页">'
+      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z167" title="打开 1V1 个人主页">'
         + '<img src="' + esc(avatar(state.user)) + '" alt="">'
-        + '<div><b>' + esc(name) + '</b><small>2V2 READY</small></div></a>'
+        + '<div><b>' + esc(name) + '</b><small>' + esc(rankOf(state.user.rating).current.name) + ' · READY</small></div></a>'
         + '<button class="btn btn-ghost btn-sm" id="teamLogoutBtn" type="button">退出</button>';
       const out = $('#teamLogoutBtn');
       if (out) out.addEventListener('click', async () => {
@@ -112,6 +157,7 @@
         + '<button class="btn btn-primary btn-sm" id="teamRegisterBtn" type="button">注册</button>';
       bindAuthButtons();
     }
+    renderRankLockup();
     renderFriendsEntry();
     renderClubsEntry();
   }
@@ -687,7 +733,7 @@
         + '<form class="club-entry-card" id="clubJoinForm"><h4>加入战队</h4><p>输入队长分享的 6 位邀请码。加入后默认成为二号首发，满员则进入替补席。</p>'
         + '<label class="club-field"><span>战队邀请码</span><input id="clubJoinCode" maxlength="6" placeholder="6 位字母 / 数字" style="text-transform:uppercase;letter-spacing:.2em" required></label>'
         + '<button class="btn btn-ghost" type="submit">用邀请码加入</button></form>'
-        + '</div><div class="club-note">战队排位是 2V2：两名首发上场，6 秒内没有另一支战队应战，AI 补位。战队 rating 独立计算。</div></div>';
+        + '</div><div class="club-note">战队排位是 2V2：两名首发上场，6 秒内没有另一支战队应战，AI 补位。战队 rating 独立计算，段位跨赛季长期保留。</div></div>';
       return;
     }
     const t = team;
@@ -706,7 +752,7 @@
       return '<div class="club-member ' + (isStarter ? 'starter' : 'sub') + '">'
         + '<img src="' + esc(avatar(u)) + '" alt="">'
         + '<div class="club-member-meta"><b>' + esc(u.nickname || u.username || 'PLAYER') + (isMe ? ' · 你' : '') + '</b>'
-        + '<small>@' + esc(u.username || '') + ' · ' + (item.role === 'owner' ? 'OWNER' : 'MEMBER') + ' · R ' + Number(u.rating || 1000) + '</small></div>'
+        + '<small>@' + esc(u.username || '') + ' · ' + (item.role === 'owner' ? 'OWNER' : 'MEMBER') + ' · ' + esc(rankOf(u.rating).current.name) + ' · R ' + Number(u.rating || 1000) + '</small></div>'
         + '<span class="club-member-pos">' + clubPositionLabel(item.position) + '</span>'
         + controls + '</div>';
     }).join('');
@@ -720,9 +766,9 @@
     const ladder = (state.clubs.ladder || []).slice(0, 5);
     box.innerHTML = '<div class="club-hero">'
       + '<div class="club-monogram">' + esc(t.team.tag || 'ST') + '</div>'
-      + '<div class="club-identity"><div class="club-kicker">STUDIO / SEASON 01 · ' + esc(t.team.memberCount + '/' + t.team.maxMembers) + ' MEMBERS</div>'
+      + '<div class="club-identity"><div class="club-kicker">STUDIO / PERSISTENT RATING · ' + esc(t.team.memberCount + '/' + t.team.maxMembers) + ' MEMBERS</div>'
       + '<h3>' + esc(t.team.name) + '</h3><p>' + esc(t.team.motto || '一块屏幕，几个人，把代码写出来。') + '</p></div>'
-      + '<div class="club-rating"><span>TEAM RATING</span><b>' + Number(t.team.rating || 1000) + '</b><small>' + Number(t.team.wins || 0) + 'W · ' + Number(t.team.losses || 0) + 'L · ' + Number(t.team.matches || 0) + ' MATCHES</small></div>'
+      + '<div class="club-rating"><span>TEAM RATING</span><b>' + Number(t.team.rating || 1000) + '</b><em class="club-tier" style="--club-tier-color:' + rankOf(t.team.rating).current.color + '">' + esc(rankOf(t.team.rating).current.name + ' ' + rankOf(t.team.rating).current.en) + '</em><small>' + Number(t.team.wins || 0) + 'W · ' + Number(t.team.losses || 0) + 'L · ' + Number(t.team.matches || 0) + ' MATCHES</small></div>'
       + '</div>'
       + '<div class="club-toolbar"><div class="club-code"><span>JOIN CODE</span><b>' + esc(t.team.joinCode) + '</b></div>'
       + '<button class="btn btn-ghost btn-sm" type="button" data-club-action="copy-code">复制邀请码</button>'
@@ -744,7 +790,7 @@
       + '<div class="club-ladder"><div class="club-ladder-head"><b>战队天梯</b><span>TOP 5</span></div>'
       + (ladder.length ? ladder.map(x => '<div class="club-ladder-row"><i>' + x.rank + '</i><b>[' + esc(x.tag) + '] ' + esc(x.name) + '</b><span>' + x.rating + '</span></div>').join('') : '<div class="club-ladder-empty">还没有战队上榜，赢下第一场排位。</div>')
       + '</div></aside></div>'
-      + '<div class="club-note"><b>自由分配：</b>队长可以把任意成员设为一号首发、二号首发或替补。位置变化会自动取消尚未开局的排位队列；比赛中途不能换人。</div>';
+      + '<div class="club-note"><b>自由分配：</b>队长可以把任意成员设为一号首发、二号首发或替补。位置变化会自动取消尚未开局的排位队列；比赛中途不能换人。段位不随赛季重置。</div>';
   }
   function startClubQueuePoll(ticketId) {
     if (state.clubs.ticketId === ticketId && state.clubs.queuePoll) return;
@@ -959,7 +1005,8 @@
     const box = $('#teamPreviewSlots');
     if (!box) return;
     const name = state.user ? (state.user.nickname || state.user.username) : 'YOU';
-    box.innerHTML = '<div class="preview-slot filled"><span class="ps-avatar">01</span><div><b>' + esc(name) + '</b><span>' + (state.user ? 'READY' : 'LOGIN') + '</span></div></div>'
+    const rank = state.user ? rankOf(state.user.rating).current.name : '';
+    box.innerHTML = '<div class="preview-slot filled"><span class="ps-avatar">01</span><div><b>' + esc(name) + '</b><span>' + (state.user ? esc(rank) + ' · READY' : 'LOGIN') + '</span></div></div>'
       + '<div class="preview-slot"><span class="ps-avatar">02</span><div><b>队友</b><span>TEAMMATE</span></div></div>'
       + '<div class="preview-slot"><span class="ps-avatar">03</span><div><b>对手</b><span>RIVAL</span></div></div>'
       + '<div class="preview-slot"><span class="ps-avatar">04</span><div><b>对手</b><span>RIVAL</span></div></div>';
@@ -1596,7 +1643,7 @@
       }).join('') + '</div>'
       + '<div class="result-actions"><button class="btn btn-primary" id="teamRematchBtn" type="button">再来一局 2V2</button>'
       + '<button class="btn btn-ghost" id="teamBackBtn" type="button">返回配置</button>'
-      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z166">回到 1V1</a></div>'
+      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z167">回到 1V1</a></div>'
       + '<p class="result-note">团队结算：胜 +25 赛季分 / 平 +8 / 负 +3；个人 rating 胜 +10 / 负 -8。合作共写的团队分已包含 AI 协审加成（如有）。</p>';
     const again = $('#teamRematchBtn');
     if (again) again.addEventListener('click', () => {
@@ -1675,6 +1722,29 @@
     if (friendSearchInput) {
       friendSearchInput.addEventListener('keydown', (event) => {
         if (event.key === 'Enter') { event.preventDefault(); runFriendSearch(false); }
+      });
+    }
+
+    const hero = $('.team-hero');
+    const visual = $('.duo-visual');
+    if (hero && visual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !window.matchMedia('(pointer: coarse)').matches) {
+      let raf = 0, px = 0.5, py = 0.5;
+      const paintTilt = () => {
+        raf = 0;
+        visual.style.setProperty('--tilt-x', (-(py - 0.5) * 5.2).toFixed(2) + 'deg');
+        visual.style.setProperty('--tilt-y', ((px - 0.5) * 7.2).toFixed(2) + 'deg');
+        visual.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+        visual.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+      };
+      hero.addEventListener('pointermove', (event) => {
+        const rect = hero.getBoundingClientRect();
+        px = Math.max(0, Math.min(1, (event.clientX - rect.left) / Math.max(1, rect.width)));
+        py = Math.max(0, Math.min(1, (event.clientY - rect.top) / Math.max(1, rect.height)));
+        if (!raf) raf = requestAnimationFrame(paintTilt);
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => {
+        px = 0.5; py = 0.5;
+        if (!raf) raf = requestAnimationFrame(paintTilt);
       });
     }
 

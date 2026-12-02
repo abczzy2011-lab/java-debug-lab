@@ -7,8 +7,8 @@
 <meta name="color-scheme" content="dark">
 <title>竞技场 · 极光 Aurora | 1V1 / 2V2 编程竞技</title>
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
-<link rel="preload" href="./assets/css/arena.css?v=20261203z166" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z166">
+<link rel="preload" href="./assets/css/arena.css?v=20261203z167" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z167">
 </head>
 <body>
 <div class="arena-bg" aria-hidden="true">
@@ -36,7 +36,7 @@
   </button>
   <nav class="top-nav" aria-label="主导航">
     <button class="nav-btn active" data-view="home" type="button">竞技场</button>
-    <a class="nav-btn" href="./team.html?v=20261203z166">2V2 团队战</a>
+    <a class="nav-btn" href="./team.html?v=20261203z167">2V2 团队战</a>
     <button class="nav-btn" data-view="board" type="button">排行榜</button>
     <button class="nav-btn" data-view="sounds" type="button">音效库</button>
     <button class="nav-btn" data-view="profile" type="button">个人主页</button>
@@ -58,7 +58,7 @@
         <div class="hero-cta">
           <button class="btn btn-primary btn-lg" id="heroMatchBtn" type="button">开始 1V1 匹配 <span class="arw">→</span></button>
           <button class="btn btn-ghost btn-lg" id="heroBotBtn" type="button"><span class="hero-bot-glyph">⌁</span> 人机对战</button>
-          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z166"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
+          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z167"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
           <button class="btn btn-ghost btn-lg" data-view="board" type="button">查看天梯</button>
         </div>
         <div class="hero-stats">
@@ -130,7 +130,7 @@
       <div>
         <div class="glass panel">
           <div class="section-head">
-            <div><h2>赛季天梯 <span class="en">LEADERBOARD</span></h2><p id="homeBoardSub">S1 · 极光 · 实时排名</p></div>
+            <div><h2>赛季天梯 <span class="en">LEADERBOARD</span></h2><p id="homeBoardSub">S1 · 极光 · 实时排名 · 段位永久</p></div>
             <button class="btn btn-text" data-view="board" type="button">全部 →</button>
           </div>
           <div class="board-mini" id="homeBoard"><div class="loading"><span class="spin"></span>加载赛季排行</div></div>
@@ -175,7 +175,7 @@
             <div class="tagline" id="profileTagline">登录后写下你的竞技宣言。</div>
             <div class="id-badges">
               <span class="badge rank" id="profileRankBadge">未定级</span>
-              <span class="badge season" id="profileSeasonBadge">S1 · 极光</span>
+              <span class="badge season" id="profileSeasonBadge">S1 · 赛季</span>
               <span class="badge live" id="profileStreakBadge">0 连胜</span>
             </div>
           </div>
@@ -244,7 +244,7 @@
       <div class="board-hero-main">
         <div class="eyebrow">SEASON LADDER / 天梯</div>
         <h1>天梯排行</h1>
-        <p id="boardHeroSub">S1「极光」Aurora · 按评分排序。赢下 1V1 提升评分与赛季积分；赛季结束后积分清零，段位按新赛季重新定级。</p>
+        <p id="boardHeroSub">S1「极光」Aurora · 按评分排序。段位由 rating 决定，跨赛季长期保留；赛季只记录赛季积分，不重置段位。</p>
         <div class="board-stat-strip">
           <div class="bs"><b id="statPlayers">—</b><span>PLAYERS</span></div>
           <div class="bs"><b id="statMatches">—</b><span>MATCHES</span></div>
@@ -348,8 +348,8 @@
 
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261203z166" defer></script>
-<script src="./assets/js/arena-api.js?v=20261203z166" defer></script>
-<script src="./assets/js/arena-app.js?v=20261203z166" defer></script>
+<script src="./assets/js/arena-data.js?v=20261203z167" defer></script>
+<script src="./assets/js/arena-api.js?v=20261203z167" defer></script>
+<script src="./assets/js/arena-app.js?v=20261203z167" defer></script>
 </body>
 </html>
