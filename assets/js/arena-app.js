@@ -1,5 +1,5 @@
 /* ============================================================
-   ARENA · 极光竞技场  z159
+   ARENA · 极光竞技场  z160
    页面状态机 / 匹配 / 答题 / 输出实现 / 结算
    ============================================================ */
 (function () {
@@ -142,7 +142,7 @@
     try { history.replaceState(null, '', '#' + name); } catch (e) {}
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (name === 'profile') renderProfile();
-    if (name === 'board') loadLeaderboard();
+    if (name === 'board') loadLeaderboard(true);
     if (name === 'sounds') renderSounds();
   }
 
