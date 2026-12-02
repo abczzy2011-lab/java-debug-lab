@@ -17,7 +17,6 @@ html.fx-motion .fx-intro{
 }
 html.fx-motion .fx-intro.fx-in{
   animation:fx-rise .72s var(--fx-ease) var(--fx-delay,0s) both;
-  will-change:transform,opacity;
 }
 @keyframes fx-rise{
   from{opacity:0;transform:translate3d(0,var(--fx-intro-y,14px),0)}
@@ -30,7 +29,6 @@ html.fx-motion .fx-reveal{
 }
 html.fx-motion .fx-reveal.fx-in{
   animation:fx-reveal .66s var(--fx-ease) var(--fx-delay,0s) both;
-  will-change:transform,opacity;
 }
 @keyframes fx-reveal{
   from{opacity:0;transform:translate3d(0,var(--fx-reveal-y,12px),0) scale(.998)}
@@ -90,9 +88,8 @@ html.fx-motion .fx-tilt:hover .fx-glint{opacity:.92;will-change:opacity}
 }
 .fx-progress.fx-on{opacity:.92}
 
-/* z133 · 指针光效：柔光慢半拍、圆环跟手。
-   悬停可点元素时放大，按下收拢，静止后自动变淡；
-   触屏、窄屏与减少动画时不渲染，也不接管任何点击。 */
+/* z133 · 指针光效：柔光贴合指针，悬停可点元素时放大，
+   静止后自动变淡；触屏、窄屏与减少动画时不渲染，也不接管点击。 */
 .fx-cursor{
   position:fixed;left:0;top:0;width:100%;height:100%;
   z-index:869;pointer-events:none;
@@ -780,4 +777,36 @@ html[data-theme="light"] .code-lines{color:rgba(40,60,80,.55)}
   .breadcrumb i{flex:0 0 auto}
   .breadcrumb i:first-of-type{display:none}
   .breadcrumb span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* ============================================================
+   z151 · 性能：内容层不再做实时 backdrop blur
+   卡片自带高不透明度底色，模糊几乎看不出来；但每次指针移动
+   都会让浏览器重算上百个背景模糊层。这里只保留顶栏、悬浮控件
+   与弹层的模糊，内容卡/按钮改为实色半透明，滚动和指针恢复跟手。
+   ============================================================ */
+html[data-theme] body :where(
+  .btn,.btn-default,.card,.subject-card,.panel-card,.study-wrap,.topic-overview,
+  .chip,.hw-qcard,.logic-qcard,.review,.to-box,.study-body,.api-results,
+  .left-panel,.hw-left,.logic-left,.console,.wrongbook-cta,.study-card,
+  .lesson-item,.sec-card,.wb-card,.dict-item,.score-card,.trial-card,
+  .bug-card,.know-card,.lq-rcard,.term-card,.api-cn-item,.entry,.path-strip,
+  .editor-card,.result-panel,.rules-box,.brief-panel,.case-row,.bank-toolbar,
+  .lab-hero,.best-card,.rules-card,.hint-list,.hints-box,
+  .term-panel,.loader
+){
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html[data-theme] body .subject-icon::before{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+/* z151 · 全屏氛围光斑本身是软渐变，38px 实时模糊几乎看不出，
+   却让每个滚动帧都要重算一整屏滤镜；去掉滤镜与 30s 漂移动画，
+   保留配色与层次，滚动/进场不再为背景付合成成本。 */
+html body::before,
+html[data-theme] body::before{
+  filter:none!important;
+  animation:none!important;
 }

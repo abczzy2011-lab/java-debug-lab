@@ -376,9 +376,10 @@
     });
   }
 
-  /* z133 · 指针光效：一层跟随鼠标的柔光 + 环形高亮。
-     光斑慢半拍、圆环跟手；悬停可点元素时放大，按下时收拢，
-     静止 2.6 秒后自动变淡。触屏与减少动画时完全不挂载。 */
+  /* z133 · 指针光效：一层跟随鼠标的柔光。
+     直接使用指针坐标，不做缓动，避免大屏上“光斑追不上鼠标”；
+     悬停可点元素时放大，静止 2.6 秒后自动变淡。
+     触屏与减少动画时完全不挂载。 */
   function initCursor(){
     if(window.self !== window.top) return;
     if(!canMove() || !window.matchMedia) return;
@@ -395,18 +396,12 @@
     var HOT = 'a,button,[role="button"],[role="link"],summary,label,select,input,textarea,' +
       '.les,.ch-head,.fx-palette-row,.fx-quick-trigger,.theme-toggle,.nav-toggle,.foot-btn,.done-btn';
     var tx = (window.innerWidth || 0) / 2, ty = (window.innerHeight || 0) / 2;
-    var gx = tx, gy = ty;
     var rafId = 0, idleTimer = 0, shown = false;
 
     function frame(){
       rafId = 0;
-      var dx = tx - gx, dy = ty - gy;
-      gx += dx * 0.16; gy += dy * 0.16;
-      glow.style.setProperty('--fx-x', gx.toFixed(2) + 'px');
-      glow.style.setProperty('--fx-y', gy.toFixed(2) + 'px');
-      if(Math.abs(dx) + Math.abs(dy) > 0.35){
-        rafId = window.requestAnimationFrame(frame);
-      }
+      glow.style.setProperty('--fx-x', tx.toFixed(2) + 'px');
+      glow.style.setProperty('--fx-y', ty.toFixed(2) + 'px');
     }
     function wake(){
       layer.classList.remove('is-idle');
