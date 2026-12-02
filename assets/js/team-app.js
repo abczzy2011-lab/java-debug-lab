@@ -17,6 +17,13 @@
     view: 'setup',
     authTab: 'login',
     pendingStart: false,
+    pendingFriends: false,
+    friends: {
+      open: false, loading: false, searchQ: '', results: [],
+      list: { friends: [], incoming: [], outgoing: [], incomingCount: 0 },
+      invites: { incoming: [], outgoing: [], incomingCount: 0 },
+      poll: null, lastEnteredMatchId: '', refreshAgain: false, version: 0, searchSeq: 0,
+    },
     queue: { ticketId: null, poll: null, seconds: 0, players: 1 },
     match: null,
     matchPoll: null,
@@ -72,7 +79,7 @@
     if (!slot) return;
     if (state.user) {
       const name = state.user.nickname || state.user.username || 'PLAYER';
-      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261202z163" title="打开 1V1 个人主页">'
+      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z164" title="打开 1V1 个人主页">'
         + '<img src="' + esc(avatar(state.user)) + '" alt="">'
         + '<div><b>' + esc(name) + '</b><small>2V2 READY</small></div></a>'
         + '<button class="btn btn-ghost btn-sm" id="teamLogoutBtn" type="button">退出</button>';
@@ -81,6 +88,10 @@
         await API.logout();
         API.clearToken();
         state.user = null;
+        stopFriendPolling();
+        closeFriends();
+        state.friends.list = { friends: [], incoming: [], outgoing: [], incomingCount: 0 };
+        state.friends.invites = { incoming: [], outgoing: [], incomingCount: 0 };
         renderAuthSlot();
         renderSetup();
         toast('已退出账号');
@@ -90,6 +101,7 @@
         + '<button class="btn btn-primary btn-sm" id="teamRegisterBtn" type="button">注册</button>';
       bindAuthButtons();
     }
+    renderFriendsEntry();
   }
   function bindAuthButtons() {
     const login = $('#teamLoginBtn');
@@ -146,15 +158,363 @@
       closeAuth();
       renderAuthSlot();
       renderSetup();
+      startFriendPolling();
+      loadFriendData({ silent: true });
       toast(state.authTab === 'register' ? '账号已创建，开始组队' : '已登录，开始组队');
       if (state.pendingStart) {
         state.pendingStart = false;
         startQueue();
       }
+      if (state.pendingFriends) {
+        state.pendingFriends = false;
+        openFriends();
+      }
     } catch (e2) {
       if (err) { err.textContent = e2.message || '登录失败，请重试。'; err.classList.add('show'); }
     } finally {
       if (submit) { submit.disabled = false; renderAuthTab(); }
+    }
+  }
+
+  /* ---------------- friends ---------------- */
+  function friendUser(user) {
+    return {
+      id: user && user.id,
+      name: (user && (user.nickname || user.username)) || 'PLAYER',
+      username: (user && user.username) || '',
+      avatar: avatar(user),
+      rating: Number(user && user.rating || 1000),
+      wins: Number(user && user.wins || 0),
+    };
+  }
+  function friendConfigChips(invite) {
+    const lang = String(invite && invite.language || '').toUpperCase();
+    const mode = invite && invite.mode === 'coop' ? 'CO-OP' : 'SOLO';
+    const diff = String(invite && invite.difficulty || 'standard').toUpperCase();
+    return '<span class="friend-chip">' + esc(lang) + '</span>'
+      + '<span class="friend-chip">' + esc(mode) + '</span>'
+      + '<span class="friend-chip">' + esc(diff) + '</span>';
+  }
+  function friendRow(user, extraMeta, actions, pending) {
+    const u = friendUser(user);
+    return '<div class="friend-item' + (pending ? ' pending' : '') + '">'
+      + '<img class="friend-avatar" src="' + esc(u.avatar) + '" alt="">'
+      + '<div class="friend-meta"><b>' + esc(u.name) + '</b><small>@' + esc(u.username)
+      + ' · RATING <span class="friend-rating">' + u.rating + '</span>' + (extraMeta || '') + '</small></div>'
+      + '<div class="friend-actions">' + (actions || '') + '</div></div>';
+  }
+  function renderFriendsEntry() {
+    const btn = $('#teamFriendsBtn');
+    if (!btn) return;
+    btn.classList.toggle('hidden', !state.user);
+    const count = Number(state.friends.list.incomingCount || 0) + Number(state.friends.invites.incomingCount || 0);
+    const badge = $('#teamFriendBadge');
+    if (badge) {
+      badge.hidden = count <= 0;
+      badge.textContent = count > 9 ? '9+' : String(count);
+    }
+  }
+  function renderFriendPanel() {
+    const resultsBox = $('#teamFriendSearchResults');
+    if (resultsBox) {
+      const results = state.friends.results || [];
+      if (!state.friends.searchQ) resultsBox.innerHTML = '';
+      else if (!results.length) resultsBox.innerHTML = '<div class="friend-search-empty">没有找到匹配的玩家，换个用户名或昵称试试。</div>';
+      else resultsBox.innerHTML = results.map(item => {
+        const u = item.user;
+        let action = '';
+        if (item.relation === 'friend') action = '<span class="friend-chip ok">已是好友</span>';
+        else if (item.relation === 'outgoing') action = '<span class="friend-chip">已发送</span>';
+        else if (item.relation === 'incoming') {
+          action = '<button class="btn btn-primary btn-sm" type="button" data-friend-action="accept" data-request-id="' + esc(item.requestId) + '">接受</button>';
+        } else {
+          action = '<button class="btn btn-primary btn-sm" type="button" data-friend-action="add" data-user-id="' + esc(u.id) + '">加好友</button>';
+        }
+        return friendRow(u, '', action);
+      }).join('');
+    }
+
+    const requestBox = $('#teamFriendRequestsSection');
+    if (requestBox) {
+      const incoming = state.friends.list.incoming || [];
+      requestBox.innerHTML = !incoming.length ? '' : '<div class="friend-section-head"><b>好友申请</b><span>' + incoming.length + ' INCOMING</span></div>'
+        + '<div class="friend-list">' + incoming.map(item => friendRow(item.user,
+          ' · <span class="friend-chip hot">待处理</span>',
+          '<button class="btn btn-primary btn-sm" type="button" data-friend-action="accept" data-request-id="' + esc(item.requestId) + '">接受</button>'
+          + '<button class="btn btn-ghost btn-sm" type="button" data-friend-action="decline" data-request-id="' + esc(item.requestId) + '">拒绝</button>',
+          true,
+        )).join('') + '</div>';
+    }
+
+    const inviteBox = $('#teamFriendInvitesSection');
+    if (inviteBox) {
+      const incoming = state.friends.invites.incoming || [];
+      const outgoing = state.friends.invites.outgoing || [];
+      let html = '';
+      if (incoming.length) {
+        html += '<div class="friend-section-head"><b>收到的好友邀请</b><span>' + incoming.length + ' PENDING</span></div><div class="friend-list">';
+        html += incoming.map(invite => {
+          const actions = '<button class="btn btn-primary btn-sm" type="button" data-friend-action="invite-accept" data-invite-id="' + esc(invite.id) + '">接受并开局</button>'
+            + '<button class="btn btn-ghost btn-sm" type="button" data-friend-action="invite-decline" data-invite-id="' + esc(invite.id) + '">拒绝</button>';
+          return friendRow(invite.from, ' · <span class="friend-invite-line">' + friendConfigChips(invite) + '</span>', actions, true);
+        }).join('');
+        html += '</div>';
+      }
+      if (outgoing.length) {
+        html += '<div class="friend-section-head" style="margin-top:' + (incoming.length ? '14px' : '0') + '"><b>我发出的邀请</b><span>' + outgoing.length + ' SENT</span></div><div class="friend-list">';
+        html += outgoing.map(invite => {
+          let actions = '';
+          let extra = ' · <span class="friend-invite-line">' + friendConfigChips(invite) + '</span>';
+          if (invite.status === 'pending') {
+            actions = '<span class="friend-chip hot">等待接受</span><button class="btn btn-ghost btn-sm" type="button" data-friend-action="invite-cancel" data-invite-id="' + esc(invite.id) + '">取消</button>';
+          } else if (invite.status === 'accepted' && invite.matchId) {
+            actions = '<span class="friend-chip ok">已接受</span><button class="btn btn-primary btn-sm" type="button" data-friend-action="invite-enter" data-match-id="' + esc(invite.matchId) + '">进入对局</button>';
+          } else if (invite.status === 'declined') {
+            actions = '<span class="friend-chip">已拒绝</span>';
+          } else {
+            actions = '<span class="friend-chip">已取消</span>';
+          }
+          return friendRow(invite.to, extra, actions, invite.status === 'pending');
+        }).join('');
+        html += '</div>';
+      }
+      inviteBox.innerHTML = html;
+    }
+
+    const listBox = $('#teamFriendListSection');
+    if (listBox) {
+      const friends = state.friends.list.friends || [];
+      listBox.innerHTML = '<div class="friend-section-head"><b>我的好友</b><span>' + friends.length + ' READY</span></div>'
+        + (friends.length ? '<div class="friend-list">' + friends.map(item => friendRow(item.user,
+          ' · W ' + friendUser(item.user).wins,
+          '<button class="btn btn-primary btn-sm" type="button" data-friend-action="invite" data-user-id="' + esc(item.user.id) + '">邀请 2V2</button>'
+          + '<button class="btn btn-ghost btn-sm" type="button" data-friend-action="remove" data-user-id="' + esc(item.user.id) + '">删除</button>',
+        )).join('') + '</div>'
+          : '<div class="friend-empty">还没有好友。搜索上面的用户名或昵称，发送第一条好友申请。</div>');
+    }
+  }
+  function openFriends() {
+    if (!state.user) {
+      state.pendingFriends = true;
+      openAuth('login');
+      return;
+    }
+    const modal = $('#teamFriendsModal');
+    if (!modal) return;
+    state.friends.open = true;
+    modal.classList.add('open');
+    renderFriendPanel();
+    loadFriendData({ silent: true });
+    setTimeout(() => { const input = $('#teamFriendSearchInput'); if (input) input.focus(); }, 80);
+  }
+  function closeFriends() {
+    state.friends.open = false;
+    const modal = $('#teamFriendsModal');
+    if (modal) modal.classList.remove('open');
+  }
+  function stopFriendPolling() {
+    if (state.friends.poll) {
+      clearInterval(state.friends.poll);
+      state.friends.poll = null;
+    }
+  }
+  function startFriendPolling() {
+    stopFriendPolling();
+    if (!state.user) return;
+    state.friends.poll = setInterval(() => {
+      if (!document.hidden) loadFriendData({ silent: true });
+    }, 7000);
+  }
+  async function loadFriendData(opts) {
+    if (!state.user) return;
+    if (state.friends.loading) {
+      state.friends.refreshAgain = true;
+      return;
+    }
+    state.friends.loading = true;
+    const version = state.friends.version;
+    try {
+      const [list, invites] = await Promise.all([API.friendList(), API.friendInvites()]);
+      if (version !== state.friends.version) {
+        state.friends.refreshAgain = true;
+        return;
+      }
+      state.friends.list = {
+        friends: list.friends || [],
+        incoming: list.incoming || [],
+        outgoing: list.outgoing || [],
+        incomingCount: Number(list.incomingCount || 0),
+      };
+      state.friends.invites = {
+        incoming: invites.incoming || [],
+        outgoing: invites.outgoing || [],
+        incomingCount: Number(invites.incomingCount || 0),
+      };
+      renderFriendsEntry();
+      if (state.friends.open) renderFriendPanel();
+      const accepted = state.friends.invites.outgoing.find(i =>
+        i.status === 'accepted' && i.matchId && i.matchId !== state.friends.lastEnteredMatchId
+      );
+      if (accepted && state.view === 'setup' && !state.match
+        && (Date.now() - Number(accepted.createdAt || 0)) < 5 * 60 * 1000) {
+        state.friends.lastEnteredMatchId = accepted.matchId;
+        await enterFriendMatch(accepted.matchId, '好友已接受邀请，进入好友房');
+      }
+    } catch (e) {
+      if (e.status === 401) {
+        state.user = null;
+        API.clearToken();
+        stopFriendPolling();
+        closeFriends();
+        renderAuthSlot();
+        renderSetup();
+        toast('登录已过期，请重新登录');
+      } else if (!opts || !opts.silent) {
+        toast(e.message || '好友列表加载失败');
+      }
+    } finally {
+      state.friends.loading = false;
+      if (state.friends.refreshAgain) {
+        state.friends.refreshAgain = false;
+        loadFriendData({ silent: true });
+      }
+    }
+  }
+  async function enterFriendMatch(matchId, message) {
+    if (!matchId) return false;
+    try {
+      const data = await API.teamMatch(matchId);
+      const match = data.match;
+      if (!match || match.status === 'finished') {
+        if (message) toast('这局好友房已经结束');
+        return false;
+      }
+      closeFriends();
+      enterMatch(match);
+      if (message) toast(message);
+      return true;
+    } catch (e) {
+      toast(e.message || '无法进入好友房');
+      return false;
+    }
+  }
+  async function runFriendSearch(quiet) {
+    if (!state.user) return;
+    const input = $('#teamFriendSearchInput');
+    const q = String(input && input.value || '').trim();
+    state.friends.searchQ = q;
+    if (!q) {
+      state.friends.results = [];
+      renderFriendPanel();
+      return;
+    }
+    const btn = $('#teamFriendSearchBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '搜索中…'; }
+    const seq = ++state.friends.searchSeq;
+    try {
+      const data = await API.friendSearch(q);
+      if (seq !== state.friends.searchSeq) return;
+      state.friends.results = data.results || [];
+      renderFriendPanel();
+    } catch (e) {
+      if (seq === state.friends.searchSeq && !quiet) toast(e.message || '搜索失败');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '搜索'; }
+    }
+  }
+  function markFriendsDirty() {
+    state.friends.version += 1;
+    renderFriendState();
+  }
+  function renderFriendState() {
+    renderFriendsEntry();
+    if (state.friends.open) renderFriendPanel();
+  }
+  async function onFriendAction(event) {
+    const trigger = event.target.closest('[data-friend-action]');
+    if (!trigger) return;
+    const action = trigger.dataset.friendAction;
+    const userId = trigger.dataset.userId || '';
+    const requestId = trigger.dataset.requestId || '';
+    const inviteId = trigger.dataset.inviteId || '';
+    const matchId = trigger.dataset.matchId || '';
+    if (action === 'remove' && !window.confirm('删除这位好友？')) return;
+    trigger.disabled = true;
+    try {
+      if (action === 'add') {
+        const res = await API.friendRequest(userId);
+        const item = (state.friends.results || []).find(r => r.user && r.user.id === userId);
+        if (item) {
+          item.relation = res.state === 'friend' ? 'friend' : res.state === 'incoming' ? 'incoming' : 'outgoing';
+          item.requestId = res.requestId || item.requestId;
+        }
+        markFriendsDirty();
+        toast(res.state === 'incoming' ? (res.message || '对方已经向你发送了好友申请') : '好友申请已发送');
+        await loadFriendData({ silent: true });
+        await runFriendSearch(true);
+      } else if (action === 'accept') {
+        const res = await API.friendAccept(requestId);
+        state.friends.list.incoming = (state.friends.list.incoming || []).filter(item => item.requestId !== requestId);
+        if (res.friend) {
+          state.friends.list.friends = (state.friends.list.friends || []).filter(item => item.user.id !== res.friend.user.id);
+          state.friends.list.friends.unshift(res.friend);
+        }
+        state.friends.list.incomingCount = state.friends.list.incoming.length;
+        markFriendsDirty();
+        toast('已成为好友');
+        await loadFriendData({ silent: true });
+        await runFriendSearch(true);
+      } else if (action === 'decline') {
+        await API.friendDecline(requestId);
+        state.friends.list.incoming = (state.friends.list.incoming || []).filter(item => item.requestId !== requestId);
+        state.friends.list.incomingCount = state.friends.list.incoming.length;
+        markFriendsDirty();
+        toast('已拒绝好友申请');
+        await loadFriendData({ silent: true });
+      } else if (action === 'remove') {
+        await API.friendRemove(userId);
+        state.friends.list.friends = (state.friends.list.friends || []).filter(item => item.user.id !== userId);
+        markFriendsDirty();
+        toast('已删除好友');
+        await loadFriendData({ silent: true });
+        await runFriendSearch(true);
+      } else if (action === 'invite') {
+        const res = await API.friendInvite(userId, state.setup.language, state.setup.mode, state.setup.difficulty);
+        if (res.invite) {
+          state.friends.invites.outgoing = (state.friends.invites.outgoing || []).filter(item => item.id !== res.invite.id);
+          state.friends.invites.outgoing.unshift(res.invite);
+        }
+        const name = res.invite && res.invite.to ? (res.invite.to.nickname || res.invite.to.username) : '好友';
+        markFriendsDirty();
+        toast('已邀请 ' + name + '，等待对方接受');
+        await loadFriendData({ silent: true });
+      } else if (action === 'invite-accept') {
+        const res = await API.friendInviteAccept(inviteId);
+        state.friends.invites.incoming = (state.friends.invites.incoming || []).filter(item => item.id !== inviteId);
+        state.friends.invites.incomingCount = state.friends.invites.incoming.length;
+        markFriendsDirty();
+        await enterFriendMatch(res.matchId, '好友房已开始');
+      } else if (action === 'invite-decline') {
+        await API.friendInviteDecline(inviteId);
+        state.friends.invites.incoming = (state.friends.invites.incoming || []).filter(item => item.id !== inviteId);
+        state.friends.invites.incomingCount = state.friends.invites.incoming.length;
+        markFriendsDirty();
+        toast('已拒绝好友邀请');
+        await loadFriendData({ silent: true });
+      } else if (action === 'invite-cancel') {
+        await API.friendInviteCancel(inviteId);
+        const outgoing = state.friends.invites.outgoing || [];
+        const item = outgoing.find(i => i.id === inviteId);
+        if (item) item.status = 'cancelled';
+        markFriendsDirty();
+        toast('已取消好友邀请');
+        await loadFriendData({ silent: true });
+      } else if (action === 'invite-enter') {
+        await enterFriendMatch(matchId, '进入好友房');
+      }
+    } catch (e) {
+      toast(e.message || '好友操作失败');
+      trigger.disabled = false;
     }
   }
 
@@ -295,6 +655,9 @@
   /* ---------------- match lifecycle ---------------- */
   function enterMatch(match) {
     stopQueuePolling();
+    const pendingTicket = state.queue.ticketId;
+    state.queue.ticketId = null;
+    if (pendingTicket) API.teamCancelQueue(pendingTicket).catch(() => null);
     document.body.classList.remove('queueing');
     const qp = $('#teamQueuePanel');
     if (qp) qp.classList.add('hidden');
@@ -820,7 +1183,7 @@
       }).join('') + '</div>'
       + '<div class="result-actions"><button class="btn btn-primary" id="teamRematchBtn" type="button">再来一局 2V2</button>'
       + '<button class="btn btn-ghost" id="teamBackBtn" type="button">返回配置</button>'
-      + '<a class="btn btn-ghost" href="./arena.html?v=20261202z163">回到 1V1</a></div>'
+      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z164">回到 1V1</a></div>'
       + '<p class="result-note">团队结算：胜 +25 赛季分 / 平 +8 / 负 +3；个人 rating 胜 +10 / 负 -8。合作共写的团队分已包含 AI 协审加成（如有）。</p>';
     const again = $('#teamRematchBtn');
     if (again) again.addEventListener('click', () => {
@@ -882,6 +1245,26 @@
     const form = $('#teamAuthForm');
     if (form) form.addEventListener('submit', submitAuth);
 
+    const friendsBtn = $('#teamFriendsBtn');
+    if (friendsBtn) friendsBtn.addEventListener('click', openFriends);
+    const friendsClose = $('#teamFriendsClose');
+    if (friendsClose) friendsClose.addEventListener('click', closeFriends);
+    const friendsModal = $('#teamFriendsModal');
+    if (friendsModal) {
+      friendsModal.addEventListener('click', (event) => {
+        if (event.target === friendsModal) closeFriends();
+        else onFriendAction(event);
+      });
+    }
+    const friendSearchBtn = $('#teamFriendSearchBtn');
+    if (friendSearchBtn) friendSearchBtn.addEventListener('click', () => runFriendSearch(false));
+    const friendSearchInput = $('#teamFriendSearchInput');
+    if (friendSearchInput) {
+      friendSearchInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') { event.preventDefault(); runFriendSearch(false); }
+      });
+    }
+
     const ed = $('#teamCodeEditor');
     if (ed) {
       ed.addEventListener('input', () => {
@@ -931,6 +1314,10 @@
     }
     renderAuthSlot();
     renderSetup();
+    if (state.user) {
+      startFriendPolling();
+      loadFriendData({ silent: true });
+    }
     const params = new URLSearchParams(location.search);
     const matchId = params.get('match');
     if (matchId && state.user) {
@@ -941,6 +1328,7 @@
         toast('无法打开这局 2V2 对局');
       }
     }
+    if (state.user && params.get('friends') === '1') openFriends();
     if (!state.user && params.get('auth') === '1') openAuth('login');
   }
 

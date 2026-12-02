@@ -7,9 +7,9 @@
 <meta name="color-scheme" content="dark">
 <title>2V2 团队战 · 极光 Aurora | 编程竞技</title>
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
-<link rel="preload" href="./assets/css/arena.css?v=20261202z163" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261202z163">
-<link rel="stylesheet" href="./assets/css/team.css?v=20261202z163">
+<link rel="preload" href="./assets/css/arena.css?v=20261203z164" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z164">
+<link rel="stylesheet" href="./assets/css/team.css?v=20261203z164">
 </head>
 <body class="team-page">
 <div class="arena-bg" aria-hidden="true">
@@ -20,7 +20,7 @@
 <div class="arena-noise" aria-hidden="true"></div>
 
 <header class="topbar">
-  <a class="brand" href="./arena.html?v=20261202z163" aria-label="回到竞技场首页">
+  <a class="brand" href="./arena.html?v=20261203z164" aria-label="回到竞技场首页">
     <div class="brand-mark">
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2" opacity=".8"/>
@@ -33,10 +33,13 @@
   </a>
   <div class="team-season-pill"><span class="dot"></span>SEASON 01 · AURORA</div>
   <nav class="top-nav" aria-label="主导航">
-    <a class="nav-btn" href="./arena.html?v=20261202z163">1V1 竞技场</a>
-    <a class="nav-btn active" href="./team.html?v=20261202z163">2V2 团队战</a>
-    <a class="nav-btn" href="./arena.html?v=20261202z163#board">排行榜</a>
+    <a class="nav-btn" href="./arena.html?v=20261203z164">1V1 竞技场</a>
+    <a class="nav-btn active" href="./team.html?v=20261203z164">2V2 团队战</a>
+    <a class="nav-btn" href="./arena.html?v=20261203z164#board">排行榜</a>
   </nav>
+  <button class="btn btn-ghost btn-sm team-friends-entry hidden" id="teamFriendsBtn" type="button" aria-haspopup="dialog">
+    <span class="friend-label">好友</span><span class="friend-badge" id="teamFriendBadge" hidden>0</span>
+  </button>
   <div class="auth-slot" id="teamAuthSlot">
     <button class="btn btn-ghost btn-sm" id="teamLoginBtn" type="button">登录</button>
     <button class="btn btn-primary btn-sm" id="teamRegisterBtn" type="button">注册</button>
@@ -198,6 +201,35 @@
   </section>
 </main>
 
+<!-- 好友模式 -->
+<div class="modal-backdrop" id="teamFriendsModal" role="dialog" aria-modal="true" aria-labelledby="teamFriendsTitle">
+  <div class="modal friends-modal">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">SOCIAL LINK / FRIEND MODE</div>
+        <h2 id="teamFriendsTitle">好友模式</h2>
+        <p>搜索玩家加好友，或者邀请好友组成同一支 2V2 队伍。好友房为两名真人 + 两名 AI。</p>
+      </div>
+      <button class="modal-close" id="teamFriendsClose" type="button" aria-label="关闭好友面板">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="friend-search-box">
+        <div class="friend-search-head"><b>找玩家</b><span>USERNAME / NICKNAME</span></div>
+        <div class="friend-search-row">
+          <input id="teamFriendSearchInput" type="search" maxlength="32" autocomplete="off" placeholder="输入用户名或昵称，例如 ziyuan">
+          <button class="btn btn-primary btn-sm" id="teamFriendSearchBtn" type="button">搜索</button>
+        </div>
+        <div class="friend-search-results" id="teamFriendSearchResults"></div>
+      </div>
+
+      <div class="friend-section" id="teamFriendRequestsSection"></div>
+      <div class="friend-section" id="teamFriendInvitesSection"></div>
+      <div class="friend-section" id="teamFriendListSection"></div>
+      <div class="friend-panel-note">好友邀请会直接创建一局 2V2：你和好友在 TEAM A，TEAM B 由 AI 补齐。双方都空出来才能开局。</div>
+    </div>
+  </div>
+</div>
+
 <!-- 登录 / 注册 -->
 <div class="modal-backdrop" id="teamAuthModal" role="dialog" aria-modal="true" aria-labelledby="teamAuthTitle">
   <div class="modal auth-modal">
@@ -221,8 +253,8 @@
 
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261202z163" defer></script>
-<script src="./assets/js/arena-api.js?v=20261202z163" defer></script>
-<script src="./assets/js/team-app.js?v=20261202z163" defer></script>
+<script src="./assets/js/arena-data.js?v=20261203z164" defer></script>
+<script src="./assets/js/arena-api.js?v=20261203z164" defer></script>
+<script src="./assets/js/team-app.js?v=20261203z164" defer></script>
 </body>
 </html>

@@ -112,6 +112,21 @@
     teamSubmit(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/submit', { method: 'POST', body: payload, timeout: 16000 }); }
     teamDraft(id, team, qIndex) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/draft?team=' + team + '&qIndex=' + qIndex); }
     teamDraftSave(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/draft', { method: 'POST', body: payload }); }
+
+    /* Friend mode */
+    friendSearch(q) { return this.request('/api/friends/search?q=' + encodeURIComponent(q)); }
+    friendList() { return this.request('/api/friends'); }
+    friendRequest(userId) { return this.request('/api/friends/request', { method: 'POST', body: { userId } }); }
+    friendAccept(requestId) { return this.request('/api/friends/requests/' + encodeURIComponent(requestId) + '/accept', { method: 'POST' }); }
+    friendDecline(requestId) { return this.request('/api/friends/requests/' + encodeURIComponent(requestId) + '/decline', { method: 'POST' }); }
+    friendRemove(userId) { return this.request('/api/friends/' + encodeURIComponent(userId), { method: 'DELETE' }); }
+    friendInvites() { return this.request('/api/friends/invites'); }
+    friendInvite(friendId, language, mode, difficulty) {
+      return this.request('/api/friends/invite', { method: 'POST', body: { friendId, language, mode, difficulty } });
+    }
+    friendInviteAccept(inviteId) { return this.request('/api/friends/invites/' + encodeURIComponent(inviteId) + '/accept', { method: 'POST', timeout: 16000 }); }
+    friendInviteDecline(inviteId) { return this.request('/api/friends/invites/' + encodeURIComponent(inviteId) + '/decline', { method: 'POST' }); }
+    friendInviteCancel(inviteId) { return this.request('/api/friends/invites/' + encodeURIComponent(inviteId) + '/cancel', { method: 'POST' }); }
   }
 
   window.ArenaAPI = new ArenaApi();
