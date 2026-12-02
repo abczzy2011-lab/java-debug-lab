@@ -780,7 +780,7 @@ span.apiref:hover{color:var(--accent);border-bottom-color:var(--accent)}
 <link rel="stylesheet" href="./assets/css/liquid-glass.css?v=20261123z47">
 <link rel="stylesheet" href="./assets/css/fullstack-entry.css?v=20261126z86">
 <link rel="stylesheet" href="./assets/css/java-doc.css?v=20261125z57">
-<link rel="stylesheet" href="./assets/css/site-fx.css?v=20261202z153">
+<link rel="stylesheet" href="./assets/css/site-fx.css?v=20261202z154">
 <link rel="stylesheet" href="./assets/css/site-theme.css?v=20261201z150">
 </head>
 <body>
@@ -1289,9 +1289,10 @@ span.apiref:hover{color:var(--accent);border-bottom-color:var(--accent)}
 </div>
 
 <!-- ==================== 术语解释弹层 ==================== -->
-<div id="term-overlay" onclick="if(event.target===this)closeTermCard()">
+<div id="term-overlay" role="dialog" aria-modal="true" aria-labelledby="to-title" aria-hidden="true" onclick="if(event.target===this)closeTermCard()">
   <div class="to-box">
-    <div class="to-title" id="to-title">术语</div>
+    <button class="to-close" type="button" aria-label="关闭术语解释" onclick="closeTermCard()">&times;</button>
+    <div class="to-title" id="to-title" data-fx-dialog-title>术语</div>
     <div class="to-cn" id="to-cn"></div>
     <div class="to-what" id="to-what"></div>
     <div class="to-analogy" id="to-analogy" style="display:none"></div>
@@ -1342,15 +1343,15 @@ span.apiref:hover{color:var(--accent);border-bottom-color:var(--accent)}
 </div>
 
 <!-- ==================== 复盘弹层（两科共用） ==================== -->
-<div class="overlay" id="review-overlay" onclick="if(event.target===this)closeReview()">
+<div class="overlay" id="review-overlay" role="dialog" aria-modal="true" aria-labelledby="review-title" aria-hidden="true" onclick="if(event.target===this)closeReview()">
   <div class="review">
     <div class="review-head">
       <div class="review-icon" id="review-icon"><img class="ui-ico ui-ico-review" src="./assets/icons/review.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="review-head-main">
-        <div class="review-title" id="review-title">本题得分</div>
+        <div class="review-title" id="review-title" data-fx-dialog-title>本题得分</div>
         <div class="review-sub" id="review-sub"></div>
       </div>
-      <button class="review-close" onclick="closeReview()">&times;</button>
+      <button class="review-close" onclick="closeReview()" aria-label="关闭复盘">&times;</button>
     </div>
     <div class="review-body" id="review-body"></div>
     <div class="review-foot">
@@ -1385,7 +1386,7 @@ span.apiref:hover{color:var(--accent);border-bottom-color:var(--accent)}
 /* 首页应用按需加载：学科卡是静态 HTML，不依赖 5.3 MB 应用包。
    学习中心、错题本、API 模式或键盘/指针预热时，才按顺序加载应用包与扩容数据。 */
 (function(){
-  var VERSION="20261201z144";
+  var VERSION="20261202z154";
   var CHAIN=[
     "./assets/js/home-bundle.js?v="+VERSION,
     "./assets/js/java-debug-expansion-z87.js?v=20261126z87f",
@@ -1582,7 +1583,7 @@ window.__JAVIS_CLOUD_BASE__ = window.__JAVIS_CLOUD_BASE__ || (function(){
   },{passive:true});
 })();
 </script>
-<script defer src="./assets/js/site-fx.js?v=20261202z153"></script>
+<script defer src="./assets/js/site-fx.js?v=20261202z154"></script>
 <script defer src="./assets/js/fullstack/fullstack-data.js?v=20261130z132"></script>
 <script defer src="./assets/js/fullstack/fullstack-entry.js?v=20261201z144"></script>
 </body>

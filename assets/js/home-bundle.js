@@ -14897,14 +14897,17 @@ function showReviewOverlay(){
   if(!ov)return;
   clearTimeout(reviewCloseTimer);
   ov.classList.remove('closing');
-  ov.classList.add('show');
+  showDialogA11y(ov,'#review-title');
 }
 function closeReview(){
   const ov=document.getElementById('review-overlay');
   if(!ov||!ov.classList.contains('show')||ov.classList.contains('closing'))return;
   ov.classList.add('closing');
   clearTimeout(reviewCloseTimer);
-  reviewCloseTimer=setTimeout(function(){ov.classList.remove('show','closing');},185);
+  reviewCloseTimer=setTimeout(function(){
+    ov.classList.remove('show','closing');
+    hideDialogA11y(ov);
+  },185);
 }
 function onReviewNext(){
   closeReview();
@@ -15873,6 +15876,9 @@ function buildLogicReview(){
 
 document.addEventListener('keydown',function(e){
   if(document.getElementById('review-overlay').classList.contains('show')&&e.key==='Escape'){closeReview();return;}
+  const termOverlay=document.getElementById('term-overlay');
+  if(termOverlay&&termOverlay.classList.contains('show')&&e.key==='Escape'){e.preventDefault();closeTermCard();return;}
+  if(trapDialogTab(e))return;
   if(S.screen==='practice'&&(e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();runUserCode();return;}
   /* 调试快捷键：F8 单步 / Shift+F8 停止 / F9 继续（对齐 IDEA 习惯） */
   if(S.screen==='practice'&&D.active){
@@ -20730,7 +20736,7 @@ document.addEventListener('click',function(e){
       }
       if(t.classList.contains('term')){
         const n=t.getAttribute('data-term');
-        if(n){e.preventDefault();openTermCard(n);return;}
+        if(n){e.preventDefault();openTermCard(n,t);return;}
       }
     }
     t=t.parentNode;
@@ -20751,14 +20757,63 @@ function termsIn(txt){
   return Object.keys(found).sort();
 }
 let termCloseTimer=0;
-function showTermOverlay(){
+/* z154 · 浮层统一收口：焦点进入、Tab 循环、Esc 关闭、关闭后回到触发点。
+   术语卡和复盘卡都使用这套逻辑，避免手机/键盘用户被留在背景页。 */
+function dialogFocusables(ov){
+  return Array.prototype.filter.call(
+    ov.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'),
+    function(el){ return el.offsetParent !== null; }
+  );
+}
+function showDialogA11y(ov,titleSel,returnFocus){
+  if(!ov)return;
+  if(!ov.classList.contains('show'))ov.__fxReturnFocus=returnFocus||document.activeElement;
+  ov.setAttribute('aria-hidden','false');
+  ov.classList.add('show');
+  document.documentElement.classList.add('fx-dialog-open');
+  const title=titleSel?ov.querySelector(titleSel):null;
+  if(title){
+    title.setAttribute('tabindex','-1');
+    requestAnimationFrame(function(){if(ov.classList.contains('show'))title.focus({preventScroll:true});});
+  }
+}
+function hideDialogA11y(ov){
+  if(!ov)return;
+  ov.setAttribute('aria-hidden','true');
+  document.documentElement.classList.toggle('fx-dialog-open',!!document.querySelector('#term-overlay.show,#review-overlay.show'));
+  const back=ov.__fxReturnFocus;
+  ov.__fxReturnFocus=null;
+  if(back&&document.contains(back)&&back.focus){
+    if(!back.hasAttribute('tabindex'))back.setAttribute('tabindex','-1');
+    back.focus({preventScroll:true});
+  }
+}
+function trapDialogTab(e){
+  const tov=document.getElementById('term-overlay');
+  const rov=document.getElementById('review-overlay');
+  const ov=tov&&tov.classList.contains('show')?tov:(rov&&rov.classList.contains('show')?rov:null);
+  if(!ov||e.key!=='Tab')return false;
+  const list=dialogFocusables(ov);
+  if(!list.length)return false;
+  const active=document.activeElement;
+  const first=list[0],last=list[list.length-1];
+  if(active===ov.querySelector('[data-fx-dialog-title]')||!ov.contains(active)){
+    e.preventDefault();
+    (e.shiftKey?last:first).focus();
+    return true;
+  }
+  if(e.shiftKey&&active===first){e.preventDefault();last.focus();return true;}
+  if(!e.shiftKey&&active===last){e.preventDefault();first.focus();return true;}
+  return false;
+}
+function showTermOverlay(opener){
   const ov=document.getElementById('term-overlay');
   if(!ov)return;
   clearTimeout(termCloseTimer);
   ov.classList.remove('closing');
-  ov.classList.add('show');
+  showDialogA11y(ov,'#to-title',opener);
 }
-function openTermCard(name){
+function openTermCard(name,opener){
   const t=TERM_DICT[name];
   const ov=document.getElementById('term-overlay');
   if(!t){ /* 词典里没有：至少说明它是什么类型的缩写，不装懂 */
@@ -20767,7 +20822,7 @@ function openTermCard(name){
     document.getElementById('to-what').textContent='词典里暂时没有这个词条。可以先从上下文推断，或到「术语词典」搜索相关词。';
     document.getElementById('to-analogy').style.display='none';
     document.getElementById('to-why').style.display='none';
-    showTermOverlay();
+    showTermOverlay(opener);
     return;
   }
   document.getElementById('to-title').textContent=name;
@@ -20777,24 +20832,18 @@ function openTermCard(name){
   if(t.analogy){an.textContent='类比：'+t.analogy;an.style.display='block';}else an.style.display='none';
   const wh=document.getElementById('to-why');
   if(t.why){wh.textContent='为什么重要：'+t.why;wh.style.display='block';}else wh.style.display='none';
-  showTermOverlay();
+  showTermOverlay(opener);
 }
 function closeTermCard(){
   const ov=document.getElementById('term-overlay');
   if(!ov||!ov.classList.contains('show')||ov.classList.contains('closing'))return;
   ov.classList.add('closing');
   clearTimeout(termCloseTimer);
-  termCloseTimer=setTimeout(function(){ov.classList.remove('show','closing');},175);
+  termCloseTimer=setTimeout(function(){
+    ov.classList.remove('show','closing');
+    hideDialogA11y(ov);
+  },175);
 }
-/* 术语点击：容器级委托，动态内容也生效 */
-document.addEventListener('click',function(e){
-  let t=e.target;
-  while(t&&t!==document.body&&!(t.classList&&t.classList.contains('term')))t=t.parentNode;
-  if(t&&t!==document.body&&t.classList&&t.classList.contains('term')){
-    e.preventDefault();
-    openTermCard(t.getAttribute('data-term')||t.textContent);
-  }
-});
 /* ---- 术语词典页 ---- */
 let DICT_SUBJ='all';
 function openTermDict(){
@@ -20832,7 +20881,7 @@ function renderTermDict(){
     const t=TERM_DICT[k];
     const L=k.charAt(0).toUpperCase();
     if(L!==letter){letter=L;h+='<div class="dict-letter">'+esc(L)+'</div>';}
-    h+='<div class="dict-item" onclick="openTermCard(\''+escAttr(k)+'\')">'
+    h+='<div class="dict-item" onclick="openTermCard(\''+escAttr(k)+'\',this)">'
       +'<span class="di-n">'+esc(k)+'</span>'
       +(t.cn?'<span class="di-c">'+esc(t.cn)+'</span>':'')
       +'<div class="di-w">'+esc(t.what||'')+'</div></div>';
@@ -20851,7 +20900,7 @@ function lessonTermBlock(course){
     +'<div class="term-gloss">';
   list.forEach(function(k){
     const t=TERM_DICT[k]||{what:'（词典待补充）'};
-    h+='<div class="tg-item" onclick="openTermCard(\''+escAttr(k)+'\')">'
+    h+='<div class="tg-item" onclick="openTermCard(\''+escAttr(k)+'\',this)">'
       +'<span class="tg-n">'+esc(k)+'</span>'
       +(t.cn?'<span class="di-c">'+esc(t.cn)+'</span> ':'')
       +'<span class="tg-w">'+esc(t.what||'')+'</span></div>';
@@ -21920,7 +21969,7 @@ function renderWrongbook(){
         rel.forEach(function(tk){
           const tt=TERM_DICT[tk];
           if(!tt)return;
-          h+='<div class="tg-item" onclick="openTermCard(\''+escAttr(tk)+'\')"><span class="tg-n">'+esc(tk)+'</span>'
+          h+='<div class="tg-item" onclick="openTermCard(\''+escAttr(tk)+'\',this)"><span class="tg-n">'+esc(tk)+'</span>'
             +'<span class="tg-w">'+esc(tt.what||'')+'</span></div>';
         });
         h+='</div>';

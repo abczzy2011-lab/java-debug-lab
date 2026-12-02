@@ -853,3 +853,102 @@ html[data-theme="light"] [data-fx-kbd]:focus-visible{
     min-height:40px!important;font-size:10.5px!important;
   }
 }
+
+/* ============================================================
+   z154 · 体验细节
+   - 术语卡 / 复盘卡打开时锁定背景滚动，标题接收焦点
+   - 手机端把常用链接、筛选、次级按钮抬到更好点的高度
+   - Python API 的筛选与结果文字略微放大，减少眯眼
+   ============================================================ */
+html.fx-dialog-open,
+html.fx-dialog-open body{overflow:hidden!important}
+#term-overlay[role="dialog"] .to-title:focus,
+#review-overlay[role="dialog"] .review-title:focus{outline:none}
+/* 术语卡始终是深色玻璃层：浅色主题下原来的变量会把深底配成深字 */
+#term-overlay .to-box{background-color:rgba(12,23,37,.94)!important;color:#E8F1FA!important}
+#term-overlay .to-title{color:#8FC7FF!important}
+#term-overlay .to-cn{color:#B9C7D6!important}
+#term-overlay .to-what{color:#E8F1FA!important}
+#term-overlay .to-why{color:#B9C7D6!important}
+#term-overlay .to-api-label{color:#9FB0C4!important}
+#term-overlay .to-api-val{color:#E8F1FA!important}
+#term-overlay .to-api-keys span{
+  background:rgba(255,255,255,.07)!important;
+  border-color:rgba(255,255,255,.13)!important;
+  color:#C9D5E2!important;
+}
+#search{scroll-margin-top:80px}
+@media (max-width:760px){
+  .site-theme-toggle,.theme-toggle,.nav-toggle{
+    min-width:40px!important;min-height:40px!important;
+  }
+  .term-back,.landing-back{
+    display:inline-flex!important;align-items:center!important;min-height:40px!important;
+  }
+  .term-search{height:44px!important}
+  .term-filter{
+    height:38px!important;min-height:38px!important;font-size:10.5px!important;
+  }
+  .term-quiz-cta{height:38px!important}
+  .term-quiz-cta-small{height:36px!important}
+  .term-tutorial-cta{height:40px!important}
+  .term-hero-secondary{
+    display:inline-flex!important;align-items:center!important;min-height:36px!important;
+  }
+  .term-load-more,.term-show-all{height:40px!important}
+  #filters .filter{
+    min-height:34px!important;padding:0 9px!important;font-size:10.5px!important;
+  }
+  .mini{
+    display:inline-flex!important;align-items:center!important;min-height:38px!important;
+  }
+  .result-name{font-size:12px!important}
+  .result-desc{font-size:10.5px!important}
+  .result-k{font-size:9px!important}
+  .hero-copy p{font-size:11.5px!important}
+  .foot-note{font-size:10px!important}
+  .exam-scope-chip{min-height:40px!important}
+  .exam-sub-title p a{
+    display:inline-flex!important;align-items:center!important;min-height:30px!important;
+  }
+  .status-tabs button{min-height:38px!important;font-size:9.5px!important}
+  .fs-plan-link{
+    display:flex!important;align-items:center!important;min-height:40px!important;
+  }
+  .ref-chips button{min-height:40px!important}
+}
+/* 术语卡右上角关闭：长解释不用滚到底才能关 */
+#term-overlay .to-box{position:relative!important}
+#term-overlay .to-close{
+  position:absolute;top:10px;right:10px;width:38px;height:38px;
+  display:grid;place-items:center;padding:0;border-radius:50%;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);
+  color:#DCE6F2;font:400 22px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  cursor:pointer;transition:background .16s,border-color .16s,transform .16s;
+}
+#term-overlay .to-close:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.28)}
+#term-overlay .to-close:active{transform:scale(.94)}
+#term-overlay .to-close:focus-visible{outline:2px solid #8FC7FF;outline-offset:3px}
+#term-overlay .to-title{padding-right:46px}
+/* 浮层打开时收起左下导航与主题悬浮球，避免它们压在对话框上 */
+html.fx-dialog-open .fx-quick-trigger,
+html.fx-dialog-open .fx-top,
+html.fx-dialog-open .site-theme-toggle.is-fab,
+html.fx-dialog-open .jv-orb{
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+}
+#term-overlay,#review-overlay{z-index:1200!important}
+/* 触屏上把卡片内的小操作也抬到可点尺寸 */
+@media (hover:none),(pointer:coarse){
+  .term-reset{display:inline-flex;align-items:center;min-height:34px;padding:0 6px;font-size:10.5px}
+  .term-copy{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 9px;font-size:10px}
+  .term-master{height:auto;min-height:34px;padding:0 10px;font-size:10.5px}
+  .link-btn,.guide-copy{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 8px;font-size:10px}
+}
+/* 320 级窄屏：顶栏品牌与页面大标题重复，直接隐藏，避免 “Pytho…” 截断 */
+@media (max-width:360px){
+  .subbar .brand{display:none}
+  .subbar .home{flex:none}
+  .subbar .engine-badge{display:none!important}
+}
+html.fx-dialog-open{scrollbar-gutter:stable}
