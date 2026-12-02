@@ -99,6 +99,19 @@
     }
     leave(id) { return this.request('/api/match/' + encodeURIComponent(id), { method: 'DELETE' }).catch(() => null); }
     history() { return this.request('/api/match/history'); }
+
+    /* 2V2 team arena */
+    teamQueue(language, mode, difficulty = 'standard') {
+      return this.request('/api/team/queue', { method: 'POST', body: { language, mode, difficulty } });
+    }
+    teamQueueStatus(ticketId) { return this.request('/api/team/queue/' + encodeURIComponent(ticketId)); }
+    teamCancelQueue(ticketId) { return this.request('/api/team/queue/' + encodeURIComponent(ticketId), { method: 'DELETE' }).catch(() => null); }
+    teamFill(ticketId) { return this.request('/api/team/queue/' + encodeURIComponent(ticketId) + '/fill', { method: 'POST', timeout: 16000 }); }
+    teamMatch(id) { return this.request('/api/team/match/' + encodeURIComponent(id)); }
+    teamProgress(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/progress', { method: 'POST', body: payload, timeout: 16000 }); }
+    teamSubmit(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/submit', { method: 'POST', body: payload, timeout: 16000 }); }
+    teamDraft(id, team, qIndex) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/draft?team=' + team + '&qIndex=' + qIndex); }
+    teamDraftSave(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/draft', { method: 'POST', body: payload }); }
   }
 
   window.ArenaAPI = new ArenaApi();
