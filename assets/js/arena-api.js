@@ -87,8 +87,8 @@
     }
     queueStatus(ticketId) { return this.request('/api/queue/' + encodeURIComponent(ticketId)); }
     cancelQueue(ticketId) { return this.request('/api/queue/' + encodeURIComponent(ticketId), { method: 'DELETE' }).catch(() => null); }
-    startBot(language, mode, quizType) {
-      return this.request('/api/match/bot', { method: 'POST', body: { language, mode, quizType } });
+    startBot(language, mode, quizType, difficulty = 'standard') {
+      return this.request('/api/match/bot', { method: 'POST', body: { language, mode, quizType, difficulty } });
     }
     getMatch(id) { return this.request('/api/match/' + encodeURIComponent(id)); }
     progress(id, payload) { return this.request('/api/match/' + encodeURIComponent(id) + '/progress', { method: 'POST', body: payload }); }

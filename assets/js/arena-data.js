@@ -213,6 +213,18 @@
     ]
   };
 
+  const BOT_DIFFICULTIES = [
+    { id: 'rookie', name: '入门', en: 'ROOKIE', color: '#8fd6c8', accuracy: 0.34, codeMin: 60, codeMax: 170, tick: 3200, ratingOffset: -180, desc: '节奏较慢，适合熟悉题型。' },
+    { id: 'standard', name: '标准', en: 'STANDARD', color: '#e9c98b', accuracy: 0.56, codeMin: 110, codeMax: 230, tick: 2400, ratingOffset: 0, desc: '接近你的评分，正常压力。' },
+    { id: 'veteran', name: '困难', en: 'VETERAN', color: '#a78bfa', accuracy: 0.76, codeMin: 170, codeMax: 270, tick: 1700, ratingOffset: 150, desc: '出手更快，需要稳定发挥。' },
+    { id: 'aurora', name: '极光', en: 'AURORA', color: '#b8ff7a', accuracy: 0.92, codeMin: 220, codeMax: 300, tick: 1100, ratingOffset: 300, desc: '极限镜像，几乎不失误。' }
+  ];
+
+  function botDifficulty(id) {
+    const key = id && typeof id === 'object' ? id.id : id;
+    return BOT_DIFFICULTIES.find(d => d.id === key) || BOT_DIFFICULTIES[1];
+  }
+
   const SOUND_PACKS = [
     { id: 'default', name: '默认', en: 'Default', color: '#8BE9FD', desc: '干净的电子脉冲，第一套击杀音效。' },
     { id: 'sovereign', name: '主权', en: 'Sovereign', color: '#E8C989', desc: '冰晶与圣殿钟声，冷静而锋利。' },
@@ -275,7 +287,7 @@
   function packAudio(pack, n) { return `assets/audio/arena/${soundPack(pack).id}/${Math.max(1, Math.min(5, n))}.mp3`; }
 
   window.ArenaData = {
-    LANGUAGES, MODES, QUIZ_TYPES, QUIZ, CODE, SOUND_PACKS, AVATARS, CARDS,
-    pickQuestions, pickCode, language, soundPack, avatarPath, killImage, packAudio, hashSeed, rng
+    LANGUAGES, MODES, QUIZ_TYPES, QUIZ, CODE, SOUND_PACKS, AVATARS, CARDS, BOT_DIFFICULTIES,
+    pickQuestions, pickCode, language, soundPack, avatarPath, killImage, packAudio, hashSeed, rng, botDifficulty
   };
 })();

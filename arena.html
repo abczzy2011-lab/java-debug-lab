@@ -7,8 +7,8 @@
 <meta name="color-scheme" content="dark">
 <title>竞技场 · 极光 Aurora | 1V1 编程竞技</title>
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
-<link rel="preload" href="./assets/css/arena.css?v=20261202z160" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261202z160">
+<link rel="preload" href="./assets/css/arena.css?v=20261202z161" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261202z161">
 </head>
 <body>
 <div class="arena-bg" aria-hidden="true">
@@ -56,6 +56,7 @@
         <p class="hero-sub">四种语言，两种赛制。极速答题拼反应，输出实现拼硬实力。<b>连续答对</b>会点燃击杀音效与专属横幅；断连就从第一声重新开始。登录后匹配真人，游客也能继续使用普通练习。</p>
         <div class="hero-cta">
           <button class="btn btn-primary btn-lg" id="heroMatchBtn" type="button">开始 1V1 匹配 <span class="arw">→</span></button>
+          <button class="btn btn-ghost btn-lg" id="heroBotBtn" type="button"><span class="hero-bot-glyph">⌁</span> 人机对战</button>
           <button class="btn btn-ghost btn-lg" data-view="board" type="button">查看天梯</button>
         </div>
         <div class="hero-stats">
@@ -298,7 +299,7 @@
 <div class="modal-backdrop" id="matchModal" role="dialog" aria-modal="true" aria-labelledby="matchModalTitle">
   <div class="modal">
     <div class="modal-head">
-      <div><div class="eyebrow">MATCHMAKING</div><h2 id="matchModalTitle">创建一场 1V1</h2><p>选择语言、赛制与题型。系统会优先匹配真人；等待过久可召唤 AI 镜像，不扣赛季积分。</p></div>
+      <div><div class="eyebrow">MATCHMAKING</div><h2 id="matchModalTitle">创建一场 1V1</h2><p id="matchModalSub">选择语言、赛制与题型，再决定真人匹配或人机对战。</p></div>
       <button class="modal-close" id="matchModalClose" type="button" aria-label="关闭">✕</button>
     </div>
     <div class="modal-body" id="matchModalBody"></div>
@@ -345,8 +346,8 @@
 
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261202z160" defer></script>
-<script src="./assets/js/arena-api.js?v=20261202z160" defer></script>
-<script src="./assets/js/arena-app.js?v=20261202z160" defer></script>
+<script src="./assets/js/arena-data.js?v=20261202z161" defer></script>
+<script src="./assets/js/arena-api.js?v=20261202z161" defer></script>
+<script src="./assets/js/arena-app.js?v=20261202z161" defer></script>
 </body>
 </html>

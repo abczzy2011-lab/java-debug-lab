@@ -38,7 +38,7 @@
     authMode: 'login',
     pendingMatch: null,
     edit: { avatar: 'aurora-1', card: 'aurora' },
-    matchSetup: { language: 'java', mode: 'quiz', quizType: 'mixed' },
+    matchSetup: { language: 'java', mode: 'quiz', quizType: 'mixed', opponent: 'human', difficulty: 'standard' },
     queue: { ticketId: null, timer: null, poll: null, started: 0, seconds: 0, autoBotAt: 0, cancelled: false },
     match: null,
     game: null,
@@ -201,7 +201,7 @@
       toast(state.authMode === 'register' ? '账号创建成功，欢迎进入极光赛季。' : '登录成功，竞技场已就绪。', 'gold');
       const pending = state.pendingMatch;
       state.pendingMatch = null;
-      if (pending) setTimeout(() => openMatch(pending.mode, pending.language, pending.quizType), 260);
+      if (pending) setTimeout(() => openMatch(pending.mode, pending.language, pending.quizType, pending.opponent), 260);
       else if (state.view === 'profile') renderProfile();
     } catch (err) {
       showError($('#authError'), err.message || '登录失败');
@@ -662,14 +662,18 @@
   }
 
   /* ---------------- 匹配 ---------------- */
-  function openMatch(mode, language, quizType) {
+  function openMatch(mode, language, quizType, opponent = 'human') {
     if (mode) state.matchSetup.mode = mode;
     if (language) state.matchSetup.language = language;
     if (quizType) state.matchSetup.quizType = quizType;
+    state.matchSetup.opponent = opponent === 'bot' ? 'bot' : 'human';
     if (state.matchSetup.mode === 'code') state.matchSetup.quizType = 'mixed';
     renderMatchSetup();
     $('#matchModal').classList.add('open');
     document.body.classList.add('no-scroll');
+  }
+  function openBotMatch(mode, language, quizType) {
+    openMatch(mode || state.matchSetup.mode, language || state.matchSetup.language, quizType || state.matchSetup.quizType, 'bot');
   }
   function closeMatchModal() {
     if (state.queue.ticketId) cancelQueue(true);
@@ -678,17 +682,32 @@
     if (!$('#authModal').classList.contains('open') && !(state.game && state.game.active)) document.body.classList.remove('no-scroll');
   }
   function selectedLanguage(id) { return D.language(id); }
+  function difficultyCards(selected) {
+    return D.BOT_DIFFICULTIES.map((d, i) => {
+      const bars = [0, 1, 2, 3].map(n => '<i class="' + (n <= i ? 'on' : '') + '"></i>').join('');
+      return '<button class="difficulty-card ' + (d.id === selected ? 'selected' : '') + '" data-set-difficulty="' + d.id + '" style="--diff:' + d.color + '" type="button">'
+        + '<span class="diff-check">✓</span>'
+        + '<span class="diff-line"><b>' + d.name + '</b><em>' + d.en + '</em></span>'
+        + '<small>' + d.desc + '</small>'
+        + '<span class="diff-bars">' + bars + '</span></button>';
+    }).join('');
+  }
   function renderMatchSetup() {
     const s = state.matchSetup;
     const lang = selectedLanguage(s.language);
     const type = s.mode === 'code' ? 'mixed' : s.quizType;
     const typeName = s.mode === 'code' ? '输出实现' : D.QUIZ_TYPES[type].name;
+    const isBot = s.opponent === 'bot';
+    const diff = D.botDifficulty(s.difficulty);
     const body = $('#matchModalBody');
-    body.innerHTML = '<div class="modal-sec"><div class="modal-sec-title"><b>选择语言 / LANGUAGE</b><span>4 AVAILABLE</span></div>'
+    body.innerHTML = '<div class="match-kind">'
+      + '<button class="match-kind-btn ' + (!isBot ? 'active' : '') + '" data-set-opponent="human" type="button"><span class="mk-en">RANKED</span><b>真人匹配</b><small>ELO · 赛季积分</small></button>'
+      + '<button class="match-kind-btn ' + (isBot ? 'active' : '') + '" data-set-opponent="bot" type="button"><span class="mk-en">AI PRACTICE</span><b>人机对战</b><small>4 档 AI 难度</small></button></div>'
+      + '<div class="modal-sec"><div class="modal-sec-title"><b>选择语言 / LANGUAGE</b><span>4 AVAILABLE</span></div>'
       + '<div class="choice-cards lang-choice">' + D.LANGUAGES.map(l =>
         '<button class="choice-card ' + (l.id === s.language ? 'selected' : '') + '" data-set-lang="' + l.id + '" type="button">'
         + '<span class="cc-check">✓</span><span class="cc-ico"><img src="' + l.icon + '" alt=""></span><b>' + l.name + '</b><small>' + esc(l.en) + '</small></button>').join('') + '</div></div>'
-      + '<div class="modal-sec"><div class="modal-sec-title"><b>选择赛制 / MODE</b><span>1V1 ONLY</span></div>'
+      + '<div class="modal-sec"><div class="modal-sec-title"><b>选择赛制 / MODE</b><span>' + (isBot ? 'VS AI' : '1V1 ONLY') + '</span></div>'
       + '<div class="choice-cards modes">' + Object.values(D.MODES).map(m =>
         '<button class="choice-card ' + (m.id === s.mode ? 'selected' : '') + '" data-set-mode="' + m.id + '" type="button">'
         + '<span class="cc-check">✓</span><span class="cc-ico" style="font-size:16px;color:var(--a-cyan)">' + m.icon + '</span>'
@@ -698,12 +717,22 @@
           '<button class="choice-card ' + (t.id === type ? 'selected' : '') + '" data-set-type="' + t.id + '" type="button">'
           + '<span class="cc-check">✓</span><b>' + t.name + '</b><small>' + esc(t.en) + '</small></button>').join('') + '</div></div>' : ''
         + '<div class="code-side-note" style="margin-top:16px"><span>⌘</span> 输出实现会真实运行代码：JavaScript 在浏览器 Worker，Python / Java / C++ 通过在线判题；输出与结构共同评分。</div>')
-      + '<div class="modal-summary"><div><div class="ms-label">MATCH CONFIG</div><b>' + lang.name + ' · ' + D.MODES[s.mode].name + ' · ' + typeName + '</b></div>'
-      + '<button class="btn btn-primary btn-md" id="startQueueBtn" type="button">' + (state.user ? '开始匹配' : '登录并开始') + '</button></div>'
-      + '<button class="bot-link" id="botMatchBtn" type="button">' + (state.user ? '不想等？直接与 AI 镜像练一局 →' : '游客可先浏览；登录后解锁竞技匹配') + '</button>';
-    $('#matchModalTitle').textContent = '创建一场 1V1';
+      + (isBot ? '<div class="modal-sec difficulty-sec"><div class="modal-sec-title"><b>选择 AI 难度 / DIFFICULTY</b><span>' + diff.en + ' SELECTED</span></div>'
+        + '<div class="difficulty-grid">' + difficultyCards(s.difficulty) + '</div></div>' : '')
+      + '<div class="modal-summary"><div><div class="ms-label">MATCH CONFIG</div><b>' + lang.name + ' · ' + D.MODES[s.mode].name + ' · ' + typeName + (isBot ? ' · AI ' + diff.name : '') + '</b></div>'
+      + '<button class="btn btn-primary btn-md" id="startQueueBtn" type="button">' + (state.user ? (isBot ? '开始人机对战' : '开始匹配') : '登录并开始') + '</button></div>'
+      + '<button class="bot-link" data-set-opponent="' + (isBot ? 'human' : 'bot') + '" type="button">' + (isBot ? '切换真人匹配 →' : '人机对战 · 选择 AI 难度 →') + '</button>';
+    $('#matchModalTitle').textContent = isBot ? '人机对战 · 选择难度' : '创建一场 1V1';
+    const sub = $('#matchModalSub');
+    if (sub) sub.textContent = isBot
+      ? '选择语言、赛制、题型与 AI 难度。人机对战立即开始，会计入战绩，评分变化更保守。'
+      : '选择语言、赛制与题型。系统会优先匹配真人；等待过久可召唤 AI 镜像，不扣赛季积分。';
   }
   function setupClick(e) {
+    const kindBtn = e.target.closest('[data-set-opponent]');
+    if (kindBtn) { state.matchSetup.opponent = kindBtn.dataset.setOpponent === 'bot' ? 'bot' : 'human'; renderMatchSetup(); return; }
+    const diffBtn = e.target.closest('[data-set-difficulty]');
+    if (diffBtn) { state.matchSetup.difficulty = diffBtn.dataset.setDifficulty; renderMatchSetup(); return; }
     const langBtn = e.target.closest('[data-set-lang]');
     if (langBtn) { state.matchSetup.language = langBtn.dataset.setLang; renderMatchSetup(); return; }
     const modeBtn = e.target.closest('[data-set-mode]');
@@ -714,6 +743,7 @@
   async function startQueue() {
     if (!state.user) { openAuth('login', { ...state.matchSetup }); return; }
     const s = state.matchSetup;
+    if (s.opponent === 'bot') { await startBot(false); return; }
     const btn = $('#startQueueBtn');
     if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 入队中…'; }
     state.queue.cancelled = false;
@@ -797,13 +827,15 @@
   async function startBot(auto) {
     if (!state.user) { openAuth('login', { ...state.matchSetup }); return; }
     const s = state.matchSetup;
+    const difficulty = (!auto && s.opponent === 'bot') ? s.difficulty : 'standard';
+    const diff = D.botDifficulty(difficulty);
     if (state.queue.ticketId) await cancelQueue(true);
     clearQueueTimers();
     state.queue.cancelled = true;
     const body = $('#matchModalBody');
-    body.innerHTML = '<div class="queue-wrap"><div class="radar"><div class="radar-sweep"></div><div class="radar-core"><span style="font-size:22px">⌁</span></div></div><div class="queue-title">正在生成 AI 镜像</div><div class="queue-sub">读取你的评分与语言偏好，构造一个同水平对手…</div><div class="queue-wait">SYNCING MIRROR</div></div>';
+    body.innerHTML = '<div class="queue-wrap"><div class="radar"><div class="radar-sweep"></div><div class="radar-core"><span style="font-size:22px">⌁</span></div></div><div class="queue-title">正在生成 AI · ' + diff.name + '镜像</div><div class="queue-sub">读取你的评分与语言偏好，构造一个 ' + diff.en + ' 强度的对手…</div><div class="queue-wait">SYNCING MIRROR · ' + diff.en + '</div></div>';
     try {
-      const data = await API.startBot(s.language, s.mode, s.quizType);
+      const data = await API.startBot(s.language, s.mode, s.quizType, difficulty);
       let m = data.match || data;
       const mid = data.matchId || data.match_id || (m && m.id);
       if (!m || !m.id) {
@@ -821,6 +853,8 @@
     if (!m) return null;
     const me = m.me || {};
     const opp = m.opponent || m.opp || {};
+    const rawBotDiff = m.botDifficulty || m.bot_difficulty || (opp.profile && opp.profile.difficulty) || (opp.difficulty) || 'standard';
+    const botDifficulty = rawBotDiff && typeof rawBotDiff === 'object' ? rawBotDiff.id : rawBotDiff;
     return {
       ...m,
       id: m.id || m.matchId || m.match_id,
@@ -837,7 +871,8 @@
         score: num(opp.score != null ? opp.score : m.oppScore, 0),
         delta: num(opp.delta != null ? opp.delta : m.oppDelta, 0)
       },
-      isBot: !!(m.isBot || m.is_bot || opp.isBot || opp.is_bot)
+      isBot: !!(m.isBot || m.is_bot || opp.isBot || opp.is_bot),
+      botDifficulty: D.botDifficulty(botDifficulty).id
     };
   }
   function renderMatched(matchLike) {
@@ -850,14 +885,15 @@
     const opp = m.opponent.profile || {};
     const lang = selectedLanguage(m.language || state.matchSetup.language);
     const mode = D.MODES[m.mode || state.matchSetup.mode] || D.MODES.quiz;
+    const botDiff = D.botDifficulty(m.botDifficulty || state.matchSetup.difficulty);
     const startAt = num(m.startedAt || m.started_at, 0) || (Date.now() + 4500);
     $('#matchModalTitle').textContent = '对手已锁定';
     $('#matchModalBody').innerHTML = '<div class="matched-wrap"><div class="eyebrow">MATCH FOUND</div>'
       + '<div class="vs-line"><div class="vs-player"><img src="' + esc(avatarOf(my)) + '" alt=""><b>' + esc(userDisplay(my)) + '</b><small>' + esc(rankName(my.rating || 1000)) + '</small></div>'
       + '<div class="vs-mid"><div class="vs-en">VERSUS</div><div class="vs-x">VS</div></div>'
-      + '<div class="vs-player right"><img src="' + esc(avatarOf(opp)) + '" alt=""><b>' + esc(userDisplay(opp)) + '</b><small>' + (m.isBot ? 'AI MIRROR' : esc(rankName(opp.rating || 1000))) + '</small></div></div>'
+      + '<div class="vs-player right"><img src="' + esc(avatarOf(opp)) + '" alt=""><b>' + esc(userDisplay(opp)) + '</b><small>' + (m.isBot ? 'AI · ' + botDiff.en : esc(rankName(opp.rating || 1000))) + '</small></div></div>'
       + '<div class="countdown" id="matchCountdown">' + Math.max(1, Math.ceil((startAt - Date.now()) / 1000)) + '</div><div class="countdown-label">准备进入战场</div>'
-      + '<div class="matched-meta"><span><i></i>' + lang.name + '</span><span><i></i>' + mode.name + '</span><span><i></i>' + mode.questions + ' 题</span><span><i></i>' + (m.isBot ? 'AI 镜像' : '真人对手') + '</span></div>'
+      + '<div class="matched-meta"><span><i></i>' + lang.name + '</span><span><i></i>' + mode.name + '</span><span><i></i>' + mode.questions + ' 题</span><span><i></i>' + (m.isBot ? 'AI · ' + botDiff.name : '真人对手') + '</span></div>'
       + '<div class="queue-actions" style="margin-top:20px"><button class="btn btn-ghost btn-sm" id="matchedCancelBtn" type="button">退出本局</button></div></div>';
     if (state.matchedTimer) clearInterval(state.matchedTimer);
     let began = false;
@@ -890,10 +926,11 @@
     const seed = m.seed || m.id;
     const questions = mode === 'quiz' ? D.pickQuestions(language, quizType, seed, 7) : D.pickCode(language, seed, 3);
     const isBot = m.isBot;
-    const botTarget = isBot ? makeBotScore(mode, seed) : 0;
+    const botDiff = D.botDifficulty(m.botDifficulty || state.matchSetup.difficulty);
+    const botTarget = isBot ? makeBotScore(mode, seed, botDiff.id) : 0;
     state.game = {
       active: true, mode, language, quizType, seed, questions,
-      match: m, isBot, botTarget,
+      match: m, isBot, botTarget, botDifficulty: botDiff.id, botTick: botDiff.tick,
       index: 0, score: 0, opponentScore: m.opponent.score || 0,
       streak: 0, maxStreak: 0, answers: [], results: [],
       qStart: 0, timeLeft: mode === 'quiz' ? 15 : 90, duration: mode === 'quiz' ? 15 : 90,
@@ -907,20 +944,22 @@
     $('#hudMeSub').textContent = m.isBot ? 'YOU · PLAYER' : 'YOU · ' + (state.user ? rankName(state.user.rating).split(' ')[0] : 'PLAYER');
     $('#hudOppAvatar').src = avatarOf(m.opponent.profile || {});
     $('#hudOppName').textContent = userDisplay(m.opponent.profile || {});
-    $('#hudOppSub').textContent = m.isBot ? 'AI MIRROR · BOT' : (m.opponent.profile && m.opponent.profile.rating ? 'RATING ' + m.opponent.profile.rating : 'OPPONENT');
+    $('#hudOppSub').textContent = m.isBot ? 'AI MIRROR · ' + botDiff.en : (m.opponent.profile && m.opponent.profile.rating ? 'RATING ' + m.opponent.profile.rating : 'OPPONENT');
     updateHud();
     startOpponentPolling();
     if (mode === 'quiz') renderQuizQuestion(0);
     else renderCodeQuestion(0);
   }
 
-  function makeBotScore(mode, seed) {
-    const rand = D.rng('bot:' + seed);
-    if (mode === 'code') return 100 + Math.round(rand() * 150);
+  function makeBotScore(mode, seed, difficulty) {
+    const diff = D.botDifficulty(difficulty);
+    const rand = D.rng('bot:' + diff.id + ':' + seed);
+    if (mode === 'code') return diff.codeMin + Math.round(rand() * (diff.codeMax - diff.codeMin));
+    const baseCorrect = Math.round(diff.accuracy * 7);
+    const correct = Math.min(7, baseCorrect + (rand() < 0.35 + diff.accuracy * 0.5 ? 1 : 0));
+    const bonusMax = 15 + Math.round(diff.accuracy * 35);
     let total = 0;
-    for (let i = 0; i < 7; i++) {
-      if (rand() < 0.62) total += 100 + Math.round(rand() * 45);
-    }
+    for (let i = 0; i < correct; i++) total += 100 + Math.round(rand() * bonusMax);
     return total;
   }
 
@@ -948,7 +987,7 @@
             g.opponentScore = Math.min(g.botTarget, g.opponentScore + Math.max(1, Math.round(g.botTarget / 5)));
             updateHud();
           }
-        }, 2400);
+        }, g.botTick || 2400);
       }
       return;
     }
@@ -1002,7 +1041,7 @@
       + '<div class="side-card"><h4>STREAK / 连杀音效</h4><div class="streak-rail">' + [1, 2, 3, 4, 5].map(n => '<span class="streak-node ' + (g.streak >= n ? 'on' : '') + '"></span>').join('') + '</div>'
       + '<div class="streak-label"><span>当前连对</span><b>' + g.streak + ' / 5</b></div>'
       + '<div class="kill-queue">' + nodes + '</div></div>'
-      + '<div class="side-card"><h4>OPPONENT / 对手状态</h4><div class="opp-avatar-row"><img src="' + esc(avatarOf(opp)) + '" alt=""><div><b>' + esc(userDisplay(opp)) + '</b><small>' + (g.isBot ? 'AI MIRROR' : 'LIVE OPPONENT') + '</small></div></div>'
+      + '<div class="side-card"><h4>OPPONENT / 对手状态</h4><div class="opp-avatar-row"><img src="' + esc(avatarOf(opp)) + '" alt=""><div><b>' + esc(userDisplay(opp)) + '</b><small>' + (g.isBot ? 'AI MIRROR · ' + D.botDifficulty(g.botDifficulty).en : 'LIVE OPPONENT') + '</small></div></div>'
       + '<div class="opp-status"><span class="dot"></span><span>' + (g.isBot ? '镜像正在作答，分数会实时逼近' : '分数每 2.6 秒同步一次') + '</span></div>'
       + '<div style="margin-top:11px"><button class="btn btn-danger btn-sm" id="forfeitBtn" type="button" style="width:100%">认输退出</button></div></div></aside>';
   }
@@ -1359,11 +1398,12 @@
     if (pts == null) pts = outcome === 'win' ? 30 : outcome === 'draw' ? 10 : 5;
     const mode = D.MODES[m.mode || g.mode] || D.MODES.quiz;
     const lang = selectedLanguage(m.language || g.language);
+    const botDiff = D.botDifficulty(m.botDifficulty || g.botDifficulty || (oppProfile && oppProfile.difficulty));
     const note = error ? '结算请求异常：' + error + '。本局以本地分数展示，可能未写入服务器。' : (m.me && m.me.local ? (m.note || '本局为本地结算。') : '本局已写入赛季战绩。');
     const deltaCls = delta < 0 ? 'neg' : '';
     $('#resultCard').className = 'result-card ' + (outcome === 'loss' ? 'defeat' : '');
-    $('#resultInner').innerHTML = '<div class="result-kicker">' + (m.isBot ? 'AI MIRROR MATCH' : 'RANKED 1V1') + ' · ' + esc(lang.name) + ' · ' + esc(mode.en) + '</div>'
-      + '<div class="result-title">' + label + '</div><div class="result-sub">' + zh + ' · ' + esc(mode.name) + ' · ' + (m.isBot ? 'AI 镜像' : '真人对手') + '</div>'
+    $('#resultInner').innerHTML = '<div class="result-kicker">' + (m.isBot ? 'AI MIRROR · ' + botDiff.en : 'RANKED 1V1') + ' · ' + esc(lang.name) + ' · ' + esc(mode.en) + '</div>'
+      + '<div class="result-title">' + label + '</div><div class="result-sub">' + zh + ' · ' + esc(mode.name) + ' · ' + (m.isBot ? 'AI 镜像 · ' + botDiff.name : '真人对手') + '</div>'
       + '<div class="result-scoreline"><div class="rs-side"><img src="' + esc(avatarOf(myProfile)) + '" alt=""><div class="rs-name">' + esc(userDisplay(myProfile)) + '</div><div class="rs-score">' + myScore + '</div></div>'
       + '<div class="rs-vs">VS</div>'
       + '<div class="rs-side right"><img src="' + esc(avatarOf(oppProfile)) + '" alt=""><div class="rs-name">' + esc(userDisplay(oppProfile)) + '</div><div class="rs-score">' + oppScore + '</div></div></div>'
@@ -1425,6 +1465,10 @@
       if (avBtn) { state.edit.avatar = avBtn.dataset.avatar; renderAvatarPicker(); return; }
       const cardBtn = e.target.closest('[data-card]');
       if (cardBtn) { state.edit.card = cardBtn.dataset.card; renderCardPicker(); return; }
+      const setOpponent = e.target.closest('[data-set-opponent]');
+      if (setOpponent) { state.matchSetup.opponent = setOpponent.dataset.setOpponent === 'bot' ? 'bot' : 'human'; renderMatchSetup(); return; }
+      const setDifficulty = e.target.closest('[data-set-difficulty]');
+      if (setDifficulty) { state.matchSetup.difficulty = setDifficulty.dataset.setDifficulty; renderMatchSetup(); return; }
       const setLang = e.target.closest('[data-set-lang]');
       if (setLang) { state.matchSetup.language = setLang.dataset.setLang; renderMatchSetup(); return; }
       const setMode = e.target.closest('[data-set-mode]');
@@ -1445,8 +1489,9 @@
 
     $('#brandHome').addEventListener('click', () => setView('home'));
     $('#brandHome').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') setView('home'); });
-    $('#heroMatchBtn').addEventListener('click', () => openMatch('quiz'));
-    $('#profileMatchBtn').addEventListener('click', () => openMatch('quiz'));
+    $('#heroMatchBtn').addEventListener('click', () => openMatch('quiz', null, null, 'human'));
+    $('#heroBotBtn')?.addEventListener('click', () => openBotMatch('quiz'));
+    $('#profileMatchBtn').addEventListener('click', () => openMatch('quiz', null, null, 'human'));
     $('#loginBtn')?.addEventListener('click', () => openAuth('login'));
     $('#registerBtn')?.addEventListener('click', () => openAuth('register'));
     $('#authForm').addEventListener('submit', submitAuth);
@@ -1495,9 +1540,16 @@
   }
   function resultAction(action) {
     if (action === 'again') {
-      const setup = state.match ? { language: state.match.language || state.matchSetup.language, mode: state.match.mode || state.matchSetup.mode, quizType: state.match.quizType || state.match.quiz_type || state.matchSetup.quizType } : { ...state.matchSetup };
+      const setup = state.match ? {
+        language: state.match.language || state.matchSetup.language,
+        mode: state.match.mode || state.matchSetup.mode,
+        quizType: state.match.quizType || state.match.quiz_type || state.matchSetup.quizType,
+        opponent: state.match.isBot ? 'bot' : 'human',
+        difficulty: state.match.botDifficulty || state.matchSetup.difficulty
+      } : { ...state.matchSetup };
       resetGame();
-      setTimeout(() => openMatch(setup.mode, setup.language, setup.quizType), 180);
+      state.matchSetup.difficulty = setup.difficulty || 'standard';
+      setTimeout(() => openMatch(setup.mode, setup.language, setup.quizType, setup.opponent), 180);
     } else if (action === 'board') {
       resetGame(); setView('board'); loadLeaderboard(true);
     } else {
