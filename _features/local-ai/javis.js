@@ -118,7 +118,12 @@ let panel, orb, orbMinBtn, orbRestoreBtn, gateBox, chatBox, msgBox, input, sendB
 function uiMarkup() {
   return `
   <button class="jv-orb" id="jv-orb" type="button" aria-label="打开 Javis 助教；可拖动换位置；右上角减号可最小化" aria-controls="jv-panel" aria-expanded="false" title="Javis · 拖动换位置 · ⌘K · 右上角 − 最小化">
-    <span class="jv-orb-halo"></span>
+    <span class="jv-orb-aura" aria-hidden="true"></span>
+    <span class="jv-orb-halo" aria-hidden="true"></span>
+    <span class="jv-orb-orbit a" aria-hidden="true"></span>
+    <span class="jv-orb-orbit b" aria-hidden="true"></span>
+    <span class="jv-orb-core" aria-hidden="true"></span>
+    <span class="jv-orb-scan" aria-hidden="true"></span>
     <span class="jv-orb-glass" aria-hidden="true">
       <span class="jv-orb-fluid a"></span>
       <span class="jv-orb-fluid b"></span>
