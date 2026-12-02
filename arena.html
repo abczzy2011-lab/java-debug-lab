@@ -7,8 +7,8 @@
 <meta name="color-scheme" content="dark">
 <title>竞技场 · 极光 Aurora | 1V1 编程竞技</title>
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
-<link rel="preload" href="./assets/css/arena.css?v=20261202z158" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261202z158">
+<link rel="preload" href="./assets/css/arena.css?v=20261202z159" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261202z159">
 </head>
 <body>
 <div class="arena-bg" aria-hidden="true">
@@ -238,20 +238,37 @@
   <!-- ==================== 排行榜 ==================== -->
   <section id="view-board" class="view">
     <div class="glass board-hero">
-      <div class="eyebrow">SEASON LADDER</div>
-      <h1>天梯排行</h1>
-      <p id="boardHeroSub">S1「极光」Aurora · 按评分排序。赢下 1V1 提升评分与赛季积分；赛季结束后积分清零，段位按新赛季重新定级。</p>
+      <div class="board-hero-main">
+        <div class="eyebrow">SEASON LADDER / 天梯</div>
+        <h1>天梯排行</h1>
+        <p id="boardHeroSub">S1「极光」Aurora · 按评分排序。赢下 1V1 提升评分与赛季积分；赛季结束后积分清零，段位按新赛季重新定级。</p>
+        <div class="board-stat-strip">
+          <div class="bs"><b id="statPlayers">—</b><span>PLAYERS</span></div>
+          <div class="bs"><b id="statMatches">—</b><span>MATCHES</span></div>
+          <div class="bs"><b id="statAvg">—</b><span>AVG RATING</span></div>
+        </div>
+      </div>
+      <div class="board-season-card">
+        <div class="bsc-top"><span class="dot"></span><span>CURRENT SEASON</span></div>
+        <b id="boardSeasonIndex">S01</b>
+        <strong id="boardSeasonName">「极光」Aurora</strong>
+        <small id="boardSeasonDates">—</small>
+        <div class="bsc-clock"><span id="seasonCountdown">—</span><small>REMAINING</small></div>
+      </div>
     </div>
+    <div class="board-podium" id="boardPodium"></div>
     <div class="board-page">
       <div class="glass board-table">
-        <div class="board-table-head"><span>#</span><span>PLAYER</span><span>NAME</span><span>RATING</span><span>WINS</span><span style="text-align:right">PTS</span></div>
+        <div class="board-table-head"><span>#</span><span>PLAYER</span><span>TIER</span><span>RATING</span><span>W / L</span><span style="text-align:right">PTS</span></div>
         <div id="leaderboardTable"><div class="loading"><span class="spin"></span>加载排行榜</div></div>
+        <div class="board-table-foot"><span id="boardUpdated">等待数据</span><span>TOP 20 · RATING DESC</span></div>
       </div>
-      <div>
+      <aside class="board-side">
         <div class="glass rank-hero-card">
           <div class="rh-rank">YOUR RANK / 当前段位</div>
           <div class="rh-big" id="rankBig">—</div>
           <div class="rh-name" id="rankName">登录后查看你的天梯位置</div>
+          <div class="rh-pos"><span>LADDER POSITION</span><b id="rankPosition">—</b></div>
           <div class="rank-progress"><span id="rankBar" style="width:0%"></span></div>
           <div class="rank-next"><span id="rankCurrent">0</span><span id="rankNext">1000</span></div>
           <div class="rank-tiers" id="rankTiers"></div>
@@ -260,7 +277,7 @@
           <div class="eyebrow" style="font-size:8px">SEASON INFO</div>
           <div id="seasonInfo" style="font-size:11px;color:var(--a-sub);line-height:1.9;margin-top:10px">正在读取赛季信息…</div>
         </div>
-      </div>
+      </aside>
     </div>
   </section>
 
@@ -328,8 +345,8 @@
 
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261202z158" defer></script>
-<script src="./assets/js/arena-api.js?v=20261202z158" defer></script>
-<script src="./assets/js/arena-app.js?v=20261202z158" defer></script>
+<script src="./assets/js/arena-data.js?v=20261202z159" defer></script>
+<script src="./assets/js/arena-api.js?v=20261202z159" defer></script>
+<script src="./assets/js/arena-app.js?v=20261202z159" defer></script>
 </body>
 </html>

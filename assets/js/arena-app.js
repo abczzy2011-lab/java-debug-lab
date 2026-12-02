@@ -1,5 +1,5 @@
 /* ============================================================
-   ARENA · 极光竞技场  z157
+   ARENA · 极光竞技场  z159
    页面状态机 / 匹配 / 答题 / 输出实现 / 结算
    ============================================================ */
 (function () {
@@ -32,6 +32,8 @@
     user: null,
     season: DEFAULT_SEASON,
     leaderboard: [],
+    boardStats: { players: 0, matches: 0, avgRating: 1000 },
+    boardMeta: { updated: 0, myRank: null },
     boardLoaded: false,
     authMode: 'login',
     pendingMatch: null,
@@ -195,6 +197,7 @@
       state.season = normSeason(data.season || state.season);
       closeAuth();
       renderAll();
+      loadLeaderboard(true);
       toast(state.authMode === 'register' ? '账号创建成功，欢迎进入极光赛季。' : '登录成功，竞技场已就绪。', 'gold');
       const pending = state.pendingMatch;
       state.pendingMatch = null;
@@ -233,10 +236,12 @@
     API.clearToken();
     state.user = null;
     state.leaderboard = [];
+    state.boardLoaded = false;
     updateAuthUI();
     renderProfile();
     renderHomeYou();
     setView('home');
+    loadLeaderboard(true);
     toast('已退出登录。游客仍可继续使用普通练习。');
   }
 
@@ -270,6 +275,7 @@
       + '赛季制：每个大版本开启一个新赛季，段位与积分重置。当前赛季的每一场 1V1 都会写入你的档案。<br>'
       + (state.season.startsAt ? '开始：' + esc(fmtDate(state.season.startsAt)) + '<br>' : '')
       + (state.season.endsAt ? '结束：' + esc(fmtDate(state.season.endsAt)) : '状态：进行中');
+    renderBoardMeta();
   }
   function fmtDate(ts) {
     const n = Number(ts);
@@ -319,7 +325,7 @@
     ).join('');
   }
   function boardRows(list, limit, compact) {
-    if (!list || !list.length) return '<div class="board-empty">这个赛季还没有记录。<br>成为第一个登上天梯的人。</div>';
+    if (!list || !list.length) return '<div class="board-empty home-board-empty"><b>虚位以待</b><br>成为第一位登上天梯的人。<button class="board-empty-link" data-view="board" type="button">查看天梯 →</button></div>';
     return list.slice(0, limit).map((u, i) => {
       const id = u.id || u.userId || '';
       const me = state.user && (id === state.user.id || u.username === state.user.username);
@@ -352,48 +358,131 @@
     if (state.boardLoaded && !force) { renderBoard(); return; }
     try {
       const data = await API.leaderboard(20);
-      const list = data.leaderboard || data.users || data.data || (Array.isArray(data) ? data : []);
-      state.leaderboard = Array.isArray(list) ? list.map(u => ({
+      const list = data.rows || data.leaderboard || data.users || data.data || (Array.isArray(data) ? data : []);
+      const stats = data.stats || {};
+      state.leaderboard = Array.isArray(list) ? list.map((u, i) => ({
+        rank: num(u.rank, i + 1),
         id: u.id || u.userId || '',
         username: u.username || '',
         nickname: u.nickname || u.username || 'Player',
+        tagline: u.tagline || '',
         avatar: u.avatar || 'aurora-1',
         rating: num(u.rating, 1000),
         wins: num(u.wins, 0),
         losses: num(u.losses, 0),
+        streak: num(u.streak, 0),
+        bestStreak: num(u.bestStreak != null ? u.bestStreak : u.best_streak, 0),
         seasonPoints: num(u.seasonPoints != null ? u.seasonPoints : u.season_points, 0)
       })) : [];
+      state.boardStats = {
+        players: num(stats.players, state.leaderboard.length),
+        matches: num(stats.matches, 0),
+        avgRating: num(stats.avgRating, 1000)
+      };
+      state.boardMeta = {
+        updated: Date.now(),
+        myRank: data.myRank != null ? num(data.myRank, null) : null
+      };
       state.boardLoaded = true;
       renderBoard();
       renderHomeBoard();
     } catch (err) {
       state.boardLoaded = true;
       state.leaderboard = [];
+      state.boardStats = { players: 0, matches: 0, avgRating: 1000 };
+      state.boardMeta = { updated: Date.now(), myRank: null };
       renderBoard(err.message || '排行榜暂时不可用');
       renderHomeBoard();
     }
   }
-  function renderBoard(error) {
-    const table = $('#leaderboardTable');
-    if (!table) return;
-    if (error) {
-      table.innerHTML = '<div class="board-empty">' + esc(error) + '<br><button class="btn btn-ghost btn-sm" id="retryBoardBtn" type="button" style="margin-top:10px">重试</button></div>';
-      const b = $('#retryBoardBtn'); if (b) b.addEventListener('click', () => { state.boardLoaded = false; loadLeaderboard(true); });
-      return;
+  function boardTier(u) {
+    return rankOf(u.rating).current;
+  }
+  function renderBoardStats() {
+    const s = state.boardStats || {};
+    const players = num(s.players, state.leaderboard.length);
+    $('#statPlayers').textContent = players;
+    $('#statMatches').textContent = num(s.matches, 0);
+    $('#statAvg').textContent = players ? num(s.avgRating, 1000) : '—';
+  }
+  function renderBoardMeta() {
+    const s = state.season || DEFAULT_SEASON;
+    const start = s.startsAt ? fmtDate(s.startsAt) : '—';
+    const end = s.endsAt ? fmtDate(s.endsAt) : '进行中';
+    $('#boardSeasonIndex').textContent = 'S' + pad2(num(s.index, 1));
+    $('#boardSeasonName').textContent = seasonName(s);
+    $('#boardSeasonDates').textContent = start + ' — ' + end;
+    $('#seasonCountdown').textContent = seasonRemaining();
+    $('#boardUpdated').textContent = 'UPDATED ' + new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+  }
+  function seasonRemaining() {
+    const end = Number(state.season && state.season.endsAt);
+    if (!Number.isFinite(end) || !end) return '进行中';
+    const ms = end - Date.now();
+    if (ms <= 0) return '已结束';
+    const d = Math.floor(ms / 86400000);
+    const h = Math.floor((ms % 86400000) / 3600000);
+    const m = Math.floor((ms % 3600000) / 60000);
+    return d > 0 ? d + 'D ' + pad2(h) + 'H' : pad2(h) + 'H ' + pad2(m) + 'M';
+  }
+  function podiumCard(u, place) {
+    const color = place === 1 ? '#e9c98b' : place === 2 ? '#cfd8df' : '#c9956e';
+    const placeLabel = '0' + place;
+    if (!u) {
+      return '<div class="podium-card p' + place + ' empty" style="--podium:' + color + '">'
+        + '<div class="podium-place">' + placeLabel + '</div>'
+        + '<div class="podium-ava"><span>?</span></div>'
+        + '<div class="podium-name">虚位以待</div>'
+        + '<div class="podium-tag">WAITING FOR CHALLENGER</div>'
+        + '<div class="podium-rating">—<small>RATING</small></div>'
+        + '<div class="podium-meta"><span>— W</span><span>·</span><span>— PTS</span></div>'
+        + '</div>';
     }
-    table.innerHTML = state.leaderboard.length ? state.leaderboard.map((u, i) => {
+    const r = boardTier(u);
+    const me = state.user && (u.id === state.user.id || u.username === state.user.username);
+    return '<div class="podium-card p' + place + (me ? ' me' : '') + '" style="--podium:' + color + '">'
+      + '<div class="podium-place">' + placeLabel + '</div>'
+      + '<div class="podium-ava"><img src="' + esc(avatarOf(u)) + '" alt=""><b>' + placeLabel + '</b></div>'
+      + '<div class="podium-name">' + esc(u.nickname) + (me ? '<em>YOU</em>' : '') + '</div>'
+      + '<div class="podium-tag">@' + esc(u.username) + ' · ' + esc(r.name + ' ' + r.en) + '</div>'
+      + '<div class="podium-rating">' + u.rating + '<small>RATING</small></div>'
+      + '<div class="podium-meta"><span>' + u.wins + ' W</span><span>·</span><span>' + u.seasonPoints + ' PTS</span></div>'
+      + '</div>';
+  }
+  function renderPodium() {
+    const box = $('#boardPodium');
+    if (!box) return;
+    const list = state.leaderboard || [];
+    const slots = [list[1], list[0], list[2]];
+    box.innerHTML = slots.map((u, i) => podiumCard(u, [2, 1, 3][i])).join('');
+  }
+  function boardRowsMarkup() {
+    return state.leaderboard.map((u, i) => {
       const me = state.user && (u.id === state.user.id || u.username === state.user.username);
+      const t = boardTier(u);
+      const numRank = i + 1;
       return '<div class="board-row ' + (me ? 'me' : '') + '">'
-        + '<span class="board-rank">' + pad2(i + 1) + '</span>'
-        + '<img class="board-ava" src="' + esc(D.avatarPath(u.avatar)) + '" alt="">'
-        + '<div class="board-name">' + esc(u.nickname) + '<small>@' + esc(u.username) + ' · ' + esc(rankName(u.rating)) + '</small></div>'
-        + '<span class="board-rating">' + u.rating + '</span><span class="board-wins">' + u.wins + 'W</span>'
+        + '<span class="board-rank ' + (numRank <= 3 ? 'rank-' + numRank : '') + '">' + pad2(numRank) + '</span>'
+        + '<div class="board-player"><img class="board-ava" src="' + esc(avatarOf(u)) + '" alt="">'
+        + '<div class="board-name">' + esc(u.nickname) + (me ? '<em class="you-tag">YOU</em>' : '')
+        + '<small>@' + esc(u.username) + ' · ' + (u.streak ? u.streak + ' 连击' : '未连击') + '</small></div></div>'
+        + '<span class="board-tier" style="--tier:' + t.color + '"><i></i>' + esc(t.name) + '<small>' + esc(t.en) + '</small></span>'
+        + '<span class="board-rating">' + u.rating + '</span>'
+        + '<span class="board-wins">' + u.wins + ' / ' + u.losses + '</span>'
         + '<span class="board-pts">' + u.seasonPoints + '</span></div>';
-    }).join('') : '<div class="board-empty">这个赛季还没有记录。<br>成为第一个登上天梯的人。</div>';
-    const rating = state.user ? state.user.rating : 1000;
+    }).join('');
+  }
+  function renderRankCard() {
+    const u = state.user;
+    const rating = u ? u.rating : 1000;
     const r = rankOf(rating);
-    $('#rankBig').textContent = r.current.name;
-    $('#rankName').textContent = state.user ? (rankName(rating) + ' · ' + (r.next ? '离 ' + r.next.name + ' 还差 ' + (r.next.min - rating) + ' 分' : '已达最高段位')) : '登录后查看你的天梯位置';
+    const fallbackPos = state.leaderboard.findIndex(x => u && (x.id === u.id || x.username === u.username));
+    const pos = u ? (state.boardMeta.myRank || (fallbackPos >= 0 ? fallbackPos + 1 : null)) : null;
+    $('#rankBig').textContent = u ? r.current.name : '—';
+    $('#rankName').textContent = u
+      ? (pos ? '天梯第 ' + pad2(pos) + ' 位 · ' + rankName(rating) : '暂未上榜 · ' + rankName(rating))
+      : '登录后查看你的天梯位置';
+    $('#rankPosition').textContent = u ? (pos ? '#' + pad2(pos) : '—') : '—';
     const cur = r.current.min;
     const next = r.next ? r.next.min : cur + 200;
     const pct = r.next ? clamp((rating - cur) / (next - cur) * 100, 0, 100) : 100;
@@ -401,6 +490,22 @@
     $('#rankCurrent').textContent = r.current.name + ' ' + cur;
     $('#rankNext').textContent = r.next ? r.next.name + ' ' + next : 'AURORA MAX';
     $('#rankTiers').innerHTML = RANKS.map(t => '<div class="rank-tier ' + (t.name === r.current.name ? 'active' : '') + '"><span class="rt-dot" style="background:' + t.color + '"></span><span>' + t.name + ' · ' + t.en + '</span><span class="rt-threshold">' + t.min + '</span></div>').join('');
+  }
+  function renderBoard(error) {
+    const table = $('#leaderboardTable');
+    if (!table) return;
+    renderPodium();
+    renderBoardStats();
+    renderBoardMeta();
+    if (error) {
+      table.innerHTML = '<div class="board-empty board-empty-rich"><div class="be-mark">!</div><b>排行榜暂时不可用</b><p>' + esc(error) + '</p><button class="btn btn-ghost btn-sm" id="retryBoardBtn" type="button">重试</button></div>';
+      const b = $('#retryBoardBtn'); if (b) b.addEventListener('click', () => { state.boardLoaded = false; loadLeaderboard(true); });
+      renderRankCard();
+      return;
+    }
+    table.innerHTML = state.leaderboard.length ? boardRowsMarkup()
+      : '<div class="board-empty board-empty-rich"><div class="be-mark">◈</div><b>赛季天梯虚位以待</b><p>首位完成定级的玩家会占据榜首。<br>注册后打一场 1V1，名字就会写进极光赛季。</p><button class="btn btn-primary btn-sm" data-auth="register" type="button">注册并抢占首位</button></div>';
+    renderRankCard();
   }
 
   /* ---------------- 音效库 ---------------- */

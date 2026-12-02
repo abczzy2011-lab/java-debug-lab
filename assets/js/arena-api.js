@@ -81,7 +81,7 @@
     logout() { return this.request('/api/logout', { method: 'POST' }).catch(() => null); }
     patchProfile(patch) { return this.request('/api/profile', { method: 'PATCH', body: patch }); }
     season() { return this.request('/api/season', { auth: false }); }
-    leaderboard(limit = 20) { return this.request('/api/leaderboard?limit=' + encodeURIComponent(limit), { auth: false }); }
+    leaderboard(limit = 20) { return this.request('/api/leaderboard?limit=' + encodeURIComponent(limit)); }
     startQueue(language, mode, quizType) {
       return this.request('/api/queue', { method: 'POST', body: { language, mode, quizType } });
     }
