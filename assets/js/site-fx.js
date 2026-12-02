@@ -47,7 +47,145 @@
     bindEnvironment();
     bindPointer();
     initQuickNav();
+    initClickables();
     initEgg();
+  }
+
+  /* z153 · 让所有“看起来能点”的卡片都能用键盘到达。
+     首页学科卡、学习中心科目卡、课程课节、术语条目等是脚本生成的
+     div + onclick；这里统一补 role / tabindex / Enter / Space，
+     不改视觉，也不碰原生 button / a，避免破坏现有语义。 */
+  function initClickables(){
+    if(window.__fxClickableInit) return;
+    window.__fxClickableInit = true;
+    var seen = window.WeakSet ? new WeakSet() : null;
+    var pending = [];
+    var scheduled = false;
+
+    function mark(el){
+      if(!el || el.nodeType !== 1) return;
+      if(seen && seen.has(el)) return;
+      if(el.hasAttribute('data-fx-kbd')) return;
+      if(!el.hasAttribute('onclick')) return;
+      if(/^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY|LABEL)$/.test(el.tagName)) return;
+      if(el.getAttribute('aria-hidden') === 'true') return;
+      if(el.querySelector('button,a[href],input,select,textarea')) return;
+      var name = (el.getAttribute('aria-label') || el.getAttribute('title') || el.innerText || el.textContent || '').trim();
+      if(!name) return;
+      var code = el.getAttribute('onclick') || '';
+      var isLink = /location\.(href|assign|replace)|window\.open/.test(code);
+      var role = isLink ? 'link' : 'button';
+      el.setAttribute('data-fx-kbd', role);
+      if(!el.hasAttribute('role')) el.setAttribute('role', role);
+      if(!el.hasAttribute('tabindex')) el.tabIndex = 0;
+      var short = el.querySelector('.subject-name,.sc-name,.di-n,.tg-n');
+      if(short && short.textContent.trim() && !el.hasAttribute('aria-label')){
+        el.setAttribute('aria-label', short.textContent.trim());
+      }
+      el.addEventListener('keydown', function(event){
+        if(event.key === 'Enter' || (event.key === ' ' && role === 'button')){
+          event.preventDefault();
+          el.click();
+        }
+      });
+      if(seen) seen.add(el);
+    }
+
+    /* 术语词典一次渲染两千多条，全部给 tabindex=0 会让 Tab 键
+       在弹层里走几千次。这里对超长列表改成 roving tabindex：
+       整组只占一个 Tab 位，进入后用 ↑↓ / Home / End 移动。 */
+    function applyRoving(){
+      var groups = [];
+      var parentIndex = [];
+      slice(document.querySelectorAll('[data-fx-kbd]')).forEach(function(el){
+        var parent = el.parentElement;
+        if(!parent) return;
+        var at = parentIndex.indexOf(parent);
+        if(at < 0){
+          at = groups.length;
+          parentIndex.push(parent);
+          groups.push({ parent: parent });
+        }
+        if(!groups[at].items) groups[at].items = [];
+        groups[at].items.push(el);
+      });
+      groups.forEach(function(group){
+        var parent = group.parent;
+        var roving = parent.hasAttribute('data-fx-roving');
+        if(group.items.length < 80 && !roving) return;
+        function items(){
+          return slice(parent.querySelectorAll('[data-fx-kbd]')).filter(function(el){
+            return el.offsetParent !== null;
+          });
+        }
+        if(!parent.hasAttribute('data-fx-roving')){
+          parent.setAttribute('data-fx-roving', '1');
+          parent.addEventListener('focusin', function(event){
+            var item = event.target.closest ? event.target.closest('[data-fx-kbd]') : null;
+            if(!item || item.parentElement !== parent) return;
+            items().forEach(function(el){ el.tabIndex = -1; });
+            item.tabIndex = 0;
+          });
+          parent.addEventListener('keydown', function(event){
+            if(['ArrowDown','ArrowUp','Home','End'].indexOf(event.key) < 0) return;
+            var list = items();
+            if(!list.length) return;
+            var current = list.indexOf(document.activeElement);
+            if(current < 0) current = 0;
+            var next = current;
+            if(event.key === 'ArrowDown') next = Math.min(list.length - 1, current + 1);
+            else if(event.key === 'ArrowUp') next = Math.max(0, current - 1);
+            else if(event.key === 'Home') next = 0;
+            else if(event.key === 'End') next = list.length - 1;
+            if(next !== current){
+              event.preventDefault();
+              list[next].focus();
+            }
+          });
+        }
+        var first = true;
+        group.items.forEach(function(el){
+          if(first && el.offsetParent !== null){ el.tabIndex = 0; first = false; }
+          else el.tabIndex = -1;
+        });
+      });
+    }
+
+    function scan(node){
+      if(!node || node.nodeType !== 1) return;
+      mark(node);
+      if(node.querySelectorAll){
+        slice(node.querySelectorAll('[onclick]')).forEach(mark);
+      }
+    }
+
+    function flush(){
+      scheduled = false;
+      var batch = pending;
+      pending = [];
+      batch.forEach(scan);
+      applyRoving();
+    }
+
+    function queue(node){
+      pending.push(node);
+      if(!scheduled){
+        scheduled = true;
+        window.requestAnimationFrame(flush);
+      }
+    }
+
+    scan(document.body);
+    applyRoving();
+    if(!window.MutationObserver) return;
+    new MutationObserver(function(mutations){
+      for(var i = 0; i < mutations.length; i++){
+        var added = mutations[i].addedNodes;
+        for(var j = 0; j < added.length; j++){
+          if(added[j].nodeType === 1) queue(added[j]);
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
   }
 
   /* z136 · 彩蛋：控制台留一句提示，在页面里（不在输入框）敲 javis，

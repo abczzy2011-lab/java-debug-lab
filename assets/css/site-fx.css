@@ -817,3 +817,39 @@ html[data-theme] body::before{
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
 }
+
+/* ============================================================
+   z153 · 交互细节打磨
+   - 脚本生成的卡片补上键盘焦点环
+   - 手机端输入框保持 16px，避免 iOS 聚焦时自动放大页面
+   - 筛选 chip / 考试提交按钮抬到更适合手指的高度
+   ============================================================ */
+[data-fx-kbd]{cursor:pointer}
+[data-fx-kbd]:focus-visible{
+  outline:2px solid var(--accent,#C8A976);
+  outline-offset:4px;
+}
+html[data-theme="light"] [data-fx-kbd]:focus-visible{
+  outline-color:#8A6520!important;
+}
+.detail-head h1:focus{outline:none}
+@media (max-width:760px){
+  #debugSearch,#termSearch,.ref-search,#api-q,#fxPaletteInput,#dict-q,
+  input#taskSearch,input#q,select#cat,
+  .code-input,#codeInput,#code-editor,.exam-mobile-subject{
+    font-size:16px!important;
+  }
+  .exam-mobile-subject{min-height:40px!important}
+  .term-filter{
+    height:36px!important;min-height:36px!important;padding:0 10px!important;
+  }
+  .tabs .tab{
+    min-height:38px!important;font-size:10.5px!important;
+  }
+  .ref-chips button{
+    min-height:38px!important;padding:0 11px!important;font-size:11px!important;
+  }
+  .exam-submit{
+    min-height:40px!important;font-size:10.5px!important;
+  }
+}

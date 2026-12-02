@@ -208,7 +208,7 @@
         '<span class="detail-top-group">' + esc(group.label) + ' · ' + String(at + 1).padStart(2, '0') + ' / ' + String(groupApis.length).padStart(2, '0') + '</span></div>' +
       '<div class="detail-body">' +
         '<div class="detail-eyebrow"><span>' + esc(group.en) + '</span><span class="detail-badge">' + esc(api.header) + '</span><span class="detail-badge ' + (api.mutates ? 'mutates' : '') + '">' + (api.mutates ? '会修改对象' : '不修改对象') + '</span><span class="detail-badge">' + esc(api.returns) + '</span></div>' +
-        '<header class="detail-head"><h1>' + esc(api.name) + '</h1><p>' + esc(api.summary) + '</p></header>' +
+        '<header class="detail-head"><h1 tabindex="-1">' + esc(api.name) + '</h1><p>' + esc(api.summary) + '</p></header>' +
         '<div class="detail-syntax"><span>签名</span><code>' + esc(api.syntax) + '</code></div>' +
         '<section class="detail-section"><div class="detail-sec-title"><span>EXAMPLE</span><h2>可复制示例</h2><div class="spacer"></div><button class="copy" type="button" data-copy="' + esc(encodeURIComponent(api.example)) + '">复制代码</button></div>' +
           '<div class="code-card"><div class="code-head"><span>cpp</span><span class="code-note">C++20 / GCC</span></div><pre><code>' + esc(api.example) + '</code></pre></div>' +
@@ -224,8 +224,8 @@
         '<div class="detail-actions"><button class="btn ghost" type="button" data-copy="' + esc(encodeURIComponent(api.syntax)) + '">复制签名</button><button class="btn ghost" type="button" data-related-group>查看本组 ' + groupApis.length + ' 条</button></div>' +
       '</div>' +
       '<footer class="detail-foot">' +
-        '<button class="foot-btn" type="button" data-prev ' + (prev ? 'data-target="' + esc(prev.id) + '"' : 'aria-disabled="true"') + '><span aria-hidden="true">←</span> ' + (prev ? esc(prev.short) : '已经是第一条') + '</button>' +
-        '<button class="foot-btn" type="button" data-next ' + (next ? 'data-target="' + esc(next.id) + '"' : 'aria-disabled="true"') + '>' + (next ? esc(next.short) : '已经是最后一条') + ' <span aria-hidden="true">→</span></button>' +
+        '<button class="foot-btn" type="button" data-prev ' + (prev ? 'data-target="' + esc(prev.id) + '"' : 'disabled aria-disabled="true"') + '><span aria-hidden="true">←</span> ' + (prev ? esc(prev.short) : '已经是第一条') + '</button>' +
+        '<button class="foot-btn" type="button" data-next ' + (next ? 'data-target="' + esc(next.id) + '"' : 'disabled aria-disabled="true"') + '>' + (next ? esc(next.short) : '已经是最后一条') + ' <span aria-hidden="true">→</span></button>' +
       '</footer>' +
     '</div>';
 
@@ -245,6 +245,8 @@
     });
     updateHeader();
     window.scrollTo(0, 0);
+    var heading = $('.detail-head h1', $('#app'));
+    if(heading && heading.focus) heading.focus({ preventScroll: true });
     document.title = api.name + ' · C++ API 速查';
   }
 
@@ -259,7 +261,12 @@
       var api = byId[hash.slice(4)];
       if (api) { renderDetail(api); return; }
     }
+    var fromDetail = !!$('.api-detail', $('#app'));
     renderHome();
+    if(fromDetail){
+      var input = $('#refSearch');
+      if(input && input.focus) input.focus({ preventScroll: true });
+    }
   }
 
   function showToast(message) {
@@ -318,6 +325,9 @@
       } else if (event.key === 'Escape' && document.activeElement === input && input.value) {
         event.preventDefault();
         clearSearch();
+      } else if (event.key === 'Escape' && location.hash.indexOf('#api=') === 0) {
+        event.preventDefault();
+        location.hash = 'reference';
       }
     });
   }
