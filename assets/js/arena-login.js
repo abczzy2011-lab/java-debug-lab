@@ -21,8 +21,13 @@
   let mode = params.get('tab') === 'register' || location.hash === '#register' ? 'register' : 'login';
   let busy = false;
 
+  function defaultNext() {
+    const page = location.pathname.split('/').pop() || '';
+    return (page === 'login' ? 'arena' : 'arena.html') + '#home';
+  }
+
   function resolveNext(raw) {
-    const fallback = 'arena.html#home';
+    const fallback = defaultNext();
     if (!raw) return fallback;
     try {
       const url = new URL(raw, location.href);
