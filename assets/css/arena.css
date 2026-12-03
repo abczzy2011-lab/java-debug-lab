@@ -104,7 +104,11 @@ img{max-width:100%;display:block}
 .icon-btn:focus-visible{outline:2px solid var(--a-cyan);outline-offset:3px}
 .arena-theme-btn{color:var(--a-gold);border-color:rgba(233,201,139,.22);background:rgba(233,201,139,.055);flex-shrink:0}
 .arena-theme-btn:hover{color:#fff6da;border-color:rgba(233,201,139,.42);background:rgba(233,201,139,.12);box-shadow:0 0 20px rgba(233,201,139,.08)}
-.arena-theme-icon{font-size:15px;line-height:1;color:currentColor;text-shadow:0 0 10px rgba(233,201,139,.4);transition:transform .22s}
+.arena-theme-icon{width:17px;height:17px;display:grid;place-items:center;color:currentColor;filter:drop-shadow(0 0 7px rgba(233,201,139,.38));transition:transform .22s}
+.arena-theme-icon svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.arena-theme-icon .ico-moon{display:none}
+html[data-theme="light"] .arena-theme-icon .ico-sun{display:none}
+html[data-theme="light"] .arena-theme-icon .ico-moon{display:block}
 .arena-theme-btn:hover .arena-theme-icon{transform:rotate(18deg)}
 
 /* ---------- 按钮 ---------- */
@@ -983,7 +987,6 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:30px clamp(16px,4vw,44px)
   .kill-flash .kf-count{bottom:18%}
 }
 @media(max-width:390px){
-  .brand-text{display:none}
   .hero h1{font-size:36px}
   .hero-kicker{font-size:8.5px}
   .hero-stat b{font-size:14px}
@@ -993,6 +996,12 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:30px clamp(16px,4vw,44px)
   .id-stat:nth-child(3),.id-stat:nth-child(4){border-top:1px solid rgba(255,255,255,.12)}
   .sp-kills .kill-thumb .kt-play{display:none}
   .result-title{font-size:32px}
+}
+@media(max-width:340px){
+  .brand-text{display:none}
+  .nav-btn{font-size:10.5px;padding:0 4px}
+  .nav-btn.nav-learn{padding:0 4px}
+  .top-nav{gap:0}
 }
 /* ---------- 排行榜响应式 ---------- */
 @media(max-width:1180px){
@@ -1066,8 +1075,9 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:30px clamp(16px,4vw,44px)
   .difficulty-grid{grid-template-columns:1fr}
 }
 @media(max-width:380px){
-  .nav-btn{font-size:10.5px;padding:0 7px}
-  .nav-btn.nav-learn{padding:0 7px;gap:4px}
+  .nav-btn{font-size:10.5px;padding:0 4px}
+  .nav-btn.nav-learn{padding:0 4px;gap:4px}
+  .top-nav{gap:0}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}

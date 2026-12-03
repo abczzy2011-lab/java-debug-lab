@@ -30,9 +30,7 @@
     var btn = document.getElementById('arenaThemeToggle');
     if (!btn) return;
     var light = theme === 'light';
-    var icon = btn.querySelector('.arena-theme-icon');
     var label = btn.querySelector('.arena-theme-label');
-    if (icon) icon.textContent = light ? '☾' : '☀';
     if (label) label.textContent = light ? '深色' : '浅色';
     btn.setAttribute('aria-pressed', light ? 'true' : 'false');
     btn.setAttribute('aria-label', light ? '切换到深色主题' : '切换到浅色主题');

@@ -577,6 +577,8 @@
   /* ---------------- 个人主页 ---------------- */
   function renderProfile() {
     const guest = $('#profileGuest'), content = $('#profileContent');
+    const refresh = $('#profileRefreshBtn');
+    if (refresh) refresh.classList.toggle('hidden', !state.user);
     if (!state.user) {
       guest.classList.remove('hidden'); content.classList.add('hidden');
       return;

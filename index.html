@@ -113,6 +113,46 @@ html,body{height:100%;background:var(--bg-canvas);color:var(--text-primary);font
 .subject-actions .arena-cta .ui-ico-btn{filter:invert(1) sepia(1) saturate(4) hue-rotate(120deg) brightness(1.2);opacity:.95}
 .subject-actions .arena-cta .arena-s1{font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;color:#E9C98B;border:1px solid rgba(233,201,139,.28);border-radius:5px;padding:3px 5px;margin-left:2px}
 .subject-actions .btn-lg:focus-visible{outline:3px solid rgba(217,249,157,.48);outline-offset:4px}
+
+/* 学习页常驻竞技场入口：不依赖入口层是否看过，首屏右上角随时可达。 */
+.arena-dock{
+  position:fixed;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));z-index:900;
+  display:flex;align-items:center;gap:10px;padding:8px 12px 8px 9px;border-radius:14px;
+  border:1px solid rgba(110,247,223,.38);
+  background:linear-gradient(135deg,rgba(6,22,26,.94),rgba(16,20,40,.92));
+  box-shadow:0 10px 30px rgba(0,0,0,.24),0 0 24px rgba(110,247,223,.10),inset 0 1px 0 rgba(255,255,255,.10);
+  color:#E9FFFB;text-decoration:none;font-family:var(--font-ui);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.arena-dock:hover{transform:translateY(-2px);border-color:rgba(110,247,223,.66);box-shadow:0 16px 36px rgba(0,0,0,.3),0 0 30px rgba(110,247,223,.16),inset 0 1px 0 rgba(255,255,255,.16)}
+.arena-dock:focus-visible{outline:2px solid #6EF7DF;outline-offset:3px}
+.arena-dock .ad-orb{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(110,247,223,.22),rgba(110,247,223,.04));border:1px solid rgba(110,247,223,.24);flex:none}
+.arena-dock .ad-orb img{width:18px;height:18px;filter:invert(1) sepia(1) saturate(4) hue-rotate(120deg) brightness(1.2);opacity:.95}
+.arena-dock .ad-text{display:flex;flex-direction:column;line-height:1.08}
+.arena-dock .ad-text b{font-size:12px;letter-spacing:.08em;font-weight:800}
+.arena-dock .ad-text small{font-family:var(--font-mono);font-size:8px;color:#8FE8D8;letter-spacing:.1em;margin-top:3px}
+.arena-dock .ad-go{font-size:13px;color:#8FE8D8;margin-left:2px}
+html[data-theme="light"] .arena-dock{
+  background:linear-gradient(135deg,rgba(255,252,246,.97),rgba(255,248,238,.94));
+  border-color:rgba(138,101,32,.28);color:#1E252B;
+  box-shadow:0 10px 26px rgba(80,64,42,.14),inset 0 1px 0 #fff;
+}
+html[data-theme="light"] .arena-dock:hover{border-color:rgba(14,111,130,.5);box-shadow:0 16px 34px rgba(80,64,42,.18),0 0 24px rgba(14,111,130,.08),inset 0 1px 0 #fff}
+html[data-theme="light"] .arena-dock .ad-orb{background:radial-gradient(circle at 35% 30%,rgba(14,111,130,.14),rgba(14,111,130,.04));border-color:rgba(14,111,130,.22)}
+html[data-theme="light"] .arena-dock .ad-text small,
+html[data-theme="light"] .arena-dock .ad-go{color:#0E6F82}
+@media(max-width:640px){
+  .arena-dock{top:max(10px,env(safe-area-inset-top));right:10px;padding:7px 9px 7px 7px;gap:7px;border-radius:12px}
+  .arena-dock .ad-orb{width:26px;height:26px;border-radius:8px}
+  .arena-dock .ad-orb img{width:16px;height:16px}
+  .arena-dock .ad-text b{font-size:11.5px}
+  .arena-dock .ad-text small{font-size:7px}
+  .arena-dock .ad-go{display:none}
+}
+@media(max-width:380px){
+  #subject{padding-top:78px!important;justify-content:flex-start}
+}
 .back-link{margin-top:28px;font-size:12px;color:var(--text-muted);cursor:pointer;text-decoration:underline}
 .back-link:hover{color:var(--text-secondary)}
 
@@ -895,7 +935,7 @@ body.entry-lock{overflow:hidden!important}
   .entry-gate{overflow:auto}
   .entry-topbar{padding:14px 16px 0}
   .entry-brand{font-size:8px}
-  .entry-status{font-size:7px}
+  .entry-status{display:none}
   .entry-shell{padding:26px 16px 22px;justify-content:flex-start}
   .entry-head h1{margin-top:13px;font-size:36px}
   .entry-head p{margin-top:11px;font-size:11.5px}
@@ -912,9 +952,24 @@ body.entry-lock{overflow:hidden!important}
 @media (prefers-reduced-motion:reduce){
   .entry-gate *,.entry-gate *::before,.entry-gate *::after{animation:none!important;transition:none!important}
 }
+/* 入口层始终是深色 HUD：浅色站点的全局标题反色不能穿透进来 */
+html[data-theme="light"] .entry-gate :where(h1,h2,h3){color:#F3FBFA!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme="light"] .entry-gate .entry-card.learn h2{color:#F5FCEC!important}
+html[data-theme="light"] .entry-gate .entry-head h1 span{
+  background:linear-gradient(100deg,#6EF7DF,#E9C98B 52%,#B8FF7A)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
 </style>
 </head>
 <body>
+
+<!-- 常驻竞技场入口：学习页首屏右上角，不依赖入口层状态 -->
+<a class="arena-dock" id="arenaDock" href="./arena.html?v=20261203z172" aria-label="进入极光竞技场 1V1" title="进入极光竞技场 1V1">
+  <span class="ad-orb"><img src="./assets/icons/target.png" alt="" loading="lazy" decoding="async"></span>
+  <span class="ad-text"><b>竞技场</b><small>1V1 · S1</small></span>
+  <span class="ad-go" aria-hidden="true">→</span>
+</a>
 
 <!-- z167 · 入口选择：竞技场 / 上一版学习页（学习页原样保留，Javis 仍在） -->
 <div class="entry-gate" id="entryGate" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
@@ -929,7 +984,7 @@ body.entry-lock{overflow:hidden!important}
       <p>去竞技场打一场，或回到<b>上一版学习页</b>继续刷课。学习页保持原样，<b>Javis 仍在</b>。</p>
     </header>
     <div class="entry-grid">
-      <a class="entry-card arena" href="./arena.html?v=20261203z171" aria-label="进入极光竞技场">
+      <a class="entry-card arena" href="./arena.html?v=20261203z172" aria-label="进入极光竞技场">
         <span class="entry-corner tl"></span><span class="entry-corner tr"></span><span class="entry-corner bl"></span><span class="entry-corner br"></span>
         <div class="entry-card-top"><span class="entry-index">01 / ARENA</span><span class="entry-tag">S1 · RANKED</span></div>
         <div class="entry-orbit"><i></i></div>
@@ -971,9 +1026,9 @@ body.entry-lock{overflow:hidden!important}
   <div class="landing-sub">5 个语言/领域学科 + 10 个全栈核心科目 + 2 个专项必修 + 终端 3,095 条（含 1000 道题） + 全栈结业考试 —— 全栈 12 个科目已全部上线：从网络、数据库、后端、Node.js、前端、API 到 WebSocket 实时通信、测试、DevOps、安全架构与项目实战，共 618 课。新增 1V1 竞技场：极速答题、输出实现，登录即战。</div>
   <div class="subject-actions">
     <button class="btn btn-default btn-lg study-cta" onclick="openStudyHub()"><img class="ui-ico ui-ico-btn" src="./assets/icons/study.webp" alt="" loading="lazy" decoding="async">学习中心 · 系统课程</button>
+    <a class="btn btn-default btn-lg arena-cta" href="./arena.html?v=20261203z172" title="进入极光竞技场：1V1 编程对战"><img class="ui-ico ui-ico-btn" src="./assets/icons/target.png" alt="" loading="lazy" decoding="async">竞技场 · 1V1 <span class="arena-s1">S1</span></a>
     <button class="btn btn-default btn-lg wrongbook-cta" onclick="openWrongbook()"><img class="ui-ico ui-ico-btn" src="./assets/icons/wrongbook.webp" alt="" loading="lazy" decoding="async">错题本 <span id="wb-badge2">0</span></button>
     <button class="btn btn-default btn-lg kit-cta" type="button" onclick="window.Javis&&window.Javis.kit()" title="打开 Javis 锦囊：卡住时的求助页"><span aria-hidden="true">✦</span>卡住了？打开锦囊</button>
-    <a class="btn btn-default btn-lg arena-cta" href="./arena.html?v=20261203z171" title="进入极光竞技场：1V1 编程对战"><img class="ui-ico ui-ico-btn" src="./assets/icons/target.png" alt="" loading="lazy" decoding="async">竞技场 · 1V1 <span class="arena-s1">S1</span></a>
   </div>
   <div class="subject-cards">
     <div class="subject-card" style="--card-accent:#8FB8FF" onclick="location.href='subjects/java-hub.html?v=20261201z147'">
