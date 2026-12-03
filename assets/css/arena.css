@@ -373,6 +373,16 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:30px clamp(16px,4vw,44px)
 .avatar-opt:hover{transform:translateY(-2px);border-color:var(--a-line-strong)}
 .avatar-opt.selected{border-color:var(--a-cyan);box-shadow:0 0 0 2px rgba(110,247,223,.18)}
 .avatar-opt.selected::after{content:"✓";position:absolute;right:4px;bottom:4px;width:14px;height:14px;display:grid;place-items:center;border-radius:50%;background:var(--a-cyan);color:#03110e;font-size:9px;font-weight:900}
+.custom-media{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px;padding:9px;border:1px dashed var(--a-line);border-radius:12px;background:rgba(255,255,255,.025)}
+.custom-media-preview{position:relative;flex:0 0 auto;width:48px;height:48px;border-radius:10px;border:1px solid var(--a-line);background:rgba(2,6,11,.5) center/cover no-repeat;display:grid;place-items:center;overflow:hidden}
+.custom-media-preview.card{width:96px;height:60px;border-radius:9px}
+.custom-media-preview span{font-size:8.5px;color:var(--a-muted);letter-spacing:.08em}
+.custom-media-preview.has-image span{display:none}
+.custom-media-copy{min-width:140px;flex:1}
+.custom-media-copy b{display:block;font-size:11px;color:var(--a-text);margin-bottom:3px}
+.custom-media-copy small{display:block;font-size:9.5px;line-height:1.55;color:var(--a-muted)}
+.custom-media-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+.custom-media-actions .btn{padding:6px 9px;font-size:9.5px}
 .card-picker{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
 .card-opt{position:relative;height:46px;border-radius:9px;border:1px solid var(--a-line);overflow:hidden;transition:.18s;padding:0}
 .card-opt:hover{transform:translateY(-2px);border-color:var(--a-line-strong)}
@@ -936,6 +946,10 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:30px clamp(16px,4vw,44px)
   .id-stat b{font-size:14px}.id-stat span{font-size:8px}
   .avatar-picker{grid-template-columns:repeat(8,1fr);gap:4px}
   .card-picker{grid-template-columns:repeat(3,1fr)}
+  .custom-media{align-items:flex-start;gap:8px;padding:8px}
+  .custom-media-copy{min-width:0;flex:1 1 130px}
+  .custom-media-actions{margin-left:0;width:100%;justify-content:flex-start}
+  .custom-media-preview.card{width:88px;height:55px}
   .sound-grid{grid-template-columns:1fr}
   .sounds-hero{padding:20px;display:block}
   .sounds-hero h1{font-size:29px}

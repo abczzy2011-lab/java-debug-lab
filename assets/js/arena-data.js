@@ -282,12 +282,20 @@
   }
   function language(id) { return LANGUAGES.find(l => l.id === id) || LANGUAGES[0]; }
   function soundPack(id) { return SOUND_PACKS.find(p => p.id === id) || SOUND_PACKS[0]; }
-  function avatarPath(id) { return `assets/img/arena/avatars/${AVATARS.includes(id) ? id : 'aurora-1'}.svg`; }
+  function isImageData(value, max = 420000) {
+    const s = String(value == null ? '' : value);
+    return s.length > 0 && s.length <= max && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s);
+  }
+  function avatarPath(id, image) {
+    // 只接受位图 data URL；SVG 可能携带脚本，不能作为用户头像直接渲染。
+    return isImageData(image, 160000) ? String(image) : `assets/img/arena/avatars/${AVATARS.includes(id) ? id : 'aurora-1'}.svg`;
+  }
+  function cardImage(u) { return isImageData(u && u.cardImage, 420000) ? String(u.cardImage) : ''; }
   function killImage(pack, n) { const id = soundPack(pack).id; const k = Math.max(1, Math.min(5, Number(n) || 1)); return `assets/img/arena/kills/${id}-${k}.png`; }
   function packAudio(pack, n) { return `assets/audio/arena/${soundPack(pack).id}/${Math.max(1, Math.min(5, n))}.mp3`; }
 
   window.ArenaData = {
     LANGUAGES, MODES, QUIZ_TYPES, QUIZ, CODE, SOUND_PACKS, AVATARS, CARDS, BOT_DIFFICULTIES,
-    pickQuestions, pickCode, language, soundPack, avatarPath, killImage, packAudio, hashSeed, rng, botDifficulty
+    pickQuestions, pickCode, language, soundPack, avatarPath, cardImage, isImageData, killImage, packAudio, hashSeed, rng, botDifficulty
   };
 })();

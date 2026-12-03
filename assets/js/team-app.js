@@ -99,7 +99,7 @@
     lockup.title = '个人段位由 rating 决定，跨赛季长期保留 · 当前 ' + rank.rating;
   }
   function avatar(profile) {
-    return AD.avatarPath(profile && profile.avatar ? profile.avatar : 'aurora-1');
+    return AD.avatarPath(profile && profile.avatar ? profile.avatar : 'aurora-1', profile && profile.avatarImage);
   }
   function toast(message) {
     const root = $('#toast-root');
@@ -131,7 +131,7 @@
     if (!slot) return;
     if (state.user) {
       const name = state.user.nickname || state.user.username || 'PLAYER';
-      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z167" title="打开 1V1 个人主页">'
+      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z174" title="打开 1V1 个人主页">'
         + '<img src="' + esc(avatar(state.user)) + '" alt="">'
         + '<div><b>' + esc(name) + '</b><small>' + esc(rankOf(state.user.rating).current.name) + ' · READY</small></div></a>'
         + '<button class="btn btn-ghost btn-sm" id="teamLogoutBtn" type="button">退出</button>';
@@ -1713,7 +1713,7 @@
       }).join('') + '</div>'
       + '<div class="result-actions"><button class="btn btn-primary" id="teamRematchBtn" type="button">再来一局 2V2</button>'
       + '<button class="btn btn-ghost" id="teamBackBtn" type="button">返回配置</button>'
-      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z167">回到 1V1</a></div>'
+      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z174">回到 1V1</a></div>'
       + '<p class="result-note">团队结算：胜 +25 赛季分 / 平 +8 / 负 +3；个人 rating 胜 +10 / 负 -8。合作共写的团队分已包含 AI 协审加成（如有）。</p>';
     const again = $('#teamRematchBtn');
     if (again) again.addEventListener('click', () => {

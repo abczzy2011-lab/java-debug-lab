@@ -38,7 +38,7 @@
     authMode: 'login',
     authTrigger: null,
     pendingMatch: null,
-    edit: { avatar: 'aurora-1', card: 'aurora' },
+    edit: { avatar: 'aurora-1', avatarImage: '', card: 'aurora', cardImage: '' },
     matchSetup: { language: 'java', mode: 'quiz', quizType: 'mixed', opponent: 'human', difficulty: 'standard' },
     queue: { ticketId: null, timer: null, poll: null, started: 0, seconds: 0, autoBotAt: 0, cancelled: false },
     match: null,
@@ -71,8 +71,16 @@
     s = s || DEFAULT_SEASON;
     return '「' + (s.nameZh || '极光') + '」' + (s.nameEn || 'Aurora');
   }
-  function avatarOf(u) { return D.avatarPath(u && u.avatar); }
-  function cardOf(u) { return 'card-' + (D.CARDS.some(c => c.id === (u && u.card)) ? u.card : 'aurora'); }
+  function avatarOf(u) { return D.avatarPath(u && u.avatar, u && u.avatarImage); }
+  function cardOf(u) { return D.cardImage(u) ? 'card-custom' : 'card-' + (D.CARDS.some(c => c.id === (u && u.card)) ? u.card : 'aurora'); }
+  function applyCardImage(el, u) {
+    const bg = el && el.querySelector('.id-bg');
+    if (!bg) return;
+    const image = D.cardImage(u);
+    bg.style.backgroundImage = image ? 'url("' + image + '")' : '';
+    bg.style.backgroundSize = image ? 'cover' : '';
+    bg.style.backgroundPosition = image ? 'center' : '';
+  }
   function soundOf(u) { return D.soundPack(u && u.soundPack); }
   function userDisplay(u) { return (u && (u.nickname || u.username)) || '未登录'; }
 
@@ -85,7 +93,9 @@
       nickname: u.nickname || u.username || 'Player',
       tagline: u.tagline || '',
       avatar: u.avatar || 'aurora-1',
+      avatarImage: u.avatarImage || u.avatar_image || '',
       card: u.card || 'aurora',
+      cardImage: u.cardImage || u.card_image || '',
       soundPack: u.soundPack || u.sound_pack || 'default',
       rating: num(u.rating, 1000),
       seasonPoints: num(u.seasonPoints != null ? u.seasonPoints : u.season_points, 0),
@@ -380,7 +390,7 @@
       const r = rankOf(u.rating);
       return '<div class="board-row ' + (me ? 'me' : '') + '">'
         + '<span class="board-rank">' + pad2(i + 1) + '</span>'
-        + '<img class="board-ava" src="' + esc(D.avatarPath(u.avatar)) + '" alt="">'
+        + '<img class="board-ava" src="' + esc(D.avatarPath(u.avatar, u.avatarImage)) + '" alt="">'
         + '<div class="board-name">' + esc(u.nickname || u.username || 'Player') + '<small>' + esc(r.current.name + ' · ' + (u.username ? '@' + u.username : '')) + '</small></div>'
         + (compact ? '' : '<span class="board-rating">' + num(u.rating, 1000) + '</span><span class="board-wins">' + num(u.wins, 0) + 'W</span>')
         + '<span class="board-pts">' + num(u.seasonPoints != null ? u.seasonPoints : u.season_points, 0) + '</span></div>';
@@ -648,9 +658,13 @@
     $('#profileLevel').textContent = 'Lv.' + Math.max(1, Math.floor(r.rating / 100));
     const card = $('#identityCard');
     card.className = 'glass identity-card ' + cardOf(u);
+    applyCardImage(card, u);
     $('#editNickname').value = u.nickname;
     $('#editTagline').value = u.tagline || '';
-    state.edit.avatar = u.avatar; state.edit.card = u.card;
+    state.edit.avatar = u.avatar || 'aurora-1';
+    state.edit.avatarImage = u.avatarImage || '';
+    state.edit.card = u.card || 'aurora';
+    state.edit.cardImage = u.cardImage || '';
     renderAvatarPicker(); renderCardPicker();
     const sp = soundOf(u);
     $('#equippedSoundImg').src = 'assets/img/arena/kills/' + sp.id + '.png';
@@ -659,11 +673,85 @@
   }
   function renderAvatarPicker() {
     const box = $('#avatarPicker'); if (!box) return;
-    box.innerHTML = D.AVATARS.map(a => '<button class="avatar-opt ' + (a === state.edit.avatar ? 'selected' : '') + '" data-avatar="' + a + '" type="button" title="' + a + '"><img src="' + D.avatarPath(a) + '" alt=""></button>').join('');
+    const custom = D.isImageData(state.edit.avatarImage, 160000);
+    box.innerHTML = D.AVATARS.map(a => '<button class="avatar-opt ' + (!custom && a === state.edit.avatar ? 'selected' : '') + '" data-avatar="' + a + '" type="button" title="' + a + '"><img src="' + D.avatarPath(a) + '" alt=""></button>').join('');
+    const preview = $('#avatarCustomPreview');
+    if (preview) {
+      preview.style.backgroundImage = custom ? 'url("' + state.edit.avatarImage + '")' : '';
+      preview.classList.toggle('has-image', custom);
+    }
+    const hint = $('#avatarCustomHint');
+    if (hint) hint.textContent = custom ? '已使用自定义头像 · 保存后同步到所有对局' : 'PNG / JPG / WebP，居中裁成方形';
+    $('#avatarResetBtn')?.classList.toggle('hidden', !custom);
   }
   function renderCardPicker() {
     const box = $('#cardPicker'); if (!box) return;
-    box.innerHTML = D.CARDS.map(c => '<button class="card-opt c-' + c.id + ' ' + (c.id === state.edit.card ? 'selected' : '') + '" data-card="' + c.id + '" type="button" title="' + c.name + '"><span>' + c.name + '</span></button>').join('');
+    const custom = D.isImageData(state.edit.cardImage, 420000);
+    box.innerHTML = D.CARDS.map(c => '<button class="card-opt c-' + c.id + ' ' + (!custom && c.id === state.edit.card ? 'selected' : '') + '" data-card="' + c.id + '" type="button" title="' + c.name + '"><span>' + c.name + '</span></button>').join('');
+    const preview = $('#cardCustomPreview');
+    if (preview) {
+      preview.style.backgroundImage = custom ? 'url("' + state.edit.cardImage + '")' : '';
+      preview.classList.toggle('has-image', custom);
+    }
+    const hint = $('#cardCustomHint');
+    if (hint) hint.textContent = custom ? '已使用自定义名片背景 · 保存后同步到所有对局' : 'PNG / JPG / WebP，居中裁成 16:10';
+    $('#cardResetBtn')?.classList.toggle('hidden', !custom);
+  }
+
+  function loadImageFile(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('无法读取这张图片，请换一张重试。')); };
+      img.src = url;
+    });
+  }
+
+  async function cropImageFile(file, width, height, quality, maxChars) {
+    if (!file) throw new Error('请选择一张图片。');
+    if (!/^image\/(?:png|jpeg|webp)$/i.test(file.type || '')) throw new Error('只支持 PNG、JPG 或 WebP 图片。');
+    if (file.size > 12 * 1024 * 1024) throw new Error('图片不能超过 12MB。');
+    const img = await loadImageFile(file);
+    const scale = Math.max(width / img.naturalWidth, height / img.naturalHeight);
+    const sw = width / scale, sh = height / scale;
+    const sx = (img.naturalWidth - sw) / 2, sy = (img.naturalHeight - sh) / 2;
+    const canvas = document.createElement('canvas');
+    canvas.width = width; canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#0b1017'; ctx.fillRect(0, 0, width, height);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, width, height);
+    let data = canvas.toDataURL('image/jpeg', quality);
+    // 极端复杂的图片再降一档质量，避免超过 Worker/D1 上限。
+    if (data.length > maxChars) data = canvas.toDataURL('image/jpeg', Math.max(0.45, quality - 0.16));
+    if (!D.isImageData(data, maxChars)) throw new Error('压缩后的图片仍然过大，请换一张更小的图片。');
+    return data;
+  }
+
+  async function uploadProfileImage(kind) {
+    const isAvatar = kind === 'avatar';
+    const input = $(isAvatar ? '#avatarFile' : '#cardFile');
+    const btn = $(isAvatar ? '#avatarUploadBtn' : '#cardUploadBtn');
+    const file = input && input.files && input.files[0];
+    if (!file || !btn) return;
+    const original = btn.textContent;
+    btn.disabled = true; btn.textContent = '处理中…';
+    showError($('#profileError'), '');
+    try {
+      const data = isAvatar
+        ? await cropImageFile(file, 256, 256, 0.84, 160000)
+        : await cropImageFile(file, 960, 600, 0.8, 420000);
+      if (isAvatar) state.edit.avatarImage = data;
+      else state.edit.cardImage = data;
+      if (isAvatar) renderAvatarPicker(); else renderCardPicker();
+      toast(isAvatar ? '自定义头像已就绪，保存后生效。' : '自定义名片背景已就绪，保存后生效。');
+    } catch (err) {
+      showError($('#profileError'), err.message || '图片处理失败');
+    } finally {
+      input.value = '';
+      btn.disabled = false; btn.textContent = original;
+    }
   }
   async function saveProfile() {
     if (!state.user) return;
@@ -673,7 +761,14 @@
     showError($('#profileError'), '');
     const btn = $('#saveProfileBtn'); btn.disabled = true; btn.textContent = '保存中…';
     try {
-      const patch = { nickname, tagline: $('#editTagline').value.trim().slice(0, 60), avatar: state.edit.avatar, card: state.edit.card };
+      const patch = {
+        nickname,
+        tagline: $('#editTagline').value.trim().slice(0, 60),
+        avatar: state.edit.avatar || 'aurora-1',
+        avatarImage: state.edit.avatarImage || '',
+        card: state.edit.card || 'aurora',
+        cardImage: state.edit.cardImage || ''
+      };
       const data = await API.patchProfile(patch);
       if (data && data.user) state.user = normUser(data.user);
       else Object.assign(state.user, patch, { nickname, tagline: patch.tagline });
@@ -1441,8 +1536,13 @@
     if (!winnerId) outcome = myScore === oppScore ? 'draw' : myScore > oppScore ? 'win' : 'loss';
     else outcome = winnerId === (state.user && state.user.id) ? 'win' : 'loss';
     if (m.winnerSide && m.winnerSide === g.mySide) outcome = 'win';
+    const tieBreak = Boolean(winnerId) && myScore === oppScore && !m.forfeitedBy;
     const label = outcome === 'win' ? 'VICTORY' : outcome === 'loss' ? 'DEFEAT' : 'DRAW';
-    const zh = outcome === 'win' ? '胜利' : outcome === 'loss' ? '惜败' : '平局';
+    const zh = outcome === 'win'
+      ? (tieBreak ? '同分 · 用时判定胜' : '胜利')
+      : outcome === 'loss'
+        ? (tieBreak ? '同分 · 用时判定负' : '惜败')
+        : '平局';
     let delta = m.me && m.me.delta != null ? num(m.me.delta, 0) : 0;
     if (!delta && m.status === 'finished' && winnerId) delta = g.isBot ? (outcome === 'win' ? 12 : -10) : (outcome === 'win' ? 24 : -24);
     let pts = m.me && (m.me.seasonPointsDelta != null ? m.me.seasonPointsDelta : m.me.pointsDelta);
@@ -1464,7 +1564,7 @@
       + '<div class="result-actions"><button class="btn btn-primary btn-md" data-result-action="again" type="button">再来一局</button>'
       + '<button class="btn btn-ghost btn-md" data-result-action="home" type="button">返回竞技场</button>'
       + '<button class="btn btn-ghost btn-md" data-result-action="board" type="button">看排行</button></div>'
-      + '<div class="result-meta">' + esc(note) + '<br>' + esc(seasonLabel(state.season)) + ' · MATCH ' + esc(String(m.id || '').slice(0, 8)) + '</div>';
+      + '<div class="result-meta">' + (tieBreak ? '双方同分，服务端按完成用时判定胜负。<br>' : '') + esc(note) + '<br>' + esc(seasonLabel(state.season)) + ' · MATCH ' + esc(String(m.id || '').slice(0, 8)) + '</div>';
     $('#resultOverlay').classList.add('open');
     document.body.classList.add('no-scroll');
     if (state.user && (!m.me || !m.me.local)) setTimeout(() => loadMe(true), 700);
@@ -1513,9 +1613,9 @@
         return;
       }
       const avBtn = e.target.closest('[data-avatar]');
-      if (avBtn) { state.edit.avatar = avBtn.dataset.avatar; renderAvatarPicker(); return; }
+      if (avBtn) { state.edit.avatar = avBtn.dataset.avatar; state.edit.avatarImage = ''; renderAvatarPicker(); return; }
       const cardBtn = e.target.closest('[data-card]');
-      if (cardBtn) { state.edit.card = cardBtn.dataset.card; renderCardPicker(); return; }
+      if (cardBtn) { state.edit.card = cardBtn.dataset.card; state.edit.cardImage = ''; renderCardPicker(); return; }
       const setOpponent = e.target.closest('[data-set-opponent]');
       if (setOpponent) { state.matchSetup.opponent = setOpponent.dataset.setOpponent === 'bot' ? 'bot' : 'human'; renderMatchSetup(); return; }
       const setDifficulty = e.target.closest('[data-set-difficulty]');
@@ -1554,6 +1654,18 @@
       setTimeout(() => $('#editNickname').focus(), 420);
     });
     $('#saveProfileBtn').addEventListener('click', saveProfile);
+    $('#avatarUploadBtn')?.addEventListener('click', () => $('#avatarFile').click());
+    $('#cardUploadBtn')?.addEventListener('click', () => $('#cardFile').click());
+    $('#avatarFile')?.addEventListener('change', () => uploadProfileImage('avatar'));
+    $('#cardFile')?.addEventListener('change', () => uploadProfileImage('card'));
+    $('#avatarResetBtn')?.addEventListener('click', () => {
+      state.edit.avatarImage = '';
+      renderAvatarPicker();
+    });
+    $('#cardResetBtn')?.addEventListener('click', () => {
+      state.edit.cardImage = '';
+      renderCardPicker();
+    });
     $('#logoutBtn').addEventListener('click', logout);
     $('#profileRefreshBtn').addEventListener('click', () => { loadMe(); loadLeaderboard(true); toast('正在刷新…'); });
     $('#gameBody').addEventListener('click', (e) => {

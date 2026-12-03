@@ -7,10 +7,10 @@
 <meta name="color-scheme" content="dark light">
 <title>竞技场 · 极光 Aurora | 1V1 / 2V2 编程竞技</title>
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
-<script src="./assets/js/arena-theme.js?v=20261203z173"></script>
-<link rel="preload" href="./assets/css/arena.css?v=20261203z173" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z173">
-<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z173">
+<script src="./assets/js/arena-theme.js?v=20261203z174"></script>
+<link rel="preload" href="./assets/css/arena.css?v=20261203z174" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z174">
+<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z174">
 </head>
 <body>
 <div class="arena-bg" aria-hidden="true">
@@ -37,9 +37,9 @@
     <span class="dot"></span><span id="seasonPillText">S1 · 「极光」Aurora</span>
   </button>
   <nav class="top-nav" aria-label="主导航">
-    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z173" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
+    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z174" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
     <button class="nav-btn active" data-view="home" type="button">竞技场</button>
-    <a class="nav-btn" href="./team.html?v=20261203z173">2V2 团队战</a>
+    <a class="nav-btn" href="./team.html?v=20261203z174">2V2 团队战</a>
     <button class="nav-btn" data-view="board" type="button">排行榜</button>
     <button class="nav-btn" data-view="sounds" type="button">音效库</button>
     <button class="nav-btn" data-view="profile" type="button">个人主页</button>
@@ -68,7 +68,7 @@
         <div class="hero-cta">
           <button class="btn btn-primary btn-lg" id="heroMatchBtn" type="button">开始 1V1 匹配 <span class="arw">→</span></button>
           <button class="btn btn-ghost btn-lg" id="heroBotBtn" type="button"><span class="hero-bot-glyph">⌁</span> 人机对战</button>
-          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z173"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
+          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z174"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
           <button class="btn btn-ghost btn-lg" data-view="board" type="button">查看天梯</button>
         </div>
         <div class="hero-stats">
@@ -215,8 +215,28 @@
         <div class="form-success" id="profileSuccess">已保存。</div>
         <div class="field"><label for="editNickname">昵称 / NICKNAME</label><input id="editNickname" maxlength="18" placeholder="给自己一个战场代号"></div>
         <div class="field"><label for="editTagline">签名 / TAGLINE</label><textarea id="editTagline" maxlength="60" placeholder="一句话，让对手记住你"></textarea></div>
-        <div class="field"><label>头像 / AVATAR</label><div class="avatar-picker" id="avatarPicker"></div></div>
-        <div class="field"><label>名片样式 / CARD</label><div class="card-picker" id="cardPicker"></div></div>
+        <div class="field"><label>头像 / AVATAR</label><div class="avatar-picker" id="avatarPicker"></div>
+          <div class="custom-media" id="avatarCustom">
+            <div class="custom-media-preview avatar" id="avatarCustomPreview"><span>预览</span></div>
+            <div class="custom-media-copy"><b>自定义头像</b><small id="avatarCustomHint">PNG / JPG / WebP，居中裁成方形</small></div>
+            <div class="custom-media-actions">
+              <button class="btn btn-ghost btn-sm" id="avatarUploadBtn" type="button">上传图片</button>
+              <button class="btn btn-ghost btn-sm hidden" id="avatarResetBtn" type="button">恢复预设</button>
+            </div>
+            <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          </div>
+        </div>
+        <div class="field"><label>名片样式 / CARD</label><div class="card-picker" id="cardPicker"></div>
+          <div class="custom-media" id="cardCustom">
+            <div class="custom-media-preview card" id="cardCustomPreview"><span>预览</span></div>
+            <div class="custom-media-copy"><b>自定义名片背景</b><small id="cardCustomHint">PNG / JPG / WebP，居中裁成 16:10</small></div>
+            <div class="custom-media-actions">
+              <button class="btn btn-ghost btn-sm" id="cardUploadBtn" type="button">上传图片</button>
+              <button class="btn btn-ghost btn-sm hidden" id="cardResetBtn" type="button">恢复预设</button>
+            </div>
+            <input id="cardFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          </div>
+        </div>
         <div class="sound-equip" id="equippedSound">
           <img id="equippedSoundImg" src="./assets/img/arena/kills/default.png" alt="">
           <div class="se-info"><b id="equippedSoundName">默认 Default</b><small>击杀音效包 · 5 连音</small></div>
@@ -358,8 +378,8 @@
 
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261203z173" defer></script>
-<script src="./assets/js/arena-api.js?v=20261203z173" defer></script>
-<script src="./assets/js/arena-app.js?v=20261203z173" defer></script>
+<script src="./assets/js/arena-data.js?v=20261203z174" defer></script>
+<script src="./assets/js/arena-api.js?v=20261203z174" defer></script>
+<script src="./assets/js/arena-app.js?v=20261203z174" defer></script>
 </body>
 </html>
