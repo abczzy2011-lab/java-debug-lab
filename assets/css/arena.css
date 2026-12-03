@@ -1115,3 +1115,7 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:30px clamp(16px,4vw,44px)
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}
 }
+/* 历史版本入口（排行榜侧栏） */
+.season-archive-link{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--a-line);font-family:var(--a-mono);font-size:8px;letter-spacing:.13em;color:var(--a-cyan)}
+.season-archive-link span{transition:transform .18s}
+.season-archive-link:hover span{transform:translateX(3px)}
