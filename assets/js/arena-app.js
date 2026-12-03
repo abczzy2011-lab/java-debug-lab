@@ -622,7 +622,9 @@
     const r = rankOf(rating);
     const fallbackPos = state.leaderboard.findIndex(x => u && (x.id === u.id || x.username === u.username));
     const pos = u ? (state.boardMeta.myRank || (fallbackPos >= 0 ? fallbackPos + 1 : null)) : null;
-    $('#rankBig').textContent = u ? r.current.name : '—';
+    const rankCard = document.querySelector('.rank-hero-card');
+    if (rankCard) rankCard.classList.toggle('is-guest', !u);
+    $('#rankBig').textContent = u ? r.current.name : '访客';
     $('#rankName').textContent = u
       ? (pos ? '天梯第 ' + pad2(pos) + ' 位 · ' + rankName(rating) : '暂未上榜 · ' + rankName(rating))
       : '登录后查看你的天梯位置';
