@@ -234,12 +234,17 @@
     corner.id = 'fgCorner';
     corner.className = 'fg-corner';
     corner.hidden = true;
-    corner.setAttribute('aria-label', '反作弊说明');
-    corner.innerHTML = '<div class="fg-corner-head"><span class="fg-corner-shield" aria-hidden="true">'
-      + '<svg viewBox="0 0 24 24"><path d="M12 2.8 20 6v5.5c0 5-3.3 8.3-8 9.7-4.7-1.4-8-4.7-8-9.7V6l8-3.2Z"/><path d="M12 7.5v5.2M12 16.2v.4"/></svg></span>'
-      + '<b>反作弊说明</b><span class="fg-corner-live">LIVE</span></div>'
-      + '<p id="fgCornerText">切屏、切标签或打开其他网页会记录；3 次将判负。</p>'
-      + '<small id="fgCornerHint">点「退出本局」正常离场，不计作弊。</small>';
+    corner.setAttribute('aria-label', '反作弊监考运行中');
+    corner.innerHTML = '<div class="fg-corner-head">'
+      + '<span class="fg-corner-rec" aria-hidden="true"><i></i></span>'
+      + '<span class="fg-corner-shield" aria-hidden="true">'
+      + '<svg viewBox="0 0 24 24"><rect x="3.2" y="6.4" width="12.8" height="11.2" rx="2.2"/><path d="m16 10 4.2-2.2v8.4L16 14"/><path d="M7.4 10.3h4.4"/></svg></span>'
+      + '<b>FOCUS GUARD</b><span class="fg-corner-live">REC</span></div>'
+      + '<div class="fg-corner-sub"><span>CAM 01</span><i></i><span id="fgCornerState">MONITORING</span></div>'
+      + '<p id="fgCornerText">监考运行中。切屏、切标签或打开其他网页都会被记录。</p>'
+      + '<div class="fg-corner-foot"><span class="fg-corner-strikes" id="fgCornerStrikes" aria-label="违规次数"><i></i><i></i><i></i></span>'
+      + '<span class="fg-corner-count">STRIKE <b id="fgCornerStrikeNum">0</b> / 3</span>'
+      + '<small id="fgCornerHint">退出本局不计</small></div>';
 
     const overlay = document.createElement('div');
     overlay.id = 'fgOverlay';
@@ -275,6 +280,9 @@
     els.matchMeta = overlay.querySelector('#fgMatchMeta');
     els.cornerText = corner.querySelector('#fgCornerText');
     els.cornerHint = corner.querySelector('#fgCornerHint');
+    els.cornerState = corner.querySelector('#fgCornerState');
+    els.cornerStrikeNum = corner.querySelector('#fgCornerStrikeNum');
+    els.cornerStrikes = Array.from(corner.querySelectorAll('#fgCornerStrikes i'));
 
     els.noticeClose.addEventListener('click', () => { notice.hidden = true; });
     els.action.addEventListener('click', onAction);
@@ -308,9 +316,20 @@
     const penalty = active.opts.mode === 'team' ? '移出本局' : '判负';
     els.cornerText.textContent = strike
       ? '已记录 ' + strike + ' / ' + MAX_STRIKES + ' 次离开；再 ' + remaining + ' 次将' + penalty + '。'
-      : '切屏、切标签或打开其他网页会记录；3 次将' + penalty + '。';
-    els.cornerHint.textContent = '点「退出本局」正常离场，不计作弊。';
+      : '监考运行中。切屏、切标签或打开其他网页都会被记录。';
+    els.cornerHint.textContent = '退出本局不计';
+    if (els.cornerState) els.cornerState.textContent = strike ? 'ALERT' : 'MONITORING';
+    if (els.cornerStrikeNum) els.cornerStrikeNum.textContent = String(strike);
+    if (els.cornerStrikes) {
+      els.cornerStrikes.forEach((dot, i) => {
+        dot.classList.toggle('on', i < strike);
+        dot.classList.toggle('danger', strike >= MAX_STRIKES);
+      });
+    }
     els.corner.classList.toggle('warn', strike > 0);
+    els.corner.setAttribute('aria-label', strike
+      ? '反作弊监考运行中，已记录 ' + strike + ' 次离开'
+      : '反作弊监考运行中');
   }
 
   function renderMeta() {
