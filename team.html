@@ -7,12 +7,13 @@
 <meta name="color-scheme" content="dark light">
 <title>2V2 团队战 · 极光 Aurora | 编程竞技</title>
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
-<script src="./assets/js/arena-theme.js?v=20261203z176"></script>
-<link rel="preload" href="./assets/css/arena.css?v=20261203z176" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z176">
-<link rel="stylesheet" href="./assets/css/team.css?v=20261203z180">
-<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z176">
-<link rel="stylesheet" href="./assets/css/team-theme.css?v=20261203z180">
+<script src="./assets/js/arena-theme.js?v=20261203z181"></script>
+<link rel="preload" href="./assets/css/arena.css?v=20261203z181" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z181">
+<link rel="stylesheet" href="./assets/css/team.css?v=20261203z181">
+<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z181">
+<link rel="stylesheet" href="./assets/css/team-theme.css?v=20261203z181">
+<link rel="stylesheet" href="./assets/css/focus-guard.css?v=20261203z181">
 </head>
 <body class="team-page">
 <div class="arena-bg" aria-hidden="true">
@@ -23,7 +24,7 @@
 <div class="arena-noise" aria-hidden="true"></div>
 
 <header class="topbar">
-  <a class="brand" href="./arena.html?v=20261203z176" aria-label="回到竞技场首页">
+  <a class="brand" href="./arena.html?v=20261203z181" aria-label="回到竞技场首页">
     <div class="brand-mark">
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2" opacity=".8"/>
@@ -36,10 +37,10 @@
   </a>
   <div class="team-season-pill"><span class="dot"></span>SEASON 01 · AURORA</div>
   <nav class="top-nav" aria-label="主导航">
-    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z176" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
-    <a class="nav-btn" href="./arena.html?v=20261203z176">1V1 竞技场</a>
-    <a class="nav-btn active" href="./team.html?v=20261203z180">2V2 团队战</a>
-    <a class="nav-btn" href="./arena.html?v=20261203z176#board">排行榜</a>
+    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z181" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
+    <a class="nav-btn" href="./arena.html?v=20261203z181">1V1 竞技场</a>
+    <a class="nav-btn active" href="./team.html?v=20261203z181">2V2 团队战</a>
+    <a class="nav-btn" href="./arena.html?v=20261203z181#board">排行榜</a>
   </nav>
   <button class="icon-btn arena-theme-btn" id="arenaThemeToggle" type="button" aria-label="切换到浅色主题" aria-pressed="false" title="切换到浅色主题">
     <span class="arena-theme-icon" aria-hidden="true">
@@ -177,7 +178,7 @@
   <!-- ==================== 对局 ==================== -->
   <section id="teamGameView" class="team-view">
     <div class="game-topline">
-      <button class="btn btn-text" id="teamExitBtn" type="button" title="回到配置；重新匹配可恢复这局">← 暂离对局</button>
+      <button class="btn btn-text" id="teamExitBtn" type="button" title="退出本局；服务器会记录你已离场">← 退出本局</button>
       <div class="match-id" id="teamMatchId">MATCH · —</div>
       <div class="match-clock"><span id="teamClockLabel">NEXT ROUND</span><b id="teamClock">00:00</b></div>
     </div>
@@ -333,9 +334,10 @@
 </aside>
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261203z174" defer></script>
-<script src="./assets/js/arena-api.js?v=20261203z180" defer></script>
-<script src="./assets/js/team-merge.js?v=20261203z180" defer></script>
-<script src="./assets/js/team-app.js?v=20261203z180" defer></script>
+<script src="./assets/js/arena-data.js?v=20261203z181" defer></script>
+<script src="./assets/js/arena-api.js?v=20261203z181" defer></script>
+<script src="./assets/js/focus-guard.js?v=20261203z181" defer></script>
+<script src="./assets/js/team-merge.js?v=20261203z181" defer></script>
+<script src="./assets/js/team-app.js?v=20261203z181" defer></script>
 </body>
 </html>

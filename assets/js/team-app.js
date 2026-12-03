@@ -8,6 +8,7 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const API = window.ArenaAPI;
   const AD = window.ArenaData;
+  const FG = window.FocusGuard;
   const ROUND_SECONDS = 90;
   const TEAM_SIZE = 4;
   const RANKS = [
@@ -227,6 +228,7 @@
     setTimeout(() => { node.classList.add('out'); setTimeout(() => node.remove(), 280); }, 2600);
   }
   function showView(name) {
+    if (name !== 'game' && FG) FG.stop({ clear: false });
     state.view = name;
     const map = { setup: 'teamSetupView', game: 'teamGameView', result: 'teamResultView' };
     $$('.team-view').forEach(el => el.classList.remove('active'));
@@ -1328,8 +1330,60 @@
     if (m) m.textContent = state.setup.language.toUpperCase() + ' · ' + (state.setup.mode === 'coop' ? 'CO-OP' : 'SOLO');
   }
 
+  /* ---------------- 反作弊监考 ---------------- */
+  function startFocusGuard(match) {
+    if (!FG || !match || !match.id) return;
+    if (match.status !== 'playing') return;
+    if (match.me && match.me.forfeited) return;
+    FG.start({
+      key: 'team:' + match.id,
+      matchId: match.id,
+      mode: 'team',
+      report: payload => API.antiCheatReport(payload),
+      onFinal: teamAntiCheatFinal,
+      onExit: teamAntiCheatExit,
+      onResume: () => {
+        const ed = $('#teamCodeEditor');
+        if (ed && !ed.disabled) ed.focus();
+      },
+      finalTitle: '你已被移出本局',
+      finalBody: '已记录第 3 次离开答题页。你已失去本局作答资格，队友可以继续完成。',
+      finalButton: '返回 2V2 大厅'
+    });
+  }
+
+  async function teamAntiCheatFinal(info) {
+    const m = state.match;
+    if (!m || !info || m.id !== info.matchId) return;
+    stopMatchTimers();
+    try {
+      const data = await API.teamForfeit(m.id);
+      if (data && data.match) state.match = data.match;
+    } catch (err) {}
+  }
+
+  function teamAntiCheatExit() {
+    if (FG) FG.stop({ clear: true });
+    stopMatchTimers();
+    state.match = null;
+    state.game = null;
+    state.resultShown = false;
+    syncMatchParam(null);
+    showView('setup');
+    renderSetup();
+    toast('你已被移出本局，队友可以继续完成。', 'error');
+  }
+
   /* ---------------- match lifecycle ---------------- */
   function enterMatch(match) {
+    if (!match) return;
+    if (match.me && match.me.forfeited) {
+      toast('你已被反作弊移出本局，队友可以继续完成。', 'error');
+      state.match = null;
+      state.game = null;
+      showView('setup');
+      return;
+    }
     stopQueuePolling();
     const pendingTicket = state.queue.ticketId;
     state.queue.ticketId = null;
@@ -1380,6 +1434,7 @@
     startMatchPolling();
     startDraftPolling();
     startClock();
+    startFocusGuard(match);
     if (match.aiFill && Number(match.createdAt || 0) && Date.now() - Number(match.createdAt || 0) < 15000) {
       setTimeout(() => toast('AI 已补位 · 队伍已满'), 350);
     }
@@ -1415,12 +1470,23 @@
   }
   function applyMatch(match) {
     state.match = match;
+    if (match.me && match.me.forfeited) {
+      if (FG) FG.stop({ clear: true });
+      stopMatchTimers();
+      state.match = null;
+      state.game = null;
+      toast('你已被反作弊移出本局，队友可以继续完成。', 'error');
+      showView('setup');
+      return;
+    }
     if (match.status === 'finished') {
+      if (FG) FG.stop({ clear: true });
       renderGame();
       showResult();
       return;
     }
     if (state.view === 'game') renderGame();
+    if (state.view === 'game' && match.status === 'playing') startFocusGuard(match);
   }
   function startClock() {
     if (state.clock) clearInterval(state.clock);
@@ -1442,6 +1508,7 @@
       m.status = 'playing';
       state.game.taskStart = now;
       renderGame();
+      startFocusGuard(m);
       return;
     }
     if (m.status !== 'playing') {
@@ -3035,6 +3102,7 @@
     const m = state.match;
     if (!m || state.resultShown) return;
     state.resultShown = true;
+    if (FG) FG.stop({ clear: true });
     stopMatchTimers();
     clearAnswered(m.id);
     clearDraftCache(m.id);
@@ -3348,15 +3416,28 @@
     const submit = $('#teamSubmitBtn');
     if (submit) submit.addEventListener('click', () => submitCurrent(false));
     const exit = $('#teamExitBtn');
-    if (exit) exit.addEventListener('click', () => {
-      if (state.match && state.match.mode === 'coop') persistDraftLocal();
+    if (exit) exit.addEventListener('click', async () => {
+      const m = state.match;
+      if (!m) {
+        showView('setup');
+        return;
+      }
+      const confirmText = m.status === 'finished'
+        ? '返回 2V2 大厅？'
+        : '退出本局会被移出对局，队友可以继续完成。确定退出？';
+      if (!window.confirm(confirmText)) return;
+      if (m.mode === 'coop') persistDraftLocal();
+      if (m.status !== 'finished') {
+        try { await API.teamForfeit(m.id); } catch (err) {}
+      }
       stopMatchTimers();
       state.match = null;
+      state.game = null;
       state.resultShown = false;
       syncMatchParam(null);
       showView('setup');
       renderSetup();
-      toast('已暂离；重新匹配会恢复这局未完成对局');
+      toast(m.status === 'finished' ? '已返回大厅' : '已退出本局，服务器已记录离场');
     });
   }
 

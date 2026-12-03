@@ -114,6 +114,12 @@
     teamDraftSave(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/draft', { method: 'POST', body: payload }); }
     teamChat(id, since) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/chat?since=' + encodeURIComponent(since || 0)); }
     teamChatSend(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/chat', { method: 'POST', body: payload, timeout: 12000 }); }
+    teamForfeit(id) { return this.request('/api/team/match/' + encodeURIComponent(id), { method: 'DELETE', timeout: 12000 }); }
+
+    /* 反作弊监考 */
+    antiCheatReport(payload) {
+      return this.request('/api/anti-cheat/report', { method: 'POST', body: payload, timeout: 8000 }).catch(() => null);
+    }
 
     /* Studio mode */
     clubMine() { return this.request('/api/teams/mine'); }

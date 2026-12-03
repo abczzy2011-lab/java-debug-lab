@@ -6,6 +6,7 @@
   'use strict';
   const D = window.ArenaData;
   const API = window.ArenaAPI;
+  const FG = window.FocusGuard;
   if (!D || !API) { console.error('Arena modules missing'); return; }
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -26,6 +27,8 @@
     { name: '星耀', en: 'ASCENDANT', min: 1600, color: '#c4a7ff' },
     { name: '极光', en: 'AURORA', min: 1800, color: '#b8ff7a' }
   ];
+
+  let antiCheatPending = null;
 
   const state = {
     view: 'home',
@@ -1058,6 +1061,71 @@
     setTimeout(go, 5600);
   }
 
+  /* ---------------- 反作弊监考 ---------------- */
+  function startFocusGuard(m) {
+    if (!FG || !m || !m.id) return;
+    antiCheatPending = null;
+    FG.start({
+      key: 'match:' + m.id,
+      matchId: m.id,
+      mode: 'match',
+      report: payload => API.antiCheatReport(payload),
+      onFinal: arenaAntiCheatFinal,
+      onExit: arenaAntiCheatExit,
+      onResume: () => {
+        const input = $('#fillInput');
+        if (input && !input.disabled) { input.focus(); return; }
+        const ed = $('#codeEditor');
+        if (ed && !ed.disabled) ed.focus();
+      },
+      finalTitle: '反作弊判负',
+      finalBody: '已记录第 3 次离开答题页。本局按反作弊规则判负并结算，排名分照常计算。',
+      finalButton: '查看结果'
+    });
+  }
+
+  async function arenaAntiCheatFinal(info) {
+    const g = state.game;
+    if (!g || !info || g.match.id !== info.matchId) return;
+    g.done = true;
+    clearGameTimers();
+    if (g.nextTimer) { clearTimeout(g.nextTimer); g.nextTimer = null; }
+    let result = null;
+    try {
+      const data = await API.leave(g.match.id);
+      result = normalizeMatch(unwrapMatch(data) || data);
+    } catch (err) {}
+    antiCheatPending = { game: g, result };
+  }
+
+  function antiCheatFallbackResult(g) {
+    const opp = (g && g.match && g.match.opponent && g.match.opponent.profile) || {};
+    const delta = g && g.isBot ? -10 : -24;
+    return {
+      id: g ? g.match.id : '',
+      status: 'finished',
+      mode: g ? g.mode : 'quiz',
+      language: g ? g.language : 'java',
+      isBot: Boolean(g && g.isBot),
+      winnerId: opp.id || 'opponent',
+      forfeitedBy: state.user && state.user.id,
+      me: { score: g ? g.score : 0, delta, profile: state.user || {} },
+      opponent: { score: g ? g.opponentScore : 0, delta: -delta, profile: opp }
+    };
+  }
+
+  function arenaAntiCheatExit() {
+    const pending = antiCheatPending;
+    antiCheatPending = null;
+    if (pending && state.game === pending.game) {
+      showResult(pending.result || antiCheatFallbackResult(pending.game), '', '反作弊判负：检测到第 3 次离开答题页，本局已按判负结算。');
+    } else {
+      if (FG) FG.stop({ clear: true });
+      resetGame();
+      setView('home');
+    }
+  }
+
   /* ---------------- 对局初始化 ---------------- */
   function beginGame(rawMatch) {
     if (state.matchedTimer) { clearInterval(state.matchedTimer); state.matchedTimer = null; }
@@ -1095,6 +1163,7 @@
     startOpponentPolling();
     if (mode === 'quiz') renderQuizQuestion(0);
     else renderCodeQuestion(0);
+    startFocusGuard(m);
   }
 
   function makeBotScore(mode, seed, difficulty) {
@@ -1522,10 +1591,11 @@
       note: note || ''
     };
   }
-  function showResult(m, error) {
+  function showResult(m, error, customNote) {
     const g = state.game;
     if (!g) return;
     g.active = false;
+    if (FG) FG.stop({ clear: true });
     clearGameTimers();
     const myProfile = (m.me && m.me.profile) || state.user || {};
     const oppProfile = (m.opponent && m.opponent.profile) || {};
@@ -1550,7 +1620,7 @@
     const mode = D.MODES[m.mode || g.mode] || D.MODES.quiz;
     const lang = selectedLanguage(m.language || g.language);
     const botDiff = D.botDifficulty(m.botDifficulty || g.botDifficulty || (oppProfile && oppProfile.difficulty));
-    const note = error ? '结算请求异常：' + error + '。本局以本地分数展示，可能未写入服务器。' : (m.me && m.me.local ? (m.note || '本局为本地结算。') : '本局已写入赛季战绩。');
+    const note = customNote || (error ? '结算请求异常：' + error + '。本局以本地分数展示，可能未写入服务器。' : (m.me && m.me.local ? (m.note || '本局为本地结算。') : '本局已写入赛季战绩。'));
     const deltaCls = delta < 0 ? 'neg' : '';
     $('#resultCard').className = 'result-card ' + (outcome === 'loss' ? 'defeat' : '');
     $('#resultInner').innerHTML = '<div class="result-kicker">' + (m.isBot ? 'AI MIRROR · ' + botDiff.en : 'RANKED 1V1') + ' · ' + esc(lang.name) + ' · ' + esc(mode.en) + '</div>'
@@ -1570,6 +1640,8 @@
     if (state.user && (!m.me || !m.me.local)) setTimeout(() => loadMe(true), 700);
   }
   function resetGame() {
+    if (FG) FG.stop({ clear: true });
+    antiCheatPending = null;
     clearGameTimers();
     if (state.game && state.game.nextTimer) clearTimeout(state.game.nextTimer);
     state.game = null; state.match = null;
