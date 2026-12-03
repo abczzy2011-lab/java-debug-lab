@@ -10,9 +10,9 @@
 <script src="./assets/js/arena-theme.js?v=20261203z176"></script>
 <link rel="preload" href="./assets/css/arena.css?v=20261203z176" as="style">
 <link rel="stylesheet" href="./assets/css/arena.css?v=20261203z176">
-<link rel="stylesheet" href="./assets/css/team.css?v=20261203z176">
+<link rel="stylesheet" href="./assets/css/team.css?v=20261203z177">
 <link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z176">
-<link rel="stylesheet" href="./assets/css/team-theme.css?v=20261203z176">
+<link rel="stylesheet" href="./assets/css/team-theme.css?v=20261203z177">
 </head>
 <body class="team-page">
 <div class="arena-bg" aria-hidden="true">
@@ -38,7 +38,7 @@
   <nav class="top-nav" aria-label="主导航">
     <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z176" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
     <a class="nav-btn" href="./arena.html?v=20261203z176">1V1 竞技场</a>
-    <a class="nav-btn active" href="./team.html?v=20261203z176">2V2 团队战</a>
+    <a class="nav-btn active" href="./team.html?v=20261203z177">2V2 团队战</a>
     <a class="nav-btn" href="./arena.html?v=20261203z176#board">排行榜</a>
   </nav>
   <button class="icon-btn arena-theme-btn" id="arenaThemeToggle" type="button" aria-label="切换到浅色主题" aria-pressed="false" title="切换到浅色主题">
@@ -177,7 +177,7 @@
   <!-- ==================== 对局 ==================== -->
   <section id="teamGameView" class="team-view">
     <div class="game-topline">
-      <button class="btn btn-text" id="teamExitBtn" type="button">← 离开对局</button>
+      <button class="btn btn-text" id="teamExitBtn" type="button" title="回到配置；重新匹配可恢复这局">← 暂离对局</button>
       <div class="match-id" id="teamMatchId">MATCH · —</div>
       <div class="match-clock"><span id="teamClockLabel">NEXT ROUND</span><b id="teamClock">00:00</b></div>
     </div>
@@ -199,7 +199,7 @@
         <p id="teamTaskPrompt"></p>
         <pre id="teamTarget"></pre>
         <div class="task-meta" id="teamTaskMeta"></div>
-        <div class="team-roster-status" id="teamRosterStatus"></div>
+        <div class="team-roster-status" id="teamRosterStatus" aria-live="polite"></div>
       </aside>
 
       <section class="glass editor-panel">
@@ -207,7 +207,7 @@
           <div><span class="panel-kicker" id="teamEditorKicker">YOUR CODE</span><h3 id="teamEditorTitle">从零写出目标输出</h3></div>
           <span class="mode-badge" id="teamModeBadge">SOLO</span>
         </div>
-        <div class="coop-sync" id="teamCoopSync"></div>
+        <div class="coop-sync" id="teamCoopSync" role="status" aria-live="polite"></div>
         <textarea id="teamCodeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="代码编辑器"></textarea>
         <div class="editor-actions">
           <span class="editor-hint" id="teamEditorHint">Ctrl / ⌘ + Enter 运行 · Ctrl / ⌘ + S 提交</span>
@@ -226,6 +226,14 @@
     <div class="result-shell glass" id="teamResultInner"></div>
   </section>
 </main>
+
+<div class="team-mobile-cta" id="teamMobileCta" hidden>
+  <div class="tmc-meta">
+    <span class="tmc-dot"></span>
+    <div><b id="teamMobileCtaTitle">JAVA · SOLO</b><small id="teamMobileCtaSub">4 人成局 · 6 秒 AI 补位</small></div>
+  </div>
+  <button class="btn btn-primary" id="teamMobileStartBtn" type="button">开始 2V2 <span class="arw">→</span></button>
+</div>
 
 <!-- 好友模式 -->
 <div class="modal-backdrop" id="teamFriendsModal" role="dialog" aria-modal="true" aria-labelledby="teamFriendsTitle">
@@ -298,6 +306,6 @@
 
 <script src="./assets/js/arena-data.js?v=20261203z174" defer></script>
 <script src="./assets/js/arena-api.js?v=20261203z174" defer></script>
-<script src="./assets/js/team-app.js?v=20261203z174" defer></script>
+<script src="./assets/js/team-app.js?v=20261203z177" defer></script>
 </body>
 </html>

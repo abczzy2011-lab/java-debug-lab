@@ -48,7 +48,7 @@
     game: {
       index: 0, task: null, taskId: null, code: '', locked: false,
       submitting: false, taskStart: 0, duration: ROUND_SECONDS,
-      lastScore: 0, lastMatchId: '',
+      lastScore: 0, lastMatchId: '', selfSubmittedIndex: -1, coopNotice: '',
     },
     draft: { poll: null, saveTimer: null, lastRemote: 0, pending: null, current: null },
   };
@@ -61,6 +61,56 @@
   function fmtClock(seconds) {
     const s = Math.max(0, Math.ceil(seconds));
     return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+  const ANSWER_STORE = 'courseReader.team.answered.v1';
+  function readAnswered(matchId) {
+    try {
+      const all = JSON.parse(localStorage.getItem(ANSWER_STORE) || '{}');
+      const list = all && all[matchId];
+      return Array.isArray(list) ? list.map(Number).filter(n => Number.isInteger(n) && n >= 0) : [];
+    } catch (e) { return []; }
+  }
+  function rememberAnswered(matchId, qIndex) {
+    if (!matchId || !Number.isInteger(Number(qIndex))) return;
+    try {
+      const all = JSON.parse(localStorage.getItem(ANSWER_STORE) || '{}');
+      const list = new Set(Array.isArray(all[matchId]) ? all[matchId].map(Number) : []);
+      list.add(Number(qIndex));
+      all[matchId] = Array.from(list).sort((a, b) => a - b);
+      const ids = Object.keys(all);
+      if (ids.length > 24) ids.slice(0, ids.length - 24).forEach(id => { delete all[id]; });
+      localStorage.setItem(ANSWER_STORE, JSON.stringify(all));
+    } catch (e) {}
+  }
+  function clearAnswered(matchId) {
+    if (!matchId) return;
+    try {
+      const all = JSON.parse(localStorage.getItem(ANSWER_STORE) || '{}');
+      delete all[matchId];
+      localStorage.setItem(ANSWER_STORE, JSON.stringify(all));
+    } catch (e) {}
+  }
+  function syncMatchParam(matchId) {
+    try {
+      const url = new URL(location.href);
+      if (matchId) url.searchParams.set('match', matchId);
+      else url.searchParams.delete('match');
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (e) {}
+  }
+  function soloResumeIndex(match) {
+    const count = Math.max(1, Number(match && match.questionCount || 3));
+    if (!match || match.mode !== 'solo') return 0;
+    const serverAnswered = match.me && Array.isArray(match.me.answered) ? match.me.answered : [];
+    const stored = new Set([...serverAnswered.map(Number), ...readAnswered(match.id)]);
+    if (stored.size) {
+      let next = 0;
+      while (stored.has(next) && next < count) next++;
+      return next;
+    }
+    if (match.me && match.me.done) return count;
+    if (match.me && Number(match.me.score || 0) > 0) return 1;
+    return 0;
   }
   function rankOf(rating) {
     const r = Number(rating);
@@ -116,6 +166,7 @@
     $$('.team-view').forEach(el => el.classList.remove('active'));
     const el = document.getElementById(map[name]);
     if (el) el.classList.add('active');
+    syncMobileCta();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function setupError(message) {
@@ -131,7 +182,7 @@
     if (!slot) return;
     if (state.user) {
       const name = state.user.nickname || state.user.username || 'PLAYER';
-      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z174" title="打开 1V1 个人主页">'
+      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z176" title="打开 1V1 个人主页">'
         + '<img src="' + esc(avatar(state.user)) + '" alt="">'
         + '<div><b>' + esc(name) + '</b><small>' + esc(rankOf(state.user.rating).current.name) + ' · READY</small></div></a>'
         + '<button class="btn btn-ghost btn-sm" id="teamLogoutBtn" type="button">退出</button>';
@@ -219,6 +270,7 @@
     clearAuthError();
     renderAuthTab();
     syncBodyScrollLock();
+    syncMobileCta();
     setTimeout(() => { const input = $('#teamAuthUsername'); if (input) input.focus({ preventScroll: true }); }, 80);
   }
   function closeAuth() {
@@ -228,6 +280,7 @@
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     syncBodyScrollLock();
+    syncMobileCta();
     if (!wasOpen) return;
     const trigger = state.authTrigger;
     state.authTrigger = null;
@@ -291,6 +344,13 @@
       startClubPolling();
       loadClubData({ silent: true });
       toast(state.authTab === 'register' ? '账号已创建，开始组队' : '已登录，开始组队');
+      const pendingMatchId = new URLSearchParams(location.search).get('match');
+      if (pendingMatchId && !state.match) {
+        try {
+          const resumed = await API.teamMatch(pendingMatchId);
+          if (resumed && resumed.match) { enterMatch(resumed.match); return; }
+        } catch (e3) {}
+      }
       if (state.pendingStart) {
         state.pendingStart = false;
         startQueue();
@@ -1070,6 +1130,7 @@
       ? '你已登录。开始匹配后，队友与对手会按加入顺序分配；人数不足 6 秒后 AI 补位。'
       : '登录后开始匹配，队友可能是真人，也可能是 AI。';
     updateStartLabel();
+    syncMobileCta();
   }
   function renderPreview() {
     const box = $('#teamPreviewSlots');
@@ -1086,6 +1147,25 @@
     if (!btn) return;
     btn.innerHTML = (state.user ? '开始 2V2 匹配' : '登录后开始 2V2') + ' <span class="arw">→</span>';
   }
+  function syncMobileCta() {
+    const cta = $('#teamMobileCta');
+    if (!cta) return;
+    const isMobile = window.matchMedia('(max-width: 760px)').matches;
+    const modalOpen = !!document.querySelector('.modal-backdrop.open');
+    const nearSetup = window.scrollY > 160;
+    const show = isMobile && nearSetup && state.view === 'setup' && !document.body.classList.contains('queueing') && !modalOpen;
+    cta.hidden = !show;
+    document.body.classList.toggle('team-mobile-cta-open', show);
+    if (!show) return;
+    const lang = String(state.setup.language || 'java').toUpperCase();
+    const mode = state.setup.mode === 'coop' ? 'CO-OP' : 'SOLO';
+    const title = $('#teamMobileCtaTitle');
+    const sub = $('#teamMobileCtaSub');
+    const btn = $('#teamMobileStartBtn');
+    if (title) title.textContent = lang + ' · ' + mode;
+    if (sub) sub.textContent = state.user ? '4 人成局 · 6 秒 AI 补位' : '登录后开始 · AI 可补位';
+    if (btn) btn.innerHTML = (state.user ? '开始 2V2' : '登录并开始') + ' <span class="arw">→</span>';
+  }
 
   async function startQueue() {
     if (!state.user) {
@@ -1097,6 +1177,7 @@
     state.queue.ticketId = null;
     state.queue.seconds = 0;
     document.body.classList.add('queueing');
+    syncMobileCta();
     const qp = $('#teamQueuePanel');
     if (qp) { qp.classList.remove('hidden'); setTimeout(() => qp.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); }
     renderQueueSlots(1);
@@ -1112,6 +1193,7 @@
       state.queue.poll = setInterval(pollQueue, 1500);
     } catch (e) {
       document.body.classList.remove('queueing');
+      syncMobileCta();
       const qpErr = $('#teamQueuePanel');
       if (qpErr) qpErr.classList.add('hidden');
       setupError(e.message || '匹配失败，请稍后再试。');
@@ -1154,6 +1236,7 @@
     const ticket = state.queue.ticketId;
     stopQueuePolling();
     document.body.classList.remove('queueing');
+    syncMobileCta();
     const qp = $('#teamQueuePanel');
     if (qp) qp.classList.add('hidden');
     state.queue.ticketId = null;
@@ -1186,14 +1269,16 @@
     state.queue.ticketId = null;
     if (pendingTicket) API.teamCancelQueue(pendingTicket).catch(() => null);
     document.body.classList.remove('queueing');
+    syncMobileCta();
     const qp = $('#teamQueuePanel');
     if (qp) qp.classList.add('hidden');
     state.match = match;
     state.resultShown = false;
+    syncMatchParam(match.id);
     state.game = {
-      index: 0, task: null, taskId: null, code: '', locked: false,
+      index: soloResumeIndex(match), task: null, taskId: null, code: '', locked: false,
       submitting: false, taskStart: 0, duration: ROUND_SECONDS,
-      lastScore: 0, lastMatchId: match.id,
+      lastScore: 0, lastMatchId: match.id, selfSubmittedIndex: -1, coopNotice: '',
     };
     state.draft.lastRemote = 0;
     state.draft.pending = null;
@@ -1203,6 +1288,9 @@
     startMatchPolling();
     startDraftPolling();
     startClock();
+    if (match.aiFill && Number(match.createdAt || 0) && Date.now() - Number(match.createdAt || 0) < 15000) {
+      setTimeout(() => toast('AI 已补位 · 队伍已满'), 350);
+    }
     if (match.status === 'finished') showResult();
   }
   function stopMatchTimers() {
@@ -1273,9 +1361,19 @@
   }
 
   /* ---------------- game rendering ---------------- */
+  function bumpRoundTrack() {
+    const box = $('#teamRoundTrack');
+    if (!box) return;
+    box.classList.remove('advanced');
+    void box.offsetWidth;
+    box.classList.add('advanced');
+    setTimeout(() => box.classList.remove('advanced'), 720);
+  }
   function renderGame() {
     const m = state.match;
     if (!m) return;
+    const prevIndex = state.game.index;
+    const prevTaskId = state.game.taskId;
     const tA = m.teams.find(t => Number(t.team) === 1) || { score: 0, players: [] };
     const tB = m.teams.find(t => Number(t.team) === 2) || { score: 0, players: [] };
     renderTeamPanel(tA, $('#teamPanelA'), 'A', m);
@@ -1289,6 +1387,18 @@
       const done = new Set((m.tasks || []).filter(t => Number(t.team) === Number(m.myTeam)).map(t => Number(t.qIndex)));
       let next = 0;
       while (done.has(next) && next < tasks.length) next++;
+      if (next > prevIndex && prevTaskId && m.status === 'playing') {
+        const bySelf = Number(state.game.selfSubmittedIndex) === prevIndex;
+        state.game.selfSubmittedIndex = -1;
+        if (!bySelf) {
+          const doneRound = prevIndex + 1;
+          state.game.coopNotice = next >= tasks.length ? '队友完成最后一题 · 团队结算中' : '队友完成第 ' + doneRound + ' 题';
+          bumpRoundTrack();
+          toast(next >= tasks.length
+            ? '队友完成最后一题 · 团队结算中'
+            : '队友完成第 ' + doneRound + ' 题 · 团队进入第 ' + (next + 1) + ' 题');
+        }
+      }
       state.game.index = next;
     }
     const roundEl = $('#teamRoundLabel');
@@ -1335,7 +1445,8 @@
     const hint = $('#teamEditorHint');
     if (hint) hint.textContent = m.mode === 'coop' ? '共享草稿自动同步 · Ctrl / ⌘ + Enter 运行 · Ctrl / ⌘ + S 提交' : 'Ctrl / ⌘ + Enter 运行 · Ctrl / ⌘ + S 提交';
     renderRosterStatus(m);
-    renderCoopSync(m, '');
+    renderCoopSync(m, state.game.coopNotice || '');
+    state.game.coopNotice = '';
     setEditorEnabled(m.status === 'playing' && !state.game.locked && !state.game.submitting);
     updateSubmitLabels();
   }
@@ -1364,9 +1475,10 @@
     if (!team) { box.innerHTML = ''; return; }
     box.innerHTML = (team.players || []).map(p => {
       const isMe = p.profile && p.profile.id === (state.user && state.user.id);
+      const pts = Number(p.score || 0);
       const status = match.mode === 'coop'
         ? (p.isBot ? 'AI 协审 +8/题' : (team.done ? '团队完成' : '共享编辑'))
-        : (p.isBot ? (p.done ? 'AI 已完成' : 'AI 作答中') : (p.done ? '已完成' : Number(p.score || 0) + ' pts'));
+        : (p.isBot ? (p.done ? 'AI 已完成 · ' + pts + ' pts' : 'AI 作答中 · ' + pts + ' pts') : (p.done ? '已完成 · ' + pts + ' pts' : '作答中 · ' + pts + ' pts'));
       return '<div class="roster-line ' + (p.done ? 'done ' : '') + (isMe ? 'me' : '') + '">'
         + '<span class="rl-dot"></span><b>' + esc((p.profile && (p.profile.nickname || p.profile.username)) || 'PLAYER') + '</b>'
         + '<span>' + esc(status) + '</span></div>';
@@ -1377,8 +1489,13 @@
     if (!box) return;
     const count = tasks.length;
     const done = new Set();
+    const scoreByQ = new Map();
     if (match.mode === 'coop') {
-      (match.tasks || []).filter(t => Number(t.team) === Number(match.myTeam)).forEach(t => done.add(Number(t.qIndex)));
+      (match.tasks || []).filter(t => Number(t.team) === Number(match.myTeam)).forEach(t => {
+        const q = Number(t.qIndex);
+        done.add(q);
+        scoreByQ.set(q, Number(t.score || 0));
+      });
     } else {
       for (let i = 0; i < state.game.index; i++) done.add(i);
       if (match.me && match.me.done) for (let i = 0; i < count; i++) done.add(i);
@@ -1386,7 +1503,10 @@
     const current = state.game.index;
     box.innerHTML = '<span class="round-label">ROUNDS</span>' + Array.from({ length: count }).map((_, i) => {
       const cls = done.has(i) ? 'done' : i === current ? 'active' : '';
-      return '<div class="round-pill ' + cls + '"><span></span></div>';
+      const score = scoreByQ.has(i) ? scoreByQ.get(i) + 'p' : (done.has(i) ? '✓' : '');
+      const stateText = done.has(i) ? '已完成' : i === current ? '进行中' : '未开始';
+      return '<div class="round-pill ' + cls + '" aria-label="第 ' + (i + 1) + ' 题 ' + stateText + (score ? ' ' + score : '') + '">'
+        + '<b>R' + (i + 1) + '</b><span class="rp-fill"></span><em>' + score + '</em></div>';
     }).join('') + '<span class="round-label">' + Math.min(count, done.size) + '/' + count + '</span>';
   }
   function renderWaiting(match) {
@@ -1437,7 +1557,7 @@
       box.onclick = () => applyRemoteDraft();
     } else {
       box.classList.remove('remote');
-      box.innerHTML = '<span class="sync-dot"></span><span>' + (hasBot ? 'AI 队友协审中 · 每题团队 +8' : '共享草稿 · 修改会自动同步给队友') + (message ? ' · ' + esc(message) : '') + '</span>';
+      box.innerHTML = '<span class="sync-dot"></span><span>' + (hasBot ? 'AI 队友协审中 · 每题团队 +8' : '共享草稿 · 你的修改自动同步 · 队友修改待点击同步') + (message ? ' · ' + esc(message) : '') + '</span>';
       box.onclick = null;
     }
   }
@@ -1462,7 +1582,15 @@
     const ed = $('#teamCodeEditor');
     if (!ed) return;
     if (ed.disabled && !auto) return;
+    if (m.mode === 'coop' && (m.tasks || []).some(t => Number(t.team) === Number(m.myTeam) && Number(t.qIndex) === Number(g.index))) {
+      g.locked = true;
+      setEditorEnabled(false);
+      updateSubmitLabels();
+      toast('本题已由队友提交 · 团队分已锁定');
+      return;
+    }
     g.submitting = true;
+    g.selfSubmittedIndex = Number(g.index);
     setEditorEnabled(false);
     updateSubmitLabels();
     const out = $('#teamRunOutput');
@@ -1482,6 +1610,8 @@
         data = await API.teamProgress(m.id, { qIndex: Number(g.index), score: ev.score, timeMs });
       }
       if (data && data.match) state.match = data.match;
+      if (m.mode === 'solo') rememberAnswered(m.id, g.index);
+      if (m.mode === 'coop') state.game.coopNotice = '本题已提交 · 团队分已记录';
       if (state.match.status === 'finished') { showResult(); return; }
       setTimeout(() => {
         if (!state.match || state.view !== 'game') return;
@@ -1489,6 +1619,7 @@
         renderGame();
       }, 1600);
     } catch (e) {
+      g.selfSubmittedIndex = -1;
       g.locked = false;
       setEditorEnabled(true);
       updateSubmitLabels();
@@ -1680,6 +1811,7 @@
     if (!m || state.resultShown) return;
     state.resultShown = true;
     stopMatchTimers();
+    clearAnswered(m.id);
     showView('result');
     const myTeam = Number(m.myTeam);
     const t1 = m.teams.find(t => Number(t.team) === 1) || { score: 0, players: [] };
@@ -1689,6 +1821,61 @@
     const mine = m.teams.find(t => Number(t.team) === myTeam) || t1;
     const other = m.teams.find(t => Number(t.team) !== myTeam) || t2;
     const ordered = [...(mine.players || []), ...(other.players || [])];
+    const displayScore = new Map();
+    if (m.mode === 'solo') {
+      [t1, t2].forEach(team => {
+        const bots = (team.players || []).filter(p => p.isBot);
+        if (!bots.length) return;
+        const humans = (team.players || []).filter(p => !p.isBot);
+        const humanSum = humans.reduce((n, p) => n + Number(p.score || 0), 0);
+        const botTotal = Math.max(0, Number(team.score || 0) - humanSum);
+        const current = bots.reduce((n, p) => n + Number(p.score || 0), 0);
+        let left = botTotal;
+        bots.forEach((p, i) => {
+          const raw = i === bots.length - 1
+            ? left
+            : (current > 0 ? Math.round(botTotal * Number(p.score || 0) / current) : Math.round(botTotal / bots.length));
+          const val = Math.max(0, Math.min(left, raw));
+          displayScore.set(Number(p.slot), val);
+          left -= val;
+        });
+      });
+    }
+    const roundCount = Math.max(1, Number(m.questionCount || 3));
+    const taskScore = (team, qIndex) => {
+      const task = (m.tasks || []).find(t => Number(t.team) === Number(team) && Number(t.qIndex) === Number(qIndex));
+      return task ? Number(task.score || 0) : null;
+    };
+    const rounds = m.mode === 'coop'
+      ? Array.from({ length: roundCount }, (_, i) => ({ i, a: taskScore(1, i), b: taskScore(2, i) }))
+      : [];
+    const mvp = m.mode === 'solo'
+      ? ordered.filter(p => !p.isBot).reduce((best, p) => (best == null || Number(p.score || 0) > Number(best.score || 0) ? p : best), null)
+      : null;
+    const mvpHasScore = Boolean(mvp && Number(mvp.score || 0) > 0);
+    const showRoundA = rounds.some(r => r.a != null);
+    const showRoundB = rounds.some(r => r.b != null);
+    const singleRoundCol = showRoundA !== showRoundB;
+    const roundsHtml = rounds.length && (showRoundA || showRoundB)
+      ? '<div class="result-rounds' + (singleRoundCol ? ' single' : '') + '"><div class="rr-head"><span>ROUND</span>'
+        + (showRoundA ? '<span>TEAM A</span>' : '') + (showRoundB ? '<span>TEAM B</span>' : '') + '</div>'
+        + rounds.map(r => {
+          const aWin = r.a != null && r.b != null && r.a > r.b;
+          const bWin = r.a != null && r.b != null && r.b > r.a;
+          return '<div class="rr-row"><b>R' + (r.i + 1) + '</b>'
+            + (showRoundA ? '<span class="a' + (aWin ? ' win' : '') + (r.a == null ? ' empty' : '') + '">' + (r.a == null ? '—' : r.a) + '</span>' : '')
+            + (showRoundB ? '<span class="b' + (bWin ? ' win' : '') + (r.b == null ? ' empty' : '') + '">' + (r.b == null ? '—' : r.b) + '</span>' : '')
+            + '</div>';
+        }).join('')
+        + (singleRoundCol ? '<p class="rr-note">' + (!showRoundB ? '对手为 AI，逐题分按总分结算。' : '本方没有逐题记录。') + '</p>' : '')
+        + '</div>'
+      : '';
+    const mvpHtml = mvpHasScore
+      ? '<div class="result-mvp"><span>本局 MVP</span><b>' + esc((mvp.profile && (mvp.profile.nickname || mvp.profile.username)) || 'PLAYER') + '</b><em>' + Number(mvp.score || 0) + ' pts</em></div>'
+      : '';
+    const note = m.mode === 'coop'
+      ? '合作结算：每题取团队提交分，AI 队友每题 +8 协审；胜 +25 赛季分 / 平 +8 / 负 +3，个人 rating 胜 +10 / 负 -8。'
+      : '各自输出：团队分为两名队员个人分相加；胜 +25 赛季分 / 平 +8 / 负 +3，个人 rating 胜 +10 / 负 -8。';
     const box = $('#teamResultInner');
     if (!box) return;
     box.innerHTML = '<div class="result-kicker">2V2 · MATCH COMPLETE · ' + esc((AD.language(m.language) || {}).name || m.language).toUpperCase() + '</div>'
@@ -1699,26 +1886,29 @@
       + '<div class="result-vs">VS</div>'
       + '<div class="result-team b ' + (m.winnerTeam === 2 ? 'win' : '') + '"><div class="rt-label">TEAM B' + (m.clubs && m.clubs[2] ? ' · ' + esc(m.clubs[2].tag) : '') + '</div><div class="rt-score">' + Number(t2.score || 0) + '</div></div>'
       + '</div>'
-      + (m.clubs ? '<div class="result-club-line">STUDIO MATCH' + (m.teamDeltas && m.teamDeltas[myTeam] != null ? ' · 战队积分 ' + (Number(m.teamDeltas[myTeam]) > 0 ? '+' : '') + Number(m.teamDeltas[myTeam]) : '') + '</div>' : '')
+      + (m.clubs && (m.clubs[1] || m.clubs[2]) ? '<div class="result-club-line">STUDIO MATCH' + (m.teamDeltas && m.teamDeltas[myTeam] != null ? ' · 战队积分 ' + (Number(m.teamDeltas[myTeam]) > 0 ? '+' : '') + Number(m.teamDeltas[myTeam]) : '') + '</div>' : '')
+      + roundsHtml
+      + mvpHtml
       + '<div class="result-players">' + ordered.map(p => {
-        const team = Number(p.team) === 1 ? t1 : t2;
-        const score = m.mode === 'coop' ? '—' : Number(p.score || 0);
+        const score = m.mode === 'coop' ? '—' : (displayScore.has(Number(p.slot)) ? displayScore.get(Number(p.slot)) : Number(p.score || 0));
         const delta = Number(p.delta || 0);
+        const isMvp = mvpHasScore && Number(p.slot) === Number(mvp.slot);
         return '<div class="result-player ' + (p.isBot ? 'bot' : '') + '">'
           + '<img src="' + esc(avatar(p.profile)) + '" alt="">'
-          + '<div><b>' + esc((p.profile && (p.profile.nickname || p.profile.username)) || 'PLAYER') + '</b><span>TEAM ' + (Number(p.team) === 1 ? 'A' : 'B') + (p.isBot ? ' · AI' : ' · ' + (m.mode === 'coop' ? 'SHARED' : 'SOLO')) + '</span></div>'
+          + '<div><b>' + esc((p.profile && (p.profile.nickname || p.profile.username)) || 'PLAYER') + (isMvp ? '<span class="rp-mvp">MVP</span>' : '') + '</b><span>TEAM ' + (Number(p.team) === 1 ? 'A' : 'B') + (p.isBot ? ' · AI' : ' · ' + (m.mode === 'coop' ? 'SHARED' : 'SOLO')) + '</span></div>'
           + '<span class="rp-score">' + score + '</span>'
           + (delta ? '<span class="rp-delta ' + (delta < 0 ? 'neg' : '') + '">' + (delta > 0 ? '+' : '') + delta + '</span>' : '')
           + '</div>';
       }).join('') + '</div>'
       + '<div class="result-actions"><button class="btn btn-primary" id="teamRematchBtn" type="button">再来一局 2V2</button>'
       + '<button class="btn btn-ghost" id="teamBackBtn" type="button">返回配置</button>'
-      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z174">回到 1V1</a></div>'
-      + '<p class="result-note">团队结算：胜 +25 赛季分 / 平 +8 / 负 +3；个人 rating 胜 +10 / 负 -8。合作共写的团队分已包含 AI 协审加成（如有）。</p>';
+      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z176">回到 1V1</a></div>'
+      + '<p class="result-note">' + note + '</p>';
     const again = $('#teamRematchBtn');
     if (again) again.addEventListener('click', () => {
       state.match = null;
       state.resultShown = false;
+      syncMatchParam(null);
       showView('setup');
       startQueue();
     });
@@ -1726,6 +1916,7 @@
     if (back) back.addEventListener('click', () => {
       state.match = null;
       state.resultShown = false;
+      syncMatchParam(null);
       showView('setup');
       renderSetup();
     });
@@ -1755,6 +1946,10 @@
     });
     const start = $('#teamStartBtn');
     if (start) start.addEventListener('click', startQueue);
+    const mobileStart = $('#teamMobileStartBtn');
+    if (mobileStart) mobileStart.addEventListener('click', startQueue);
+    window.addEventListener('resize', syncMobileCta, { passive: true });
+    window.addEventListener('scroll', syncMobileCta, { passive: true });
     const cancel = $('#teamQueueCancelBtn');
     if (cancel) cancel.addEventListener('click', cancelQueue);
     const fill = $('#teamFillBtn');
@@ -1877,9 +2072,10 @@
       stopMatchTimers();
       state.match = null;
       state.resultShown = false;
+      syncMatchParam(null);
       showView('setup');
       renderSetup();
-      toast('已离开对局视图，重新匹配会恢复未完成对局');
+      toast('已暂离；重新匹配会恢复这局未完成对局');
     });
   }
 

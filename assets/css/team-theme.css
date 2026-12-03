@@ -295,7 +295,16 @@ html[data-theme="light"] .run-output{
   background:linear-gradient(145deg,#FFFDF8,#F5F0E6);color:var(--a-sub)}
 html[data-theme="light"] .run-output.ok{border-color:rgba(92,124,31,.28);color:#3F5616}
 html[data-theme="light"] .run-output.bad{border-color:rgba(163,61,61,.28);color:#8A2727}
-html[data-theme="light"] .round-pill{background:rgba(35,40,45,.1)}
+html[data-theme="light"] .round-pill{
+  border-color:rgba(35,40,45,.12);background:rgba(255,255,255,.54)}
+html[data-theme="light"] .round-pill b{color:var(--a-muted)}
+html[data-theme="light"] .round-pill em{color:var(--a-sub)}
+html[data-theme="light"] .round-pill.done{
+  border-color:rgba(92,124,31,.26);background:rgba(140,190,86,.08)}
+html[data-theme="light"] .round-pill.done b,html[data-theme="light"] .round-pill.done em{color:#4C6B16}
+html[data-theme="light"] .round-pill.active{
+  border-color:rgba(14,111,130,.3);background:rgba(14,111,130,.07);box-shadow:0 0 16px rgba(14,111,130,.06)}
+html[data-theme="light"] .round-pill.active b,html[data-theme="light"] .round-pill.active em{color:#0E6F82}
 
 /* ---------- 结算 ---------- */
 html[data-theme="light"] .result-shell{
@@ -308,11 +317,26 @@ html[data-theme="light"] .result-title{
   background:linear-gradient(100deg,#143F3C,#0E6F82 48%,#5C7C1F);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 html[data-theme="light"] .result-title.lose{
-  background:linear-gradient(100deg,#6E2020,#A33D3D 55%,#6D4A9A)}
+  background:linear-gradient(100deg,#6E2020,#A33D3D 55%,#6D4A9A);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
 html[data-theme="light"] .result-sub{color:var(--a-sub)}
 html[data-theme="light"] .result-scoreline{
   border-color:rgba(35,40,45,.12);background:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 #fff}
 html[data-theme="light"] .result-player{border-color:rgba(35,40,45,.1);background:rgba(255,255,255,.56)}
+html[data-theme="light"] .result-rounds{
+  border-color:rgba(35,40,45,.12);background:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 #fff}
+html[data-theme="light"] .rr-head{border-bottom-color:rgba(35,40,45,.1)}
+html[data-theme="light"] .rr-row{border-bottom-color:rgba(35,40,45,.07)}
+html[data-theme="light"] .rr-row b{color:var(--a-sub)}
+html[data-theme="light"] .rr-row span{color:#0E6F82}
+html[data-theme="light"] .rr-row span.b{color:#8A6520}
+html[data-theme="light"] .rr-row span.win{color:#4C6B16;text-shadow:none}
+html[data-theme="light"] .rr-row span.empty{color:var(--a-muted)}
+html[data-theme="light"] .result-mvp{
+  border-color:rgba(138,101,32,.22);background:linear-gradient(100deg,rgba(233,201,139,.16),rgba(140,190,86,.06))}
+html[data-theme="light"] .result-mvp span{color:#7A5318}
+html[data-theme="light"] .result-mvp em{color:#4C6B16}
+html[data-theme="light"] .result-player .rp-mvp{color:#18200b}
 html[data-theme="light"] .result-player .rp-delta.neg{color:var(--a-red)}
 html[data-theme="light"] .result-note{color:var(--a-muted)}
 html[data-theme="light"] .result-club-line{
@@ -384,4 +408,20 @@ html[data-theme="light"] .club-note{border-top-color:rgba(35,40,45,.09)}
 @media(max-width:760px){
   html[data-theme="light"] .team-page .topbar{
     background:linear-gradient(180deg,rgba(255,253,248,.97),rgba(247,242,232,.9))}
+}
+
+
+/* ---------- mobile dock / sticky editor ---------- */
+html[data-theme="light"] .team-mobile-cta{
+  border-color:rgba(14,111,130,.22);
+  background:linear-gradient(120deg,rgba(255,253,248,.97),rgba(246,241,230,.95));
+  box-shadow:0 18px 44px rgba(80,64,42,.18),inset 0 1px 0 #fff}
+html[data-theme="light"] .team-mobile-cta .tmc-dot{background:#5C7C1F;box-shadow:0 0 10px rgba(92,124,31,.38)}
+html[data-theme="light"] .team-mobile-cta .tmc-meta b{color:#0E6F82}
+html[data-theme="light"] .team-mobile-cta .tmc-meta small{color:var(--a-muted)}
+@media (max-width:760px){
+  html[data-theme="light"] .editor-actions{
+    border-color:rgba(35,40,45,.14);
+    background:rgba(255,252,245,.95);
+    box-shadow:0 12px 28px rgba(80,64,42,.12)}
 }
