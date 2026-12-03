@@ -189,3 +189,6 @@ html[data-theme="light"] .version-row::before{background:var(--a-bg)}
 html[data-theme="light"] .version-row.current h3{color:#173022}
 html[data-theme="light"] .version-current{color:#2c5a1e;background:rgba(76,140,38,.10);border-color:rgba(76,140,38,.24)}
 @media(max-width:760px){.archive-orbit{display:none}}
+@media(max-width:760px){
+  .archive-section-head{flex-direction:column;align-items:flex-start}
+}
