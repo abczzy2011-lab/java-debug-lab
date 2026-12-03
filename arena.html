@@ -9,13 +9,14 @@
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
 <link rel="preconnect" href="https://java-arena-api.abczzy2011.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="//java-arena-api.abczzy2011.workers.dev">
-<script src="./assets/js/arena-theme.js?v=20261203z184b"></script>
-<link rel="preload" href="./assets/css/arena.css?v=20261203z184b" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z184b">
-<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z184b">
-<link rel="stylesheet" href="./assets/css/focus-guard.css?v=20261203z184b">
-<link rel="stylesheet" href="./assets/css/admin.css?v=20261203z184b">
-<link rel="stylesheet" href="./assets/css/arena-intro.css?v=20261203z184b">
+<script src="./assets/js/arena-theme.js?v=20261203z185"></script>
+<link rel="preload" href="./assets/css/arena.css?v=20261203z185" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z185">
+<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z185">
+<link rel="stylesheet" href="./assets/css/focus-guard.css?v=20261203z185">
+<link rel="stylesheet" href="./assets/css/admin.css?v=20261203z185">
+<link rel="stylesheet" href="./assets/css/arena-intro.css?v=20261203z185">
+<link rel="stylesheet" href="./assets/css/arena-auth.css?v=20261203z185">
 </head>
 <body>
 <div class="arena-bg" aria-hidden="true">
@@ -42,9 +43,9 @@
     <span class="dot"></span><span id="seasonPillText">S1 · 「极光」Aurora</span>
   </button>
   <nav class="top-nav" aria-label="主导航">
-    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z184b" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
+    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z185" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
     <button class="nav-btn active" data-view="home" type="button">竞技场</button>
-    <a class="nav-btn" href="./team.html?v=20261203z184b">2V2 团队战</a>
+    <a class="nav-btn" href="./team.html?v=20261203z185">2V2 团队战</a>
     <button class="nav-btn" data-view="board" type="button">排行榜</button>
     <button class="nav-btn" data-view="sounds" type="button">音效库</button>
     <button class="nav-btn" data-view="profile" type="button">个人主页</button>
@@ -73,7 +74,7 @@
         <div class="hero-cta">
           <button class="btn btn-primary btn-lg" id="heroMatchBtn" type="button">开始 1V1 匹配 <span class="arw">→</span></button>
           <button class="btn btn-ghost btn-lg" id="heroBotBtn" type="button"><span class="hero-bot-glyph">⌁</span> 人机对战</button>
-          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z184b"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
+          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z185"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
           <button class="btn btn-ghost btn-lg" data-view="board" type="button">查看天梯</button>
         </div>
         <div class="hero-stats">
@@ -178,7 +179,7 @@
     <div id="profileGuest" class="glass panel hidden" style="text-align:center;padding:50px 20px">
       <div class="eyebrow" style="justify-content:center">PLAYER PROFILE</div>
       <h2 style="font-size:28px;margin:12px 0 8px">先登录，才有名片。</h2>
-      <p class="muted" style="font-size:12.5px;line-height:1.8;max-width:460px;margin:0 auto 20px">游客可以浏览题库、查看排行榜和试听音效；竞技匹配、战绩与名片需要账号。用户名 + 密码即可注册。</p>
+      <p class="muted" style="font-size:12.5px;line-height:1.8;max-width:460px;margin:0 auto 20px">游客可以浏览题库、查看排行榜和试听音效；竞技匹配、战绩与名片需要账号。邮箱 + 密码即可注册。</p>
       <button class="btn btn-primary btn-md" data-auth="register" type="button">创建账号</button>
       <button class="btn btn-ghost btn-md" data-auth="login" type="button" style="margin-left:6px">已有账号登录</button>
     </div>
@@ -385,24 +386,61 @@
   </div>
 </div>
 
-<!-- 登录 / 注册 -->
-<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-hidden="true">
-  <div class="modal auth-modal">
-    <div class="modal-head">
-      <div><div class="auth-brandline"><div class="brand-mark"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2"/><path d="M20 9 29.5 14.5v11L20 31l-9.5-5.5v-11L20 9Z" stroke="#E9C98B" stroke-width="1"/><circle cx="20" cy="20" r="2.4" fill="#EAFFF9"/></svg></div><b>ARENA ID</b><span>· 极光赛季</span></div><h2 id="authTitle">登录竞技场</h2><p id="authSub">账号只用于竞技匹配与战绩，不登录也能继续使用普通练习功能。</p></div>
+<!-- 登录 / 注册 / Apple Terminal -->
+<div class="modal-backdrop auth-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-hidden="true">
+  <div class="modal auth-modal auth-terminal">
+    <div class="term-chrome" aria-hidden="true">
+      <div class="term-lights"><i class="red"></i><i class="yellow"></i><i class="green"></i></div>
+      <div class="term-title">arena <em>—</em> zsh <em>—</em> 80×24</div>
+      <div class="term-tty">TTY / SECURE</div>
+    </div>
+    <div class="modal-head term-head">
+      <div class="term-brandline">
+        <div class="term-mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2"/><path d="M20 9 29.5 14.5v11L20 31l-9.5-5.5v-11L20 9Z" stroke="#E9C98B" stroke-width="1"/><circle cx="20" cy="20" r="2.4" fill="#EAFFF9"/></svg></div>
+        <div class="term-brandcopy"><b>AURORA ID</b><span>ACCESS CONTROL / S1 · AURORA</span></div>
+      </div>
       <button class="modal-close" id="authModalClose" type="button" aria-label="关闭">✕</button>
     </div>
     <div class="modal-body">
-      <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login" type="button">登录</button><button class="auth-tab" data-auth-tab="register" type="button">注册</button></div>
+      <div class="term-boot">
+        <span id="authLastLogin">Last login: today on ttys001</span>
+        <span>ARENA ACCESS CONTROL // build 2026.12</span>
+      </div>
+      <div class="term-runline" aria-hidden="true">
+        <span class="term-user">guest@aurora</span><span class="term-punct">:</span><span class="term-path">~</span><span class="term-pct">%</span><span class="term-command" id="authCommand">auth login</span><span class="term-caret"></span>
+      </div>
+      <div class="term-output" id="authOutput" aria-live="polite"></div>
+      <div class="term-title-block">
+        <h2 id="authTitle">身份核验</h2>
+        <p id="authSub">输入邮箱与密码，验证 AURORA ID；验证通过后进入竞技场。</p>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login" type="button">--login</button>
+        <button class="auth-tab" data-auth-tab="register" type="button">--register</button>
+      </div>
       <div class="form-error" id="authError" role="alert" aria-live="polite"></div>
-      <form id="authForm" autocomplete="on">
-        <div class="field"><label for="authUsername">用户名 / USERNAME</label><input id="authUsername" name="username" autocomplete="username" maxlength="24" autocapitalize="none" spellcheck="false" placeholder="3–24 位字母、数字或下划线" aria-describedby="authError" required></div>
-        <div class="field" id="nicknameField" style="display:none"><label for="authNickname">昵称 / NICKNAME <span style="opacity:.6">可选</span></label><input id="authNickname" name="nickname" maxlength="18" placeholder="不填就用用户名"></div>
-        <div class="field"><label for="authPassword">密码 / PASSWORD</label><input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="72" placeholder="至少 6 位" aria-describedby="authError" required></div>
-        <button class="btn btn-primary auth-submit" id="authSubmit" type="submit">进入竞技场</button>
+      <form id="authForm" autocomplete="on" novalidate>
+        <div class="field term-field">
+          <label for="authUsername"><span class="term-index" id="authEmailIndex">01</span> 邮箱 / EMAIL <span class="term-label-note">IDENTITY</span></label>
+          <div class="term-input-row"><span class="term-chevron">›</span><input id="authUsername" name="username" type="text" inputmode="email" autocomplete="username" maxlength="64" autocapitalize="none" spellcheck="false" placeholder="you@aurora.dev" aria-describedby="authIdentityHint authError" required></div>
+          <span class="term-hint" id="authIdentityHint">用于登录的邮箱；老账号可直接输入用户名</span>
+        </div>
+        <div class="field term-field" id="nicknameField" style="display:none">
+          <label for="authNickname"><span class="term-index" id="authNicknameIndex">02</span> 昵称 / NICKNAME <span class="term-label-note">OPTIONAL</span></label>
+          <div class="term-input-row"><span class="term-chevron">›</span><input id="authNickname" name="nickname" maxlength="18" placeholder="留空则使用邮箱前缀" aria-describedby="authError"></div>
+        </div>
+        <div class="field term-field">
+          <label for="authPassword"><span class="term-index" id="authPasswordIndex">03</span> 密码 / PASSWORD <span class="term-label-note">6–72 CHARS</span></label>
+          <div class="term-input-row"><span class="term-chevron">›</span><input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="72" placeholder="••••••••" aria-describedby="authError" required></div>
+        </div>
+        <button class="btn btn-primary auth-submit term-submit" id="authSubmit" type="submit">验证并进入</button>
       </form>
-      <div class="auth-switch" id="authSwitch">还没有账号？<button type="button" data-auth-tab="register">用用户名 + 密码注册</button></div>
-      <div class="auth-guest"><span>只想看看？游客可以浏览题库、排行榜和音效库，但不能进入 1V1 匹配。</span><button class="btn btn-ghost" id="guestBtn" type="button">游客浏览</button></div>
+      <div class="auth-switch" id="authSwitch">还没有账号？<button type="button" data-auth-tab="register">用邮箱 + 密码注册</button></div>
+      <div class="auth-guest">
+        <div class="term-guest-copy"><b>// GUEST SHELL</b>只想看看？游客可以浏览题库、排行榜和音效库，但不能进入 1V1 匹配。</div>
+        <button class="btn" id="guestBtn" type="button">游客浏览</button>
+      </div>
+      <div class="term-footer"><span>Process completed.</span><span>AURORA / S1 · SECURE TTY</span></div>
     </div>
   </div>
 </div>
@@ -425,10 +463,10 @@
 
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261203z184b" defer></script>
-<script src="./assets/js/arena-api.js?v=20261203z184b" defer></script>
-<script src="./assets/js/focus-guard.js?v=20261203z184b" defer></script>
-<script src="./assets/js/arena-intro.js?v=20261203z184b" defer></script>
-<script src="./assets/js/arena-app.js?v=20261203z184b" defer></script>
+<script src="./assets/js/arena-data.js?v=20261203z185" defer></script>
+<script src="./assets/js/arena-api.js?v=20261203z185" defer></script>
+<script src="./assets/js/focus-guard.js?v=20261203z185" defer></script>
+<script src="./assets/js/arena-intro.js?v=20261203z185" defer></script>
+<script src="./assets/js/arena-app.js?v=20261203z185" defer></script>
 </body>
 </html>

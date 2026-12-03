@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030506">
+  <meta name="robots" content="noindex">
+  <title>AURORA ID · 终端登录</title>
+  <link rel="icon" type="image/png" href="./assets/icons/target.png">
+  <link rel="stylesheet" href="assets/css/arena-auth.css?v=20261203z185">
+  <link rel="stylesheet" href="assets/css/arena-login.css?v=20261203z185">
+</head>
+<body class="login-page">
+  <main class="login-stage">
+    <section class="auth-terminal" aria-labelledby="authTitle">
+      <header class="term-chrome">
+        <span class="term-lights" aria-hidden="true"><i class="red"></i><i class="yellow"></i><i class="green"></i></span>
+        <span class="term-title">arena <em>—</em> zsh <em>—</em> 80×24</span>
+        <span class="term-tty">TTY / SECURE</span>
+      </header>
+
+      <div class="modal-head">
+        <div class="term-brandline">
+          <span class="term-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.6 20.2 7v10L12 21.4 3.8 17V7L12 2.6Z" stroke="#7ef2df" stroke-width="1.25"/>
+              <path d="M7.4 12h9.2M12 7.4v9.2" stroke="#7ef2df" stroke-width=".8" opacity=".55"/>
+              <circle cx="12" cy="12" r="2.3" stroke="#e9c98b" stroke-width=".8"/>
+            </svg>
+          </span>
+          <div class="term-brandcopy"><b>AURORA ID</b><span>ACCESS CONTROL / S1 · AURORA</span></div>
+        </div>
+        <a class="modal-close" id="loginBack" href="arena.html#home" aria-label="返回竞技场">×</a>
+      </div>
+
+      <div class="modal-body">
+        <div class="term-boot">
+          <span id="authLastLogin">Last login: loading local clock…</span>
+          <span>ARENA ACCESS CONTROL // build 2026.12</span>
+        </div>
+
+        <div class="term-runline" aria-hidden="true">
+          <span class="term-user">guest@aurora</span><span class="term-punct">:</span>
+          <span class="term-path">~</span><span class="term-pct">%</span>
+          <span class="term-command" id="authCommand">auth login --email</span>
+          <span class="term-caret"></span>
+        </div>
+
+        <div class="term-output" id="authOutput" aria-live="polite"></div>
+
+        <div class="term-title-block">
+          <h2 id="authTitle">身份核验</h2>
+          <p id="authSub">输入邮箱与密码，验证 AURORA ID；验证通过后进入竞技场。</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="账号入口">
+          <button class="auth-tab active" type="button" role="tab" aria-selected="true" data-auth-tab="login">--login</button>
+          <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="register">--register</button>
+        </div>
+
+        <form id="authForm" autocomplete="on" novalidate>
+          <div class="term-field">
+            <label for="authUsername"><span class="term-index" id="authEmailIndex">01</span> 邮箱 / EMAIL <span class="term-label-note">IDENTITY</span></label>
+            <div class="term-input-row"><span class="term-chevron" aria-hidden="true">›</span><input id="authUsername" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" placeholder="you@aurora.dev" aria-describedby="authIdentityHint authError" required></div>
+            <span class="term-hint" id="authIdentityHint">用于登录的邮箱；老账号可直接输入用户名</span>
+          </div>
+
+          <div class="term-field" id="nicknameField" style="display:none">
+            <label for="authNickname"><span class="term-index" id="authNicknameIndex">02</span> 昵称 / NICKNAME <span class="term-label-note">OPTIONAL</span></label>
+            <div class="term-input-row"><span class="term-chevron" aria-hidden="true">›</span><input id="authNickname" name="nickname" type="text" autocomplete="nickname" spellcheck="false" maxlength="16" placeholder="留空则使用邮箱前缀" aria-describedby="authError"></div>
+          </div>
+
+          <div class="term-field">
+            <label for="authPassword"><span class="term-index" id="authPasswordIndex">02</span> 密码 / PASSWORD <span class="term-label-note">6–72 CHARS</span></label>
+            <div class="term-input-row"><span class="term-chevron" aria-hidden="true">›</span><input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="72" placeholder="••••••••" aria-describedby="authError" required></div>
+            <div class="form-error" id="authError" role="alert"></div>
+          </div>
+
+          <button class="term-submit" id="authSubmit" type="submit">验证并进入</button>
+        </form>
+
+        <div class="auth-switch" id="authSwitch">还没有账号？<button type="button" data-auth-tab="register">用邮箱 + 密码注册</button></div>
+
+        <div class="auth-guest">
+          <div class="term-guest-copy"><b>// GUEST SHELL</b>只想看看？游客可以浏览题库、排行榜和音效，但不能进入 1V1 匹配。</div>
+          <a class="btn" id="guestBtn" href="arena.html#home">游客浏览</a>
+        </div>
+
+        <div class="term-footer">
+          <span>Process completed.</span>
+          <span>AURORA / S1 · SECURE TTY</span>
+        </div>
+      </div>
+    </section>
+    <p class="login-caption">AURORA ACCESS CONTROL · EDGE AUTHENTICATION</p>
+  </main>
+  <script src="assets/js/arena-login.js?v=20261203z185"></script>
+</body>
+</html>

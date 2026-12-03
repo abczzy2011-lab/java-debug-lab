@@ -16,6 +16,8 @@
   const num = (n, fallback = 0) => { const v = Number(n); return Number.isFinite(v) ? v : fallback; };
   const pad2 = (n) => String(n).padStart(2, '0');
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const AUTH_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const AUTH_USERNAME_RE = /^[A-Za-z0-9_\u4e00-\u9fa5]{3,20}$/;
 
   const DEFAULT_SEASON = { id: 'aurora', index: 1, nameZh: '极光', nameEn: 'Aurora' };
   const RANKS = [
@@ -186,6 +188,19 @@
   function openAuth(mode, pending) {
     state.authMode = mode === 'register' ? 'register' : 'login';
     state.pendingMatch = pending || null;
+    // The normal entry uses the lightweight standalone login page.
+    // The in-arena modal remains only for a match that is waiting on identity,
+    // so the arena shell does not have to render the full terminal for every login.
+    if (!pending) {
+      const pageName = location.pathname.split('/').pop() || '';
+      const targetPage = pageName === 'arena' ? 'arena' : 'arena.html';
+      const target = targetPage + '?intro=0' + (state.view && state.view !== 'home' ? '#' + state.view : '#home');
+      const api = new URLSearchParams(location.search).get('api') || localStorage.getItem('arena_api_base_v1');
+      const loginUrl = 'login.html?next=' + encodeURIComponent(target)
+        + (api ? '&api=' + encodeURIComponent(api) : '');
+      location.href = loginUrl;
+      return;
+    }
     const modal = $('#authModal');
     if (!modal.classList.contains('open')) {
       const active = document.activeElement;
@@ -196,6 +211,15 @@
     $('#authUsername').value = '';
     $('#authPassword').value = '';
     $('#authNickname').value = '';
+    const out = $('#authOutput');
+    if (out) out.innerHTML = '';
+    $('#authForm').classList.remove('is-granted');
+    $('.auth-terminal').classList.remove('is-granted');
+    const last = $('#authLastLogin');
+    if (last) {
+      const d = new Date();
+      last.textContent = 'Last login: ' + d.toLocaleString('en-US', { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }) + ' on ttys001';
+    }
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
@@ -223,24 +247,35 @@
   function syncAuthTab() {
     const reg = state.authMode === 'register';
     $$('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.authTab === state.authMode));
-    $('#authTitle').textContent = reg ? '创建竞技场账号' : '登录竞技场';
-    $('#authSub').textContent = reg ? '用户名 + 密码即可注册。昵称之后可以在个人主页修改。' : '账号只用于竞技匹配与战绩，不登录也能继续使用普通练习功能。';
+    $('#authTitle').textContent = reg ? '创建 AURORA ID' : '身份核验';
+    $('#authSub').textContent = reg ? '使用邮箱创建 AURORA ID；账号只用于竞技匹配与战绩。' : '输入邮箱与密码，验证 AURORA ID；验证通过后进入竞技场。';
     $('#nicknameField').style.display = reg ? '' : 'none';
-    $('#authSubmit').textContent = reg ? '创建账号并进入' : '进入竞技场';
+    const pwIndex = $('#authPasswordIndex');
+    if (pwIndex) pwIndex.textContent = reg ? '03' : '02';
+    $('#authSubmit').textContent = reg ? '创建并进入' : '验证并进入';
+    $('#authCommand').textContent = reg ? 'auth register --email' : 'auth login --email';
+    $('#authIdentityHint').textContent = reg ? '注册邮箱不会公开展示；昵称可稍后修改' : '用于登录的邮箱；老账号可直接输入用户名';
     $('#authPassword').setAttribute('autocomplete', reg ? 'new-password' : 'current-password');
     $('#authSwitch').innerHTML = reg
       ? '已经有账号？<button type="button" data-auth-tab="login">直接登录</button>'
-      : '还没有账号？<button type="button" data-auth-tab="register">用用户名 + 密码注册</button>';
+      : '还没有账号？<button type="button" data-auth-tab="register">用邮箱 + 密码注册</button>';
     $('#authError').classList.remove('show');
   }
 
   async function submitAuth(e) {
     e.preventDefault();
-    const username = $('#authUsername').value.trim();
+    const identity = $('#authUsername').value.trim();
     const password = $('#authPassword').value;
-    const nickname = $('#authNickname').value.trim();
-    if (!/^[A-Za-z0-9_]{3,24}$/.test(username)) {
-      showError($('#authError'), '用户名需为 3–24 位字母、数字或下划线。');
+    let nickname = $('#authNickname').value.trim();
+    const isEmail = AUTH_EMAIL_RE.test(identity);
+    const isLegacyUsername = AUTH_USERNAME_RE.test(identity);
+    if (!isEmail && !isLegacyUsername) {
+      showError($('#authError'), '请输入有效邮箱，例如 you@aurora.dev；老账号也可输入用户名。');
+      $('#authUsername').focus();
+      return;
+    }
+    if (state.authMode === 'register' && !isEmail) {
+      showError($('#authError'), '注册请使用有效邮箱地址。');
       $('#authUsername').focus();
       return;
     }
@@ -249,19 +284,35 @@
       $('#authPassword').focus();
       return;
     }
+    if (!nickname && isEmail) nickname = identity.split('@')[0].replace(/[^A-Za-z0-9_\u4e00-\u9fa5]/g, '').slice(0, 16);
     const btn = $('#authSubmit');
     btn.disabled = true;
     const old = btn.textContent;
     btn.innerHTML = '<span class="spin"></span> 连接中…';
     try {
       const data = state.authMode === 'register'
-        ? await API.register(username, password, nickname)
-        : await API.login(username, password);
+        ? await API.register(identity, password, nickname)
+        : await API.login(identity, password);
       if (!data || !data.token) throw new Error('服务器没有返回登录凭证');
       API.setToken(data.token);
       state.user = normUser(data.user || data);
       state.admin.data = null;
       state.season = normSeason(data.season || state.season);
+      const grantText = state.authMode === 'register' ? 'ACCOUNT CREATED' : 'ACCESS GRANTED';
+      const output = $('#authOutput');
+      if (output) {
+        output.innerHTML = '';
+        const line = document.createElement('div');
+        line.className = 'term-output-line ok';
+        line.textContent = grantText + ' // ' + (state.user.nickname || identity);
+        output.appendChild(line);
+      }
+      const command = $('#authCommand');
+      if (command) command.textContent = 'auth --session established';
+      $('#authError').classList.remove('show');
+      $('.auth-terminal').classList.add('is-granted');
+      btn.textContent = '✓ ' + grantText;
+      await sleep(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : 480);
       closeAuth();
       renderAll();
       loadLeaderboard(true);
@@ -276,6 +327,14 @@
       if (pending) setTimeout(() => openMatch(pending.mode, pending.language, pending.quizType, pending.opponent), 260);
       else if (state.view === 'profile') renderProfile();
     } catch (err) {
+      const output = $('#authOutput');
+      if (output) {
+        output.innerHTML = '';
+        const line = document.createElement('div');
+        line.className = 'term-output-line err';
+        line.textContent = err.message || 'authentication failed';
+        output.appendChild(line);
+      }
       showError($('#authError'), err.message || '登录失败');
     } finally {
       btn.disabled = false;
