@@ -640,7 +640,7 @@
   }
 
   function pollFocus() {
-    if (!active || active.finalized) return;
+    if (!active || active.finalized || active.suspended) return;
     const hidden = Boolean(document.hidden) || document.visibilityState === 'hidden';
     const focused = document.hasFocus();
     if (hidden || !focused) {
@@ -654,7 +654,7 @@
   }
 
   function checkIntegrity() {
-    if (!active || active.finalized) return;
+    if (!active || active.finalized || active.suspended) return;
     if (!els || !document.body.contains(els.overlay) || !document.body.contains(els.action)) {
       finalize('ui-tamper');
       return;
@@ -731,7 +731,7 @@
   }
 
   function onPageShow(event) {
-    if (!active || active.finalized) return;
+    if (!active || active.finalized || active.suspended) return;
     // pagehide/visibilitychange 已经记过一次；从 bfcache 恢复只负责重新锁屏，避免同一次离开被算两次。
     active.away = false;
     if (active.strikes > 0 && els && els.overlay.hidden) renderWarning();
