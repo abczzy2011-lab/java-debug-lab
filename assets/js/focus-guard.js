@@ -8,7 +8,8 @@
 
   const STORE_PREFIX = 'arena_focus_guard_v1:';
   const MAX_STRIKES = 3;
-  const DEDUPE_MS = 420;
+  const DEDUPE_MS = 900;
+  const FINAL_SERVER_WAIT_MS = 3000;
   const ARM_MS = 600;
   const STORE_TTL = 6 * 60 * 60 * 1000;
   const TAB_CHANNEL_PREFIX = 'arena_focus_guard_tab_v1:';
@@ -438,7 +439,7 @@
   }
 
   function reportStrike(kind) {
-    if (!active || typeof active.opts.report !== 'function') return;
+    if (!active || typeof active.opts.report !== 'function') return Promise.resolve(null);
     const payload = {
       matchId: active.matchId,
       mode: active.opts.mode,
@@ -452,17 +453,17 @@
     } catch (err) {
       if (active.metrics) active.metrics.reportErrors += 1;
       debugEvent('report-error', 'sync');
-      return;
+      return Promise.resolve(null);
     }
     if (active.metrics) active.metrics.reports += 1;
     debugEvent('report', kind);
-    Promise.resolve(pending).then(res => {
+    return Promise.resolve(pending).then(res => {
       if (active) {
         if (active.metrics) active.metrics.lastReportMs = perfNow() - started;
         debugEvent('server', res && res.penalty ? res.penalty : ('strikes=' + (res && res.strikes)));
       }
-      if (!active || active.finalized) return;
-      if (!res) return;
+      if (!active || active.finalized) return res;
+      if (!res) return res;
       const serverStrikes = Number(res.strikes);
       if (Number.isFinite(serverStrikes) && serverStrikes > active.strikes) {
         active.strikes = Math.min(MAX_STRIKES, serverStrikes);
@@ -472,10 +473,18 @@
           else renderWarning();
         }
       }
+      if (res.duplicate && Number.isFinite(serverStrikes) && serverStrikes < active.strikes) {
+        // 服务端把同一次离开去重后，以服务端计数为准，避免本地提前累计到 3 次。
+        active.strikes = Math.max(0, serverStrikes);
+        saveStrikes(active.key, active.strikes);
+        if (active.mode === 'warn' && active.strikes > 0 && !document.hidden) renderWarning();
+      }
       if (res.penalty && active.strikes >= MAX_STRIKES) finalize('server-penalty');
+      return res;
     }).catch(() => {
       if (active && active.metrics) active.metrics.reportErrors += 1;
       debugEvent('report-error', 'async');
+      return null;
     });
   }
 
@@ -488,32 +497,64 @@
     active.strikes = Math.min(MAX_STRIKES, active.strikes + 1);
     saveStrikes(active.key, active.strikes);
     debugEvent(kind, 'strike');
-    reportStrike(kind);
-    if (active.strikes >= MAX_STRIKES) finalize('strike');
+    const report = reportStrike(kind);
+    if (active.strikes >= MAX_STRIKES) finalize('strike', report);
     else {
       active.mode = 'warn';
       if (!document.hidden) renderWarning();
     }
   }
 
-  function finalize(reason) {
+  function finalize(reason, waitFor) {
     if (!active || active.finalized) return;
     active.finalized = true;
     active.finalReason = reason || 'strike';
     renderFinal();
     debugEvent('final', active.finalReason);
     stopHeartbeat();
-    const opts = active.opts;
     const info = snapshot();
-    let pending;
-    try { pending = opts.onFinal ? opts.onFinal(info) : null; } catch (err) {}
-    Promise.resolve(pending).then(() => {
-      if (active) setFinalReady();
-    }).catch(() => {
-      if (active) {
-        if (els) els.note.textContent = '判罚已记录 · 但结算请求失败，请返回大厅。';
-        setFinalReady();
+    const startedFinal = active;
+    const gate = waitFor && typeof waitFor.then === 'function'
+      ? Promise.race([
+        waitFor.catch(() => null),
+        new Promise(resolve => setTimeout(() => resolve(null), FINAL_SERVER_WAIT_MS))
+      ])
+      : Promise.resolve(null);
+    gate.then(res => {
+      if (!active || active !== startedFinal) return;
+      const serverStrikes = Number(res && res.strikes);
+      // 客户端本地先到 3 次、但服务端判定为同一动作去重时，撤销本地判罚层。
+      if (Number.isFinite(serverStrikes) && serverStrikes < MAX_STRIKES && serverStrikes < active.strikes) {
+        active.finalized = false;
+        active.finalizing = false;
+        active.finalReady = false;
+        active.finalReason = '';
+        active.strikes = Math.max(0, serverStrikes);
+        saveStrikes(active.key, active.strikes);
+        if (els) els.overlay.hidden = true;
+        showCorner();
+        startHeartbeat();
+        if (active.strikes > 0 && !document.hidden) {
+          active.mode = 'warn';
+          renderWarning();
+        } else {
+          active.mode = 'idle';
+          showNotice('服务端未记录本次离开，已恢复作答。');
+        }
+        debugEvent('server-lower', String(serverStrikes));
+        return;
       }
+      const opts = active.opts;
+      let pending;
+      try { pending = opts.onFinal ? opts.onFinal(info) : null; } catch (err) {}
+      Promise.resolve(pending).then(() => {
+        if (active && active === startedFinal) setFinalReady();
+      }).catch(() => {
+        if (active && active === startedFinal) {
+          if (els) els.note.textContent = '判罚已记录 · 但结算请求失败，请返回大厅。';
+          setFinalReady();
+        }
+      });
     });
   }
 

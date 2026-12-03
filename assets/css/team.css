@@ -383,7 +383,7 @@
 .result-player .rp-delta.neg{color:var(--a-red)}
 .result-actions{display:flex;gap:10px;flex-wrap:wrap}
 .result-actions .btn-primary{flex:1;min-width:160px}
-.result-note{margin-top:14px;font-size:10px;line-height:1.6;color:var(--a-muted)}
+.result-note{margin-top:14px;font-size:10.5px;line-height:1.7;color:var(--a-muted);max-width:min(100%,560px);margin-left:auto;margin-right:auto;padding:0 4px}
 .result-rounds{padding:13px 14px 8px;margin:0 0 16px;border:1px solid rgba(126,226,215,.12);border-radius:14px;background:rgba(4,10,17,.34)}
 .rr-head,.rr-row{display:grid;grid-template-columns:58px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
 .rr-head{padding:0 4px 8px;border-bottom:1px solid rgba(126,226,215,.1);font-family:var(--a-mono);font-size:7.5px;letter-spacing:.14em;color:var(--a-muted)}

@@ -1535,7 +1535,7 @@
     const questions = mode === 'quiz' ? D.pickQuestions(language, quizType, seed, 7) : D.pickCode(language, seed, 3);
     const isBot = m.isBot;
     const botDiff = D.botDifficulty(m.botDifficulty || state.matchSetup.difficulty);
-    const botTarget = isBot ? makeBotScore(mode, seed, botDiff.id) : 0;
+    const botTarget = isBot ? (Number(m.botTarget || m.bot_target || 0) || makeBotScore(mode, seed, botDiff.id)) : 0;
     state.game = {
       active: true, mode, language, quizType, seed, questions,
       match: m, isBot, botTarget, botDifficulty: botDiff.id, botTick: botDiff.tick,

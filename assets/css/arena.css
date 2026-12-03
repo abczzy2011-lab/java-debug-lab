@@ -836,7 +836,7 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:30px clamp(16px,4vw,44px)
 .rd-chip b.neg{color:var(--a-red)}
 .rd-chip b.gold{color:var(--a-gold)}
 .result-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
-.result-meta{font-size:9px;color:var(--a-muted);margin-top:14px;line-height:1.6}
+.result-meta{font-size:10px;color:var(--a-muted);margin-top:14px;line-height:1.7}
 
 /* ---------- 击杀特效 ---------- */
 .kill-flash{position:fixed;inset:0;z-index:300;pointer-events:none;display:none;align-items:center;justify-content:center;overflow:hidden}
