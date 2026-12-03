@@ -1381,7 +1381,9 @@
       toast('你已被反作弊移出本局，队友可以继续完成。', 'error');
       state.match = null;
       state.game = null;
+      syncMatchParam(null);
       showView('setup');
+      renderSetup();
       return;
     }
     stopQueuePolling();
@@ -1475,8 +1477,10 @@
       stopMatchTimers();
       state.match = null;
       state.game = null;
+      syncMatchParam(null);
       toast('你已被反作弊移出本局，队友可以继续完成。', 'error');
       showView('setup');
+      renderSetup();
       return;
     }
     if (match.status === 'finished') {
