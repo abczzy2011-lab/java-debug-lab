@@ -2081,8 +2081,34 @@
     if (state.view === 'profile') renderProfile();
     if (state.view === 'sounds') renderSounds();
   }
+  function bindIntroSettings() {
+    const toggle = $('#introEnabledToggle');
+    const preview = $('#introPreviewBtn');
+    const intro = window.ArenaIntro;
+    if (!toggle || toggle.dataset.introBound === '1') return;
+    toggle.dataset.introBound = '1';
+    if (intro) toggle.checked = intro.isEnabled();
+    toggle.addEventListener('change', () => {
+      if (!window.ArenaIntro) return;
+      const enabled = Boolean(toggle.checked);
+      window.ArenaIntro.setEnabled(enabled);
+      toast(enabled ? '开屏动画已开启 · 下次进入生效' : '开屏动画已关闭 · 之后可直接进入', enabled ? 'success' : 'info');
+    });
+    if (preview) {
+      preview.addEventListener('click', () => {
+        if (!window.ArenaIntro) return;
+        if (!window.ArenaIntro.play({ force: true })) toast('过场正在播放，请稍候。', 'info');
+      });
+    }
+    document.addEventListener('arena:intro-enabled', (event) => {
+      const enabled = Boolean(event && event.detail && event.detail.enabled);
+      toggle.checked = enabled;
+    });
+  }
+
   async function init() {
     bindEvents();
+    bindIntroSettings();
     renderSeason();
     renderHome();
     updateAuthUI();

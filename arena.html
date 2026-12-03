@@ -9,12 +9,13 @@
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
 <link rel="preconnect" href="https://java-arena-api.abczzy2011.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="//java-arena-api.abczzy2011.workers.dev">
-<script src="./assets/js/arena-theme.js?v=20261203z183"></script>
-<link rel="preload" href="./assets/css/arena.css?v=20261203z183" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z183">
-<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z183">
-<link rel="stylesheet" href="./assets/css/focus-guard.css?v=20261203z183">
-<link rel="stylesheet" href="./assets/css/admin.css?v=20261203z183">
+<script src="./assets/js/arena-theme.js?v=20261203z184"></script>
+<link rel="preload" href="./assets/css/arena.css?v=20261203z184" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z184">
+<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z184">
+<link rel="stylesheet" href="./assets/css/focus-guard.css?v=20261203z184">
+<link rel="stylesheet" href="./assets/css/admin.css?v=20261203z184">
+<link rel="stylesheet" href="./assets/css/arena-intro.css?v=20261203z184">
 </head>
 <body>
 <div class="arena-bg" aria-hidden="true">
@@ -41,9 +42,9 @@
     <span class="dot"></span><span id="seasonPillText">S1 · 「极光」Aurora</span>
   </button>
   <nav class="top-nav" aria-label="主导航">
-    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z183" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
+    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z184" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
     <button class="nav-btn active" data-view="home" type="button">竞技场</button>
-    <a class="nav-btn" href="./team.html?v=20261203z183">2V2 团队战</a>
+    <a class="nav-btn" href="./team.html?v=20261203z184">2V2 团队战</a>
     <button class="nav-btn" data-view="board" type="button">排行榜</button>
     <button class="nav-btn" data-view="sounds" type="button">音效库</button>
     <button class="nav-btn" data-view="profile" type="button">个人主页</button>
@@ -72,7 +73,7 @@
         <div class="hero-cta">
           <button class="btn btn-primary btn-lg" id="heroMatchBtn" type="button">开始 1V1 匹配 <span class="arw">→</span></button>
           <button class="btn btn-ghost btn-lg" id="heroBotBtn" type="button"><span class="hero-bot-glyph">⌁</span> 人机对战</button>
-          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z183"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
+          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z184"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
           <button class="btn btn-ghost btn-lg" data-view="board" type="button">查看天梯</button>
         </div>
         <div class="hero-stats">
@@ -166,6 +167,13 @@
     <div class="section-head">
       <div><h2>个人主页 <span class="en">PLAYER CARD</span></h2><p>你的名片、段位与这个赛季的全部战绩。</p></div>
       <button class="btn btn-ghost btn-sm hidden" id="profileRefreshBtn" type="button">刷新数据</button>
+    </div>
+    <div class="glass intro-setting" id="introSetting">
+      <div class="intro-setting-copy"><b>开屏动画 <span class="mono">ACCESS GATE</span></b><small>进入竞技场时播放身份认证过场；关闭后直接进入，设置只保存在本机。</small></div>
+      <div class="intro-setting-actions">
+        <label class="intro-switch" title="开启或关闭开屏动画"><input id="introEnabledToggle" type="checkbox" aria-label="开启竞技场开屏动画"><span></span></label>
+        <button class="btn btn-ghost btn-sm" id="introPreviewBtn" type="button">预览</button>
+      </div>
     </div>
     <div id="profileGuest" class="glass panel hidden" style="text-align:center;padding:50px 20px">
       <div class="eyebrow" style="justify-content:center">PLAYER PROFILE</div>
@@ -417,9 +425,10 @@
 
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261203z183" defer></script>
-<script src="./assets/js/arena-api.js?v=20261203z183" defer></script>
-<script src="./assets/js/focus-guard.js?v=20261203z183" defer></script>
-<script src="./assets/js/arena-app.js?v=20261203z183" defer></script>
+<script src="./assets/js/arena-data.js?v=20261203z184" defer></script>
+<script src="./assets/js/arena-api.js?v=20261203z184" defer></script>
+<script src="./assets/js/focus-guard.js?v=20261203z184" defer></script>
+<script src="./assets/js/arena-intro.js?v=20261203z184" defer></script>
+<script src="./assets/js/arena-app.js?v=20261203z184" defer></script>
 </body>
 </html>
