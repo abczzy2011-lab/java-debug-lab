@@ -9,6 +9,13 @@
   var lightMeta = '#F6F2E8';
   var embedded = /(?:^|[?&])embed=1(?:&|$)/.test(location.search) || window.self !== window.top;
 
+  if (!meta && document.head) {
+    meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    meta.content = darkMeta;
+    document.head.appendChild(meta);
+  }
+
   function normalize(value) {
     return value === 'light' ? 'light' : 'dark';
   }
@@ -60,6 +67,11 @@
       } catch (err) {}
     }
     return theme;
+  }
+
+  function syncSavedTheme() {
+    var next = stored();
+    if (next !== current()) apply(next, false, true);
   }
 
   function pickHeader() {
@@ -125,6 +137,12 @@
     if (event.key === KEY && (event.newValue === 'light' || event.newValue === 'dark')) {
       apply(event.newValue, false, true);
     }
+  });
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) syncSavedTheme();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) syncSavedTheme();
   });
 
   window.SiteTheme = {

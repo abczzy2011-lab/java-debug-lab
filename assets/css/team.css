@@ -96,11 +96,11 @@
 .team-page.queueing .setup-block,.team-page.queueing .section-head .setup-step{opacity:.35;pointer-events:none;filter:saturate(.4)}
 
 .team-brief .section-head{margin-bottom:14px}
-.team-rules{list-style:none;display:grid;gap:11px;counter-reset:r}
-.team-rules li{display:flex;gap:10px;align-items:flex-start;counter-increment:r}
-.team-rules li::before{content:"0" counter(r);flex:0 0 23px;height:23px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(110,247,223,.2);border-radius:7px;font-family:var(--a-mono);font-size:8px;color:var(--a-cyan);background:rgba(110,247,223,.05)}
-.team-rules b{display:block;flex:0 0 auto;font-size:12px;margin-bottom:2px;white-space:nowrap}
-.team-rules span{flex:1;min-width:0;font-size:10.5px;line-height:1.55;color:var(--a-muted)}
+.team-rules{list-style:none;display:grid;gap:12px;counter-reset:r}
+.team-rules li{display:grid;grid-template-columns:23px minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:start;counter-increment:r}
+.team-rules li::before{content:"0" counter(r);grid-row:1 / span 2;width:23px;height:23px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(110,247,223,.2);border-radius:7px;font-family:var(--a-mono);font-size:8px;color:var(--a-cyan);background:rgba(110,247,223,.05)}
+.team-rules b{grid-column:2;display:block;font-size:12px;line-height:1.45;white-space:nowrap}
+.team-rules span{grid-column:2;font-size:10.5px;line-height:1.55;color:var(--a-muted)}
 .team-preview-card{padding:20px}
 .preview-slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .preview-slot{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid rgba(126,226,215,.1);border-radius:10px;background:rgba(4,10,17,.4)}
@@ -261,6 +261,7 @@
 @media (max-width:760px){
   .team-main{padding:22px 14px 70px}
   .team-page .topbar{gap:8px}
+  .team-page .arena-theme-btn{width:38px;height:38px}
   .team-season-pill{display:none}
   .team-page .brand-text{display:flex}
   .team-page .brand-text b{font-size:14px;letter-spacing:.18em}

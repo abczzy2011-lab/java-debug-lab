@@ -104,12 +104,19 @@ img{max-width:100%;display:block}
 .icon-btn:focus-visible{outline:2px solid var(--a-cyan);outline-offset:3px}
 .arena-theme-btn{color:var(--a-gold);border-color:rgba(233,201,139,.22);background:rgba(233,201,139,.055);flex-shrink:0}
 .arena-theme-btn:hover{color:#fff6da;border-color:rgba(233,201,139,.42);background:rgba(233,201,139,.12);box-shadow:0 0 20px rgba(233,201,139,.08)}
-.arena-theme-icon{width:17px;height:17px;display:grid;place-items:center;color:currentColor;filter:drop-shadow(0 0 7px rgba(233,201,139,.38));transition:transform .22s}
-.arena-theme-icon svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
-.arena-theme-icon .ico-moon{display:none}
-html[data-theme="light"] .arena-theme-icon .ico-sun{display:none}
-html[data-theme="light"] .arena-theme-icon .ico-moon{display:block}
+.arena-theme-icon{position:relative;width:17px;height:17px;display:grid;place-items:center;color:currentColor;filter:drop-shadow(0 0 7px rgba(233,201,139,.38));transition:transform .22s}
+.arena-theme-icon svg{position:absolute;inset:0;width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:opacity .18s ease,transform .3s cubic-bezier(.22,.8,.24,1)}
+.arena-theme-icon .ico-sun{opacity:1;transform:rotate(0) scale(1)}
+.arena-theme-icon .ico-moon{opacity:0;transform:rotate(-50deg) scale(.62)}
 .arena-theme-btn:hover .arena-theme-icon{transform:rotate(18deg)}
+.arena-theme-btn:active .arena-theme-icon{transform:rotate(18deg) scale(.86)}
+html[data-theme="light"] .arena-theme-icon .ico-sun{opacity:0;transform:rotate(50deg) scale(.62)}
+html[data-theme="light"] .arena-theme-icon .ico-moon{opacity:1;transform:rotate(0) scale(1)}
+
+/* 主题切换：从开关位置扩散的圆形揭示 */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
 
 /* ---------- 按钮 ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;font-weight:750;

@@ -384,5 +384,4 @@ html[data-theme="light"] .club-note{border-top-color:rgba(35,40,45,.09)}
 @media(max-width:760px){
   html[data-theme="light"] .team-page .topbar{
     background:linear-gradient(180deg,rgba(255,253,248,.97),rgba(247,242,232,.9))}
-  html[data-theme="light"] .team-page .arena-theme-btn{width:32px;height:32px;padding:0}
 }

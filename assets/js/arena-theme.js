@@ -5,21 +5,34 @@
   var KEY = 'courseReader.theme.v1';
   var root = document.documentElement;
   var meta = document.querySelector('meta[name="theme-color"]');
-  var darkMeta = '#04070D';
+  var darkMeta = meta ? meta.getAttribute('content') : '#04070D';
   var lightMeta = '#F6F2E8';
+
+  if (!meta && document.head) {
+    meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    meta.content = darkMeta;
+    document.head.appendChild(meta);
+  }
 
   function normalize(value) {
     return value === 'light' ? 'light' : 'dark';
   }
 
-  function stored() {
+  function savedTheme() {
     try {
-      var query = new URLSearchParams(location.search).get('theme');
-      if (query === 'light' || query === 'dark') return query;
       var saved = localStorage.getItem(KEY);
       if (saved === 'light' || saved === 'dark') return saved;
     } catch (err) {}
-    return 'dark';
+    return null;
+  }
+
+  function queryTheme() {
+    try {
+      var query = new URLSearchParams(location.search).get('theme');
+      if (query === 'light' || query === 'dark') return query;
+    } catch (err) {}
+    return null;
   }
 
   function current() {
@@ -48,6 +61,66 @@
     updateButton(theme);
   }
 
+  function clearThemeQuery() {
+    try {
+      var url = new URL(location.href);
+      if (!url.searchParams.has('theme')) return;
+      url.searchParams.delete('theme');
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (err) {}
+  }
+
+  function reducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  /* 从按钮位置扩散切换主题；不支持 View Transitions 时直接切换。 */
+  function commit(theme, origin) {
+    theme = normalize(theme);
+    clearThemeQuery();
+    if (!document.startViewTransition || reducedMotion()) {
+      apply(theme, true);
+      return;
+    }
+
+    var x = window.innerWidth / 2;
+    var y = window.innerHeight / 2;
+    if (origin && origin.getBoundingClientRect) {
+      var rect = origin.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    }
+    var rx = Math.max(x, window.innerWidth - x);
+    var ry = Math.max(y, window.innerHeight - y);
+    var radius = Math.sqrt(rx * rx + ry * ry);
+    var transition;
+
+    try {
+      transition = document.startViewTransition(function () { apply(theme, true); });
+    } catch (err) {
+      apply(theme, true);
+      return;
+    }
+
+    if (!transition || !transition.ready) return;
+    transition.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 460, easing: 'cubic-bezier(.22,.8,.24,1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(function () {});
+  }
+
+  function syncSavedTheme() {
+    if (queryTheme()) return;
+    var saved = savedTheme();
+    if (saved && saved !== current()) apply(saved, false);
+  }
+
+  function initialTheme() {
+    return queryTheme() || savedTheme() || 'dark';
+  }
+
   function bind() {
     var btn = document.getElementById('arenaThemeToggle');
     if (!btn) return;
@@ -55,11 +128,11 @@
     if (btn.getAttribute('data-theme-bound') === '1') return;
     btn.setAttribute('data-theme-bound', '1');
     btn.addEventListener('click', function () {
-      apply(current() === 'light' ? 'dark' : 'light', true);
+      commit(current() === 'light' ? 'dark' : 'light', btn);
     });
   }
 
-  apply(stored(), false);
+  apply(initialTheme(), false);
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', bind, { once: true });
@@ -72,10 +145,16 @@
       apply(event.newValue, false);
     }
   });
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) syncSavedTheme();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) syncSavedTheme();
+  });
 
   window.ArenaTheme = {
     apply: function (theme) { apply(theme, true); },
-    toggle: function () { apply(current() === 'light' ? 'dark' : 'light', true); },
+    toggle: function () { commit(current() === 'light' ? 'dark' : 'light', document.getElementById('arenaThemeToggle')); },
     current: current
   };
 })();
