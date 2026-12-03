@@ -287,6 +287,16 @@ html[data-theme="light"] #teamCodeEditor:focus{
   border-color:rgba(14,111,130,.44);box-shadow:0 0 0 3px rgba(14,111,130,.07),inset 0 0 20px rgba(14,111,130,.02)}
 html[data-theme="light"] .coop-sync{
   border-color:rgba(138,101,32,.18);background:rgba(138,101,32,.05);color:var(--a-sub)}
+html[data-theme="light"] .coop-sync .sync-copy b{color:#8A6520}
+html[data-theme="light"] .coop-sync .sync-copy span{color:var(--a-sub)}
+html[data-theme="light"] .coop-sync .sync-action{
+  border-color:rgba(138,101,32,.24);background:rgba(138,101,32,.06);color:#8A6520}
+html[data-theme="light"] .coop-sync .sync-action.primary{
+  border-color:rgba(14,111,130,.26);background:rgba(14,111,130,.06);color:#0E6F82}
+html[data-theme="light"] .coop-sync.conflict{
+  border-color:rgba(163,61,61,.3);background:rgba(163,61,61,.06)}
+html[data-theme="light"] .coop-sync.conflict .sync-copy b{color:#9B3038}
+html[data-theme="light"] .coop-sync.error{border-color:rgba(163,61,61,.26);background:rgba(163,61,61,.05)}
 html[data-theme="light"] .mode-badge{
   border-color:rgba(14,111,130,.2);background:rgba(14,111,130,.05);color:#0E6F82}
 html[data-theme="light"] .mode-badge.coop{

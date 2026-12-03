@@ -1,4 +1,4 @@
-/* 2V2 TEAM ARENA · z163
+/* 2V2 TEAM ARENA · z178
  * 四席匹配 / 各自输出 / 合作共写 / 共享草稿 / 团队结算
  */
 (function () {
@@ -50,7 +50,12 @@
       submitting: false, taskStart: 0, duration: ROUND_SECONDS,
       lastScore: 0, lastMatchId: '', selfSubmittedIndex: -1, coopNotice: '',
     },
-    draft: { poll: null, saveTimer: null, lastRemote: 0, pending: null, current: null },
+    draft: {
+      poll: null, saveTimer: null, localTimer: null, retryTimer: null,
+      lastRemote: 0, baseUpdatedAt: 0, baseCode: '', mergeBaseCode: '', pending: null, current: null,
+      dirty: false, saving: false, saveAgain: false, polling: false, error: '', inflight: null,
+      remoteAt: 0, remoteBy: '', channel: null, loading: false, loadedTaskId: '',
+    },
   };
 
   function esc(value) {
@@ -63,6 +68,11 @@
     return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   }
   const ANSWER_STORE = 'courseReader.team.answered.v1';
+  const DRAFT_STORE = 'courseReader.team.drafts.v1';
+  const DRAFT_POLL_MS = 700;
+  const DRAFT_SAVE_MS = 350;
+  const DRAFT_RETRY_MS = 3000;
+  const MERGE = window.TeamDraftMerge || null;
   function readAnswered(matchId) {
     try {
       const all = JSON.parse(localStorage.getItem(ANSWER_STORE) || '{}');
@@ -97,6 +107,52 @@
       else url.searchParams.delete('match');
       history.replaceState(null, '', url.pathname + url.search + url.hash);
     } catch (e) {}
+  }
+  function draftKey(matchId, team, qIndex) {
+    return String(matchId) + '|' + Number(team) + '|' + Number(qIndex);
+  }
+  function readDraftCache(matchId, team, qIndex) {
+    try {
+      const all = JSON.parse(localStorage.getItem(DRAFT_STORE) || '{}');
+      const entry = all && all[draftKey(matchId, team, qIndex)];
+      return entry && typeof entry.code === 'string' ? entry : null;
+    } catch (e) { return null; }
+  }
+  function writeDraftCache(matchId, team, qIndex, entry) {
+    if (!matchId || !entry) return;
+    try {
+      const all = JSON.parse(localStorage.getItem(DRAFT_STORE) || '{}');
+      all[draftKey(matchId, team, qIndex)] = {
+        code: String(entry.code == null ? '' : entry.code),
+        baseCode: String(entry.baseCode == null ? '' : entry.baseCode),
+        baseUpdatedAt: Number(entry.baseUpdatedAt || 0),
+        savedAt: Number(entry.savedAt || Date.now()),
+      };
+      const keys = Object.keys(all).sort((a, b) => Number(all[a].savedAt || 0) - Number(all[b].savedAt || 0));
+      if (keys.length > 36) keys.slice(0, keys.length - 36).forEach(key => { delete all[key]; });
+      localStorage.setItem(DRAFT_STORE, JSON.stringify(all));
+    } catch (e) {}
+  }
+  function removeDraftCache(matchId, team, qIndex) {
+    try {
+      const all = JSON.parse(localStorage.getItem(DRAFT_STORE) || '{}');
+      delete all[draftKey(matchId, team, qIndex)];
+      localStorage.setItem(DRAFT_STORE, JSON.stringify(all));
+    } catch (e) {}
+  }
+  function clearDraftCache(matchId) {
+    if (!matchId) return;
+    try {
+      const all = JSON.parse(localStorage.getItem(DRAFT_STORE) || '{}');
+      Object.keys(all).forEach(key => { if (key.indexOf(String(matchId) + '|') === 0) delete all[key]; });
+      localStorage.setItem(DRAFT_STORE, JSON.stringify(all));
+    } catch (e) {}
+  }
+  function mergeDrafts(base, ours, theirs) {
+    if (MERGE && typeof MERGE.merge === 'function') return MERGE.merge(base, ours, theirs);
+    if (ours === theirs || ours === base) return { ok: true, code: theirs };
+    if (theirs === base) return { ok: true, code: ours };
+    return { ok: false, conflict: true };
   }
   function soloResumeIndex(match) {
     const count = Math.max(1, Number(match && match.questionCount || 3));
@@ -1281,8 +1337,24 @@
       lastScore: 0, lastMatchId: match.id, selfSubmittedIndex: -1, coopNotice: '',
     };
     state.draft.lastRemote = 0;
+    state.draft.baseUpdatedAt = 0;
+    state.draft.baseCode = '';
+    state.draft.mergeBaseCode = '';
     state.draft.pending = null;
     state.draft.current = null;
+    state.draft.dirty = false;
+    state.draft.saving = false;
+    state.draft.saveAgain = false;
+    state.draft.polling = false;
+    state.draft.error = '';
+    state.draft.remoteAt = 0;
+    state.draft.remoteBy = '';
+    state.draft.inflight = null;
+    state.draft.loadedTaskId = '';
+    if (state.draft.saveTimer) { clearTimeout(state.draft.saveTimer); state.draft.saveTimer = null; }
+    if (state.draft.localTimer) { clearTimeout(state.draft.localTimer); state.draft.localTimer = null; }
+    if (state.draft.retryTimer) { clearTimeout(state.draft.retryTimer); state.draft.retryTimer = null; }
+    openDraftChannel(match);
     showView('game');
     renderGame();
     startMatchPolling();
@@ -1298,6 +1370,9 @@
     if (state.clock) { clearInterval(state.clock); state.clock = null; }
     if (state.draft.poll) { clearInterval(state.draft.poll); state.draft.poll = null; }
     if (state.draft.saveTimer) { clearTimeout(state.draft.saveTimer); state.draft.saveTimer = null; }
+    if (state.draft.localTimer) { clearTimeout(state.draft.localTimer); state.draft.localTimer = null; }
+    if (state.draft.retryTimer) { clearTimeout(state.draft.retryTimer); state.draft.retryTimer = null; }
+    closeDraftChannel();
   }
   function startMatchPolling() {
     if (state.matchPoll) clearInterval(state.matchPoll);
@@ -1423,10 +1498,17 @@
       const out = $('#teamRunOutput');
       if (out) { out.className = 'run-output'; out.textContent = ''; }
       state.draft.lastRemote = 0;
+      state.draft.baseUpdatedAt = 0;
+      state.draft.baseCode = task.starter || '';
+      state.draft.mergeBaseCode = task.starter || '';
       state.draft.pending = null;
+      state.draft.dirty = false;
+      state.draft.error = '';
+      state.draft.remoteAt = 0;
+      state.draft.remoteBy = '';
+      state.draft.loadedTaskId = '';
       state.draft.current = { team: m.myTeam, qIndex: state.game.index };
       renderCoopSync(m, '');
-      if (m.mode === 'coop') loadDraft();
     }
     const title = $('#teamTaskTitle');
     const prompt = $('#teamTaskPrompt');
@@ -1447,6 +1529,10 @@
     renderRosterStatus(m);
     renderCoopSync(m, state.game.coopNotice || '');
     state.game.coopNotice = '';
+    if (m.mode === 'coop' && m.status === 'playing' && state.draft.loadedTaskId !== state.game.taskId) {
+      state.draft.loadedTaskId = state.game.taskId;
+      loadDraft();
+    }
     setEditorEnabled(m.status === 'playing' && !state.game.locked && !state.game.submitting);
     updateSubmitLabels();
   }
@@ -1476,8 +1562,14 @@
     box.innerHTML = (team.players || []).map(p => {
       const isMe = p.profile && p.profile.id === (state.user && state.user.id);
       const pts = Number(p.score || 0);
+      const mateHot = Date.now() - Number(state.draft.remoteAt || 0) < 9000;
+      const coopStatus = p.isBot
+        ? 'AI 协审 +8/题'
+        : (team.done ? '团队完成' : (isMe
+          ? (state.draft.saving ? '保存中…' : state.draft.dirty ? '编辑中 · 待同步' : '草稿已同步')
+          : (mateHot ? '编辑中 · 刚刚' : '共享草稿')));
       const status = match.mode === 'coop'
-        ? (p.isBot ? 'AI 协审 +8/题' : (team.done ? '团队完成' : '共享编辑'))
+        ? coopStatus
         : (p.isBot ? (p.done ? 'AI 已完成 · ' + pts + ' pts' : 'AI 作答中 · ' + pts + ' pts') : (p.done ? '已完成 · ' + pts + ' pts' : '作答中 · ' + pts + ' pts'));
       return '<div class="roster-line ' + (p.done ? 'done ' : '') + (isMe ? 'me' : '') + '">'
         + '<span class="rl-dot"></span><b>' + esc((p.profile && (p.profile.nickname || p.profile.username)) || 'PLAYER') + '</b>'
@@ -1546,20 +1638,63 @@
   function renderCoopSync(match, message) {
     const box = $('#teamCoopSync');
     if (!box) return;
-    if (match.mode !== 'coop') { box.classList.remove('show'); box.innerHTML = ''; return; }
-    box.classList.add('show');
+    if (!match || match.mode !== 'coop') {
+      box.className = 'coop-sync';
+      box.innerHTML = '';
+      return;
+    }
     const mate = (match.teams.find(t => Number(t.team) === Number(match.myTeam)) || {}).players || [];
     const hasBot = mate.some(p => p.isBot);
-    const pending = state.draft.pending;
+    const pending = state.draft.pending && typeof state.draft.pending === 'object' ? state.draft.pending : null;
+    const mateHot = Date.now() - Number(state.draft.remoteAt || 0) < 9000;
+    const action = (name, label, primary) => '<button type="button" class="sync-action' + (primary ? ' primary' : '') + '" data-draft-action="' + name + '">' + label + '</button>';
+    let tone = '';
+    let title = '';
+    let sub = '';
+    let actions = '';
     if (pending) {
-      box.classList.add('remote');
-      box.innerHTML = '<span class="sync-dot"></span><span>队友更新了草稿，<b>点击同步</b> 获取最新版本</span>';
-      box.onclick = () => applyRemoteDraft();
+      if (pending.conflict) {
+        tone = 'conflict';
+        title = '检测到冲突';
+        sub = '同一段代码被双方改过，请选择保留哪一版';
+        actions = action('mine', '保留我的') + action('theirs', '用队友版', true);
+      } else {
+        tone = 'remote';
+        title = '队友有新版本';
+        sub = '你的修改会保留，可自动合并后再同步';
+        actions = action('merge', '合并', true) + action('theirs', '用队友版');
+      }
+    } else if (state.draft.loading) {
+      tone = 'saving';
+      title = '同步草稿…';
+      sub = '正在读取队友最新版本';
+    } else if (state.draft.saving) {
+      tone = 'saving';
+      title = '保存中…';
+      sub = '正在把当前代码同步给队友';
+    } else if (state.draft.error) {
+      tone = 'error';
+      title = '同步失败';
+      sub = esc(state.draft.error) + ' · 会自动重试';
+      actions = action('pull', '重试');
+    } else if (hasBot) {
+      title = 'AI 队友协审中';
+      sub = state.draft.dirty ? '每题团队 +8 · 你的修改待保存' : '每题团队 +8 · 共享草稿自动保存';
+      actions = action('pull', '同步');
+    } else if (state.draft.dirty) {
+      title = '共享草稿 · 修改待保存';
+      sub = '停止输入约 0.5 秒后自动同步';
+      actions = action('pull', '立即同步');
     } else {
-      box.classList.remove('remote');
-      box.innerHTML = '<span class="sync-dot"></span><span>' + (hasBot ? 'AI 队友协审中 · 每题团队 +8' : '共享草稿 · 你的修改自动同步 · 队友修改待点击同步') + (message ? ' · ' + esc(message) : '') + '</span>';
-      box.onclick = null;
+      title = '共享草稿已同步';
+      sub = mateHot ? '队友在线 · 刚刚编辑' : '双方修改会自动合并';
+      actions = action('pull', '同步');
     }
+    box.className = 'coop-sync show ' + tone;
+    box.innerHTML = '<span class="sync-dot"></span>'
+      + '<div class="sync-copy"><b>' + title + '</b><span>' + sub + (message && !pending ? ' · ' + esc(message) : '') + '</span></div>'
+      + '<div class="sync-actions">' + actions + '</div>';
+    box.onclick = null;
   }
 
   /* ---------------- code judging ---------------- */
@@ -1593,6 +1728,23 @@
     g.selfSubmittedIndex = Number(g.index);
     setEditorEnabled(false);
     updateSubmitLabels();
+    if (m.mode === 'coop') {
+      if (auto) {
+        flushDraft().catch(() => {});
+      } else {
+        const synced = await flushDraft();
+        if (!state.match || state.match.id !== m.id) return;
+        if (!synced) {
+          g.submitting = false;
+          g.selfSubmittedIndex = -1;
+          g.locked = false;
+          setEditorEnabled(true);
+          updateSubmitLabels();
+          toast('草稿存在冲突，请先选择同步版本再提交');
+          return;
+        }
+      }
+    }
     const out = $('#teamRunOutput');
     if (out) { out.className = 'run-output show'; out.textContent = '评分中，请稍候…'; }
     const ev = await judgeTask(g.task, ed.value, g);
@@ -1611,7 +1763,12 @@
       }
       if (data && data.match) state.match = data.match;
       if (m.mode === 'solo') rememberAnswered(m.id, g.index);
-      if (m.mode === 'coop') state.game.coopNotice = '本题已提交 · 团队分已记录';
+      if (m.mode === 'coop') {
+        state.game.coopNotice = '本题已提交 · 团队分已记录';
+        state.draft.pending = null;
+        state.draft.dirty = false;
+        removeDraftCache(m.id, m.myTeam, g.index);
+      }
       if (state.match.status === 'finished') { showResult(); return; }
       setTimeout(() => {
         if (!state.match || state.view !== 'game') return;
@@ -1721,88 +1878,464 @@
     return { ok: st.id === 3 || st.description === 'Accepted', output, error, status: st.description || '', time: data.time };
   }
 
-  /* ---------------- shared draft ---------------- */
+  /* ---------------- shared draft (z178) ---------------- */
+  function draftContext() {
+    const m = state.match;
+    const g = state.game;
+    if (!m || m.mode !== 'coop' || m.status !== 'playing' || !g.task || g.index >= (m.questionCount || 3)) return null;
+    return {
+      m, g, taskId: g.task.id, idx: Number(g.index), team: Number(m.myTeam),
+      ed: $('#teamCodeEditor'),
+    };
+  }
+  function draftStale(ctx) {
+    const m = state.match;
+    const g = state.game;
+    return !m || state.view !== 'game' || m.id !== ctx.m.id || m.mode !== 'coop' ||
+      g.taskId !== ctx.taskId || Number(g.index) !== ctx.idx;
+  }
+  function applyDraftCode(code, opts) {
+    const ed = $('#teamCodeEditor');
+    const text = String(code == null ? '' : code);
+    if (ed) {
+      const focused = document.activeElement === ed;
+      const start = ed.selectionStart || 0;
+      const end = ed.selectionEnd || start;
+      const scroll = ed.scrollTop;
+      if (ed.value !== text) {
+        ed.value = text;
+        if (opts && opts.keepCaret && focused) {
+          try {
+            const nextStart = Math.min(start, text.length);
+            const nextEnd = Math.min(Math.max(nextStart, end), text.length);
+            ed.setSelectionRange(nextStart, nextEnd);
+            ed.scrollTop = scroll;
+          } catch (e) {}
+        }
+      }
+    }
+    state.game.code = text;
+  }
+  function persistDraftLocal() {
+    const ctx = draftContext();
+    if (!ctx || !ctx.ed) return;
+    writeDraftCache(ctx.m.id, ctx.team, ctx.idx, {
+      code: ctx.ed.value,
+      baseCode: state.draft.baseCode,
+      mergeBaseCode: state.draft.mergeBaseCode,
+      baseUpdatedAt: state.draft.baseUpdatedAt,
+      savedAt: Date.now(),
+    });
+  }
+  function scheduleDraftPersist() {
+    if (state.draft.localTimer) clearTimeout(state.draft.localTimer);
+    state.draft.localTimer = setTimeout(persistDraftLocal, 220);
+  }
+  function closeDraftChannel() {
+    if (state.draft.channel) {
+      try { state.draft.channel.close(); } catch (e) {}
+      state.draft.channel = null;
+    }
+  }
+  function openDraftChannel(match) {
+    closeDraftChannel();
+    if (!match || !window.BroadcastChannel) return;
+    try {
+      const channel = new BroadcastChannel('courseReader.team.draft.' + match.id);
+      channel.onmessage = (event) => {
+        const msg = event.data || {};
+        if (msg.type !== 'draft' || msg.code == null) return;
+        const m = state.match;
+        const g = state.game;
+        if (!m || !g || m.mode !== 'coop' || Number(msg.team) !== Number(m.myTeam) || Number(msg.qIndex) !== Number(g.index)) return;
+        receiveRemoteDraft({
+          code: String(msg.code),
+          updatedAt: Number(msg.updatedAt || 0),
+          updatedBy: msg.updatedBy || '',
+        }, { force: true, source: 'channel' });
+      };
+      state.draft.channel = channel;
+    } catch (e) {
+      state.draft.channel = null;
+    }
+  }
+  function broadcastDraft(code, updatedAt) {
+    const ctx = draftContext();
+    if (!ctx || !state.draft.channel) return;
+    try {
+      state.draft.channel.postMessage({
+        type: 'draft', team: ctx.team, qIndex: ctx.idx, code: String(code),
+        updatedAt: Number(updatedAt || 0), updatedBy: (state.user && state.user.id) || '',
+      });
+    } catch (e) {}
+  }
   function startDraftPolling() {
     if (state.draft.poll) clearInterval(state.draft.poll);
-    state.draft.poll = setInterval(pollDraft, 2400);
+    state.draft.poll = setInterval(() => { pollDraft(false); }, DRAFT_POLL_MS);
   }
+  function draftOtherEdited(draft) {
+    return Boolean(draft && draft.updatedBy && (!state.user || draft.updatedBy !== state.user.id));
+  }
+
   async function loadDraft() {
-    const m = state.match;
-    const g = state.game;
-    if (!m || m.mode !== 'coop' || m.status !== 'playing' || !g.task || g.index >= (m.questionCount || 3)) return;
-    const taskId = g.task.id;
-    try {
-      const data = await API.teamDraft(m.id, Number(m.myTeam), Number(g.index));
-      if (!state.match || state.game.taskId !== taskId) return;
-      const draft = data && data.draft;
-      if (!draft || !draft.code) return;
-      state.draft.lastRemote = Number(draft.updatedAt || 0);
-      const ed = $('#teamCodeEditor');
-      if (ed && document.activeElement === ed && ed.value.trim() && ed.value !== draft.code) {
-        state.draft.pending = draft.code;
-        renderCoopSync(m, '');
-      } else if (ed) {
-        ed.value = draft.code;
-        g.code = draft.code;
-        renderCoopSync(m, '已载入队友草稿');
-      }
-    } catch (e) {}
-  }
-  async function pollDraft() {
-    const m = state.match;
-    const g = state.game;
-    if (!m || m.mode !== 'coop' || m.status !== 'playing' || !g.task) return;
-    const taskId = g.task.id;
-    const idx = g.index;
-    try {
-      const data = await API.teamDraft(m.id, Number(m.myTeam), Number(idx));
-      if (!state.match || state.game.taskId !== taskId || state.game.index !== idx) return;
-      const draft = data && data.draft;
-      if (!draft || !draft.code) return;
-      if (draft.updatedBy === (state.user && state.user.id)) return;
-      if (Number(draft.updatedAt) <= Number(state.draft.lastRemote)) return;
-      state.draft.lastRemote = Number(draft.updatedAt);
-      const ed = $('#teamCodeEditor');
-      if (!ed || ed.value === draft.code) return;
-      if (document.activeElement === ed && ed.value.trim()) {
-        state.draft.pending = draft.code;
-        renderCoopSync(m, '队友刚刚更新');
-      } else {
-        ed.value = draft.code;
-        g.code = draft.code;
-        renderCoopSync(m, '已同步队友修改');
-      }
-    } catch (e) {}
-  }
-  function queueDraftSave() {
-    const m = state.match;
-    const g = state.game;
-    if (!m || m.mode !== 'coop' || m.status !== 'playing' || !g.task || g.locked) return;
-    if (state.draft.current && (state.draft.current.qIndex !== g.index || state.draft.current.team !== m.myTeam)) {
-      state.draft.current = { team: m.myTeam, qIndex: g.index };
+    const ctx = draftContext();
+    if (!ctx || !ctx.ed) return;
+    const { m, g, taskId, idx, team, ed } = ctx;
+    const starter = String(g.task.starter || '');
+    const cached = readDraftCache(m.id, team, idx);
+    if (cached && cached.code !== starter && ed.value === starter && cached.code !== ed.value) {
+      applyDraftCode(cached.code, { keepCaret: false });
     }
-    if (state.draft.saveTimer) clearTimeout(state.draft.saveTimer);
-    state.draft.saveTimer = setTimeout(saveDraft, 850);
-  }
-  async function saveDraft() {
-    const m = state.match;
-    const g = state.game;
-    if (!m || m.mode !== 'coop' || m.status !== 'playing' || !g.task) return;
-    const ed = $('#teamCodeEditor');
-    if (!ed) return;
-    try {
-      const saved = await API.teamDraftSave(m.id, { team: Number(m.myTeam), qIndex: Number(g.index), code: ed.value });
-      state.draft.lastRemote = Number((saved && saved.updatedAt) || Date.now());
-    } catch (e) {}
-  }
-  function applyRemoteDraft() {
-    const code = state.draft.pending;
-    if (code == null) return;
-    const ed = $('#teamCodeEditor');
-    if (ed) ed.value = code;
-    state.game.code = code;
+    let local = ed.value;
+    if (!cached && local === starter && state.game.code && state.game.code !== starter) local = state.game.code;
+    state.draft.current = { team, qIndex: idx };
+    state.draft.loading = true;
+    state.draft.error = '';
     state.draft.pending = null;
-    renderCoopSync(state.match, '已同步队友修改');
+    state.draft.dirty = false;
+    state.draft.baseCode = cached ? String(cached.baseCode || '') : starter;
+    state.draft.mergeBaseCode = cached ? String(cached.mergeBaseCode || cached.baseCode || '') : starter;
+    state.draft.baseUpdatedAt = cached ? Number(cached.baseUpdatedAt || 0) : 0;
+    try {
+      const data = await API.teamDraft(m.id, team, idx);
+      if (draftStale(ctx)) return;
+      const remote = data && data.draft;
+      if (!remote) {
+        if (local !== starter) {
+          applyDraftCode(local, { keepCaret: false });
+          state.draft.baseCode = cached ? String(cached.baseCode || '') : starter;
+          state.draft.mergeBaseCode = cached ? String(cached.mergeBaseCode || cached.baseCode || '') : starter;
+          state.draft.baseUpdatedAt = cached ? Number(cached.baseUpdatedAt || 0) : 0;
+          state.draft.dirty = local !== state.draft.baseCode;
+          renderCoopSync(m, state.draft.dirty ? '本地草稿已恢复 · 正在上传' : '草稿已同步');
+          if (state.draft.dirty) queueDraftSave(0);
+        } else {
+          state.draft.baseCode = starter;
+          state.draft.mergeBaseCode = starter;
+          state.draft.baseUpdatedAt = 0;
+          state.draft.dirty = false;
+          renderCoopSync(m, '');
+        }
+        return;
+      }
+      const remoteCode = String(remote.code == null ? '' : remote.code);
+      const remoteAt = Number(remote.updatedAt || 0);
+      state.draft.lastRemote = Math.max(Number(state.draft.lastRemote || 0), remoteAt);
+      if (draftOtherEdited(remote)) {
+        state.draft.remoteAt = Date.now();
+        state.draft.remoteBy = remote.updatedBy || '';
+      }
+      if (local === remoteCode) {
+        applyDraftCode(remoteCode, { keepCaret: document.activeElement === ed });
+        state.draft.baseCode = remoteCode;
+        state.draft.mergeBaseCode = remoteCode;
+        state.draft.baseUpdatedAt = remoteAt;
+        state.draft.dirty = false;
+        state.draft.pending = null;
+        writeDraftCache(m.id, team, idx, { code: remoteCode, baseCode: remoteCode, mergeBaseCode: remoteCode, baseUpdatedAt: remoteAt, savedAt: Date.now() });
+        renderCoopSync(m, '共享草稿已同步');
+        return;
+      }
+      if (local === starter && !cached) {
+        applyDraftCode(remoteCode, { keepCaret: false });
+        state.draft.baseCode = remoteCode;
+        state.draft.mergeBaseCode = remoteCode;
+        state.draft.baseUpdatedAt = remoteAt;
+        state.draft.dirty = false;
+        state.draft.pending = null;
+        writeDraftCache(m.id, team, idx, { code: remoteCode, baseCode: remoteCode, mergeBaseCode: remoteCode, baseUpdatedAt: remoteAt, savedAt: Date.now() });
+        renderCoopSync(m, '已载入队友草稿');
+        return;
+      }
+      if (!state.draft.baseCode) state.draft.baseCode = remoteCode;
+      if (!state.draft.mergeBaseCode) state.draft.mergeBaseCode = state.draft.baseCode;
+      const merged = mergeDrafts(state.draft.mergeBaseCode, local, remoteCode);
+      if (merged.ok) {
+        applyDraftCode(merged.code, { keepCaret: true });
+        state.draft.baseCode = remoteCode;
+        state.draft.baseUpdatedAt = remoteAt;
+        state.draft.dirty = merged.code !== remoteCode;
+        state.draft.pending = null;
+        writeDraftCache(m.id, team, idx, { code: merged.code, baseCode: remoteCode, mergeBaseCode: state.draft.mergeBaseCode, baseUpdatedAt: remoteAt, savedAt: Date.now() });
+        renderCoopSync(m, state.draft.dirty ? '已合并队友草稿 · 正在上传' : '已同步队友修改');
+        if (state.draft.dirty) queueDraftSave(0);
+      } else {
+        state.draft.pending = {
+          remoteCode, mergedCode: '', updatedAt: remoteAt, updatedBy: remote.updatedBy || '', conflict: true,
+        };
+        state.draft.dirty = true;
+        renderCoopSync(m, '');
+      }
+    } catch (e) {
+      if (!draftStale(ctx)) {
+        state.draft.loadedTaskId = '';
+        state.draft.error = e && e.message ? e.message : '无法读取共享草稿';
+        renderCoopSync(m, '');
+      }
+    } finally {
+      if (!draftStale(ctx)) state.draft.loading = false;
+    }
+  }
+
+  function receiveRemoteDraft(draft, opts) {
+    const ctx = draftContext();
+    if (!ctx || !ctx.ed) return;
+    const code = String(draft && draft.code != null ? draft.code : '');
+    const updatedAt = Number(draft && draft.updatedAt || 0);
+    const by = String(draft && draft.updatedBy || '');
+    const forced = Boolean(opts && opts.force);
+    if (!forced && updatedAt < Number(state.draft.lastRemote || 0)) return;
+    if (!forced && updatedAt === Number(state.draft.lastRemote || 0) && code === state.draft.baseCode) return;
+    state.draft.lastRemote = Math.max(Number(state.draft.lastRemote || 0), updatedAt);
+    if (by && (!state.user || by !== state.user.id)) {
+      state.draft.remoteAt = Date.now();
+      state.draft.remoteBy = by;
+    }
+    const ed = ctx.ed;
+    const current = ed.value;
+    if (code === current) {
+      state.draft.baseCode = code;
+      state.draft.mergeBaseCode = code;
+      state.draft.baseUpdatedAt = Math.max(Number(state.draft.baseUpdatedAt || 0), updatedAt);
+      state.draft.dirty = false;
+      if (state.draft.pending && Number(state.draft.pending.updatedAt || 0) <= updatedAt) state.draft.pending = null;
+      persistDraftLocal();
+      renderCoopSync(state.match, '共享草稿已同步');
+      return;
+    }
+    const localDirty = state.draft.dirty || current !== (state.draft.mergeBaseCode || state.draft.baseCode);
+    if (!localDirty) {
+      applyDraftCode(code, { keepCaret: document.activeElement === ed });
+      state.draft.baseCode = code;
+      state.draft.mergeBaseCode = code;
+      state.draft.baseUpdatedAt = Math.max(Number(state.draft.baseUpdatedAt || 0), updatedAt);
+      state.draft.dirty = false;
+      state.draft.pending = null;
+      persistDraftLocal();
+      renderCoopSync(state.match, '已同步队友修改');
+      return;
+    }
+    const base = state.draft.mergeBaseCode || state.draft.baseCode || code;
+    const merged = mergeDrafts(base, current, code);
+    const focused = document.activeElement === ed;
+    if (!focused) {
+      if (merged.ok) {
+        applyDraftCode(merged.code, { keepCaret: false });
+        state.draft.baseCode = code;
+        state.draft.baseUpdatedAt = Math.max(Number(state.draft.baseUpdatedAt || 0), updatedAt);
+        state.draft.dirty = merged.code !== code;
+        state.draft.pending = null;
+        persistDraftLocal();
+        renderCoopSync(state.match, state.draft.dirty ? '已自动合并队友修改' : '已同步队友修改');
+        if (state.draft.dirty) queueDraftSave(0);
+      } else {
+        state.draft.pending = { remoteCode: code, mergedCode: '', updatedAt, updatedBy: by, conflict: true };
+        state.draft.dirty = true;
+        renderCoopSync(state.match, '');
+      }
+      return;
+    }
+    if (merged.ok) {
+      state.draft.pending = { remoteCode: code, mergedCode: merged.code, updatedAt, updatedBy: by, conflict: false };
+      renderCoopSync(state.match, '');
+    } else {
+      state.draft.pending = { remoteCode: code, mergedCode: '', updatedAt, updatedBy: by, conflict: true };
+      renderCoopSync(state.match, '');
+    }
+  }
+
+  async function pollDraft(manual) {
+    const ctx = draftContext();
+    if (!ctx) return;
+    if (state.draft.polling || state.draft.saving) return;
+    state.draft.polling = true;
+    try {
+      const data = await API.teamDraft(ctx.m.id, ctx.team, ctx.idx);
+      if (draftStale(ctx)) return;
+      const draft = data && data.draft;
+      if (!draft) {
+        if (manual) toast('还没有队友草稿');
+        return;
+      }
+      receiveRemoteDraft(draft, { manual: Boolean(manual) });
+    } catch (e) {
+      if (manual && !draftStale(ctx)) toast(e && e.message ? e.message : '同步失败');
+    } finally {
+      state.draft.polling = false;
+    }
+  }
+
+  function queueDraftSave(delay) {
+    const ctx = draftContext();
+    if (!ctx || !ctx.ed || ctx.g.locked) return;
+    if (state.draft.pending && state.draft.pending.conflict) {
+      state.draft.dirty = ctx.ed.value !== state.draft.baseCode;
+      scheduleDraftPersist();
+      renderCoopSync(ctx.m, '');
+      return;
+    }
+    state.draft.dirty = true;
+    state.draft.error = '';
+    state.draft.current = { team: ctx.team, qIndex: ctx.idx };
+    scheduleDraftPersist();
+    renderCoopSync(ctx.m, '');
+    if (state.draft.saveTimer) clearTimeout(state.draft.saveTimer);
+    state.draft.saveTimer = setTimeout(() => { saveDraft().catch(() => {}); }, delay == null ? DRAFT_SAVE_MS : delay);
+  }
+
+  async function saveDraft() {
+    const ctx = draftContext();
+    if (!ctx || !ctx.ed) return true;
+    if (state.draft.pending && state.draft.pending.conflict) return false;
+    if (state.draft.saving) {
+      state.draft.saveAgain = true;
+      return state.draft.inflight || true;
+    }
+    if (state.draft.saveTimer) { clearTimeout(state.draft.saveTimer); state.draft.saveTimer = null; }
+    const ed = ctx.ed;
+    const snapshot = ed.value;
+    if (!state.draft.dirty && snapshot === state.draft.baseCode) return true;
+    state.draft.saving = true;
+    state.draft.saveAgain = false;
+    state.draft.error = '';
+    renderCoopSync(ctx.m, '');
+    let run;
+    run = (async () => {
+      let code = snapshot;
+      try {
+        if (state.draft.current) {
+          const latest = await API.teamDraft(ctx.m.id, ctx.team, ctx.idx);
+          if (draftStale(ctx)) return true;
+          const remote = latest && latest.draft;
+          if (remote && remote.code != null) {
+            const remoteCode = String(remote.code);
+            const remoteAt = Number(remote.updatedAt || 0);
+            const newer = remoteAt > Number(state.draft.baseUpdatedAt || 0) ||
+              (remoteAt === Number(state.draft.baseUpdatedAt || 0) && remoteCode !== state.draft.baseCode);
+            if (newer) {
+              if (remoteCode !== code) {
+                const merged = mergeDrafts(state.draft.mergeBaseCode || state.draft.baseCode || remoteCode, code, remoteCode);
+                if (!merged.ok) {
+                  state.draft.pending = { remoteCode, mergedCode: '', updatedAt: remoteAt, updatedBy: remote.updatedBy || '', conflict: true };
+                  state.draft.dirty = true;
+                  renderCoopSync(ctx.m, '');
+                  return false;
+                }
+                code = merged.code;
+                if (ed.value !== code) applyDraftCode(code, { keepCaret: true });
+              }
+              state.draft.baseCode = remoteCode;
+              state.draft.baseUpdatedAt = remoteAt;
+              state.draft.dirty = ed.value !== code;
+            }
+          }
+        }
+        const saved = await API.teamDraftSave(ctx.m.id, { team: ctx.team, qIndex: ctx.idx, code });
+        if (draftStale(ctx)) return true;
+        state.draft.baseCode = code;
+        if (!state.draft.mergeBaseCode || code === state.draft.mergeBaseCode) state.draft.mergeBaseCode = code;
+        state.draft.baseUpdatedAt = Number((saved && saved.updatedAt) || Date.now());
+        state.draft.lastRemote = Math.max(Number(state.draft.lastRemote || 0), state.draft.baseUpdatedAt);
+        state.draft.dirty = ed.value !== code;
+        state.draft.error = '';
+        if (state.draft.pending && Number(state.draft.pending.updatedAt || 0) <= state.draft.baseUpdatedAt) state.draft.pending = null;
+        persistDraftLocal();
+        broadcastDraft(code, state.draft.baseUpdatedAt);
+        renderCoopSync(ctx.m, '');
+        return true;
+      } catch (e) {
+        if (draftStale(ctx)) return false;
+        state.draft.error = e && e.message ? e.message : '同步失败';
+        state.draft.dirty = true;
+        renderCoopSync(ctx.m, '');
+        if (state.draft.retryTimer) clearTimeout(state.draft.retryTimer);
+        state.draft.retryTimer = setTimeout(() => {
+          if (state.match && state.match.id === ctx.m.id && state.draft.dirty) saveDraft().catch(() => {});
+        }, DRAFT_RETRY_MS);
+        return false;
+      }
+    })();
+    state.draft.inflight = run;
+    try {
+      return await run;
+    } finally {
+      state.draft.saving = false;
+      if (state.draft.inflight === run) state.draft.inflight = null;
+      renderCoopSync(state.match, '');
+      if (state.draft.saveAgain && state.draft.dirty && !(state.draft.pending && state.draft.pending.conflict)) {
+        state.draft.saveAgain = false;
+        queueDraftSave(0);
+      }
+    }
+  }
+
+  async function flushDraft() {
+    if (state.draft.saveTimer) { clearTimeout(state.draft.saveTimer); state.draft.saveTimer = null; }
+    if (state.draft.localTimer) { clearTimeout(state.draft.localTimer); state.draft.localTimer = null; persistDraftLocal(); }
+    for (let i = 0; i < 4; i++) {
+      if (state.draft.inflight) {
+        try { await state.draft.inflight; } catch (e) {}
+      }
+      if (state.draft.pending && state.draft.pending.conflict) return false;
+      if (!state.draft.dirty) return true;
+      const ok = await saveDraft();
+      if (!ok && state.draft.pending && state.draft.pending.conflict) return false;
+      if (!ok && state.draft.error) break;
+    }
+    return !(state.draft.pending && state.draft.pending.conflict);
+  }
+
+  function applyRemoteDraft(mode) {
+    const ctx = draftContext();
+    const p = state.draft.pending;
+    if (!ctx || !ctx.ed || !p) return;
+    const remoteCode = String(p.remoteCode == null ? '' : p.remoteCode);
+    if (mode === 'theirs') {
+      applyDraftCode(remoteCode, { keepCaret: true });
+      state.draft.baseCode = remoteCode;
+      state.draft.mergeBaseCode = remoteCode;
+      state.draft.baseUpdatedAt = Number(p.updatedAt || 0);
+      state.draft.dirty = false;
+      state.draft.pending = null;
+      state.draft.error = '';
+      removeDraftCache(ctx.m.id, ctx.team, ctx.idx);
+      renderCoopSync(ctx.m, '已采用队友版本');
+      return;
+    }
+    if (mode === 'mine') {
+      state.draft.pending = null;
+      state.draft.baseCode = remoteCode;
+      state.draft.baseUpdatedAt = Number(p.updatedAt || 0);
+      state.draft.dirty = true;
+      state.draft.error = '';
+      renderCoopSync(ctx.m, '保留我的修改 · 正在同步');
+      queueDraftSave(0);
+      return;
+    }
+    if (p.conflict) {
+      renderCoopSync(ctx.m, '');
+      toast('存在冲突，请选择保留我的或采用队友版本');
+      return;
+    }
+    applyDraftCode(p.mergedCode, { keepCaret: true });
+    state.draft.baseCode = remoteCode;
+    state.draft.baseUpdatedAt = Number(p.updatedAt || 0);
+    state.draft.dirty = p.mergedCode !== remoteCode;
+    state.draft.pending = null;
+    state.draft.error = '';
+    renderCoopSync(ctx.m, state.draft.dirty ? '已合并队友修改 · 正在同步' : '已同步队友修改');
+    if (state.draft.dirty) queueDraftSave(0);
+  }
+
+  function onDraftAction(event) {
+    const btn = event.target && event.target.closest ? event.target.closest('[data-draft-action]') : null;
+    if (!btn) return;
+    event.preventDefault();
+    const action = btn.getAttribute('data-draft-action');
+    if (action === 'pull') pollDraft(true);
+    else if (action === 'merge') applyRemoteDraft('merge');
+    else if (action === 'theirs') applyRemoteDraft('theirs');
+    else if (action === 'mine') applyRemoteDraft('mine');
   }
 
   /* ---------------- result ---------------- */
@@ -1812,6 +2345,7 @@
     state.resultShown = true;
     stopMatchTimers();
     clearAnswered(m.id);
+    clearDraftCache(m.id);
     showView('result');
     const myTeam = Number(m.myTeam);
     const t1 = m.teams.find(t => Number(t.team) === 1) || { score: 0, players: [] };
@@ -2043,11 +2577,30 @@
       clubsModal.addEventListener('change', onClubConfigChange);
     }
 
+    const syncBox = $('#teamCoopSync');
+    if (syncBox) syncBox.addEventListener('click', onDraftAction);
+    document.addEventListener('visibilitychange', () => {
+      if (!state.match || state.match.mode !== 'coop') return;
+      if (document.hidden) persistDraftLocal();
+      else pollDraft(false);
+    });
+    window.addEventListener('online', () => {
+      if (state.match && state.match.mode === 'coop') saveDraft().catch(() => {});
+    });
+    window.addEventListener('beforeunload', () => {
+      if (state.match && state.match.mode === 'coop') persistDraftLocal();
+    });
+
     const ed = $('#teamCodeEditor');
     if (ed) {
       ed.addEventListener('input', () => {
         state.game.code = ed.value;
-        if (state.match && state.match.mode === 'coop') queueDraftSave();
+        if (state.match && state.match.mode === 'coop') {
+          queueDraftSave(220);
+        }
+      });
+      ed.addEventListener('focus', () => {
+        if (state.match && state.match.mode === 'coop') pollDraft(false);
       });
       ed.addEventListener('keydown', (event) => {
         if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') { event.preventDefault(); runCurrent(); }
@@ -2069,6 +2622,7 @@
     if (submit) submit.addEventListener('click', () => submitCurrent(false));
     const exit = $('#teamExitBtn');
     if (exit) exit.addEventListener('click', () => {
+      if (state.match && state.match.mode === 'coop') persistDraftLocal();
       stopMatchTimers();
       state.match = null;
       state.resultShown = false;
