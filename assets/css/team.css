@@ -254,6 +254,10 @@
   .game-grid{grid-template-columns:1fr}
   #teamCodeEditor{min-height:300px}
 }
+@media (max-width:1080px){
+  .team-page .arena-theme-btn{margin-left:auto}
+  .team-page .auth-slot{margin-left:0}
+}
 @media (max-width:760px){
   .team-main{padding:22px 14px 70px}
   .team-page .topbar{gap:8px}

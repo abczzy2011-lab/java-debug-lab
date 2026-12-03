@@ -4,12 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#04070D">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <title>2V2 团队战 · 极光 Aurora | 编程竞技</title>
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
+<script src="./assets/js/arena-theme.js?v=20261203z175"></script>
 <link rel="preload" href="./assets/css/arena.css?v=20261203z174" as="style">
 <link rel="stylesheet" href="./assets/css/arena.css?v=20261203z174">
 <link rel="stylesheet" href="./assets/css/team.css?v=20261203z174">
+<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z175">
+<link rel="stylesheet" href="./assets/css/team-theme.css?v=20261203z175">
 </head>
 <body class="team-page">
 <div class="arena-bg" aria-hidden="true">
@@ -35,9 +38,16 @@
   <nav class="top-nav" aria-label="主导航">
     <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z174" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
     <a class="nav-btn" href="./arena.html?v=20261203z174">1V1 竞技场</a>
-    <a class="nav-btn active" href="./team.html?v=20261203z174">2V2 团队战</a>
+    <a class="nav-btn active" href="./team.html?v=20261203z175">2V2 团队战</a>
     <a class="nav-btn" href="./arena.html?v=20261203z174#board">排行榜</a>
   </nav>
+  <button class="icon-btn arena-theme-btn" id="arenaThemeToggle" type="button" aria-label="切换到浅色主题" aria-pressed="false" title="切换到浅色主题">
+    <span class="arena-theme-icon" aria-hidden="true">
+      <svg class="ico-sun" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.35 5.35l1.5 1.5M17.15 17.15l1.5 1.5M18.65 5.35l-1.5 1.5M6.85 17.15l-1.5 1.5"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" focusable="false"><path d="M20.2 14.3A8.45 8.45 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z"/><path d="M16.8 4.2v2.1M15.75 5.25h2.1"/></svg>
+    </span>
+    <span class="arena-theme-label sr-only">浅色</span>
+  </button>
   <div class="team-social-actions">
     <button class="btn btn-ghost btn-sm team-clubs-entry hidden" id="teamClubsBtn" type="button" aria-haspopup="dialog">
       <span class="club-entry-label">战队</span>
