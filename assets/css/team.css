@@ -99,8 +99,8 @@
 .team-rules{list-style:none;display:grid;gap:11px;counter-reset:r}
 .team-rules li{display:flex;gap:10px;align-items:flex-start;counter-increment:r}
 .team-rules li::before{content:"0" counter(r);flex:0 0 23px;height:23px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(110,247,223,.2);border-radius:7px;font-family:var(--a-mono);font-size:8px;color:var(--a-cyan);background:rgba(110,247,223,.05)}
-.team-rules b{display:block;font-size:12px;margin-bottom:2px}
-.team-rules span{font-size:10.5px;line-height:1.55;color:var(--a-muted)}
+.team-rules b{display:block;flex:0 0 auto;font-size:12px;margin-bottom:2px;white-space:nowrap}
+.team-rules span{flex:1;min-width:0;font-size:10.5px;line-height:1.55;color:var(--a-muted)}
 .team-preview-card{padding:20px}
 .preview-slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .preview-slot{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid rgba(126,226,215,.1);border-radius:10px;background:rgba(4,10,17,.4)}
