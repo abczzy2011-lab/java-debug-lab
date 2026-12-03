@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#04070D">
+<meta name="color-scheme" content="dark light">
+<title>历史版本 · 极光 | ARENA ARCHIVE</title>
+<link rel="icon" type="image/png" href="./assets/icons/target.png">
+<script src="./assets/js/arena-theme.js?v=20261203z198"></script>
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z198">
+<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z198">
+<link rel="stylesheet" href="./assets/css/arena-smooth.css?v=20261203z198">
+<link rel="stylesheet" href="./assets/css/history.css?v=20261203z198">
+</head>
+<body>
+<div class="arena-bg" aria-hidden="true">
+  <div class="aurora-beam beam-1"></div>
+  <div class="aurora-beam beam-2"></div>
+  <div class="aurora-beam beam-3"></div>
+</div>
+<div class="arena-noise" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="./arena.html?v=20261203z198" aria-label="回到竞技场首页">
+    <div class="brand-mark">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2" opacity=".8"/>
+        <path d="M20 9 29.5 14.5v11L20 31l-9.5-5.5v-11L20 9Z" stroke="#E9C98B" stroke-width="1" opacity=".75"/>
+        <path d="M20 9v22M10.5 14.5 29.5 25.5M29.5 14.5 10.5 25.5" stroke="#6EF7DF" stroke-width=".8" opacity=".35"/>
+        <circle cx="20" cy="20" r="2.4" fill="#EAFFF9"/>
+        <circle cx="20" cy="20" r="6" stroke="#6EF7DF" stroke-width=".7" opacity=".5"/>
+      </svg>
+    </div>
+    <div class="brand-text"><b>ARENA</b><small>极光竞技场</small></div>
+  </a>
+  <a class="season-pill" href="./arena.html?v=20261203z198#board" title="查看当前赛季排行">
+    <span class="dot"></span><span id="seasonPillText">S1 · 「极光」</span>
+  </a>
+  <nav class="top-nav" aria-label="主导航">
+    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z198" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
+    <a class="nav-btn" href="./arena.html?v=20261203z198">竞技场</a>
+    <a class="nav-btn" href="./team.html?v=20261203z198">2V2 团队战</a>
+    <a class="nav-btn" href="./arena.html?v=20261203z198#board">排行榜</a>
+    <a class="nav-btn active" href="./history.html?v=20261203z198" aria-current="page">历史版本</a>
+  </nav>
+  <button class="icon-btn arena-theme-btn" id="arenaThemeToggle" type="button" aria-label="切换到浅色主题" aria-pressed="false" title="切换到浅色主题">
+    <span class="arena-theme-icon" aria-hidden="true">
+      <svg class="ico-sun" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.35 5.35l1.5 1.5M17.15 17.15l1.5 1.5M18.65 5.35l-1.5 1.5M6.85 17.15l-1.5 1.5"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" focusable="false"><path d="M20.2 14.3A8.45 8.45 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z"/><path d="M16.8 4.2v2.1M15.75 5.25h2.1"/></svg>
+    </span>
+    <span class="arena-theme-label sr-only">浅色</span>
+  </button>
+  <div class="auth-slot">
+    <a class="btn btn-ghost btn-sm" href="./login.html?v=20261203z198">登录</a>
+    <a class="btn btn-primary btn-sm" href="./login.html?v=20261203z198&tab=register">注册</a>
+  </div>
+</header>
+
+<main class="archive-main">
+  <section class="archive-hero glass" aria-labelledby="archiveTitle">
+    <div class="archive-hero-copy">
+      <div class="eyebrow">VERSION ARCHIVE / 历史版本</div>
+      <h1 id="archiveTitle">每一次更新，<br><span class="grad">都留在这里。</span></h1>
+      <p class="archive-sub">从 <b>z73</b> 到 <b>z198</b>，收录仓库内全部可追溯的版本节点。每一个版本都保留日期、更新摘要和对应提交，方便回到任何一次改动。</p>
+      <div class="archive-stats" aria-label="归档统计">
+        <div><b id="histVersionCount">68</b><span>VERSION NODES</span></div>
+        <div><b id="histCommitCount">169</b><span>COMMITS</span></div>
+        <div><b id="histSeasonCount">01</b><span>SEASON</span></div>
+        <div><b>04</b><span>LANGUAGES</span></div>
+      </div>
+      <div class="archive-actions">
+        <a class="btn btn-primary btn-md" href="./arena.html?v=20261203z198">进入当前竞技场 <span class="arw">→</span></a>
+        <a class="btn btn-ghost btn-md" href="./team.html?v=20261203z198">去看 2V2</a>
+      </div>
+    </div>
+    <div class="archive-orbit" aria-hidden="true">
+      <div class="orbit-ring orbit-a"></div>
+      <div class="orbit-ring orbit-b"></div>
+      <div class="orbit-core"><span>z</span><b>198</b><small>CURRENT</small></div>
+      <div class="orbit-tag tag-top">z73 · 起点</div>
+      <div class="orbit-tag tag-bottom">z198 · 现在</div>
+    </div>
+  </section>
+
+  <section class="archive-section" aria-labelledby="seasonArchiveTitle">
+    <div class="archive-section-head">
+      <div>
+        <div class="eyebrow">SEASON ARCHIVE / 赛季档案</div>
+        <h2 id="seasonArchiveTitle">所有赛季，按时间排列。</h2>
+      </div>
+      <span class="archive-note">当前只有极光一个赛季；后续赛季结束后会继续归档。</span>
+    </div>
+    <div class="season-archive-list" id="histSeasonList" aria-live="polite">
+      <div class="loading"><span class="spin"></span>读取赛季档案</div>
+    </div>
+  </section>
+
+  <section class="archive-section" aria-labelledby="versionArchiveTitle">
+    <div class="archive-section-head archive-section-head-split">
+      <div>
+        <div class="eyebrow">VERSION TIMELINE / 版本档案</div>
+        <h2 id="versionArchiveTitle">收录所有版本节点。</h2>
+        <p class="archive-sub small">Git 仓库可追溯的最早版本为 z73；更早的 z1–z72 未进入当前仓库，因此不在此列表中。</p>
+      </div>
+      <div class="version-tools">
+        <label class="archive-search">
+          <span class="sr-only">搜索版本</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.2"/><path d="M15.4 15.4 21 21"/></svg>
+          <input id="histSearch" type="search" placeholder="搜索版本号或更新内容" autocomplete="off">
+        </label>
+        <div class="archive-filters" id="histFilters" role="group" aria-label="按类别筛选版本">
+          <button class="archive-chip active" data-filter="all" type="button">全部 <small>68</small></button>
+          <button class="archive-chip" data-filter="竞技场" type="button">竞技场</button>
+          <button class="archive-chip" data-filter="学习页" type="button">学习页</button>
+          <button class="archive-chip" data-filter="Javis" type="button">Javis</button>
+          <button class="archive-chip" data-filter="站点" type="button">站点</button>
+        </div>
+      </div>
+    </div>
+    <div class="version-result"><span id="histResultLabel" aria-live="polite">显示全部 68 个版本</span><span>NEWEST FIRST · z198 → z73</span></div>
+    <div class="version-list" id="histVersionList"></div>
+    <div class="archive-empty hidden" id="histEmpty">
+      <div class="be-mark">◈</div>
+      <b>没有匹配的版本</b>
+      <p>试试版本号、功能名称或切换分类。</p>
+      <button class="btn btn-ghost btn-sm" id="histReset" type="button">清除筛选</button>
+    </div>
+  </section>
+
+  <footer class="archive-footer">
+    <span>ARENA ARCHIVE · S1「极光」</span>
+    <span>数据来自 Git 提交历史 · 更新于 <b id="histUpdated">2026-12-04</b></span>
+    <a href="https://github.com/abczzy2011-lab/java-debug-lab" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+  </footer>
+</main>
+
+<script>
+window.ARENA_HISTORY_SEASONS = [
+  { id: 'aurora', index: 1, nameZh: '极光', nameEn: 'Aurora', startsAt: 1796083200000, endsAt: 1803859200000, active: true }
+];
+window.ARENA_API_BASE = 'https://java-arena-api.abczzy2011.workers.dev';
+</script>
+<script src="./assets/js/arena-history-data.js?v=20261203z198"></script>
+<script src="./assets/js/history.js?v=20261203z198"></script>
+</body>
+</html>
