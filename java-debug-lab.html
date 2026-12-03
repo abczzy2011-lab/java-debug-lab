@@ -65,7 +65,7 @@ html,body{height:100%;background:var(--bg-canvas);color:var(--text-primary);font
 .subject-cta span:last-child{font-size:18px;transition:transform .16s}
 .subject-card:hover .subject-cta span:last-child{transform:translateX(3px)}
 /* 学习中心/错题本入口放在科目卡之前，首屏就能看到；按钮同步放大。 */
-.subject-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;width:100%;max-width:780px;margin:-18px 0 30px}
+.subject-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;width:100%;max-width:860px;margin:-18px 0 30px}
 .subject-actions .btn-lg{
   height:56px;padding:0 26px;border-radius:16px;font-size:15.5px;font-weight:750;letter-spacing:.01em;gap:10px;
   transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease,filter .18s ease;
@@ -80,6 +80,17 @@ html,body{height:100%;background:var(--bg-canvas);color:var(--text-primary);font
   filter:brightness(1.04);transform:translateY(-2px);
   box-shadow:0 20px 42px rgba(163,230,53,.28),0 0 0 1px rgba(255,255,255,.18) inset,0 1px 0 rgba(255,255,255,.56) inset;
 }
+.subject-actions .arena-cta{
+  color:#EAFFF9;text-decoration:none;border:1px solid rgba(110,247,223,.48);
+  background:linear-gradient(135deg,rgba(110,247,223,.22),rgba(56,189,248,.15) 52%,rgba(233,201,139,.18));
+  box-shadow:0 14px 34px rgba(0,0,0,.24),0 0 30px rgba(110,247,223,.10),0 1px 0 rgba(255,255,255,.16) inset;
+}
+.subject-actions .arena-cta:hover{
+  transform:translateY(-2px);border-color:rgba(184,255,122,.72);
+  background:linear-gradient(135deg,rgba(110,247,223,.30),rgba(56,189,248,.22) 52%,rgba(233,201,139,.24));
+  box-shadow:0 20px 44px rgba(0,0,0,.30),0 0 36px rgba(110,247,223,.16),0 1px 0 rgba(255,255,255,.22) inset;
+}
+.subject-actions .arena-s1{display:inline-flex;align-items:center;height:18px;padding:0 7px;border:1px solid rgba(233,201,139,.42);border-radius:999px;font:700 9px/1 var(--font-mono);letter-spacing:.12em;color:#E9C98B;background:rgba(233,201,139,.08)}
 .subject-actions .wrongbook-cta{
   color:var(--text-primary);border:1px solid var(--border-strong);
   background:linear-gradient(180deg,rgba(28,33,40,.97),rgba(13,17,23,.92));
@@ -791,6 +802,7 @@ span.apiref:hover{color:var(--accent);border-bottom-color:var(--accent)}
   <div class="landing-sub">5 个语言/领域学科 + 10 个全栈核心科目 + 2 个专项必修 + 终端 3,095 条（含 1000 道题） + 全栈结业考试 —— 全栈 12 个科目已全部上线：从网络、数据库、后端、Node.js、前端、API 到 WebSocket 实时通信、测试、DevOps、安全架构与项目实战，共 618 课。</div>
   <div class="subject-actions">
     <button class="btn btn-default btn-lg study-cta" onclick="openStudyHub()"><img class="ui-ico ui-ico-btn" src="./assets/icons/study.webp" alt="" loading="lazy" decoding="async">学习中心 · 系统课程</button>
+    <a class="btn btn-default btn-lg arena-cta" href="./arena.html?v=20261203z173" target="_top" title="进入极光竞技场：1V1 编程对战"><img class="ui-ico ui-ico-btn" src="./assets/icons/target.png" alt="" loading="lazy" decoding="async">竞技场 · 1V1 <span class="arena-s1">S1</span></a>
     <button class="btn btn-default btn-lg wrongbook-cta" onclick="openWrongbook()"><img class="ui-ico ui-ico-btn" src="./assets/icons/wrongbook.webp" alt="" loading="lazy" decoding="async">错题本 <span id="wb-badge2">0</span></button>
     <button class="btn btn-default btn-lg kit-cta" type="button" onclick="window.Javis&&window.Javis.kit()" title="打开 Javis 锦囊：卡住时的求助页"><span aria-hidden="true">✦</span>卡住了？打开锦囊</button>
   </div>

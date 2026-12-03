@@ -7,9 +7,9 @@
 <meta name="color-scheme" content="dark">
 <title>2V2 团队战 · 极光 Aurora | 编程竞技</title>
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
-<link rel="preload" href="./assets/css/arena.css?v=20261203z172" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z172">
-<link rel="stylesheet" href="./assets/css/team.css?v=20261203z172">
+<link rel="preload" href="./assets/css/arena.css?v=20261203z173" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z173">
+<link rel="stylesheet" href="./assets/css/team.css?v=20261203z173">
 </head>
 <body class="team-page">
 <div class="arena-bg" aria-hidden="true">
@@ -20,7 +20,7 @@
 <div class="arena-noise" aria-hidden="true"></div>
 
 <header class="topbar">
-  <a class="brand" href="./arena.html?v=20261203z172" aria-label="回到竞技场首页">
+  <a class="brand" href="./arena.html?v=20261203z173" aria-label="回到竞技场首页">
     <div class="brand-mark">
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2" opacity=".8"/>
@@ -33,10 +33,10 @@
   </a>
   <div class="team-season-pill"><span class="dot"></span>SEASON 01 · AURORA</div>
   <nav class="top-nav" aria-label="主导航">
-    <a class="nav-btn nav-learn" href="./index.html?entry=learn" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
-    <a class="nav-btn" href="./arena.html?v=20261203z172">1V1 竞技场</a>
-    <a class="nav-btn active" href="./team.html?v=20261203z172">2V2 团队战</a>
-    <a class="nav-btn" href="./arena.html?v=20261203z172#board">排行榜</a>
+    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z173" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
+    <a class="nav-btn" href="./arena.html?v=20261203z173">1V1 竞技场</a>
+    <a class="nav-btn active" href="./team.html?v=20261203z173">2V2 团队战</a>
+    <a class="nav-btn" href="./arena.html?v=20261203z173#board">排行榜</a>
   </nav>
   <div class="team-social-actions">
     <button class="btn btn-ghost btn-sm team-clubs-entry hidden" id="teamClubsBtn" type="button" aria-haspopup="dialog">
@@ -264,7 +264,7 @@
 </div>
 
 <!-- 登录 / 注册 -->
-<div class="modal-backdrop" id="teamAuthModal" role="dialog" aria-modal="true" aria-labelledby="teamAuthTitle">
+<div class="modal-backdrop" id="teamAuthModal" role="dialog" aria-modal="true" aria-labelledby="teamAuthTitle" aria-hidden="true">
   <div class="modal auth-modal">
     <div class="modal-head">
       <div><div class="auth-brandline"><div class="brand-mark"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2"/><path d="M20 9 29.5 14.5v11L20 31l-9.5-5.5v-11L20 9Z" stroke="#E9C98B" stroke-width="1"/><circle cx="20" cy="20" r="2.4" fill="#EAFFF9"/></svg></div><b>ARENA ID</b><span>· 2V2 团队战</span></div><h2 id="teamAuthTitle">登录竞技场</h2><p id="teamAuthSub">团队战需要登录。账号与 1V1 竞技场通用。</p></div>
@@ -272,11 +272,11 @@
     </div>
     <div class="modal-body">
       <div class="auth-tabs"><button class="auth-tab active" data-team-auth-tab="login" type="button">登录</button><button class="auth-tab" data-team-auth-tab="register" type="button">注册</button></div>
-      <div class="form-error" id="teamAuthError"></div>
-      <form id="teamAuthForm">
-        <div class="field"><label for="teamAuthUsername">用户名 / USERNAME</label><input id="teamAuthUsername" name="username" autocomplete="username" maxlength="24" placeholder="3–24 位字母、数字或下划线" required></div>
+      <div class="form-error" id="teamAuthError" role="alert" aria-live="polite"></div>
+      <form id="teamAuthForm" novalidate>
+        <div class="field"><label for="teamAuthUsername">用户名 / USERNAME</label><input id="teamAuthUsername" name="username" autocomplete="username" maxlength="24" minlength="3" pattern="[A-Za-z0-9_]{3,24}" autocapitalize="none" spellcheck="false" placeholder="3–24 位字母、数字或下划线" aria-describedby="teamAuthError" required></div>
         <div class="field" id="teamNicknameField" style="display:none"><label for="teamAuthNickname">昵称 / NICKNAME <span style="opacity:.6">可选</span></label><input id="teamAuthNickname" name="nickname" maxlength="18" placeholder="不填就用用户名"></div>
-        <div class="field"><label for="teamAuthPassword">密码 / PASSWORD</label><input id="teamAuthPassword" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="72" placeholder="至少 6 位" required></div>
+        <div class="field"><label for="teamAuthPassword">密码 / PASSWORD</label><input id="teamAuthPassword" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="72" placeholder="至少 6 位" aria-describedby="teamAuthError" required></div>
         <button class="btn btn-primary auth-submit" id="teamAuthSubmit" type="submit">进入团队战</button>
       </form>
       <div class="auth-switch" id="teamAuthSwitch">还没有账号？<button type="button" data-team-auth-tab="register">用用户名 + 密码注册</button></div>
@@ -286,8 +286,8 @@
 
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261203z172" defer></script>
-<script src="./assets/js/arena-api.js?v=20261203z172" defer></script>
-<script src="./assets/js/team-app.js?v=20261203z172" defer></script>
+<script src="./assets/js/arena-data.js?v=20261203z173" defer></script>
+<script src="./assets/js/arena-api.js?v=20261203z173" defer></script>
+<script src="./assets/js/team-app.js?v=20261203z173" defer></script>
 </body>
 </html>

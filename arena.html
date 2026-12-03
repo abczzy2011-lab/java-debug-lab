@@ -7,10 +7,10 @@
 <meta name="color-scheme" content="dark light">
 <title>竞技场 · 极光 Aurora | 1V1 / 2V2 编程竞技</title>
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
-<script src="./assets/js/arena-theme.js?v=20261203z172"></script>
-<link rel="preload" href="./assets/css/arena.css?v=20261203z172" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z172">
-<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z172">
+<script src="./assets/js/arena-theme.js?v=20261203z173"></script>
+<link rel="preload" href="./assets/css/arena.css?v=20261203z173" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z173">
+<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z173">
 </head>
 <body>
 <div class="arena-bg" aria-hidden="true">
@@ -37,9 +37,9 @@
     <span class="dot"></span><span id="seasonPillText">S1 · 「极光」Aurora</span>
   </button>
   <nav class="top-nav" aria-label="主导航">
-    <a class="nav-btn nav-learn" href="./index.html?entry=learn" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
+    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z173" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
     <button class="nav-btn active" data-view="home" type="button">竞技场</button>
-    <a class="nav-btn" href="./team.html?v=20261203z172">2V2 团队战</a>
+    <a class="nav-btn" href="./team.html?v=20261203z173">2V2 团队战</a>
     <button class="nav-btn" data-view="board" type="button">排行榜</button>
     <button class="nav-btn" data-view="sounds" type="button">音效库</button>
     <button class="nav-btn" data-view="profile" type="button">个人主页</button>
@@ -68,7 +68,7 @@
         <div class="hero-cta">
           <button class="btn btn-primary btn-lg" id="heroMatchBtn" type="button">开始 1V1 匹配 <span class="arw">→</span></button>
           <button class="btn btn-ghost btn-lg" id="heroBotBtn" type="button"><span class="hero-bot-glyph">⌁</span> 人机对战</button>
-          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z172"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
+          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z173"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
           <button class="btn btn-ghost btn-lg" data-view="board" type="button">查看天梯</button>
         </div>
         <div class="hero-stats">
@@ -319,7 +319,7 @@
 </div>
 
 <!-- 登录 / 注册 -->
-<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-hidden="true">
   <div class="modal auth-modal">
     <div class="modal-head">
       <div><div class="auth-brandline"><div class="brand-mark"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2"/><path d="M20 9 29.5 14.5v11L20 31l-9.5-5.5v-11L20 9Z" stroke="#E9C98B" stroke-width="1"/><circle cx="20" cy="20" r="2.4" fill="#EAFFF9"/></svg></div><b>ARENA ID</b><span>· 极光赛季</span></div><h2 id="authTitle">登录竞技场</h2><p id="authSub">账号只用于竞技匹配与战绩，不登录也能继续使用普通练习功能。</p></div>
@@ -327,11 +327,11 @@
     </div>
     <div class="modal-body">
       <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login" type="button">登录</button><button class="auth-tab" data-auth-tab="register" type="button">注册</button></div>
-      <div class="form-error" id="authError"></div>
+      <div class="form-error" id="authError" role="alert" aria-live="polite"></div>
       <form id="authForm" autocomplete="on">
-        <div class="field"><label for="authUsername">用户名 / USERNAME</label><input id="authUsername" name="username" autocomplete="username" maxlength="24" placeholder="3–24 位字母、数字或下划线" required></div>
+        <div class="field"><label for="authUsername">用户名 / USERNAME</label><input id="authUsername" name="username" autocomplete="username" maxlength="24" autocapitalize="none" spellcheck="false" placeholder="3–24 位字母、数字或下划线" aria-describedby="authError" required></div>
         <div class="field" id="nicknameField" style="display:none"><label for="authNickname">昵称 / NICKNAME <span style="opacity:.6">可选</span></label><input id="authNickname" name="nickname" maxlength="18" placeholder="不填就用用户名"></div>
-        <div class="field"><label for="authPassword">密码 / PASSWORD</label><input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="72" placeholder="至少 6 位" required></div>
+        <div class="field"><label for="authPassword">密码 / PASSWORD</label><input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="72" placeholder="至少 6 位" aria-describedby="authError" required></div>
         <button class="btn btn-primary auth-submit" id="authSubmit" type="submit">进入竞技场</button>
       </form>
       <div class="auth-switch" id="authSwitch">还没有账号？<button type="button" data-auth-tab="register">用用户名 + 密码注册</button></div>
@@ -358,8 +358,8 @@
 
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261203z172" defer></script>
-<script src="./assets/js/arena-api.js?v=20261203z172" defer></script>
-<script src="./assets/js/arena-app.js?v=20261203z172" defer></script>
+<script src="./assets/js/arena-data.js?v=20261203z173" defer></script>
+<script src="./assets/js/arena-api.js?v=20261203z173" defer></script>
+<script src="./assets/js/arena-app.js?v=20261203z173" defer></script>
 </body>
 </html>

@@ -36,6 +36,7 @@
     boardMeta: { updated: 0, myRank: null },
     boardLoaded: false,
     authMode: 'login',
+    authTrigger: null,
     pendingMatch: null,
     edit: { avatar: 'aurora-1', card: 'aurora' },
     matchSetup: { language: 'java', mode: 'quiz', quizType: 'mixed', opponent: 'human', difficulty: 'standard' },
@@ -146,21 +147,60 @@
     if (name === 'sounds') renderSounds();
   }
 
+  function focusableIn(root) {
+    return $$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])', root)
+      .filter(el => !el.hidden && el.getClientRects().length > 0);
+  }
+  function trapFocus(modal, event) {
+    if (!modal || event.key !== 'Tab') return;
+    const items = focusableIn(modal);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
   function openAuth(mode, pending) {
     state.authMode = mode === 'register' ? 'register' : 'login';
     state.pendingMatch = pending || null;
+    const modal = $('#authModal');
+    if (!modal.classList.contains('open')) {
+      const active = document.activeElement;
+      state.authTrigger = active && active !== document.body ? active : null;
+    }
     syncAuthTab();
     $('#authError').classList.remove('show');
     $('#authUsername').value = '';
     $('#authPassword').value = '';
     $('#authNickname').value = '';
-    $('#authModal').classList.add('open');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
-    setTimeout(() => $('#authUsername').focus(), 120);
+    setTimeout(() => $('#authUsername').focus({ preventScroll: true }), 120);
   }
   function closeAuth() {
-    $('#authModal').classList.remove('open');
+    const modal = $('#authModal');
+    if (!modal) return;
+    const wasOpen = modal.classList.contains('open');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
     if (!$('#matchModal').classList.contains('open')) document.body.classList.remove('no-scroll');
+    if (!wasOpen) return;
+    const trigger = state.authTrigger;
+    state.authTrigger = null;
+    setTimeout(() => {
+      if (trigger && document.contains(trigger) && typeof trigger.focus === 'function') {
+        trigger.focus({ preventScroll: true });
+        return;
+      }
+      const fallback = $('#userChip') || $('#loginBtn') || $('#registerBtn');
+      if (fallback) fallback.focus({ preventScroll: true });
+    }, 0);
   }
   function syncAuthTab() {
     const reg = state.authMode === 'register';
@@ -181,8 +221,16 @@
     const username = $('#authUsername').value.trim();
     const password = $('#authPassword').value;
     const nickname = $('#authNickname').value.trim();
-    if (!/^[A-Za-z0-9_]{3,24}$/.test(username)) { showError($('#authError'), '用户名需为 3–24 位字母、数字或下划线。'); return; }
-    if (password.length < 6) { showError($('#authError'), '密码至少 6 位。'); return; }
+    if (!/^[A-Za-z0-9_]{3,24}$/.test(username)) {
+      showError($('#authError'), '用户名需为 3–24 位字母、数字或下划线。');
+      $('#authUsername').focus();
+      return;
+    }
+    if (password.length < 6) {
+      showError($('#authError'), '密码至少 6 位。');
+      $('#authPassword').focus();
+      return;
+    }
     const btn = $('#authSubmit');
     btn.disabled = true;
     const old = btn.textContent;
@@ -1524,8 +1572,12 @@
       if (b) resultAction(b.dataset.resultAction);
     });
     document.addEventListener('keydown', (e) => {
+      const authModal = $('#authModal');
+      if (authModal && authModal.classList.contains('open')) {
+        if (e.key === 'Escape') { e.preventDefault(); closeAuth(); return; }
+        if (e.key === 'Tab') { trapFocus(authModal, e); return; }
+      }
       if (e.key !== 'Escape') return;
-      if ($('#authModal').classList.contains('open')) { closeAuth(); return; }
       if ($('#matchModal').classList.contains('open') && !(state.game && state.game.active)) { resetMatched(); closeMatchModal(); return; }
       if ($('#resultOverlay').classList.contains('open')) return;
     });

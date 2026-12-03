@@ -25,6 +25,7 @@
     setup: { language: 'java', mode: 'solo', difficulty: 'standard' },
     view: 'setup',
     authTab: 'login',
+    authTrigger: null,
     pendingStart: false,
     pendingFriends: false,
     pendingClubs: false,
@@ -167,19 +168,77 @@
     if (login) login.addEventListener('click', () => openAuth('login'));
     if (register) register.addEventListener('click', () => openAuth('register'));
   }
+  function anyModalOpen() {
+    return !!document.querySelector('.modal-backdrop.open');
+  }
+  function syncBodyScrollLock() {
+    document.body.classList.toggle('no-scroll', anyModalOpen());
+  }
+  function focusableIn(root) {
+    return $$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])', root)
+      .filter(el => !el.hidden && el.getClientRects().length > 0);
+  }
+  function trapFocus(modal, event) {
+    if (!modal || event.key !== 'Tab') return;
+    const items = focusableIn(modal);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+  function clearAuthError() {
+    const err = $('#teamAuthError');
+    if (err) { err.textContent = ''; err.classList.remove('show'); }
+    $$('#teamAuthForm [aria-invalid="true"]').forEach(el => el.removeAttribute('aria-invalid'));
+  }
+  function showAuthError(message, fieldId) {
+    const err = $('#teamAuthError');
+    if (err) { err.textContent = message; err.classList.add('show'); }
+    const field = fieldId ? $('#' + fieldId) : null;
+    if (field) {
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+    }
+  }
   function openAuth(tab) {
     state.authTab = tab || 'login';
     const modal = $('#teamAuthModal');
     if (!modal) return;
+    if (!modal.classList.contains('open')) {
+      const active = document.activeElement;
+      state.authTrigger = active && active !== document.body ? active : null;
+    }
     modal.classList.add('open');
-    const err = $('#teamAuthError');
-    if (err) { err.textContent = ''; err.classList.remove('show'); }
+    modal.setAttribute('aria-hidden', 'false');
+    clearAuthError();
     renderAuthTab();
-    setTimeout(() => { const input = $('#teamAuthUsername'); if (input) input.focus(); }, 80);
+    syncBodyScrollLock();
+    setTimeout(() => { const input = $('#teamAuthUsername'); if (input) input.focus({ preventScroll: true }); }, 80);
   }
   function closeAuth() {
     const modal = $('#teamAuthModal');
-    if (modal) modal.classList.remove('open');
+    if (!modal) return;
+    const wasOpen = modal.classList.contains('open');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    syncBodyScrollLock();
+    if (!wasOpen) return;
+    const trigger = state.authTrigger;
+    state.authTrigger = null;
+    setTimeout(() => {
+      if (trigger && document.contains(trigger) && typeof trigger.focus === 'function') {
+        trigger.focus({ preventScroll: true });
+        return;
+      }
+      const fallback = $('#teamLoginBtn') || $('#teamRegisterBtn') || $('.team-user-chip');
+      if (fallback) fallback.focus({ preventScroll: true });
+    }, 0);
   }
   function renderAuthTab() {
     $$('.auth-tab[data-team-auth-tab]').forEach(btn => {
@@ -200,12 +259,23 @@
   }
   async function submitAuth(event) {
     event.preventDefault();
-    const err = $('#teamAuthError');
     const submit = $('#teamAuthSubmit');
     const username = String(($('#teamAuthUsername') || {}).value || '').trim();
     const password = String(($('#teamAuthPassword') || {}).value || '');
     const nickname = String(($('#teamAuthNickname') || {}).value || '').trim();
-    if (err) { err.textContent = ''; err.classList.remove('show'); }
+    clearAuthError();
+    if (!/^[A-Za-z0-9_]{3,24}$/.test(username)) {
+      showAuthError('用户名需为 3–24 位字母、数字或下划线。', 'teamAuthUsername');
+      return;
+    }
+    if (password.length < 6) {
+      showAuthError('密码至少 6 位。', 'teamAuthPassword');
+      return;
+    }
+    if (password.length > 72) {
+      showAuthError('密码不能超过 72 位。', 'teamAuthPassword');
+      return;
+    }
     if (submit) { submit.disabled = true; submit.textContent = '连接中…'; }
     try {
       const data = state.authTab === 'register'
@@ -234,7 +304,7 @@
         openClubs();
       }
     } catch (e2) {
-      if (err) { err.textContent = e2.message || '登录失败，请重试。'; err.classList.add('show'); }
+      showAuthError(e2.message || '登录失败，请重试。');
     } finally {
       if (submit) { submit.disabled = false; renderAuthTab(); }
     }
@@ -1700,10 +1770,23 @@
     if (authModal) authModal.addEventListener('click', (event) => { if (event.target === authModal) closeAuth(); });
     document.addEventListener('click', (event) => {
       const tab = event.target.closest('[data-team-auth-tab]');
-      if (tab) { state.authTab = tab.dataset.teamAuthTab; renderAuthTab(); }
+      if (tab) { state.authTab = tab.dataset.teamAuthTab; clearAuthError(); renderAuthTab(); }
     });
     const form = $('#teamAuthForm');
     if (form) form.addEventListener('submit', submitAuth);
+    ['teamAuthUsername', 'teamAuthPassword', 'teamAuthNickname'].forEach((id) => {
+      const field = $('#' + id);
+      if (field) field.addEventListener('input', clearAuthError);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (!authModal || !authModal.classList.contains('open')) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeAuth();
+        return;
+      }
+      trapFocus(authModal, event);
+    });
 
     const friendsBtn = $('#teamFriendsBtn');
     if (friendsBtn) friendsBtn.addEventListener('click', openFriends);
