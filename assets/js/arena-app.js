@@ -366,8 +366,13 @@
 
   async function logout() {
     if (state.game && state.game.active) {
-      if (!window.confirm('对局进行中，退出账号会同时认输本局；主动退出不计反作弊。确定退出？')) return;
-      await forfeitMatch();
+      const paused = FG && FG.pause ? FG.pause() : false;
+      if (!window.confirm('对局进行中，退出账号会同时认输本局；主动退出不计反作弊。确定退出？')) {
+        if (paused && FG) FG.resume();
+        return;
+      }
+      // 这里只确认一次； forfeitMatch 内部不再弹第二次确认。
+      await forfeitMatch({ skipConfirm: true });
     }
     await API.logout();
     API.clearToken();
@@ -1971,13 +1976,16 @@
     $('#gameBody').innerHTML = '';
     document.body.classList.remove('no-scroll');
   }
-  async function forfeitMatch() {
+  async function forfeitMatch(opts) {
     if (!state.game) return;
+    const skipConfirm = Boolean(opts && opts.skipConfirm);
     // 原生确认框可能触发 blur；先暂停监考，取消后再恢复。
-    const paused = FG && FG.pause ? FG.pause() : false;
-    if (!window.confirm('认输并退出本局？本局会记为失败并结算；主动退出不计反作弊。')) {
-      if (paused && FG) FG.resume();
-      return;
+    if (!skipConfirm) {
+      const paused = FG && FG.pause ? FG.pause() : false;
+      if (!window.confirm('认输并退出本局？本局会记为失败并结算；主动退出不计反作弊。')) {
+        if (paused && FG) FG.resume();
+        return;
+      }
     }
     const id = state.game.match.id;
     // 主动退出先停监考，避免 API 请求期间的 pagehide/blur 被记成切屏。
