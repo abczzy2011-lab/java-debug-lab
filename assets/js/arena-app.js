@@ -412,10 +412,10 @@
     $('#heroSeason').textContent = 'SEASON ' + pad2(state.season.index) + ' · ' + (state.season.nameZh || '极光');
     $('#profileSeasonIndex').textContent = pad2(state.season.index);
     $('#profileSeasonName').textContent = seasonName(state.season);
-    $('#boardHeroSub').textContent = seasonLabel(state.season) + ' · 按评分排序。段位由 rating 决定，跨赛季长期保留；赛季只记录赛季积分，不重置段位。';
-    $('#homeBoardSub').textContent = 'S' + state.season.index + ' · ' + (state.season.nameZh || '极光') + ' · 实时排名 · 段位永久';
+    $('#boardHeroSub').textContent = seasonLabel(state.season) + ' · 按评分排序。段位由 rating 决定；每赛季降两个段位，段位层级与阈值不变。';
+    $('#homeBoardSub').textContent = 'S' + state.season.index + ' · ' + (state.season.nameZh || '极光') + ' · 实时排名 · 每赛季降两段';
     $('#seasonInfo').innerHTML = '<b style="color:var(--a-gold)">' + esc(seasonLabel(state.season)) + '</b><br>'
-      + '<b style="color:var(--a-mint)">段位长期有效：</b>rating 达到阈值即晋级，不随赛季重置。每个赛季独立记录赛季积分与赛季榜单，当前赛季的每一场 1V1 都会写入你的档案。<br>'
+      + '<b style="color:var(--a-mint)">每赛季降两个段位：</b>新赛季首次结算时 rating 自动下降两档（最低停在青铜）；段位层级 青铜→白银→黄金→铂金→钻石→星耀→极光 与阈值保持不变。每个赛季独立记录赛季积分与赛季榜单。<br>'
       + (state.season.startsAt ? '开始：' + esc(fmtDate(state.season.startsAt)) + '<br>' : '')
       + (state.season.endsAt ? '结束：' + esc(fmtDate(state.season.endsAt)) : '状态：进行中');
     renderBoardMeta();
@@ -442,7 +442,7 @@
     if (state.user) {
       const u = state.user, r = rankOf(u.rating), total = u.wins + u.losses;
       box.innerHTML = '<div class="you-head"><img src="' + esc(avatarOf(u)) + '" alt=""><div><h3>' + esc(userDisplay(u)) + '</h3><p>@' + esc(u.username) + ' · ' + esc(rankName(u.rating)) + '</p></div>'
-        + '<div class="you-rank"><b>' + esc(r.current.name) + '</b><small>' + esc(r.current.en) + ' · 永久</small></div></div>'
+        + '<div class="you-rank"><b>' + esc(r.current.name) + '</b><small>' + esc(r.current.en) + ' · 每赛季降两段</small></div></div>'
         + '<div class="you-stats"><div class="you-stat"><b>' + r.rating + '</b><span>RATING</span></div>'
         + '<div class="you-stat"><b style="color:var(--a-gold)">' + u.seasonPoints + '</b><span>SEASON PTS</span></div>'
         + '<div class="you-stat"><b>' + u.wins + '</b><span>WINS</span></div>'
@@ -738,7 +738,7 @@
     $('#profileTagline').textContent = u.tagline || '这个玩家还没有写下竞技宣言。';
     $('#profileRankBadge').textContent = rankName(u.rating);
     $('#profileSeasonBadge').textContent = 'S' + state.season.index + ' · 赛季';
-    $('#profileSeasonBadge').title = '赛季编号只用于赛季积分与赛季榜单，不影响永久段位';
+    $('#profileSeasonBadge').title = '每赛季开始降两个段位；段位层级与阈值不变';
     $('#profileStreakBadge').textContent = u.streak + ' 连胜';
     $('#pRating').textContent = r.rating;
     $('#pPoints').textContent = u.seasonPoints;

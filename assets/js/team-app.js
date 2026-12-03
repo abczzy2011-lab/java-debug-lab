@@ -204,7 +204,7 @@
       lockup.style.setProperty('--rank-soft', 'rgba(110,247,223,.08)');
       hex.textContent = '—';
       name.textContent = '未定级 · UNRANKED';
-      lockup.title = '登录后读取个人永久段位';
+      lockup.title = '登录后读取个人赛季段位';
       return;
     }
     const rank = rankOf(state.user.rating);
@@ -213,7 +213,7 @@
     lockup.style.setProperty('--rank-soft', rank.current.soft);
     hex.textContent = rank.current.glyph;
     name.textContent = rankName(state.user.rating);
-    lockup.title = '个人段位由 rating 决定，跨赛季长期保留 · 当前 ' + rank.rating;
+    lockup.title = '个人段位由 rating 决定；每赛季降两个段位，段位层级不变 · 当前 ' + rank.rating;
   }
   function avatar(profile) {
     return AD.avatarPath(profile && profile.avatar ? profile.avatar : 'aurora-1', profile && profile.avatarImage);
@@ -949,7 +949,7 @@
         + '<form class="club-entry-card" id="clubJoinForm"><h4>加入战队</h4><p>输入队长分享的 6 位邀请码。加入后默认成为二号首发，满员则进入替补席。</p>'
         + '<label class="club-field"><span>战队邀请码</span><input id="clubJoinCode" maxlength="6" placeholder="6 位字母 / 数字" style="text-transform:uppercase;letter-spacing:.2em" required></label>'
         + '<button class="btn btn-ghost" type="submit">用邀请码加入</button></form>'
-        + '</div><div class="club-note">战队排位是 2V2：两名首发上场，6 秒内没有另一支战队应战，AI 补位。战队 rating 独立计算，段位跨赛季长期保留。</div></div>';
+        + '</div><div class="club-note">战队排位是 2V2：两名首发上场，6 秒内没有另一支战队应战，AI 补位。战队 rating 独立计算，跨赛季长期保留。</div></div>';
       return;
     }
     const t = team;
@@ -1006,7 +1006,7 @@
       + '<div class="club-ladder"><div class="club-ladder-head"><b>战队天梯</b><span>TOP 5</span></div>'
       + (ladder.length ? ladder.map(x => '<div class="club-ladder-row"><i>' + x.rank + '</i><b>[' + esc(x.tag) + '] ' + esc(x.name) + '</b><span>' + x.rating + '</span></div>').join('') : '<div class="club-ladder-empty">还没有战队上榜，赢下第一场排位。</div>')
       + '</div></aside></div>'
-      + '<div class="club-note"><b>自由分配：</b>队长可以把任意成员设为一号首发、二号首发或替补。位置变化会自动取消尚未开局的排位队列；比赛中途不能换人。段位不随赛季重置。</div>';
+      + '<div class="club-note"><b>自由分配：</b>队长可以把任意成员设为一号首发、二号首发或替补。位置变化会自动取消尚未开局的排位队列；比赛中途不能换人。个人段位每赛季降两个段位；战队 rating 独立计算。</div>';
   }
   function startClubQueuePoll(ticketId) {
     if (state.clubs.ticketId === ticketId && state.clubs.queuePoll) return;
