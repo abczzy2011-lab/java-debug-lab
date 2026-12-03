@@ -10,9 +10,9 @@
 <script src="./assets/js/arena-theme.js?v=20261203z176"></script>
 <link rel="preload" href="./assets/css/arena.css?v=20261203z176" as="style">
 <link rel="stylesheet" href="./assets/css/arena.css?v=20261203z176">
-<link rel="stylesheet" href="./assets/css/team.css?v=20261203z179">
+<link rel="stylesheet" href="./assets/css/team.css?v=20261203z180">
 <link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z176">
-<link rel="stylesheet" href="./assets/css/team-theme.css?v=20261203z179">
+<link rel="stylesheet" href="./assets/css/team-theme.css?v=20261203z180">
 </head>
 <body class="team-page">
 <div class="arena-bg" aria-hidden="true">
@@ -38,7 +38,7 @@
   <nav class="top-nav" aria-label="主导航">
     <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z176" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
     <a class="nav-btn" href="./arena.html?v=20261203z176">1V1 竞技场</a>
-    <a class="nav-btn active" href="./team.html?v=20261203z179">2V2 团队战</a>
+    <a class="nav-btn active" href="./team.html?v=20261203z180">2V2 团队战</a>
     <a class="nav-btn" href="./arena.html?v=20261203z176#board">排行榜</a>
   </nav>
   <button class="icon-btn arena-theme-btn" id="arenaThemeToggle" type="button" aria-label="切换到浅色主题" aria-pressed="false" title="切换到浅色主题">
@@ -215,7 +215,9 @@
           </div>
         </div>
         <div class="coop-sync" id="teamCoopSync" role="status" aria-live="polite"></div>
+        <div class="draft-conflict" id="teamDraftConflict" hidden></div>
         <textarea id="teamCodeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="代码编辑器"></textarea>
+        <div class="mate-caret" id="teamMateCaret" hidden aria-hidden="true"></div>
         <div class="editor-actions">
           <span class="editor-hint" id="teamEditorHint">Ctrl / ⌘ + Enter 运行 · Ctrl / ⌘ + S 提交</span>
           <button class="btn btn-ghost" id="teamRunBtn" type="button">运行</button>
@@ -332,8 +334,8 @@
 <div id="toast-root" aria-live="polite"></div>
 
 <script src="./assets/js/arena-data.js?v=20261203z174" defer></script>
-<script src="./assets/js/arena-api.js?v=20261203z179" defer></script>
-<script src="./assets/js/team-merge.js?v=20261203z179" defer></script>
-<script src="./assets/js/team-app.js?v=20261203z179" defer></script>
+<script src="./assets/js/arena-api.js?v=20261203z180" defer></script>
+<script src="./assets/js/team-merge.js?v=20261203z180" defer></script>
+<script src="./assets/js/team-app.js?v=20261203z180" defer></script>
 </body>
 </html>
