@@ -1,0 +1,174 @@
+/* Developer console · account moderation HUD */
+.ban-banner{
+  margin:0 0 16px;padding:14px 18px;border:1px solid rgba(255,107,122,.34);
+  border-radius:16px;background:linear-gradient(100deg,rgba(255,107,122,.12),rgba(11,19,30,.78));
+  color:#ffd9de;font-size:12.5px;line-height:1.8;box-shadow:0 0 28px rgba(255,107,122,.08);
+}
+.ban-banner b{color:#fff;letter-spacing:.04em}
+.ban-banner small{display:block;color:rgba(255,217,222,.78);margin-top:3px}
+.ban-banner.hidden{display:none!important}
+
+.admin-panel{
+  position:relative;margin-top:18px;padding:24px;overflow:hidden;
+  border:1px solid rgba(110,247,223,.22);
+  background:
+    linear-gradient(135deg,rgba(110,247,223,.045),transparent 34%),
+    radial-gradient(900px 420px at 92% -10%,rgba(167,139,250,.1),transparent 58%),
+    rgba(7,13,22,.84);
+  box-shadow:0 26px 70px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.admin-panel::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background:repeating-linear-gradient(180deg,transparent 0 3px,rgba(110,247,223,.055) 3px 4px);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.65),transparent 32%);
+}
+.admin-panel.hidden{display:none!important}
+.admin-head{position:relative;display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.admin-head h2{font-size:23px;letter-spacing:-.02em;margin:7px 0 7px}
+.admin-head h2 .en{font-family:var(--a-mono);font-size:9px;letter-spacing:.18em;color:var(--a-muted);margin-left:5px}
+.admin-head p{max-width:640px;color:var(--a-sub);font-size:12.5px;line-height:1.85;margin:0}
+.admin-stat-strip{display:flex;gap:8px;flex-wrap:wrap}
+.admin-stat{
+  min-width:86px;padding:11px 13px;border:1px solid var(--a-line);border-radius:12px;
+  background:rgba(255,255,255,.025);text-align:right;
+}
+.admin-stat b{display:block;font-family:var(--a-mono);font-size:21px;color:var(--a-cyan);letter-spacing:-.04em}
+.admin-stat span{display:block;font-size:8px;letter-spacing:.16em;color:var(--a-muted);margin-top:2px}
+.admin-stat:nth-child(2) b{color:var(--a-red)}
+.admin-stat:nth-child(3) b{color:var(--a-gold)}
+
+.admin-toolbar{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--a-line)}
+.admin-toolbar label{display:flex;flex-direction:column;gap:5px}
+.admin-toolbar label span{font-family:var(--a-mono);font-size:8px;letter-spacing:.14em;color:var(--a-muted)}
+.admin-toolbar input,.admin-toolbar select{
+  height:36px;border-radius:10px;border:1px solid var(--a-line);background:rgba(4,10,17,.62);
+  color:var(--a-text);padding:0 11px;font:inherit;font-size:12px;outline:none;
+}
+.admin-toolbar input:focus,.admin-toolbar select:focus{border-color:var(--a-line-strong);box-shadow:0 0 0 3px rgba(110,247,223,.09)}
+.admin-search input{width:210px}
+.admin-filter select{width:150px}
+.admin-reason{flex:1;min-width:200px}
+.admin-reason input{width:100%}
+.admin-toolbar .btn{margin-left:auto}
+
+.admin-table-wrap{margin-top:14px;overflow-x:auto;border:1px solid var(--a-line);border-radius:14px;background:rgba(0,0,0,.12)}
+.admin-table{width:100%;min-width:820px;border-collapse:collapse;font-size:12px}
+.admin-table th{
+  position:sticky;top:0;z-index:2;text-align:left;padding:11px 12px;background:#0a121d;
+  color:var(--a-muted);font-family:var(--a-mono);font-size:8px;letter-spacing:.14em;border-bottom:1px solid var(--a-line);
+}
+.admin-table td{padding:11px 12px;border-bottom:1px solid rgba(110,247,223,.08);vertical-align:middle;color:var(--a-sub)}
+.admin-table tr:last-child td{border-bottom:0}
+.admin-table tr:hover td{background:rgba(110,247,223,.035)}
+.admin-user{display:flex;align-items:center;gap:9px;min-width:210px}
+.admin-user img{width:32px;height:32px;border-radius:9px;border:1px solid var(--a-line);background:rgba(255,255,255,.04);object-fit:cover}
+.admin-user b{display:block;color:var(--a-text);font-size:12.5px;letter-spacing:.01em}
+.admin-user small{display:block;color:var(--a-muted);font-size:10px;margin-top:2px;font-family:var(--a-mono)}
+.admin-user .admin-self{display:inline-block;margin-left:5px;padding:1px 5px;border:1px solid rgba(233,201,139,.35);border-radius:5px;color:var(--a-gold);font-size:7px;letter-spacing:.12em;vertical-align:1px}
+.admin-mono{font-family:var(--a-mono);font-size:10.5px;color:var(--a-muted)}
+.admin-record{display:flex;flex-direction:column;gap:3px}
+.admin-record b{font-family:var(--a-mono);font-size:13px;color:var(--a-cyan);letter-spacing:-.02em}
+.admin-record b.danger{color:var(--a-red)}
+.admin-record small{color:var(--a-muted);font-size:9.5px}
+.admin-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:7px;border:1px solid var(--a-line);font-family:var(--a-mono);font-size:9px;letter-spacing:.05em;white-space:nowrap}
+.admin-badge.ok{color:var(--a-mint);border-color:rgba(184,255,122,.26);background:rgba(184,255,122,.06)}
+.admin-badge.cheat{color:var(--a-red);border-color:rgba(255,107,122,.3);background:rgba(255,107,122,.07)}
+.admin-badge.ban{color:var(--a-gold);border-color:rgba(233,201,139,.32);background:rgba(233,201,139,.07)}
+.admin-badge.admin{color:var(--a-violet);border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.07)}
+.admin-ban-controls{display:flex;gap:6px;align-items:center;min-width:280px;flex-wrap:wrap}
+.admin-ban-controls select{
+  height:30px;border-radius:8px;border:1px solid var(--a-line);background:rgba(4,10,17,.72);
+  color:var(--a-text);font-size:10.5px;padding:0 7px;outline:none;
+}
+.admin-ban-controls .btn{height:30px;padding:0 10px;font-size:10px;border-radius:8px}
+.admin-ban-controls .btn-danger{color:#ffd9de}
+.admin-ban-controls .btn-ghost{color:var(--a-sub)}
+.admin-empty{padding:24px 12px!important;text-align:center;color:var(--a-muted);font-family:var(--a-mono);font-size:10px;letter-spacing:.08em}
+
+.admin-cheat-section{margin-top:22px;padding-top:18px;border-top:1px solid var(--a-line)}
+.admin-cheat-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.admin-cheat-title h3{font-size:15px;margin:0}
+.admin-cheat-title h3 .en{font-family:var(--a-mono);font-size:8px;letter-spacing:.16em;color:var(--a-muted);margin-left:4px}
+.admin-cheat-title small{color:var(--a-muted);font-size:10px}
+.admin-cheat-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:12px}
+.admin-cheat-card{
+  position:relative;padding:14px;border:1px solid rgba(255,107,122,.2);border-radius:12px;
+  background:linear-gradient(135deg,rgba(255,107,122,.07),rgba(7,13,22,.55));
+}
+.admin-cheat-card::after{content:"";position:absolute;width:34px;height:1px;right:10px;top:10px;background:linear-gradient(90deg,transparent,rgba(255,107,122,.8))}
+.admin-cheat-card .acc{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.admin-cheat-card .acc b{font-size:12px;color:var(--a-text)}
+.admin-cheat-card .acc small{display:block;font-family:var(--a-mono);font-size:9px;color:var(--a-muted);margin-top:2px}
+.admin-cheat-card .metric{font-family:var(--a-mono);font-size:12px;color:var(--a-red);white-space:nowrap}
+.admin-cheat-card .matches{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.admin-cheat-card .match{
+  display:flex;justify-content:space-between;gap:8px;padding:5px 7px;border-radius:6px;
+  background:rgba(0,0,0,.24);border:1px solid rgba(255,107,122,.1);
+  font-family:var(--a-mono);font-size:9px;color:var(--a-sub);
+}
+.admin-cheat-card .match span:first-child{color:var(--a-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-cheat-card .match span:last-child{color:#ffb3bd;white-space:nowrap}
+.admin-cheat-card .admin-ban-controls{margin-top:10px}
+.admin-footnote{margin-top:16px;color:var(--a-muted);font-size:9.5px;line-height:1.8;font-family:var(--a-mono)}
+.admin-footnote code{color:var(--a-cyan);font-size:9px}
+
+html[data-theme="light"] .admin-panel{
+  border-color:rgba(14,111,130,.18);
+  background:linear-gradient(135deg,rgba(14,111,130,.055),transparent 40%),rgba(255,255,255,.78);
+  box-shadow:0 18px 46px rgba(30,40,48,.09);
+}
+html[data-theme="light"] .admin-panel::before{opacity:.1}
+html[data-theme="light"] .admin-head h2 .en,html[data-theme="light"] .admin-stat span,html[data-theme="light"] .admin-toolbar label span,html[data-theme="light"] .admin-table th,html[data-theme="light"] .admin-user small,html[data-theme="light"] .admin-record small,html[data-theme="light"] .admin-footnote{color:#6D7A84}
+html[data-theme="light"] .admin-stat{background:rgba(255,255,255,.6);border-color:rgba(35,40,45,.12)}
+html[data-theme="light"] .admin-stat b{color:#0E6F82}
+html[data-theme="light"] .admin-stat:nth-child(2) b{color:#B42338}
+html[data-theme="light"] .admin-stat:nth-child(3) b{color:#8A6520}
+html[data-theme="light"] .admin-toolbar input,html[data-theme="light"] .admin-toolbar select,html[data-theme="light"] .admin-ban-controls select{background:#fff;color:#15191D;border-color:rgba(35,40,45,.16)}
+html[data-theme="light"] .admin-table-wrap{background:rgba(255,255,255,.55);border-color:rgba(35,40,45,.12)}
+html[data-theme="light"] .admin-table th{background:#F4F6F7}
+html[data-theme="light"] .admin-table td{color:#53616A;border-bottom-color:rgba(35,40,45,.08)}
+html[data-theme="light"] .admin-user b{color:#15191D}
+html[data-theme="light"] .admin-cheat-card{background:linear-gradient(135deg,rgba(180,35,56,.055),rgba(255,255,255,.7));border-color:rgba(180,35,56,.18)}
+html[data-theme="light"] .admin-cheat-card .match{background:rgba(255,255,255,.7);border-color:rgba(180,35,56,.12);color:#53616A}
+html[data-theme="light"] .admin-cheat-card .match span:last-child{color:#B42338}
+html[data-theme="light"] .ban-banner{background:linear-gradient(100deg,rgba(180,35,56,.08),rgba(255,255,255,.8));color:#8E1F31;border-color:rgba(180,35,56,.24)}
+html[data-theme="light"] .ban-banner b{color:#5F1420}
+html[data-theme="light"] .ban-banner small{color:#7A3944}
+
+@media(max-width:760px){
+  .admin-panel{padding:17px;border-radius:16px}
+  .admin-head h2{font-size:20px}
+  .admin-stat-strip{width:100%;justify-content:flex-start}
+  .admin-stat{flex:1;min-width:0;text-align:left}
+  .admin-toolbar{flex-direction:column;align-items:stretch}
+  .admin-search input,.admin-filter select,.admin-reason{width:100%}
+  .admin-toolbar .btn{width:100%;margin-left:0}
+  .admin-table{min-width:720px;font-size:11px}
+  .admin-cheat-list{grid-template-columns:1fr}
+  .admin-ban-controls{min-width:240px}
+}
+
+.admin-user-cards{display:none}
+@media(max-width:760px){
+  .admin-table-wrap{display:none}
+  .admin-user-cards{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .admin-user-card{padding:12px;border:1px solid var(--a-line);border-radius:12px;background:rgba(255,255,255,.025)}
+  .admin-user-card-head{display:flex;align-items:center;gap:9px;min-width:0}
+  .admin-user-card-head img{width:36px;height:36px;border-radius:9px;border:1px solid var(--a-line);object-fit:cover;flex:0 0 auto}
+  .admin-user-card-head .who{min-width:0;flex:1}
+  .admin-user-card-head .who b{display:block;color:var(--a-text);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .admin-user-card-head .who small{display:block;color:var(--a-muted);font-family:var(--a-mono);font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .admin-user-card-head .admin-badge{flex:0 0 auto}
+  .admin-user-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+  .admin-user-card-grid div{padding:7px 8px;border-radius:7px;background:rgba(0,0,0,.16);border:1px solid rgba(110,247,223,.08)}
+  .admin-user-card-grid b{display:block;font-family:var(--a-mono);font-size:12px;color:var(--a-cyan)}
+  .admin-user-card-grid span{display:block;font-size:8px;color:var(--a-muted);letter-spacing:.1em;margin-top:2px}
+  .admin-user-card-grid b.danger{color:var(--a-red)}
+  .admin-user-card .admin-ban-controls{margin-top:9px;min-width:0}
+  .admin-user-card .admin-ban-controls select{flex:1;min-width:0}
+  html[data-theme="light"] .admin-user-card{background:rgba(255,255,255,.6);border-color:rgba(35,40,45,.12)}
+  html[data-theme="light"] .admin-user-card-head .who b{color:#15191D}
+  html[data-theme="light"] .admin-user-card-grid div{background:rgba(244,246,247,.8);border-color:rgba(35,40,45,.08)}
+  html[data-theme="light"] .admin-user-card-grid b{color:#0E6F82}
+  html[data-theme="light"] .admin-user-card-grid b.danger{color:#B42338}
+}

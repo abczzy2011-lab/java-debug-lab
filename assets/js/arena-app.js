@@ -49,7 +49,8 @@
     serverOnline: null,
     soundAudio: null,
     killTimer: null,
-    toastCount: 0
+    toastCount: 0,
+    admin: { data: null, loading: false, query: '', filter: 'all' }
   };
 
   /* ---------------- 基础渲染 ---------------- */
@@ -106,7 +107,11 @@
       losses: num(u.losses, 0),
       streak: num(u.streak, 0),
       bestStreak: num(u.bestStreak != null ? u.bestStreak : u.best_streak, 0),
-      matches: num(u.matches, 0)
+      matches: num(u.matches, 0),
+      isAdmin: Boolean(u.isAdmin === true || Number(u.isAdmin != null ? u.isAdmin : u.is_admin) === 1),
+      bannedUntil: num(u.bannedUntil != null ? u.bannedUntil : u.banned_until, 0),
+      bannedReason: String(u.bannedReason != null ? u.bannedReason : (u.banned_reason || '')),
+      bannedAt: num(u.bannedAt != null ? u.bannedAt : u.banned_at, 0)
     };
   }
   function normSeason(raw) {
@@ -255,11 +260,17 @@
       if (!data || !data.token) throw new Error('服务器没有返回登录凭证');
       API.setToken(data.token);
       state.user = normUser(data.user || data);
+      state.admin.data = null;
       state.season = normSeason(data.season || state.season);
       closeAuth();
       renderAll();
       loadLeaderboard(true);
-      toast(state.authMode === 'register' ? '账号创建成功，欢迎进入极光赛季。' : '登录成功，竞技场已就绪。', 'gold');
+      const bannedUntil = num(state.user.bannedUntil, 0);
+      if (bannedUntil === -1 || bannedUntil > Date.now()) {
+        toast('这个账号已被封禁，竞技入口暂时锁定。打开个人主页可以查看封禁原因。', 'error');
+      } else {
+        toast(state.authMode === 'register' ? '账号创建成功，欢迎进入极光赛季。' : '登录成功，竞技场已就绪。', 'gold');
+      }
       const pending = state.pendingMatch;
       state.pendingMatch = null;
       if (pending) setTimeout(() => openMatch(pending.mode, pending.language, pending.quizType, pending.opponent), 260);
@@ -276,7 +287,9 @@
     if (!API.loggedIn) { state.user = null; updateAuthUI(); return; }
     try {
       const data = await API.me();
-      state.user = normUser(data.user || data);
+      const nextUser = normUser(data.user || data);
+      if (!state.user || !nextUser || state.user.id !== nextUser.id) state.admin.data = null;
+      state.user = nextUser;
       if (data.season) state.season = normSeason(data.season);
       updateAuthUI();
       renderProfile();
@@ -296,6 +309,7 @@
     await API.logout();
     API.clearToken();
     state.user = null;
+    state.admin.data = null;
     state.leaderboard = [];
     state.boardLoaded = false;
     updateAuthUI();
@@ -642,6 +656,10 @@
     if (refresh) refresh.classList.toggle('hidden', !state.user);
     if (!state.user) {
       guest.classList.remove('hidden'); content.classList.add('hidden');
+      const adminPanel = $('#adminPanel');
+      if (adminPanel) adminPanel.classList.add('hidden');
+      $('#banBanner')?.classList.add('hidden');
+      state.admin.data = null;
       return;
     }
     guest.classList.add('hidden'); content.classList.remove('hidden');
@@ -672,8 +690,211 @@
     const sp = soundOf(u);
     $('#equippedSoundImg').src = 'assets/img/arena/kills/' + sp.id + '.png';
     $('#equippedSoundName').textContent = sp.name + ' ' + sp.en;
+    renderBanBanner(u);
+    const adminPanel = $('#adminPanel');
+    if (adminPanel) adminPanel.classList.toggle('hidden', !u.isAdmin);
+    if (u.isAdmin) {
+      if (!state.admin.data) loadAdminOverview();
+      else renderAdminPanel();
+    }
     loadHistory();
   }
+
+  /* ---------------- 开发者控制台 ---------------- */
+  const ADMIN_DURATIONS = [
+    ['1h', '封禁 1 小时'], ['1d', '封禁 1 天'], ['3d', '封禁 3 天'],
+    ['7d', '封禁 7 天'], ['30d', '封禁 30 天'], ['permanent', '永久封禁']
+  ];
+
+  function adminTime(ts) {
+    const n = Number(ts);
+    if (!Number.isFinite(n) || n <= 0) return '—';
+    const d = new Date(n < 1e12 ? n * 1000 : n);
+    if (isNaN(d.getTime())) return '—';
+    return pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function adminBanLabel(u) {
+    const until = num(u && u.bannedUntil, 0);
+    if (until === -1) return '永久封禁';
+    if (until > Date.now()) return '封禁至 ' + adminTime(until);
+    return '';
+  }
+  function adminCheatLabel(u) {
+    const c = (u && u.cheat) || {};
+    const max = num(c.maxStrike, 0);
+    if (max >= 3) return max + '/3 · 已触发';
+    if (max > 0) return max + '/3 · 观察中';
+    return '—';
+  }
+  function adminRowsFiltered() {
+    const data = state.admin.data;
+    if (!data) return [];
+    const q = String(state.admin.query || '').trim().toLowerCase();
+    return (data.users || []).filter(u => {
+      if (state.admin.filter === 'cheat' && num(u.cheat && u.cheat.maxStrike, 0) < 3) return false;
+      if (state.admin.filter === 'banned' && !u.banned) return false;
+      if (!q) return true;
+      return [u.username, u.nickname, u.id].join(' ').toLowerCase().includes(q);
+    });
+  }
+  function adminControls(u) {
+    if (!u || u.isAdmin) return '<span class="admin-mono">DEVELOPER · 不可封禁</span>';
+    const id = esc(u.id);
+    if (u.banned) {
+      return '<div class="admin-ban-controls"><span class="admin-mono">' + esc(adminBanLabel(u)) + '</span><button class="btn btn-ghost btn-sm" data-admin-unban="' + id + '" type="button">解封</button></div>';
+    }
+    return '<div class="admin-ban-controls"><select data-admin-duration="' + id + '" aria-label="封禁时长">'
+      + ADMIN_DURATIONS.map(([v, label]) => '<option value="' + v + '"' + (v === '7d' ? ' selected' : '') + '>' + label + '</option>').join('')
+      + '</select><button class="btn btn-danger btn-sm" data-admin-ban="' + id + '" type="button">封禁</button></div>';
+  }
+  function adminBadges(u) {
+    let out = '';
+    if (u.isAdmin) out += '<span class="admin-badge admin">DEVELOPER</span>';
+    if (u.banned) out += '<span class="admin-badge ban">封禁中</span>';
+    if (num(u.cheat && u.cheat.maxStrike, 0) >= 3) out += '<span class="admin-badge cheat">作弊 ≥3</span>';
+    return out || '<span class="admin-badge ok">正常</span>';
+  }
+
+  function adminUserCard(u) {
+    const c = u.cheat || {};
+    return '<div class="admin-user-card">'
+      + '<div class="admin-user-card-head"><img src="' + esc(avatarOf(u)) + '" alt="">'
+      + '<div class="who"><b>@' + esc(u.username) + '</b><small>' + esc(u.nickname || '') + ' · ID ' + esc(String(u.id || '').slice(0, 10)) + '…</small></div>'
+      + adminBadges(u) + '</div>'
+      + '<div class="admin-user-card-grid">'
+      + '<div><b>' + num(u.rating, 1000) + '</b><span>RATING</span></div>'
+      + '<div><b>' + num(u.wins, 0) + ' / ' + num(u.losses, 0) + '</b><span>W / L</span></div>'
+      + '<div><b class="' + (num(c.maxStrike, 0) >= 3 ? 'danger' : '') + '">' + esc(adminCheatLabel(u)) + '</b><span>作弊记录</span></div>'
+      + '<div><b>' + num(c.events, 0) + '</b><span>次事件</span></div>'
+      + '</div>'
+      + adminControls(u)
+      + '</div>';
+  }
+  function renderAdminPanel() {
+    const data = state.admin.data;
+    if (!data) return;
+    const stats = data.stats || {};
+    const statsEl = $('#adminStats');
+    if (statsEl) {
+      statsEl.innerHTML = '<div class="admin-stat"><b>' + num(stats.users, 0) + '</b><span>注册账号</span></div>'
+        + '<div class="admin-stat"><b>' + num(stats.flagged, 0) + '</b><span>作弊 ≥3</span></div>'
+        + '<div class="admin-stat"><b>' + num(stats.banned, 0) + '</b><span>封禁中</span></div>';
+    }
+    const rows = adminRowsFiltered();
+    const body = $('#adminUsersBody');
+    if (body) {
+      body.innerHTML = rows.length ? rows.map(u => {
+        const c = u.cheat || {};
+        return '<tr>'
+          + '<td><div class="admin-user"><img src="' + esc(avatarOf(u)) + '" alt="">'
+          + '<div><b>@' + esc(u.username) + (u.isAdmin ? '<span class="admin-self">DEV</span>' : '') + '</b>'
+          + '<small>' + esc(u.nickname || '') + ' · ' + esc(adminTime(u.createdAt)) + '</small>'
+          + '<small title="' + esc(u.id) + '">ID ' + esc(String(u.id || '').slice(0, 10)) + '…</small></div></div></td>'
+          + '<td><div class="admin-record"><b>' + num(u.rating, 1000) + '</b><small>' + num(u.wins, 0) + ' W / ' + num(u.losses, 0) + ' L</small></div></td>'
+          + '<td><div class="admin-record"><b class="' + (num(c.maxStrike, 0) >= 3 ? 'danger' : '') + '">' + esc(adminCheatLabel(u)) + '</b>'
+          + '<small>' + num(c.events, 0) + ' 次事件 · ' + num(c.penaltyMatches, 0) + ' 场判罚</small>'
+          + '<small>' + (c.lastAt ? '最后 ' + esc(adminTime(c.lastAt)) : '暂无记录') + '</small></div></td>'
+          + '<td>' + adminBadges(u) + '</td>'
+          + '<td>' + adminControls(u) + '</td>'
+          + '</tr>';
+      }).join('') : '<tr><td colspan="5" class="admin-empty">没有匹配的账号。</td></tr>';
+    }
+    const cards = $('#adminUserCards');
+    if (cards) cards.innerHTML = rows.length ? rows.map(adminUserCard).join('') : '<div class="admin-empty">没有匹配的账号。</div>';
+    const records = (data.cheatRecords || []).filter(u => {
+      const q = String(state.admin.query || '').trim().toLowerCase();
+      if (q && ![u.username, u.nickname, u.id].join(' ').toLowerCase().includes(q)) return false;
+      if (state.admin.filter === 'banned' && !u.banned) return false;
+      return true;
+    });
+    const list = $('#adminCheatList');
+    const count = $('#adminCheatCount');
+    if (count) count.textContent = records.length ? '共 ' + records.length + ' 个账号触发第 3 次 · 最新 ' + adminTime(records[0].cheat.lastAt) : '暂无触发判罚的账号。';
+    if (list) {
+      list.innerHTML = records.length ? records.map(u => {
+        const c = u.cheat || {};
+        const matches = (c.matches || []).filter(m => num(m.maxStrike, 0) >= 3).slice(0, 3);
+        return '<div class="admin-cheat-card">'
+          + '<div class="acc"><div><b>@' + esc(u.username) + '</b><small>' + esc(u.nickname || '') + ' · ' + esc(u.id) + '</small></div>'
+          + '<span class="metric">' + num(c.maxStrike, 0) + '/3 · ' + num(c.penaltyMatches, 0) + ' 场</span></div>'
+          + '<div class="matches">' + matches.map(m => '<div class="match"><span>' + esc(m.mode === 'team' ? '2V2' : '1V1') + ' · ' + esc(m.matchId) + '</span><span>' + num(m.maxStrike, 0) + '/3 · ' + esc(adminTime(m.lastAt)) + '</span></div>').join('') + '</div>'
+          + adminControls(u)
+          + '</div>';
+      }).join('') : '<div class="admin-empty">暂无触发判罚的账号。</div>';
+    }
+  }
+  function loadAdminOverview(force = false) {
+    if (!state.user || !state.user.isAdmin) return;
+    if (state.admin.loading && !force) return;
+    state.admin.loading = true;
+    if (!state.admin.data) {
+      const body = $('#adminUsersBody');
+      if (body) body.innerHTML = '<tr><td colspan="5" class="admin-empty">正在读取账号与作弊记录…</td></tr>';
+    }
+    API.adminOverview().then(data => {
+      state.admin.loading = false;
+      state.admin.data = data;
+      renderAdminPanel();
+    }).catch(err => {
+      state.admin.loading = false;
+      toast(err.message || '开发者数据读取失败', 'error');
+    });
+  }
+  async function adminBanUser(userId, trigger) {
+    if (!state.user || !state.user.isAdmin) return;
+    const id = String(userId || '');
+    const scope = trigger && trigger.closest ? trigger.closest('.admin-ban-controls') : null;
+    const select = (scope && scope.querySelector('select')) || document.querySelector('[data-admin-duration="' + id + '"]');
+    const duration = select ? select.value : '7d';
+    const reason = ($('#adminBanReason') && $('#adminBanReason').value.trim()) || '开发者手动封禁';
+    const u = (state.admin.data && state.admin.data.users || []).find(x => x.id === id);
+    if (!u) return;
+    if (!window.confirm('确认封禁 @' + u.username + '？\n时长：' + (ADMIN_DURATIONS.find(d => d[0] === duration) || ['', duration])[1] + '\n原因：' + reason)) return;
+    try {
+      await API.adminBan(id, duration, reason);
+      toast('已封禁 @' + u.username + ' · ' + (ADMIN_DURATIONS.find(d => d[0] === duration) || ['', duration])[1], 'gold');
+      state.admin.data = null;
+      loadAdminOverview(true);
+    } catch (err) {
+      toast(err.message || '封禁失败', 'error');
+    }
+  }
+  async function adminUnbanUser(userId) {
+    if (!state.user || !state.user.isAdmin) return;
+    const id = String(userId || '');
+    const u = (state.admin.data && state.admin.data.users || []).find(x => x.id === id);
+    if (!u) return;
+    if (!window.confirm('确认解封 @' + u.username + '？')) return;
+    try {
+      await API.adminUnban(id);
+      toast('已解封 @' + u.username, 'gold');
+      state.admin.data = null;
+      loadAdminOverview(true);
+    } catch (err) {
+      toast(err.message || '解封失败', 'error');
+    }
+  }
+  function banActive(u) {
+    const until = num(u && u.bannedUntil, 0);
+    return until === -1 || until > Date.now();
+  }
+  function renderBanBanner(u) {
+    const el = $('#banBanner');
+    const matchBtn = $('#profileMatchBtn');
+    const active = banActive(u);
+    if (matchBtn) {
+      matchBtn.disabled = active;
+      matchBtn.textContent = active ? '账号已封禁' : '打一局';
+      matchBtn.title = active ? '封禁期间无法进入竞技匹配' : '';
+    }
+    if (!el) return;
+    if (!active) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+    const label = until === -1 ? '永久封禁' : '封禁至 ' + adminTime(until);
+    el.classList.remove('hidden');
+    el.innerHTML = '<b>竞技账号已被封禁</b> · ' + esc(label)
+      + '<small>原因：' + esc((u && u.bannedReason) || '开发者手动封禁') + '。普通浏览仍可用，匹配、对局与 2V2 入口已被锁定。</small>';
+  }
+
   function renderAvatarPicker() {
     const box = $('#avatarPicker'); if (!box) return;
     const custom = D.isImageData(state.edit.avatarImage, 160000);
@@ -812,6 +1033,11 @@
 
   /* ---------------- 匹配 ---------------- */
   function openMatch(mode, language, quizType, opponent = 'human') {
+    if (state.user && banActive(state.user)) {
+      toast('账号已被封禁，暂时无法进入匹配。打开个人主页可以查看封禁原因。', 'error');
+      setView('profile');
+      return;
+    }
     if (mode) state.matchSetup.mode = mode;
     if (language) state.matchSetup.language = language;
     if (quizType) state.matchSetup.quizType = quizType;
@@ -891,6 +1117,7 @@
   }
   async function startQueue() {
     if (!state.user) { openAuth('login', { ...state.matchSetup }); return; }
+    if (banActive(state.user)) { toast('账号已被封禁，暂时无法进入匹配。', 'error'); return; }
     const s = state.matchSetup;
     if (s.opponent === 'bot') { await startBot(false); return; }
     const btn = $('#startQueueBtn');
@@ -1095,7 +1322,7 @@
       const data = await API.leave(g.match.id);
       result = normalizeMatch(unwrapMatch(data) || data);
     } catch (err) {}
-    antiCheatPending = { game: g, result };
+    antiCheatPending = { game: g, result, reason: info.reason || '' };
   }
 
   function antiCheatFallbackResult(g) {
@@ -1118,7 +1345,10 @@
     const pending = antiCheatPending;
     antiCheatPending = null;
     if (pending && state.game === pending.game) {
-      showResult(pending.result || antiCheatFallbackResult(pending.game), '', '反作弊判负：检测到第 3 次离开答题页，本局已按判负结算。');
+      const note = pending.reason === 'ui-tamper'
+        ? '反作弊判负：监考界面完整性校验失败，本局已按判负结算。'
+        : '反作弊判负：检测到第 3 次离开答题页，本局已按判负结算。';
+      showResult(pending.result || antiCheatFallbackResult(pending.game), '', note);
     } else {
       if (FG) FG.stop({ clear: true });
       resetGame();
@@ -1665,6 +1895,10 @@
   /* ---------------- 事件 ---------------- */
   function bindEvents() {
     document.addEventListener('click', (e) => {
+      const adminBan = e.target.closest('[data-admin-ban]');
+      if (adminBan) { adminBanUser(adminBan.dataset.adminBan, adminBan); return; }
+      const adminUnban = e.target.closest('[data-admin-unban]');
+      if (adminUnban) { adminUnbanUser(adminUnban.dataset.adminUnban); return; }
       const viewBtn = e.target.closest('[data-view]');
       if (viewBtn) { setView(viewBtn.dataset.view); return; }
       const modeBtn = e.target.closest('[data-mode]');
@@ -1739,7 +1973,14 @@
       renderCardPicker();
     });
     $('#logoutBtn').addEventListener('click', logout);
-    $('#profileRefreshBtn').addEventListener('click', () => { loadMe(); loadLeaderboard(true); toast('正在刷新…'); });
+    $('#profileRefreshBtn').addEventListener('click', () => {
+      loadMe(); loadLeaderboard(true);
+      if (state.user && state.user.isAdmin) loadAdminOverview(true);
+      toast('正在刷新…');
+    });
+    $('#adminRefreshBtn')?.addEventListener('click', () => { loadAdminOverview(true); toast('正在刷新账号与作弊记录…'); });
+    $('#adminSearch')?.addEventListener('input', (e) => { state.admin.query = e.target.value || ''; renderAdminPanel(); });
+    $('#adminFilter')?.addEventListener('change', (e) => { state.admin.filter = e.target.value || 'all'; renderAdminPanel(); });
     $('#gameBody').addEventListener('click', (e) => {
       const opt = e.target.closest('[data-opt]');
       if (opt) { answerChoice(num(opt.dataset.opt, 0)); return; }

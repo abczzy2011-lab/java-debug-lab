@@ -34,7 +34,7 @@
     get loggedIn() { return !!this.token; }
 
     async request(path, options = {}) {
-      const { method = 'GET', body, auth = true, timeout = this.timeout } = options;
+      const { method = 'GET', body, auth = true, timeout = this.timeout, keepalive = false } = options;
       const headers = { 'Accept': 'application/json' };
       if (body !== undefined) headers['Content-Type'] = 'application/json';
       if (auth && this.token) headers['Authorization'] = 'Bearer ' + this.token;
@@ -46,7 +46,8 @@
           method, headers,
           body: body === undefined ? undefined : JSON.stringify(body),
           signal: ctrl.signal,
-          cache: 'no-store'
+          cache: 'no-store',
+          keepalive
         });
         text = await res.text();
       } catch (err) {
@@ -117,9 +118,16 @@
     teamForfeit(id) { return this.request('/api/team/match/' + encodeURIComponent(id), { method: 'DELETE', timeout: 12000 }); }
 
     /* 反作弊监考 */
-    antiCheatReport(payload) {
-      return this.request('/api/anti-cheat/report', { method: 'POST', body: payload, timeout: 8000 }).catch(() => null);
+    antiCheatReport(payload, options = {}) {
+      return this.request('/api/anti-cheat/report', { method: 'POST', body: payload, timeout: 8000, keepalive: options.keepalive !== false }).catch(() => null);
     }
+
+    /* 开发者控制台 */
+    adminOverview() { return this.request('/api/admin/overview', { timeout: 18000 }); }
+    adminBan(userId, duration, reason) {
+      return this.request('/api/admin/ban', { method: 'POST', body: { userId, duration, reason }, timeout: 12000 });
+    }
+    adminUnban(userId) { return this.request('/api/admin/unban', { method: 'POST', body: { userId }, timeout: 12000 }); }
 
     /* Studio mode */
     clubMine() { return this.request('/api/teams/mine'); }

@@ -7,11 +7,12 @@
 <meta name="color-scheme" content="dark light">
 <title>竞技场 · 极光 Aurora | 1V1 / 2V2 编程竞技</title>
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
-<script src="./assets/js/arena-theme.js?v=20261203z181"></script>
-<link rel="preload" href="./assets/css/arena.css?v=20261203z181" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z181">
-<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z181">
-<link rel="stylesheet" href="./assets/css/focus-guard.css?v=20261203z181">
+<script src="./assets/js/arena-theme.js?v=20261203z182"></script>
+<link rel="preload" href="./assets/css/arena.css?v=20261203z182" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z182">
+<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z182">
+<link rel="stylesheet" href="./assets/css/focus-guard.css?v=20261203z182">
+<link rel="stylesheet" href="./assets/css/admin.css?v=20261203z182">
 </head>
 <body>
 <div class="arena-bg" aria-hidden="true">
@@ -38,9 +39,9 @@
     <span class="dot"></span><span id="seasonPillText">S1 · 「极光」Aurora</span>
   </button>
   <nav class="top-nav" aria-label="主导航">
-    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z181" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
+    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z182" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
     <button class="nav-btn active" data-view="home" type="button">竞技场</button>
-    <a class="nav-btn" href="./team.html?v=20261203z181">2V2 团队战</a>
+    <a class="nav-btn" href="./team.html?v=20261203z182">2V2 团队战</a>
     <button class="nav-btn" data-view="board" type="button">排行榜</button>
     <button class="nav-btn" data-view="sounds" type="button">音效库</button>
     <button class="nav-btn" data-view="profile" type="button">个人主页</button>
@@ -69,7 +70,7 @@
         <div class="hero-cta">
           <button class="btn btn-primary btn-lg" id="heroMatchBtn" type="button">开始 1V1 匹配 <span class="arw">→</span></button>
           <button class="btn btn-ghost btn-lg" id="heroBotBtn" type="button"><span class="hero-bot-glyph">⌁</span> 人机对战</button>
-          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z181"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
+          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z182"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
           <button class="btn btn-ghost btn-lg" data-view="board" type="button">查看天梯</button>
         </div>
         <div class="hero-stats">
@@ -171,6 +172,7 @@
       <button class="btn btn-primary btn-md" data-auth="register" type="button">创建账号</button>
       <button class="btn btn-ghost btn-md" data-auth="login" type="button" style="margin-left:6px">已有账号登录</button>
     </div>
+    <div id="banBanner" class="glass ban-banner hidden"></div>
     <div class="profile-layout" id="profileContent">
       <div>
         <div class="glass identity-card card-aurora" id="identityCard">
@@ -249,6 +251,39 @@
         </div>
       </div>
     </div>
+
+    <section id="adminPanel" class="glass admin-panel hidden" aria-label="开发者控制台">
+      <div class="admin-head">
+        <div>
+          <div class="eyebrow">DEVELOPER CONSOLE · 仅开发者可见</div>
+          <h2>账号与作弊记录 <span class="en">ACCOUNT MODERATION</span></h2>
+          <p>所有注册账号都在这里。作弊次数达到 3 次的账号会进入下方“作弊记录”，可选择封禁时长并立即生效。</p>
+        </div>
+        <div class="admin-stat-strip" id="adminStats">
+          <div class="admin-stat"><b>—</b><span>账号</span></div>
+          <div class="admin-stat"><b>—</b><span>作弊 ≥3</span></div>
+          <div class="admin-stat"><b>—</b><span>封禁中</span></div>
+        </div>
+      </div>
+      <div class="admin-toolbar">
+        <label class="admin-search"><span>搜索</span><input id="adminSearch" type="search" placeholder="账号 / 昵称 / ID" autocomplete="off"></label>
+        <label class="admin-filter"><span>筛选</span><select id="adminFilter"><option value="all">全部账号</option><option value="cheat">作弊 ≥3 次</option><option value="banned">封禁中</option></select></label>
+        <label class="admin-reason"><span>封禁原因</span><input id="adminBanReason" type="text" maxlength="80" placeholder="可选，默认：开发者手动封禁"></label>
+        <button class="btn btn-ghost btn-sm" id="adminRefreshBtn" type="button">刷新列表</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>账号</th><th>战绩</th><th>作弊记录</th><th>状态</th><th>封禁操作</th></tr></thead>
+          <tbody id="adminUsersBody"><tr><td colspan="5" class="admin-empty">正在读取账号…</td></tr></tbody>
+        </table>
+      </div>
+      <div id="adminUserCards" class="admin-user-cards"></div>
+      <div class="admin-cheat-section">
+        <div class="admin-cheat-title"><h3>作弊记录 <span class="en">ANTI-CHEAT LOG</span></h3><small id="adminCheatCount">仅显示第 3 次已触发的账号</small></div>
+        <div id="adminCheatList" class="admin-cheat-list"><div class="admin-empty">暂无触发判罚的账号。</div></div>
+      </div>
+      <div class="admin-footnote">封禁只影响竞技功能与对局入口；封禁状态在账号下一次请求时立即生效。记录来源：<code>anti_cheat_events</code>，不采集键盘或屏幕内容。</div>
+    </section>
   </section>
 
   <!-- ==================== 音效库 ==================== -->
@@ -379,9 +414,9 @@
 
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261203z181" defer></script>
-<script src="./assets/js/arena-api.js?v=20261203z181" defer></script>
-<script src="./assets/js/focus-guard.js?v=20261203z181" defer></script>
-<script src="./assets/js/arena-app.js?v=20261203z181" defer></script>
+<script src="./assets/js/arena-data.js?v=20261203z182" defer></script>
+<script src="./assets/js/arena-api.js?v=20261203z182" defer></script>
+<script src="./assets/js/focus-guard.js?v=20261203z182" defer></script>
+<script src="./assets/js/arena-app.js?v=20261203z182" defer></script>
 </body>
 </html>
