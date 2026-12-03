@@ -310,7 +310,7 @@
       box.innerHTML = '<div class="you-head"><img src="./assets/img/arena/avatars/aurora-1.svg" alt=""><div><h3>游客模式</h3><p>普通练习可用 · 竞技匹配需要账号</p></div>'
         + '<div class="you-rank"><b>GUEST</b><small>未登录</small></div></div>'
         + '<div class="you-stats"><div class="you-stat"><b>4</b><span>LANGUAGES</span></div><div class="you-stat"><b>2</b><span>MODES</span></div><div class="you-stat"><b>∞</b><span>PRACTICE</span></div><div class="you-stat"><b>0</b><span>RANKED</span></div></div>'
-        + '<div style="display:flex;gap:8px;margin-top:14px;position:relative;z-index:1"><button class="btn btn-primary btn-md" data-auth="register" type="button" style="flex:1">注册并参赛</button><button class="btn btn-ghost btn-md" data-auth="login" type="button">登录</button></div>';
+        + '<div class="you-actions"><button class="btn btn-primary btn-md" data-auth="register" type="button">注册并参赛</button><button class="btn btn-ghost btn-md" data-auth="login" type="button">登录</button></div>';
     }
   }
   function renderHomeSounds() {

@@ -277,17 +277,21 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:30px clamp(16px,4vw,44px)
 .you-stat b{display:block;font-family:var(--a-mono);font-size:14px}
 .you-stat span{font-size:9px;color:var(--a-muted)}
 .you-card .btn{width:100%;margin-top:14px;position:relative;z-index:1}
+.you-card .you-actions{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+.you-card .you-actions .btn{width:auto;min-width:0;flex:1;margin-top:0}
+.you-card .you-actions .btn-ghost{flex:0 0 auto;min-width:86px}
 
 .sound-preview{margin-top:18px}
 .sound-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .sound-mini-card{border:1px solid var(--a-line);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.02);cursor:pointer;transition:.2s;position:relative}
 .sound-mini-card:hover{transform:translateY(-3px);border-color:var(--a-line-strong)}
-.sound-mini-card img{width:100%;height:58px;object-fit:cover;object-position:center;opacity:.9}
+.sound-mini-card img{width:100%;height:58px;object-fit:cover;object-position:center;opacity:.9;clip-path:inset(0)}
+.sound-mini-card .sm-name{position:relative;z-index:2}
 .sound-mini-card .sm-name{padding:7px 9px;font-size:10.5px;font-weight:700;display:flex;justify-content:space-between;gap:4px}
 .sound-mini-card .sm-name span{font-family:var(--a-mono);font-size:7.5px;color:var(--a-muted);align-self:center}
 .sound-mini-card.selected{border-color:var(--a-cyan);box-shadow:0 0 0 1px rgba(110,247,223,.2)}
 .sound-mini-card.selected::after{content:"已装备";position:absolute;top:6px;right:6px;font-size:8px;padding:2px 6px;border-radius:4px;background:rgba(4,17,15,.8);color:var(--a-cyan);border:1px solid rgba(110,247,223,.3)}
-.sound-mini-card .eq{position:absolute;left:7px;bottom:8px;display:flex;align-items:flex-end;gap:2px;height:14px;opacity:.75}
+.sound-mini-card .eq{position:absolute;left:7px;top:36px;display:flex;align-items:flex-end;gap:2px;height:14px;opacity:.75}
 .sound-mini-card .eq i{width:2px;background:var(--a-cyan);border-radius:1px;animation:eq 1.1s ease-in-out infinite}
 .sound-mini-card .eq i:nth-child(1){height:6px;animation-delay:-.2s}.sound-mini-card .eq i:nth-child(2){height:12px;animation-delay:-.5s}.sound-mini-card .eq i:nth-child(3){height:8px;animation-delay:-.8s}
 @keyframes eq{50%{transform:scaleY(.4)}}
@@ -918,6 +922,7 @@ main{width:100%;max-width:1440px;margin:0 auto;padding:30px clamp(16px,4vw,44px)
   .lang-tile b{font-size:10.5px}.lang-tile small{font-size:7px}
   .sound-mini{grid-template-columns:repeat(3,1fr);gap:6px}
   .sound-mini-card img{height:46px}
+  .sound-mini-card .eq{top:24px}
   .sound-mini-card .sm-name{padding:5px 6px;font-size:9px}.sound-mini-card .sm-name span{display:none}
   .you-head img{width:42px;height:42px}
   .identity-card{padding:20px}
