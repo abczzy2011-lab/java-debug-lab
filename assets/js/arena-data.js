@@ -217,7 +217,7 @@
     { id: 'rookie', name: '入门', en: 'ROOKIE', color: '#8fd6c8', accuracy: 0.34, codeMin: 60, codeMax: 170, tick: 3200, ratingOffset: -180, desc: '节奏较慢，适合熟悉题型。' },
     { id: 'standard', name: '标准', en: 'STANDARD', color: '#e9c98b', accuracy: 0.56, codeMin: 110, codeMax: 230, tick: 2400, ratingOffset: 0, desc: '接近你的评分，正常压力。' },
     { id: 'veteran', name: '困难', en: 'VETERAN', color: '#a78bfa', accuracy: 0.76, codeMin: 170, codeMax: 270, tick: 1700, ratingOffset: 150, desc: '出手更快，需要稳定发挥。' },
-    { id: 'aurora', name: '极光', en: 'AURORA', color: '#b8ff7a', accuracy: 0.92, codeMin: 220, codeMax: 300, tick: 1100, ratingOffset: 300, desc: '极限镜像，几乎不失误。' }
+    { id: 'aurora', name: '极光', en: 'MAX', color: '#b8ff7a', accuracy: 0.92, codeMin: 220, codeMax: 300, tick: 1100, ratingOffset: 300, desc: '极限镜像，几乎不失误。' }
   ];
 
   function botDifficulty(id) {
@@ -236,7 +236,7 @@
 
   const AVATARS = Array.from({ length: 8 }, (_, i) => `aurora-${i + 1}`);
   const CARDS = [
-    { id: 'aurora', name: '极光', en: 'Aurora' },
+    { id: 'aurora', name: '极光', en: '极光' },
     { id: 'obsidian', name: '黑曜', en: 'Obsidian' },
     { id: 'jade', name: '玉', en: 'Jade' },
     { id: 'champagne', name: '香槟', en: 'Champagne' },

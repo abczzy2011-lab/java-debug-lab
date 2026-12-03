@@ -75,14 +75,14 @@
       + '<div class="ai-grid" aria-hidden="true"></div>'
       + '<div class="ai-aurora" aria-hidden="true"></div>'
       + '<div class="ai-rail ai-rail-l" aria-hidden="true">'
-      + '<span>NODE / APAC-07</span><span>LINK / AES-256</span><span>SEASON / S1 AURORA</span><span>CLEARANCE / CHALLENGER</span>'
+      + '<span>NODE / APAC-07</span><span>LINK / AES-256</span><span>SEASON / S1 极光</span><span>CLEARANCE / CHALLENGER</span>'
       + '</div>'
       + '<div class="ai-rail ai-rail-r" aria-hidden="true">'
       + '<span>0x7F4A / 90C2</span><span>SYNC / 12ms</span><span>BIOMETRIC / MATCHED</span><span>GATE / OPEN</span>'
       + '</div>'
       + '<header class="ai-top">'
-      + '<div class="ai-brand"><div class="ai-brand-mark">' + logoMarkup() + '</div><div class="ai-brand-copy"><b>AURORA</b><span>ARENA / ACCESS GATE</span></div></div>'
-      + '<div class="ai-top-meta"><span>SECURE HANDSHAKE</span><span>S1 · AURORA</span></div>'
+      + '<div class="ai-brand"><div class="ai-brand-mark">' + logoMarkup() + '</div><div class="ai-brand-copy"><b>极光</b><span>ARENA / ACCESS GATE</span></div></div>'
+      + '<div class="ai-top-meta"><span>SECURE HANDSHAKE</span><span>S1 · 极光</span></div>'
       + '</header>'
       + '<main class="ai-stage">'
       + '<span class="ai-corner tl"></span><span class="ai-corner tr"></span><span class="ai-corner bl"></span><span class="ai-corner br"></span>'
@@ -103,11 +103,11 @@
       + '</section>'
       + '<div class="ai-idcard" id="aiIdcard">'
       + '<div class="ai-id-avatar"><div class="ai-id-avatar-inner">' + logoMarkup() + '</div><span>ID</span></div>'
-      + '<div class="ai-id-copy"><span class="ai-id-kicker">OPERATIVE TOKEN // S1</span><b id="aiHandle">GUEST // LIMITED</b><small id="aiRole">AURORA CLEARANCE · VISITOR</small></div>'
+      + '<div class="ai-id-copy"><span class="ai-id-kicker">OPERATIVE TOKEN // S1</span><b id="aiHandle">GUEST // LIMITED</b><small id="aiRole">极光 CLEARANCE · VISITOR</small></div>'
       + '<div class="ai-id-seal"><span>VERIFIED</span><b>✓</b></div>'
       + '</div>'
       + '<div class="ai-terminal" aria-hidden="true"><div class="ai-terminal-head"><span>GATE LOG</span><span>LIVE / ENCRYPTED</span></div><div class="ai-log" id="aiLog"></div></div>'
-      + '<div class="ai-grant" id="aiGrant" aria-hidden="true"><div class="ai-grant-line"></div><span class="ai-grant-kicker">AURORA ARENA // S1</span><b>ACCESS</b><strong data-ghost="GRANTED">GRANTED</strong><em>欢迎进入极光竞技场</em><i class="ai-grant-rule"></i></div>'
+      + '<div class="ai-grant" id="aiGrant" aria-hidden="true"><div class="ai-grant-line"></div><span class="ai-grant-kicker">极光 ARENA // S1</span><b>ACCESS</b><strong data-ghost="GRANTED">GRANTED</strong><em>欢迎进入极光竞技场</em><i class="ai-grant-rule"></i></div>'
       + '</main>'
       + '<footer class="ai-footer">'
       + '<div class="ai-foot-note"><span class="ai-live-dot"></span>SECURE GATE · SESSION ENCRYPTED <span class="ai-key">ESC</span> 跳过</div>'
@@ -144,11 +144,11 @@
 
   function identityLabel() {
     var chip = q('#userChip b');
-    if (!chip) return { handle: 'GUEST // LIMITED', role: 'AURORA CLEARANCE · VISITOR' };
+    if (!chip) return { handle: 'GUEST // LIMITED', role: '极光 CLEARANCE · VISITOR' };
     var name = String(chip.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 22);
     return name
-      ? { handle: 'PLAYER // ' + name, role: 'S1 · AURORA CLEARANCE' }
-      : { handle: 'GUEST // LIMITED', role: 'AURORA CLEARANCE · VISITOR' };
+      ? { handle: 'PLAYER // ' + name, role: 'S1 · 极光 CLEARANCE' }
+      : { handle: 'GUEST // LIMITED', role: '极光 CLEARANCE · VISITOR' };
   }
 
   function paintIdentity(el) {
@@ -208,7 +208,7 @@
       ? [90, 190, 300, 430, 560]
       : [260, 720, 1240, 1740, 2250];
     var phases = [
-      ['scan', 26, '扫描竞技场签名 / SCANNING ARENA SIGNATURE', 'SCAN', 'arena signature // S1-AURORA'],
+      ['scan', 26, '扫描竞技场签名 / SCANNING ARENA SIGNATURE', 'SCAN', 'arena signature // S1-极光'],
       ['identity', 52, '匹配身份令牌 / MATCHING IDENTITY TOKEN', 'IDENTITY', 'identity token // matched'],
       ['verify', 78, '校验参赛资格 / VERIFYING CLEARANCE', 'VERIFY', 'clearance // challenger'],
       ['grant', 100, '准入通过 / ACCESS GRANTED', 'GRANTED', 'access // granted'],

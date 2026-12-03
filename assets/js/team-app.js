@@ -18,7 +18,7 @@
     { name: '铂金', en: 'PLATINUM', min: 1200, color: '#8df9e4', soft: 'rgba(141,249,228,.16)', glyph: '铂' },
     { name: '钻石', en: 'DIAMOND', min: 1400, color: '#9fb7ff', soft: 'rgba(159,183,255,.16)', glyph: '钻' },
     { name: '星耀', en: 'ASCENDANT', min: 1600, color: '#c4a7ff', soft: 'rgba(196,167,255,.16)', glyph: '耀' },
-    { name: '极光', en: 'AURORA', min: 1800, color: '#b8ff7a', soft: 'rgba(184,255,122,.16)', glyph: '光' }
+    { name: '极光', en: 'MAX', min: 1800, color: '#b8ff7a', soft: 'rgba(184,255,122,.16)', glyph: '光' }
   ];
 
   const state = {
@@ -925,7 +925,7 @@
         + '<div class="club-empty-grid">'
         + '<form class="club-entry-card" id="clubCreateForm"><h4>创建战队</h4><p>给工作室一个名字和标签，生成邀请码。</p>'
         + '<div class="club-form-row"><label class="club-field"><span>战队名</span><input id="clubCreateName" maxlength="18" placeholder="例如 极光工作室" required></label>'
-        + '<label class="club-field"><span>标签</span><input id="clubCreateTag" maxlength="6" placeholder="AURORA" required></label></div>'
+        + '<label class="club-field"><span>标签</span><input id="clubCreateTag" maxlength="6" placeholder="极光" required></label></div>'
         + '<label class="club-field"><span>一句话公告</span><input id="clubCreateMotto" maxlength="48" placeholder="一起把代码写出来"></label>'
         + '<button class="btn btn-primary" type="submit">创建并进入工作室</button></form>'
         + '<form class="club-entry-card" id="clubJoinForm"><h4>加入战队</h4><p>输入队长分享的 6 位邀请码。加入后默认成为二号首发，满员则进入替补席。</p>'

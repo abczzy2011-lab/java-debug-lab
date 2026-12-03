@@ -19,7 +19,7 @@
   const AUTH_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const AUTH_USERNAME_RE = /^[A-Za-z0-9_\u4e00-\u9fa5]{3,20}$/;
 
-  const DEFAULT_SEASON = { id: 'aurora', index: 1, nameZh: '极光', nameEn: 'Aurora' };
+  const DEFAULT_SEASON = { id: 'aurora', index: 1, nameZh: '极光', nameEn: '极光' };
   const RANKS = [
     { name: '青铜', en: 'BRONZE', min: 0, color: '#b08d6a' },
     { name: '白银', en: 'SILVER', min: 800, color: '#c8d2db' },
@@ -27,7 +27,7 @@
     { name: '铂金', en: 'PLATINUM', min: 1200, color: '#8df9e4' },
     { name: '钻石', en: 'DIAMOND', min: 1400, color: '#9fb7ff' },
     { name: '星耀', en: 'ASCENDANT', min: 1600, color: '#c4a7ff' },
-    { name: '极光', en: 'AURORA', min: 1800, color: '#b8ff7a' }
+    { name: '极光', en: 'MAX', min: 1800, color: '#b8ff7a' }
   ];
 
   let antiCheatPending = null;
@@ -71,11 +71,11 @@
   }
   function seasonLabel(s) {
     s = s || DEFAULT_SEASON;
-    return 'S' + num(s.index, 1) + ' · 「' + (s.nameZh || '极光') + '」' + (s.nameEn || 'Aurora');
+    return 'S' + num(s.index, 1) + ' · 「' + (s.nameZh || '极光') + '」';
   }
   function seasonName(s) {
     s = s || DEFAULT_SEASON;
-    return '「' + (s.nameZh || '极光') + '」' + (s.nameEn || 'Aurora');
+    return '「' + (s.nameZh || '极光') + '」';
   }
   function avatarOf(u) { return D.avatarPath(u && u.avatar, u && u.avatarImage); }
   function cardOf(u) { return D.cardImage(u) ? 'card-custom' : 'card-' + (D.CARDS.some(c => c.id === (u && u.card)) ? u.card : 'aurora'); }
@@ -123,7 +123,7 @@
       id: s.id || 'aurora',
       index: num(s.index, 1),
       nameZh: s.nameZh || s.name_zh || '极光',
-      nameEn: s.nameEn || s.name_en || 'Aurora',
+      nameEn: s.nameEn || s.name_en || '极光',
       startsAt: s.startsAt || s.starts_at || null,
       endsAt: s.endsAt || s.ends_at || null
     };
@@ -247,8 +247,8 @@
   function syncAuthTab() {
     const reg = state.authMode === 'register';
     $$('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.authTab === state.authMode));
-    $('#authTitle').textContent = reg ? '创建 AURORA ID' : '身份核验';
-    $('#authSub').textContent = reg ? '使用邮箱创建 AURORA ID；账号只用于竞技匹配与战绩。' : '输入邮箱与密码，验证 AURORA ID；验证通过后进入竞技场。';
+    $('#authTitle').textContent = reg ? '创建极光身份' : '身份核验';
+    $('#authSub').textContent = reg ? '使用邮箱创建极光身份；账号只用于竞技匹配与战绩。' : '输入邮箱与密码，验证极光身份；验证通过后进入竞技场。';
     $('#nicknameField').style.display = reg ? '' : 'none';
     const pwIndex = $('#authPasswordIndex');
     if (pwIndex) pwIndex.textContent = reg ? '03' : '02';
@@ -270,7 +270,7 @@
     const isEmail = AUTH_EMAIL_RE.test(identity);
     const isLegacyUsername = AUTH_USERNAME_RE.test(identity);
     if (!isEmail && !isLegacyUsername) {
-      showError($('#authError'), '请输入有效邮箱，例如 you@aurora.dev；老账号也可输入用户名。');
+      showError($('#authError'), '请输入有效邮箱，例如 you@example.com；老账号也可输入用户名。');
       $('#authUsername').focus();
       return;
     }
@@ -400,7 +400,7 @@
   function renderSeason() {
     const label = seasonLabel(state.season);
     $('#seasonPillText').textContent = label;
-    $('#heroSeason').textContent = 'SEASON ' + pad2(state.season.index) + ' · ' + String(state.season.nameEn || 'AURORA').toUpperCase();
+    $('#heroSeason').textContent = 'SEASON ' + pad2(state.season.index) + ' · ' + (state.season.nameZh || '极光');
     $('#profileSeasonIndex').textContent = pad2(state.season.index);
     $('#profileSeasonName').textContent = seasonName(state.season);
     $('#boardHeroSub').textContent = seasonLabel(state.season) + ' · 按评分排序。段位由 rating 决定，跨赛季长期保留；赛季只记录赛季积分，不重置段位。';
@@ -622,7 +622,7 @@
     const pct = r.next ? clamp((rating - cur) / (next - cur) * 100, 0, 100) : 100;
     $('#rankBar').style.width = pct + '%';
     $('#rankCurrent').textContent = r.current.name + ' ' + cur;
-    $('#rankNext').textContent = r.next ? r.next.name + ' ' + next : 'AURORA MAX';
+    $('#rankNext').textContent = r.next ? r.next.name + ' ' + next : '极光 MAX';
     $('#rankTiers').innerHTML = RANKS.map(t => '<div class="rank-tier ' + (t.name === r.current.name ? 'active' : '') + '"><span class="rt-dot" style="background:' + t.color + '"></span><span>' + t.name + ' · ' + t.en + '</span><span class="rt-threshold">' + t.min + '</span></div>').join('');
   }
   function renderBoard(error) {

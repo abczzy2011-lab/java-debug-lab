@@ -1,4 +1,4 @@
-/* AURORA ID — standalone terminal authentication.
+/* 极光身份 — standalone terminal authentication.
  * No arena layout or game code is loaded here; only this page and the auth API.
  */
 (function () {
@@ -53,16 +53,16 @@
     const user = $('#authUsername');
     const pw = $('#authPassword');
 
-    if (title) title.textContent = reg ? '创建 AURORA ID' : '身份核验';
+    if (title) title.textContent = reg ? '创建极光身份' : '身份核验';
     if (sub) sub.textContent = reg
-      ? '使用邮箱创建 AURORA ID；账号只用于竞技匹配与战绩。'
-      : '输入邮箱与密码，验证 AURORA ID；验证通过后进入竞技场。';
+      ? '使用邮箱创建极光身份；账号只用于竞技匹配与战绩。'
+      : '输入邮箱与密码，验证极光身份；验证通过后进入竞技场。';
     if (command) command.textContent = reg ? 'auth register --email' : 'auth login --email';
     if (nickname) nickname.style.display = reg ? '' : 'none';
     if (hint) hint.textContent = reg ? '注册邮箱不会公开展示；昵称可稍后修改' : '用于登录的邮箱；老账号可直接输入用户名';
     if (submit) submit.textContent = reg ? '创建并进入' : '验证并进入';
     if (pwIndex) pwIndex.textContent = reg ? '03' : '02';
-    if (user) user.placeholder = reg ? 'you@aurora.dev' : 'you@aurora.dev';
+    if (user) user.placeholder = 'you@example.com';
     if (pw) pw.autocomplete = reg ? 'new-password' : 'current-password';
 
     const switchEl = $('#authSwitch');
@@ -133,8 +133,8 @@
       if (!res.ok) throw new Error(data.error || data.message || ('认证失败（HTTP ' + res.status + '）'));
       return data;
     } catch (err) {
-      if (err.name === 'AbortError') throw new Error('连接 AURORA API 超时，请稍后重试。');
-      if (err instanceof TypeError) throw new Error('无法连接 AURORA API，请检查网络后重试。');
+      if (err.name === 'AbortError') throw new Error('连接认证服务超时，请稍后重试。');
+      if (err instanceof TypeError) throw new Error('无法连接认证服务，请检查网络后重试。');
       throw err;
     } finally {
       clearTimeout(timer);
@@ -165,7 +165,7 @@
       return;
     }
     if (!isEmail(identity) && !USERNAME_RE.test(identity)) {
-      showError('请输入有效邮箱，例如 you@aurora.dev；老账号也可输入用户名。');
+      showError('请输入有效邮箱，例如 you@example.com；老账号也可输入用户名。');
       $('#authUsername')?.focus();
       return;
     }

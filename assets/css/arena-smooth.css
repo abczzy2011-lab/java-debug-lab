@@ -1,0 +1,42 @@
+/* 极光竞技场 z186 · 滚动流畅层
+   backdrop-filter 会在滚动/合成时反复采样整页背景，是掉帧的主要来源。
+   这里统一关闭毛玻璃，改用面板原有的半透明底色；布局与层级不变。 */
+*,
+*::before,
+*::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 去掉毛玻璃后，吸顶栏必须用实色底，否则滚动时正文会从半透明导航后面透出来。 */
+.topbar {
+  background: var(--a-bg) !important;
+}
+
+/* 减少滚动时的持续装饰动画开销；只暂停，不改变静态样子。 */
+html.arena-scrolling .aurora-beam,
+html.arena-scrolling .tesseract,
+html.arena-scrolling .tesseract .cube.inner,
+html.arena-scrolling .ring-a,
+html.arena-scrolling .ring-b,
+html.arena-scrolling .tag-a,
+html.arena-scrolling .tag-b,
+html.arena-scrolling .tag-c,
+html.arena-scrolling .season-pill .dot,
+html.arena-scrolling .radar-sweep,
+html.arena-scrolling .radar-dot {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-beam,
+  .tesseract,
+  .tesseract .cube.inner,
+  .ring-a,
+  .ring-b,
+  .tag-a,
+  .tag-b,
+  .tag-c {
+    animation: none !important;
+  }
+}

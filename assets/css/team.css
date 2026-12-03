@@ -676,7 +676,7 @@
 }
 
 /* ============================================================
-   z167 · AURORA DUO HUD — cinematic team arena surface
+   z167 · 极光 DUO HUD — cinematic team arena surface
    ============================================================ */
 .team-page{position:relative;isolation:isolate;background:#050a10}
 .team-page::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;

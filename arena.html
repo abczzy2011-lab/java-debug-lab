@@ -21,18 +21,19 @@
 </script>
 <meta name="theme-color" content="#04070D">
 <meta name="color-scheme" content="dark light">
-<title>竞技场 · 极光 Aurora | 1V1 / 2V2 编程竞技</title>
+<title>竞技场 · 极光 | 1V1 / 2V2 编程竞技</title>
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
 <link rel="preconnect" href="https://java-arena-api.abczzy2011.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="//java-arena-api.abczzy2011.workers.dev">
-<script src="./assets/js/arena-theme.js?v=20261203z185"></script>
-<link rel="preload" href="./assets/css/arena.css?v=20261203z185" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z185">
-<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z185">
-<link rel="stylesheet" href="./assets/css/focus-guard.css?v=20261203z185">
-<link rel="stylesheet" href="./assets/css/admin.css?v=20261203z185">
-<link rel="stylesheet" href="./assets/css/arena-intro.css?v=20261203z185">
-<link rel="stylesheet" href="./assets/css/arena-auth.css?v=20261203z185">
+<script src="./assets/js/arena-theme.js?v=20261203z186"></script>
+<link rel="preload" href="./assets/css/arena.css?v=20261203z186" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z186">
+<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z186">
+<link rel="stylesheet" href="./assets/css/focus-guard.css?v=20261203z186">
+<link rel="stylesheet" href="./assets/css/arena-smooth.css?v=20261203z186">
+<link rel="stylesheet" href="./assets/css/admin.css?v=20261203z186">
+<link rel="stylesheet" href="./assets/css/arena-intro.css?v=20261203z186">
+<link rel="stylesheet" href="./assets/css/arena-auth.css?v=20261203z186">
 </head>
 <body>
 <div class="arena-bg" aria-hidden="true">
@@ -56,12 +57,12 @@
     <div class="brand-text"><b>ARENA</b><small>极光竞技场</small></div>
   </div>
   <button class="season-pill" id="seasonPill" type="button" data-view="board" title="查看赛季排行">
-    <span class="dot"></span><span id="seasonPillText">S1 · 「极光」Aurora</span>
+    <span class="dot"></span><span id="seasonPillText">S1 · 「极光」</span>
   </button>
   <nav class="top-nav" aria-label="主导航">
-    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z185" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
+    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z186" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
     <button class="nav-btn active" data-view="home" type="button">竞技场</button>
-    <a class="nav-btn" href="./team.html?v=20261203z185">2V2 团队战</a>
+    <a class="nav-btn" href="./team.html?v=20261203z186">2V2 团队战</a>
     <button class="nav-btn" data-view="board" type="button">排行榜</button>
     <button class="nav-btn" data-view="sounds" type="button">音效库</button>
     <button class="nav-btn" data-view="profile" type="button">个人主页</button>
@@ -84,13 +85,13 @@
   <section id="view-home" class="view active">
     <div class="hero">
       <div class="hero-copy">
-        <div class="hero-kicker"><span class="season-dot"></span><span id="heroSeason">SEASON 01 · AURORA</span><span class="line"></span></div>
+        <div class="hero-kicker"><span class="season-dot"></span><span id="heroSeason">SEASON 01 · 极光</span><span class="line"></span></div>
         <h1><span class="grad">把代码，</span><span class="grad">打成一场竞技。</span><span class="thin">1V1 PROGRAMMING ARENA</span></h1>
         <p class="hero-sub">四种语言，两种赛制。极速答题拼反应，输出实现拼硬实力。<b>连续答对</b>会点燃击杀音效与专属横幅；断连就从第一声重新开始。登录后匹配真人，游客也能继续使用普通练习。</p>
         <div class="hero-cta">
           <button class="btn btn-primary btn-lg" id="heroMatchBtn" type="button">开始 1V1 匹配 <span class="arw">→</span></button>
           <button class="btn btn-ghost btn-lg" id="heroBotBtn" type="button"><span class="hero-bot-glyph">⌁</span> 人机对战</button>
-          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z185"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
+          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z186"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
           <button class="btn btn-ghost btn-lg" data-view="board" type="button">查看天梯</button>
         </div>
         <div class="hero-stats">
@@ -207,7 +208,7 @@
           <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
           <div class="id-top">
             <div class="id-avatar-wrap"><img class="id-avatar" id="profileAvatar" src="./assets/img/arena/avatars/aurora-1.svg" alt="头像"><span class="id-level" id="profileLevel">Lv.1</span></div>
-            <div class="id-season"><div class="s-en">SEASON <span id="profileSeasonIndex">01</span></div><div class="s-name" id="profileSeasonName">「极光」Aurora</div></div>
+            <div class="id-season"><div class="s-en">SEASON <span id="profileSeasonIndex">01</span></div><div class="s-name" id="profileSeasonName">「极光」</div></div>
           </div>
           <div class="id-main">
             <h2 id="profileName">未登录</h2>
@@ -338,7 +339,7 @@
       <div class="board-hero-main">
         <div class="eyebrow">SEASON LADDER / 天梯</div>
         <h1>天梯排行</h1>
-        <p id="boardHeroSub">S1「极光」Aurora · 按评分排序。段位由 rating 决定，跨赛季长期保留；赛季只记录赛季积分，不重置段位。</p>
+        <p id="boardHeroSub">S1「极光」 · 按评分排序。段位由 rating 决定，跨赛季长期保留；赛季只记录赛季积分，不重置段位。</p>
         <div class="board-stat-strip">
           <div class="bs"><b id="statPlayers">—</b><span>PLAYERS</span></div>
           <div class="bs"><b id="statMatches">—</b><span>MATCHES</span></div>
@@ -348,7 +349,7 @@
       <div class="board-season-card">
         <div class="bsc-top"><span class="dot"></span><span>CURRENT SEASON</span></div>
         <b id="boardSeasonIndex">S01</b>
-        <strong id="boardSeasonName">「极光」Aurora</strong>
+        <strong id="boardSeasonName">「极光」</strong>
         <small id="boardSeasonDates">—</small>
         <div class="bsc-clock"><span id="seasonCountdown">—</span><small>REMAINING</small></div>
       </div>
@@ -413,7 +414,7 @@
     <div class="modal-head term-head">
       <div class="term-brandline">
         <div class="term-mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2"/><path d="M20 9 29.5 14.5v11L20 31l-9.5-5.5v-11L20 9Z" stroke="#E9C98B" stroke-width="1"/><circle cx="20" cy="20" r="2.4" fill="#EAFFF9"/></svg></div>
-        <div class="term-brandcopy"><b>AURORA ID</b><span>ACCESS CONTROL / S1 · AURORA</span></div>
+        <div class="term-brandcopy"><b>极光身份</b><span>ACCESS CONTROL / S1 · 极光</span></div>
       </div>
       <button class="modal-close" id="authModalClose" type="button" aria-label="关闭">✕</button>
     </div>
@@ -423,12 +424,12 @@
         <span>ARENA ACCESS CONTROL // build 2026.12</span>
       </div>
       <div class="term-runline" aria-hidden="true">
-        <span class="term-user">guest@aurora</span><span class="term-punct">:</span><span class="term-path">~</span><span class="term-pct">%</span><span class="term-command" id="authCommand">auth login</span><span class="term-caret"></span>
+        <span class="term-user">guest@jiguang</span><span class="term-punct">:</span><span class="term-path">~</span><span class="term-pct">%</span><span class="term-command" id="authCommand">auth login</span><span class="term-caret"></span>
       </div>
       <div class="term-output" id="authOutput" aria-live="polite"></div>
       <div class="term-title-block">
         <h2 id="authTitle">身份核验</h2>
-        <p id="authSub">输入邮箱与密码，验证 AURORA ID；验证通过后进入竞技场。</p>
+        <p id="authSub">输入邮箱与密码，验证极光身份；验证通过后进入竞技场。</p>
       </div>
       <div class="auth-tabs">
         <button class="auth-tab active" data-auth-tab="login" type="button">--login</button>
@@ -438,7 +439,7 @@
       <form id="authForm" autocomplete="on" novalidate>
         <div class="field term-field">
           <label for="authUsername"><span class="term-index" id="authEmailIndex">01</span> 邮箱 / EMAIL <span class="term-label-note">IDENTITY</span></label>
-          <div class="term-input-row"><span class="term-chevron">›</span><input id="authUsername" name="username" type="text" inputmode="email" autocomplete="username" maxlength="64" autocapitalize="none" spellcheck="false" placeholder="you@aurora.dev" aria-describedby="authIdentityHint authError" required></div>
+          <div class="term-input-row"><span class="term-chevron">›</span><input id="authUsername" name="username" type="text" inputmode="email" autocomplete="username" maxlength="64" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-describedby="authIdentityHint authError" required></div>
           <span class="term-hint" id="authIdentityHint">用于登录的邮箱；老账号可直接输入用户名</span>
         </div>
         <div class="field term-field" id="nicknameField" style="display:none">
@@ -456,7 +457,7 @@
         <div class="term-guest-copy"><b>// GUEST SHELL</b>只想看看？游客可以浏览题库、排行榜和音效库，但不能进入 1V1 匹配。</div>
         <button class="btn" id="guestBtn" type="button">游客浏览</button>
       </div>
-      <div class="term-footer"><span>Process completed.</span><span>AURORA / S1 · SECURE TTY</span></div>
+      <div class="term-footer"><span>Process completed.</span><span>极光 / S1 · SECURE TTY</span></div>
     </div>
   </div>
 </div>
@@ -479,10 +480,11 @@
 
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261203z185" defer></script>
-<script src="./assets/js/arena-api.js?v=20261203z185" defer></script>
-<script src="./assets/js/focus-guard.js?v=20261203z185" defer></script>
-<script src="./assets/js/arena-intro.js?v=20261203z185" defer></script>
-<script src="./assets/js/arena-app.js?v=20261203z185" defer></script>
+<script src="./assets/js/arena-data.js?v=20261203z186" defer></script>
+<script src="./assets/js/arena-api.js?v=20261203z186" defer></script>
+<script src="./assets/js/focus-guard.js?v=20261203z186" defer></script>
+<script src="./assets/js/arena-smooth.js?v=20261203z186" defer></script>
+<script src="./assets/js/arena-intro.js?v=20261203z186" defer></script>
+<script src="./assets/js/arena-app.js?v=20261203z186" defer></script>
 </body>
 </html>
