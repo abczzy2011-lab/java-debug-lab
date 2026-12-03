@@ -50,7 +50,7 @@
     soundAudio: null,
     killTimer: null,
     toastCount: 0,
-    admin: { data: null, loading: false, query: '', filter: 'all' }
+    admin: { data: null, loading: false, query: '', filter: 'all', metrics: null }
   };
 
   /* ---------------- 基础渲染 ---------------- */
@@ -781,6 +781,13 @@
     const data = state.admin.data;
     if (!data) return;
     const stats = data.stats || {};
+    const diag = $('#adminDiag');
+    if (diag) {
+      const metric = state.admin.metrics;
+      if (!metric) diag.textContent = 'OVERVIEW · 已读取';
+      else if (metric.error) diag.textContent = 'OVERVIEW · 请求失败 · ' + metric.error;
+      else diag.textContent = 'OVERVIEW · ' + metric.ms + 'ms · ' + num(stats.users, 0) + ' 账号 · ' + num(stats.cheatEvents, 0) + ' 事件 · ' + num(stats.penalties, 0) + ' 判罚';
+    }
     const statsEl = $('#adminStats');
     if (statsEl) {
       statsEl.innerHTML = '<div class="admin-stat"><b>' + num(stats.users, 0) + '</b><span>注册账号</span></div>'
@@ -838,12 +845,26 @@
       const body = $('#adminUsersBody');
       if (body) body.innerHTML = '<tr><td colspan="5" class="admin-empty">正在读取账号与作弊记录…</td></tr>';
     }
+    const started = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
     API.adminOverview().then(data => {
       state.admin.loading = false;
       state.admin.data = data;
+      state.admin.metrics = {
+        ms: Math.round(((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - started),
+        at: Date.now(),
+        error: ''
+      };
       renderAdminPanel();
     }).catch(err => {
       state.admin.loading = false;
+      state.admin.metrics = {
+        ms: Math.round(((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - started),
+        at: Date.now(),
+        error: String(err && err.message || '请求失败').slice(0, 40)
+      };
+      const diag = $('#adminDiag');
+      if (diag) diag.textContent = 'OVERVIEW · 请求失败 · ' + state.admin.metrics.error;
+      renderAdminPanel();
       toast(err.message || '开发者数据读取失败', 'error');
     });
   }
@@ -1303,6 +1324,7 @@
       key: 'match:' + m.id,
       matchId: m.id,
       mode: 'match',
+      debug: Boolean(state.user && state.user.isAdmin) && new URLSearchParams(location.search).has('fgdebug'),
       report: payload => API.antiCheatReport(payload),
       onFinal: arenaAntiCheatFinal,
       onExit: arenaAntiCheatExit,

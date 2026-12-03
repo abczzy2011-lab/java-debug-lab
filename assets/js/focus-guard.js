@@ -12,16 +12,17 @@
   const ARM_MS = 600;
   const STORE_TTL = 6 * 60 * 60 * 1000;
   const TAB_CHANNEL_PREFIX = 'arena_focus_guard_tab_v1:';
-  const POLL_MS = 1000;
-  const INTEGRITY_MS = 900;
+  const HEARTBEAT_MS = 750;
+  const DEBUG_LOG_LIMIT = 12;
 
   let active = null;
   let els = null;
   let listenersBound = false;
   let noticeTimer = null;
   let countdownTimer = null;
-  let pollTimer = null;
-  let integrityTimer = null;
+  let heartbeatTimer = null;
+  let debugEl = null;
+  let debugRaf = 0;
   let tabChannel = null;
   let tabId = '';
 
@@ -50,6 +51,151 @@
     try { localStorage.removeItem(storageKey(key)); } catch (err) {}
   }
 
+  function perfNow() {
+    return (window.performance && typeof performance.now === 'function') ? performance.now() : Date.now();
+  }
+
+  function newMetrics() {
+    return {
+      heartbeats: 0,
+      heartbeatCostMs: 0,
+      heartbeatCostMax: 0,
+      lastHeartbeatAt: 0,
+      maxGapMs: 0,
+      renders: 0,
+      reports: 0,
+      reportErrors: 0,
+      lastReportMs: 0
+    };
+  }
+
+  function debugEvent(kind, detail) {
+    if (!active || !active.debug) return;
+    active.events.push({
+      at: now(),
+      kind: String(kind || 'event'),
+      strike: Number(active.strikes || 0),
+      detail: String(detail || '')
+    });
+    if (active.events.length > DEBUG_LOG_LIMIT) active.events.shift();
+    scheduleDebug();
+  }
+
+  function debugClock(ts) {
+    try {
+      const d = new Date(Number(ts) || 0);
+      return [d.getHours(), d.getMinutes(), d.getSeconds()].map(function (n) {
+        return String(n).padStart(2, '0');
+      }).join(':');
+    } catch (err) {
+      return '—';
+    }
+  }
+
+  function debugSnapshot() {
+    const a = active;
+    const api = (window.ArenaAPI && window.ArenaAPI.metrics) || null;
+    if (!a) return { active: false, debug: false, state: null, metrics: null, api: api, events: [], ui: null };
+    const m = a.metrics || newMetrics();
+    const avg = m.heartbeats ? Math.round((m.heartbeatCostMs / m.heartbeats) * 100) / 100 : 0;
+    return {
+      active: true,
+      debug: Boolean(a.debug),
+      state: snapshot(),
+      metrics: {
+        heartbeats: m.heartbeats,
+        heartbeatAvgMs: avg,
+        heartbeatMaxMs: Math.round(m.heartbeatCostMax * 100) / 100,
+        lastGapMs: Math.round(m.maxGapMs),
+        reports: m.reports,
+        reportErrors: m.reportErrors,
+        lastReportMs: Math.round(m.lastReportMs),
+        renders: m.renders
+      },
+      api: api ? {
+        requests: api.requests,
+        errors: api.errors,
+        lastMs: api.lastMs,
+        lastPath: api.lastPath,
+        avgMs: api.requests ? Math.round((api.totalMs / api.requests) * 10) / 10 : 0
+      } : null,
+      events: (a.events || []).slice(),
+      ui: els ? {
+        overlayPresent: Boolean(els.overlay && els.overlay.isConnected),
+        overlayHidden: Boolean(els.overlay && els.overlay.hidden),
+        actionDisabled: Boolean(els.action && els.action.disabled),
+        overlayDisplay: (function () {
+          try { return getComputedStyle(els.overlay).display; } catch (err) { return '?'; }
+        })(),
+        documentHidden: Boolean(document.hidden),
+        hasFocus: Boolean(document.hasFocus()),
+        readyIn: Math.max(0, Math.ceil((Number(a.readyAt || 0) - now()) / 1000))
+      } : null
+    };
+  }
+
+  function ensureDebugUi() {
+    if (debugEl && debugEl.isConnected) return debugEl;
+    if (debugEl) {
+      try { debugEl.remove(); } catch (err) {}
+      debugEl = null;
+    }
+    debugEl = document.createElement('aside');
+    debugEl.id = 'fgDebug';
+    debugEl.className = 'fg-debug';
+    debugEl.hidden = true;
+    debugEl.setAttribute('aria-label', '反作弊调试面板');
+    debugEl.innerHTML = '<div class="fg-debug-head"><b>FG DEBUG</b><span id="fgDebugMode">IDLE</span></div>'
+      + '<div class="fg-debug-grid">'
+      + '<div><span>STRIKE</span><b id="fgDebugStrike">0 / 3</b></div>'
+      + '<div><span>HEARTBEAT</span><b id="fgDebugBeat">—</b></div>'
+      + '<div><span>COST</span><b id="fgDebugCost">—</b></div>'
+      + '<div><span>API</span><b id="fgDebugApi">—</b></div>'
+      + '<div><span>REPORT</span><b id="fgDebugReport">—</b></div>'
+      + '<div><span>UI</span><b id="fgDebugUi">—</b></div>'
+      + '</div>'
+      + '<div class="fg-debug-log" id="fgDebugLog"></div>';
+    document.body.appendChild(debugEl);
+    return debugEl;
+  }
+
+  function renderDebug() {
+    if (debugRaf) {
+      cancelAnimationFrame(debugRaf);
+      debugRaf = 0;
+    }
+    if (!active || !active.debug) {
+      if (debugEl) debugEl.hidden = true;
+      return;
+    }
+    const el = ensureDebugUi();
+    el.hidden = false;
+    const snap = debugSnapshot();
+    const m = snap.metrics || {};
+    const ui = snap.ui || {};
+    const api = snap.api || {};
+    const mode = active.finalized ? 'FINAL' : active.mode.toUpperCase();
+    el.querySelector('#fgDebugMode').textContent = mode;
+    el.querySelector('#fgDebugStrike').textContent = String(active.strikes) + ' / 3';
+    el.querySelector('#fgDebugBeat').textContent = String(m.heartbeats) + ' · ' + String(m.lastGapMs) + 'ms';
+    el.querySelector('#fgDebugCost').textContent = String(m.heartbeatAvgMs || 0) + 'ms avg · ' + String(m.heartbeatMaxMs || 0) + 'ms max';
+    el.querySelector('#fgDebugApi').textContent = api.lastMs == null ? '—' : String(api.lastMs) + 'ms · ' + String(api.requests || 0) + ' req';
+    el.querySelector('#fgDebugReport').textContent = String(m.reports || 0) + ' sent · ' + String(m.lastReportMs || 0) + 'ms';
+    el.querySelector('#fgDebugUi').textContent = (ui.overlayPresent ? 'overlay ok' : 'overlay lost') + ' · ' + (ui.actionDisabled ? 'lock' : 'ready') + ' · ' + (ui.documentHidden ? 'hidden' : 'vis');
+    const log = (snap.events || []).slice(-6).map(function (event) {
+      return '<div><span>' + debugClock(event.at) + '</span> ' + event.kind + ' → ' + event.strike + (event.detail ? ' · ' + event.detail : '') + '</div>';
+    }).join('');
+    el.querySelector('#fgDebugLog').innerHTML = log || '<div>等待事件…</div>';
+  }
+
+  function scheduleDebug() {
+    if (!active || !active.debug || debugRaf) return;
+    debugRaf = requestAnimationFrame(function () {
+      debugRaf = 0;
+      renderDebug();
+    });
+  }
+
   function pruneStores() {
     try {
       const stale = [];
@@ -66,7 +212,7 @@
   }
 
   function ensureUi() {
-    if (els && els.overlay && els.action && document.body.contains(els.overlay) && document.body.contains(els.action)) return els;
+    if (els && els.overlay && els.action && els.overlay.isConnected && els.action.isConnected) return els;
     if (els) {
       try { els.overlay.remove(); } catch (err) {}
       try { els.notice.remove(); } catch (err) {}
@@ -147,6 +293,8 @@
     if (!ui || !active) return;
     active.finalizing = false;
     active.mode = 'warn';
+    if (active.metrics) active.metrics.renders += 1;
+    debugEvent('render', 'warning');
     ui.overlay.hidden = false;
     ui.title.textContent = '检测到你离开了答题页';
     ui.body.textContent = active.opts.mode === 'team'
@@ -184,6 +332,8 @@
     active.finalizing = true;
     ui.notice.hidden = true;
     active.mode = 'final';
+    if (active.metrics) active.metrics.renders += 1;
+    debugEvent('render', active.finalReason || 'final');
     ui.overlay.hidden = false;
     const tampered = active.finalReason === 'ui-tamper';
     if (tampered) {
@@ -256,7 +406,22 @@
       event: kind,
       at: now()
     };
-    Promise.resolve(active.opts.report(payload)).then(res => {
+    const started = perfNow();
+    let pending;
+    try {
+      pending = active.opts.report(payload);
+    } catch (err) {
+      if (active.metrics) active.metrics.reportErrors += 1;
+      debugEvent('report-error', 'sync');
+      return;
+    }
+    if (active.metrics) active.metrics.reports += 1;
+    debugEvent('report', kind);
+    Promise.resolve(pending).then(res => {
+      if (active) {
+        if (active.metrics) active.metrics.lastReportMs = perfNow() - started;
+        debugEvent('server', res && res.penalty ? res.penalty : ('strikes=' + (res && res.strikes)));
+      }
       if (!active || active.finalized) return;
       if (!res) return;
       const serverStrikes = Number(res.strikes);
@@ -269,7 +434,10 @@
         }
       }
       if (res.penalty && active.strikes >= MAX_STRIKES) finalize('server-penalty');
-    }).catch(() => {});
+    }).catch(() => {
+      if (active && active.metrics) active.metrics.reportErrors += 1;
+      debugEvent('report-error', 'async');
+    });
   }
 
   function addStrike(kind) {
@@ -280,6 +448,7 @@
     active.lastEventAt = t;
     active.strikes = Math.min(MAX_STRIKES, active.strikes + 1);
     saveStrikes(active.key, active.strikes);
+    debugEvent(kind, 'strike');
     reportStrike(kind);
     if (active.strikes >= MAX_STRIKES) finalize('strike');
     else {
@@ -293,6 +462,8 @@
     active.finalized = true;
     active.finalReason = reason || 'strike';
     renderFinal();
+    debugEvent('final', active.finalReason);
+    stopHeartbeat();
     const opts = active.opts;
     const info = snapshot();
     let pending;
@@ -390,6 +561,7 @@
     active.finalReady = true;
     active.finalReason = 'duplicate-tab';
     active.mode = 'final';
+    stopHeartbeat();
     active.opts = Object.assign({}, active.opts, {
       finalTitle: '同一对局已在另一个标签页打开',
       finalBody: '监考只允许一个标签页作答。请关闭另一个标签页后再进入本局；本标签页不会继续答题，也不会记录判罚。',
@@ -465,6 +637,47 @@
     }
   }
 
+  /*
+   * 单心跳替代原来的 pollFocus + checkIntegrity 两个定时器：
+   * - 1.33 次/秒，而不是 2.11 次/秒回调；
+   * - 焦点轮询从 1000ms 收紧到 750ms，切屏检测反而更快；
+   * - 页面隐藏时跳过 UI 完整性检查，减少不可见状态下的样式计算。
+   */
+  function heartbeat() {
+    if (!active) return;
+    if (active.finalized) {
+      stopHeartbeat();
+      return;
+    }
+    const a = active;
+    const t0 = perfNow();
+    if (!a.metrics) a.metrics = newMetrics();
+    const metrics = a.metrics;
+    if (metrics.lastHeartbeatAt) {
+      const gap = t0 - metrics.lastHeartbeatAt;
+      if (gap > metrics.maxGapMs) metrics.maxGapMs = gap;
+    }
+    metrics.lastHeartbeatAt = t0;
+    metrics.heartbeats += 1;
+    pollFocus();
+    if (!document.hidden) checkIntegrity();
+    const cost = perfNow() - t0;
+    metrics.heartbeatCostMs += cost;
+    if (cost > metrics.heartbeatCostMax) metrics.heartbeatCostMax = cost;
+    if (a.debug && metrics.heartbeats % 2 === 0) scheduleDebug();
+  }
+
+  function startHeartbeat() {
+    if (heartbeatTimer) return;
+    heartbeatTimer = setInterval(heartbeat, HEARTBEAT_MS);
+  }
+
+  function stopHeartbeat() {
+    if (!heartbeatTimer) return;
+    clearInterval(heartbeatTimer);
+    heartbeatTimer = null;
+  }
+
   function onFreeze() {
     if (!active || active.finalized) return;
     active.away = true;
@@ -496,8 +709,6 @@
     window.addEventListener('storage', onStorage);
     document.addEventListener('freeze', onFreeze);
     document.addEventListener('resume', onResume);
-    pollTimer = setInterval(pollFocus, POLL_MS);
-    integrityTimer = setInterval(checkIntegrity, INTEGRITY_MS);
   }
 
   const FocusGuard = {
@@ -506,6 +717,9 @@
       if (!opts.key || !opts.matchId) throw new Error('FocusGuard.start requires key and matchId');
       if (active && active.key === opts.key && !active.finalized) {
         active.opts = Object.assign({}, active.opts, opts);
+        active.debug = Boolean(active.debug || opts.debug);
+        startHeartbeat();
+        if (active.debug) { ensureDebugUi(); renderDebug(); }
         return;
       }
       if (active) this.stop({ clear: false });
@@ -526,7 +740,10 @@
         blocked: false,
         finalized: false,
         finalizing: false,
-        finalReady: false
+        finalReady: false,
+        debug: Boolean(opts.debug),
+        events: [],
+        metrics: newMetrics()
       };
       if (ui) {
         ui.overlay.hidden = true;
@@ -540,6 +757,8 @@
           + (active.opts.mode === 'team' ? '被移出本局' : '判负'));
       }
       openTabChannel(active.key);
+      startHeartbeat();
+      if (active.debug) { ensureDebugUi(); renderDebug(); }
       if (active.strikes >= MAX_STRIKES) {
         // 刷新后仍保留第 3 次记录：直接进入判罚层。
         finalize('restored');
@@ -550,13 +769,17 @@
     stop(options) {
       const opts = options || {};
       if (!active) {
+        stopHeartbeat();
         closeTabChannel();
+        if (debugEl) debugEl.hidden = true;
         if (els) { els.overlay.hidden = true; els.notice.hidden = true; }
         return;
       }
       const key = active.key;
       active = null;
+      stopHeartbeat();
       closeTabChannel();
+      if (debugEl) debugEl.hidden = true;
       if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
       if (noticeTimer) { clearTimeout(noticeTimer); noticeTimer = null; }
       if (els) {
@@ -568,7 +791,10 @@
 
     active() { return Boolean(active && !active.finalized); },
     state() { return snapshot(); },
+    debugSnapshot() { return debugSnapshot(); },
     _test: {
+      heartbeat,
+      debugSnapshot,
       addStrike,
       finalize,
       reset() {
@@ -584,8 +810,12 @@
         window.removeEventListener('storage', onStorage);
         document.removeEventListener('freeze', onFreeze);
         document.removeEventListener('resume', onResume);
-        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
-        if (integrityTimer) { clearInterval(integrityTimer); integrityTimer = null; }
+        stopHeartbeat();
+        if (debugEl) {
+          try { debugEl.remove(); } catch (err) {}
+          debugEl = null;
+        }
+        if (debugRaf) { cancelAnimationFrame(debugRaf); debugRaf = 0; }
         closeTabChannel();
       }
     }

@@ -70,6 +70,15 @@
     } catch (err) {}
   }
 
+  /* 页面不可见时暂停背景动画，减少隐藏标签页的合成与样式开销。 */
+  function syncVisibility() {
+    root.classList.toggle('arena-page-hidden', !!document.hidden);
+  }
+  if (document.addEventListener) {
+    document.addEventListener('visibilitychange', syncVisibility, { passive: true });
+  }
+  syncVisibility();
+
   function reducedMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }

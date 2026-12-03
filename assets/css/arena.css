@@ -63,6 +63,17 @@ img{max-width:100%;display:block}
 .beam-2{bottom:-16%;right:-10%;background:linear-gradient(90deg,#a3e635,#38bdf8);animation-delay:-7s}
 .beam-3{top:38%;left:42%;width:30vw;height:18vh;background:#a78bfa;opacity:.1;animation-delay:-3s}
 @keyframes beamFloat{to{transform:rotate(-8deg) translate3d(4vw,3vh,0) scale(1.12)}}
+html.arena-page-hidden .aurora-beam,
+html.arena-page-hidden .tesseract,
+html.arena-page-hidden .tesseract .cube.inner,
+html.arena-page-hidden .ring-a,
+html.arena-page-hidden .ring-b,
+html.arena-page-hidden .tag-a,
+html.arena-page-hidden .tag-b,
+html.arena-page-hidden .tag-c,
+html.arena-page-hidden .radar-sweep,
+html.arena-page-hidden .radar-dot,
+html.arena-page-hidden .season-pill .dot{animation-play-state:paused!important}
 .arena-noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.055;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 

@@ -7,12 +7,14 @@
 <meta name="color-scheme" content="dark light">
 <title>竞技场 · 极光 Aurora | 1V1 / 2V2 编程竞技</title>
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
-<script src="./assets/js/arena-theme.js?v=20261203z182b"></script>
-<link rel="preload" href="./assets/css/arena.css?v=20261203z182b" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z182b">
-<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z182b">
-<link rel="stylesheet" href="./assets/css/focus-guard.css?v=20261203z182b">
-<link rel="stylesheet" href="./assets/css/admin.css?v=20261203z182b">
+<link rel="preconnect" href="https://java-arena-api.abczzy2011.workers.dev" crossorigin>
+<link rel="dns-prefetch" href="//java-arena-api.abczzy2011.workers.dev">
+<script src="./assets/js/arena-theme.js?v=20261203z183"></script>
+<link rel="preload" href="./assets/css/arena.css?v=20261203z183" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261203z183">
+<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z183">
+<link rel="stylesheet" href="./assets/css/focus-guard.css?v=20261203z183">
+<link rel="stylesheet" href="./assets/css/admin.css?v=20261203z183">
 </head>
 <body>
 <div class="arena-bg" aria-hidden="true">
@@ -39,9 +41,9 @@
     <span class="dot"></span><span id="seasonPillText">S1 · 「极光」Aurora</span>
   </button>
   <nav class="top-nav" aria-label="主导航">
-    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z182b" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
+    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z183" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
     <button class="nav-btn active" data-view="home" type="button">竞技场</button>
-    <a class="nav-btn" href="./team.html?v=20261203z182b">2V2 团队战</a>
+    <a class="nav-btn" href="./team.html?v=20261203z183">2V2 团队战</a>
     <button class="nav-btn" data-view="board" type="button">排行榜</button>
     <button class="nav-btn" data-view="sounds" type="button">音效库</button>
     <button class="nav-btn" data-view="profile" type="button">个人主页</button>
@@ -70,7 +72,7 @@
         <div class="hero-cta">
           <button class="btn btn-primary btn-lg" id="heroMatchBtn" type="button">开始 1V1 匹配 <span class="arw">→</span></button>
           <button class="btn btn-ghost btn-lg" id="heroBotBtn" type="button"><span class="hero-bot-glyph">⌁</span> 人机对战</button>
-          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z182b"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
+          <a class="btn btn-ghost btn-lg" href="./team.html?v=20261203z183"><span class="hero-bot-glyph">2</span> 2V2 团队战</a>
           <button class="btn btn-ghost btn-lg" data-view="board" type="button">查看天梯</button>
         </div>
         <div class="hero-stats">
@@ -271,6 +273,7 @@
         <label class="admin-reason"><span>封禁原因</span><input id="adminBanReason" type="text" maxlength="80" placeholder="可选，默认：开发者手动封禁"></label>
         <button class="btn btn-ghost btn-sm" id="adminRefreshBtn" type="button">刷新列表</button>
       </div>
+      <div class="admin-diag" id="adminDiag" aria-live="polite">OVERVIEW · 等待请求</div>
       <div class="admin-table-wrap">
         <table class="admin-table">
           <thead><tr><th>账号</th><th>战绩</th><th>作弊记录</th><th>状态</th><th>封禁操作</th></tr></thead>
@@ -414,9 +417,9 @@
 
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261203z182b" defer></script>
-<script src="./assets/js/arena-api.js?v=20261203z182b" defer></script>
-<script src="./assets/js/focus-guard.js?v=20261203z182b" defer></script>
-<script src="./assets/js/arena-app.js?v=20261203z182b" defer></script>
+<script src="./assets/js/arena-data.js?v=20261203z183" defer></script>
+<script src="./assets/js/arena-api.js?v=20261203z183" defer></script>
+<script src="./assets/js/focus-guard.js?v=20261203z183" defer></script>
+<script src="./assets/js/arena-app.js?v=20261203z183" defer></script>
 </body>
 </html>

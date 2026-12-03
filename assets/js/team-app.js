@@ -250,7 +250,7 @@
     if (!slot) return;
     if (state.user) {
       const name = state.user.nickname || state.user.username || 'PLAYER';
-      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z182b" title="打开 1V1 个人主页">'
+      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z183" title="打开 1V1 个人主页">'
         + '<img src="' + esc(avatar(state.user)) + '" alt="">'
         + '<div><b>' + esc(name) + '</b><small>' + esc(rankOf(state.user.rating).current.name) + ' · READY</small></div></a>'
         + '<button class="btn btn-ghost btn-sm" id="teamLogoutBtn" type="button">退出</button>';
@@ -1339,6 +1339,7 @@
       key: 'team:' + match.id,
       matchId: match.id,
       mode: 'team',
+      debug: Boolean(state.user && state.user.isAdmin) && new URLSearchParams(location.search).has('fgdebug'),
       report: payload => API.antiCheatReport(payload),
       onFinal: teamAntiCheatFinal,
       onExit: teamAntiCheatExit,
@@ -3204,7 +3205,7 @@
       }).join('') + '</div>'
       + '<div class="result-actions"><button class="btn btn-primary" id="teamRematchBtn" type="button">再来一局 2V2</button>'
       + '<button class="btn btn-ghost" id="teamBackBtn" type="button">返回配置</button>'
-      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z182b">回到 1V1</a></div>'
+      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z183">回到 1V1</a></div>'
       + '<p class="result-note">' + note + '</p>';
     const again = $('#teamRematchBtn');
     if (again) again.addEventListener('click', () => {

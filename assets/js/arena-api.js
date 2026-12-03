@@ -14,11 +14,16 @@
     return (localStorage.getItem(BASE_KEY) || DEFAULT_BASE).replace(/\/$/, '');
   }
 
+  function elapsedClock() {
+    return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  }
+
   class ArenaApi {
     constructor() {
       this.base = base();
       this.token = localStorage.getItem(TOKEN_KEY) || '';
       this.timeout = 12000;
+      this.metrics = { requests: 0, totalMs: 0, errors: 0, lastMs: 0, lastPath: '', lastAt: 0 };
     }
     setBase(url) {
       if (!url) return;
@@ -40,6 +45,8 @@
       if (auth && this.token) headers['Authorization'] = 'Bearer ' + this.token;
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), timeout);
+      const startedAt = elapsedClock();
+      this.metrics.requests += 1;
       let res, text;
       try {
         res = await fetch(this.base + path, {
@@ -52,15 +59,27 @@
         text = await res.text();
       } catch (err) {
         clearTimeout(timer);
+        const elapsed = elapsedClock() - startedAt;
+        this.metrics.lastMs = Math.round(elapsed);
+        this.metrics.totalMs += elapsed;
+        this.metrics.lastPath = method + ' ' + path;
+        this.metrics.lastAt = Date.now();
+        this.metrics.errors += 1;
         const e = new Error(err.name === 'AbortError' ? '竞技场服务器响应超时' : '无法连接竞技场服务器');
         e.code = 'NETWORK';
         e.cause = err;
         throw e;
       }
       clearTimeout(timer);
+      const elapsed = elapsedClock() - startedAt;
+      this.metrics.lastMs = Math.round(elapsed);
+      this.metrics.totalMs += elapsed;
+      this.metrics.lastPath = method + ' ' + path;
+      this.metrics.lastAt = Date.now();
       let data = null;
       try { data = text ? JSON.parse(text) : {}; } catch (e) { data = { raw: text }; }
       if (!res.ok) {
+        this.metrics.errors += 1;
         if (res.status === 401) this.clearToken();
         const msg = (data && (data.error || data.message)) || `请求失败（${res.status}）`;
         const err = new Error(msg);

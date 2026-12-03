@@ -172,3 +172,14 @@ html[data-theme="light"] .ban-banner small{color:#7A3944}
   html[data-theme="light"] .admin-user-card-grid b{color:#0E6F82}
   html[data-theme="light"] .admin-user-card-grid b.danger{color:#B42338}
 }
+
+/* 开发者控制台请求耗时 / 事件诊断行（只读，不占表格列宽）。 */
+.admin-diag{
+  display:flex;align-items:center;gap:6px;margin:10px 0 0;padding:6px 8px;
+  border-left:2px solid rgba(110,247,223,.42);border-radius:0 5px 5px 0;
+  background:rgba(110,247,223,.045);color:var(--a-muted,#738894);
+  font-family:var(--a-mono);font-size:8.5px;letter-spacing:.08em;
+}
+html[data-theme="light"] .admin-diag{
+  border-left-color:rgba(14,111,130,.44);background:rgba(14,111,130,.05);color:#647873;
+}
