@@ -412,10 +412,11 @@
     $('#heroSeason').textContent = 'SEASON ' + pad2(state.season.index) + ' · ' + (state.season.nameZh || '极光');
     $('#profileSeasonIndex').textContent = pad2(state.season.index);
     $('#profileSeasonName').textContent = seasonName(state.season);
-    $('#boardHeroSub').textContent = seasonLabel(state.season) + ' · 按评分排序。段位由 rating 决定；每赛季降两个段位，段位层级与阈值不变。';
+    $('#boardHeroSub').textContent = seasonLabel(state.season) + ' · 按评分排序。每局按段位、对手强度与表现结算；段位层级与阈值不变。';
     $('#homeBoardSub').textContent = 'S' + state.season.index + ' · ' + (state.season.nameZh || '极光') + ' · 实时排名 · 每赛季降两段';
     $('#seasonInfo').innerHTML = '<b style="color:var(--a-gold)">' + esc(seasonLabel(state.season)) + '</b><br>'
       + '<b style="color:var(--a-mint)">每赛季降两个段位：</b>新赛季首次结算时 rating 自动下降两档（最低停在青铜）；段位层级 青铜→白银→黄金→铂金→钻石→星耀→极光 与阈值保持不变。每个赛季独立记录赛季积分与赛季榜单。<br>'
+      + '<b style="color:var(--a-cyan)">动态结算：</b>每局综合段位、对手强度、比分差、命中率/速度与连胜；段位越高，加分越少、扣分越重。<br>'
       + (state.season.startsAt ? '开始：' + esc(fmtDate(state.season.startsAt)) + '<br>' : '')
       + (state.season.endsAt ? '结束：' + esc(fmtDate(state.season.endsAt)) : '状态：进行中');
     renderBoardMeta();
@@ -1238,7 +1239,7 @@
     const diff = D.botDifficulty(s.difficulty);
     const body = $('#matchModalBody');
     body.innerHTML = '<div class="match-kind">'
-      + '<button class="match-kind-btn ' + (!isBot ? 'active' : '') + '" data-set-opponent="human" type="button"><span class="mk-en">RANKED</span><b>真人匹配</b><small>ELO · 赛季积分</small></button>'
+      + '<button class="match-kind-btn ' + (!isBot ? 'active' : '') + '" data-set-opponent="human" type="button"><span class="mk-en">RANKED</span><b>真人匹配</b><small>动态 MMR · 赛季积分</small></button>'
       + '<button class="match-kind-btn ' + (isBot ? 'active' : '') + '" data-set-opponent="bot" type="button"><span class="mk-en">AI DUEL</span><b>人机对战</b><small>4 档 AI 难度</small></button></div>'
       + '<div class="modal-sec"><div class="modal-sec-title"><b>选择语言 / LANGUAGE</b><span>4 AVAILABLE</span></div>'
       + '<div class="choice-cards lang-choice">' + D.LANGUAGES.map(l =>
@@ -2006,8 +2007,9 @@
       : outcome === 'loss'
         ? (tieBreak ? '同分 · 用时判定负' : '惜败')
         : '平局';
-    let delta = m.me && m.me.delta != null ? num(m.me.delta, 0) : 0;
-    if (!delta && m.status === 'finished' && winnerId) delta = g.isBot ? (outcome === 'win' ? 12 : -10) : (outcome === 'win' ? 24 : -24);
+    let delta = m.me && m.me.delta != null ? num(m.me.delta, 0) : null;
+    if (delta == null && m.status === 'finished' && winnerId) delta = g.isBot ? (outcome === 'win' ? 12 : -10) : (outcome === 'win' ? 24 : -24);
+    if (delta == null) delta = 0;
     let pts = m.me && (m.me.seasonPointsDelta != null ? m.me.seasonPointsDelta : m.me.pointsDelta);
     if (pts == null) pts = outcome === 'win' ? 30 : outcome === 'draw' ? 10 : 5;
     const mode = D.MODES[m.mode || g.mode] || D.MODES.quiz;
@@ -2015,6 +2017,14 @@
     const botDiff = D.botDifficulty(m.botDifficulty || g.botDifficulty || (oppProfile && oppProfile.difficulty));
     const note = customNote || (error ? '结算请求异常：' + error + '。本局以本地分数展示，可能未写入服务器。' : (m.me && m.me.local ? (m.note || '本局为本地结算。') : '本局已写入赛季战绩。'));
     const deltaCls = delta < 0 ? 'neg' : '';
+    const beforeRating = state.user ? num(state.user.rating, 1000) : null;
+    const afterRating = beforeRating != null ? Math.max(100, beforeRating + delta) : num(myProfile.rating, 1000);
+    const beforeRank = rankOf(beforeRating != null ? beforeRating : afterRating);
+    const afterRank = rankOf(afterRating);
+    const rankLine = beforeRating == null ? '' : (afterRank.current.name !== beforeRank.current.name
+      ? (afterRank.current.min > beforeRank.current.min ? '晋级至 ' : '跌至 ') + afterRank.current.name + ' ' + afterRank.current.en
+      : (afterRank.next ? '距 ' + afterRank.next.name + ' 还差 ' + Math.max(0, afterRank.next.min - afterRating) + ' 分' : '已达极光顶段'));
+    const rankCls = afterRank.current.min < beforeRank.current.min ? 'neg' : 'gold';
     $('#resultCard').className = 'result-card ' + (outcome === 'loss' ? 'defeat' : '');
     $('#resultInner').innerHTML = '<div class="result-kicker">' + (m.isBot ? 'AI MIRROR · ' + botDiff.en : 'RANKED 1V1') + ' · ' + esc(lang.name) + ' · ' + esc(mode.en) + '</div>'
       + '<div class="result-title">' + label + '</div><div class="result-sub">' + zh + ' · ' + esc(mode.name) + ' · ' + (m.isBot ? 'AI 镜像 · ' + botDiff.name : '真人对手') + '</div>'
@@ -2022,12 +2032,13 @@
       + '<div class="rs-vs">VS</div>'
       + '<div class="rs-side right"><img src="' + esc(avatarOf(oppProfile)) + '" alt=""><div class="rs-name">' + esc(userDisplay(oppProfile)) + '</div><div class="rs-score">' + oppScore + '</div></div></div>'
       + '<div class="result-deltas"><div class="rd-chip"><span>RATING</span><b class="' + deltaCls + '">' + (delta > 0 ? '+' : '') + delta + '</b></div>'
+      + '<div class="rd-chip"><span>RANK</span><b class="' + rankCls + '">' + esc(afterRank.current.name) + '</b></div>'
       + '<div class="rd-chip"><span>SEASON PTS</span><b class="gold">+' + pts + '</b></div>'
       + '<div class="rd-chip"><span>MAX STREAK</span><b>' + g.maxStreak + '</b></div></div>'
       + '<div class="result-actions"><button class="btn btn-primary btn-md" data-result-action="again" type="button">再来一局</button>'
       + '<button class="btn btn-ghost btn-md" data-result-action="home" type="button">返回竞技场</button>'
       + '<button class="btn btn-ghost btn-md" data-result-action="board" type="button">看排行</button></div>'
-      + '<div class="result-meta">' + (tieBreak ? '双方同分，服务端按完成用时判定胜负。<br>' : '') + esc(note) + '<br>' + esc(seasonLabel(state.season)) + ' · MATCH ' + esc(String(m.id || '').slice(0, 8)) + '</div>';
+      + '<div class="result-meta">' + (tieBreak ? '双方同分，服务端按完成用时判定胜负。<br>' : '') + (rankLine ? '段位进度：' + esc(rankLine) + '<br>' : '') + esc(note) + '<br>' + esc(seasonLabel(state.season)) + ' · MATCH ' + esc(String(m.id || '').slice(0, 8)) + '</div>';
     $('#resultOverlay').classList.add('open');
     document.body.classList.add('no-scroll');
     if (state.user && (!m.me || !m.me.local)) setTimeout(() => loadMe(true), 700);

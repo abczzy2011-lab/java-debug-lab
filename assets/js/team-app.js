@@ -250,7 +250,7 @@
     if (!slot) return;
     if (state.user) {
       const name = state.user.nickname || state.user.username || 'PLAYER';
-      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z183" title="打开 1V1 个人主页">'
+      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z195" title="打开 1V1 个人主页">'
         + '<img src="' + esc(avatar(state.user)) + '" alt="">'
         + '<div><b>' + esc(name) + '</b><small>' + esc(rankOf(state.user.rating).current.name) + ' · READY</small></div></a>'
         + '<button class="btn btn-ghost btn-sm" id="teamLogoutBtn" type="button">退出</button>';
@@ -3200,8 +3200,8 @@
       ? '<div class="result-mvp"><span>本局 MVP</span><b>' + esc((mvp.profile && (mvp.profile.nickname || mvp.profile.username)) || 'PLAYER') + '</b><em>' + Number(mvp.score || 0) + ' pts</em></div>'
       : '';
     const note = m.mode === 'coop'
-      ? '合作结算：每题取团队提交分，AI 队友不参与输出或计分；胜 +25 赛季分 / 平 +8 / 负 +3，个人 rating 胜 +10 / 负 -8。'
-      : '各自输出：团队分为两名队员个人分相加；胜 +25 赛季分 / 平 +8 / 负 +3，个人 rating 胜 +10 / 负 -8。';
+      ? '合作结算：每题取团队提交分，AI 队友不参与输出或计分；个人 rating 按段位、对手强度、团队分差与表现结算，战队 rating 只在与真人战队对局时结算。'
+      : '各自输出：团队分为两名队员个人分相加；个人 rating 按段位、对手强度、团队分差与个人贡献结算，战队 rating 只在与真人战队对局时结算。';
     const box = $('#teamResultInner');
     if (!box) return;
     box.innerHTML = '<div class="result-kicker">2V2 · MATCH COMPLETE · ' + esc((AD.language(m.language) || {}).name || m.language).toUpperCase() + '</div>'
@@ -3228,7 +3228,7 @@
       }).join('') + '</div>'
       + '<div class="result-actions"><button class="btn btn-primary" id="teamRematchBtn" type="button">再来一局 2V2</button>'
       + '<button class="btn btn-ghost" id="teamBackBtn" type="button">返回配置</button>'
-      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z183">回到 1V1</a></div>'
+      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z195">回到 1V1</a></div>'
       + '<p class="result-note">' + note + '</p>';
     const again = $('#teamRematchBtn');
     if (again) again.addEventListener('click', () => {
