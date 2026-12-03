@@ -719,10 +719,17 @@
     if (until > Date.now()) return '封禁至 ' + adminTime(until);
     return '';
   }
+  function cheatFlagged(u) {
+    const c = (u && u.cheat) || {};
+    return num(c.penaltyMatches, 0) > 0 || num(c.events, 0) >= 3;
+  }
   function adminCheatLabel(u) {
     const c = (u && u.cheat) || {};
     const max = num(c.maxStrike, 0);
-    if (max >= 3) return max + '/3 · 已触发';
+    const events = num(c.events, 0);
+    const penalties = num(c.penaltyMatches, 0);
+    if (penalties > 0) return '已触发 · ' + penalties + ' 场';
+    if (events >= 3) return '累计 ' + events + ' 次';
     if (max > 0) return max + '/3 · 观察中';
     return '—';
   }
@@ -731,7 +738,7 @@
     if (!data) return [];
     const q = String(state.admin.query || '').trim().toLowerCase();
     return (data.users || []).filter(u => {
-      if (state.admin.filter === 'cheat' && num(u.cheat && u.cheat.maxStrike, 0) < 3) return false;
+      if (state.admin.filter === 'cheat' && !cheatFlagged(u)) return false;
       if (state.admin.filter === 'banned' && !u.banned) return false;
       if (!q) return true;
       return [u.username, u.nickname, u.id].join(' ').toLowerCase().includes(q);
@@ -751,7 +758,7 @@
     let out = '';
     if (u.isAdmin) out += '<span class="admin-badge admin">DEVELOPER</span>';
     if (u.banned) out += '<span class="admin-badge ban">封禁中</span>';
-    if (num(u.cheat && u.cheat.maxStrike, 0) >= 3) out += '<span class="admin-badge cheat">作弊 ≥3</span>';
+    if (cheatFlagged(u)) out += '<span class="admin-badge cheat">作弊 ≥3</span>';
     return out || '<span class="admin-badge ok">正常</span>';
   }
 
@@ -764,7 +771,7 @@
       + '<div class="admin-user-card-grid">'
       + '<div><b>' + num(u.rating, 1000) + '</b><span>RATING</span></div>'
       + '<div><b>' + num(u.wins, 0) + ' / ' + num(u.losses, 0) + '</b><span>W / L</span></div>'
-      + '<div><b class="' + (num(c.maxStrike, 0) >= 3 ? 'danger' : '') + '">' + esc(adminCheatLabel(u)) + '</b><span>作弊记录</span></div>'
+      + '<div><b class="' + (cheatFlagged(u) ? 'danger' : '') + '">' + esc(adminCheatLabel(u)) + '</b><span>作弊记录</span></div>'
       + '<div><b>' + num(c.events, 0) + '</b><span>次事件</span></div>'
       + '</div>'
       + adminControls(u)
@@ -791,7 +798,7 @@
           + '<small>' + esc(u.nickname || '') + ' · ' + esc(adminTime(u.createdAt)) + '</small>'
           + '<small title="' + esc(u.id) + '">ID ' + esc(String(u.id || '').slice(0, 10)) + '…</small></div></div></td>'
           + '<td><div class="admin-record"><b>' + num(u.rating, 1000) + '</b><small>' + num(u.wins, 0) + ' W / ' + num(u.losses, 0) + ' L</small></div></td>'
-          + '<td><div class="admin-record"><b class="' + (num(c.maxStrike, 0) >= 3 ? 'danger' : '') + '">' + esc(adminCheatLabel(u)) + '</b>'
+          + '<td><div class="admin-record"><b class="' + (cheatFlagged(u) ? 'danger' : '') + '">' + esc(adminCheatLabel(u)) + '</b>'
           + '<small>' + num(c.events, 0) + ' 次事件 · ' + num(c.penaltyMatches, 0) + ' 场判罚</small>'
           + '<small>' + (c.lastAt ? '最后 ' + esc(adminTime(c.lastAt)) : '暂无记录') + '</small></div></td>'
           + '<td>' + adminBadges(u) + '</td>'
