@@ -47,6 +47,10 @@
 .admin-toolbar input:focus,.admin-toolbar select:focus{border-color:var(--a-line-strong);box-shadow:0 0 0 3px rgba(110,247,223,.09)}
 .admin-search input{width:210px}
 .admin-filter select{width:150px}
+.admin-unban{flex:1;min-width:230px}
+.admin-unban-row{display:flex;gap:8px;align-items:center}
+.admin-unban-row input{width:100%;min-width:0}
+.admin-unban-row .btn{margin-left:0;white-space:nowrap}
 .admin-reason{flex:1;min-width:200px}
 .admin-reason input{width:100%}
 .admin-toolbar .btn{margin-left:auto}
@@ -141,7 +145,8 @@ html[data-theme="light"] .ban-banner small{color:#7A3944}
   .admin-stat-strip{width:100%;justify-content:flex-start}
   .admin-stat{flex:1;min-width:0;text-align:left}
   .admin-toolbar{flex-direction:column;align-items:stretch}
-  .admin-search input,.admin-filter select,.admin-reason{width:100%}
+  .admin-search input,.admin-filter select,.admin-unban,.admin-reason{width:100%}
+  .admin-unban-row .btn{width:auto}
   .admin-toolbar .btn{width:100%;margin-left:0}
   .admin-table{min-width:720px;font-size:11px}
   .admin-cheat-list{grid-template-columns:1fr}

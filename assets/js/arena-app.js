@@ -956,19 +956,46 @@
     }
   }
   async function adminUnbanUser(userId) {
-    if (!state.user || !state.user.isAdmin) return;
+    if (!state.user || !state.user.isAdmin) return false;
     const id = String(userId || '');
     const u = (state.admin.data && state.admin.data.users || []).find(x => x.id === id);
-    if (!u) return;
-    if (!window.confirm('确认解封 @' + u.username + '？')) return;
+    if (!u) return false;
+    if (!window.confirm('确认解封 @' + u.username + '？')) return false;
     try {
       await API.adminUnban(id);
       toast('已解封 @' + u.username, 'gold');
       state.admin.data = null;
       loadAdminOverview(true);
+      return true;
     } catch (err) {
       toast(err.message || '解封失败', 'error');
+      return false;
     }
+  }
+  function adminFindUser(term) {
+    const q = String(term || '').trim().replace(/^@/, '').toLowerCase();
+    if (!q) return null;
+    return ((state.admin.data && state.admin.data.users) || []).find(u =>
+      String(u.id || '') === String(term || '').trim()
+      || String(u.username || '').toLowerCase() === q
+      || String(u.nickname || '').toLowerCase() === q
+    );
+  }
+  async function adminUnbanByInput() {
+    if (!state.user || !state.user.isAdmin) return;
+    const input = $('#adminUnbanTarget');
+    const term = input ? input.value.trim() : '';
+    if (!term) { toast('请输入要解封的用户名或 ID。', 'error'); return; }
+    if (!state.admin.data) {
+      loadAdminOverview(true);
+      toast('账号列表还没加载好，请稍后再试。', 'error');
+      return;
+    }
+    const u = adminFindUser(term);
+    if (!u) { toast('没有找到账号：' + term, 'error'); return; }
+    if (!u.banned) { toast('@' + u.username + ' 当前未被封禁。', 'info'); return; }
+    const ok = await adminUnbanUser(u.id);
+    if (ok && input) input.value = '';
   }
   function banActive(u) {
     const until = num(u && u.bannedUntil, 0);
@@ -2088,6 +2115,10 @@
     $('#adminRefreshBtn')?.addEventListener('click', () => { loadAdminOverview(true); toast('正在刷新账号与作弊记录…'); });
     $('#adminSearch')?.addEventListener('input', (e) => { state.admin.query = e.target.value || ''; renderAdminPanel(); });
     $('#adminFilter')?.addEventListener('change', (e) => { state.admin.filter = e.target.value || 'all'; renderAdminPanel(); });
+    $('#adminUnbanBtn')?.addEventListener('click', adminUnbanByInput);
+    $('#adminUnbanTarget')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); adminUnbanByInput(); }
+    });
     $('#gameBody').addEventListener('click', (e) => {
       const opt = e.target.closest('[data-opt]');
       if (opt) { answerChoice(num(opt.dataset.opt, 0)); return; }
