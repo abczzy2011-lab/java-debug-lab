@@ -240,11 +240,11 @@ body.arena-intro-open{overflow:hidden;overscroll-behavior:none}
 .ai-live-dot{width:5px;height:5px;border-radius:50%;background:var(--ai-cyan);box-shadow:0 0 9px var(--ai-cyan);animation:aiDot 1.4s ease-in-out infinite}
 @keyframes aiDot{50%{opacity:.3;transform:scale(.7)}}
 .ai-key{display:inline-grid;place-items:center;min-width:18px;height:16px;padding:0 4px;margin-left:2px;border:1px solid rgba(110,247,223,.22);border-radius:3px;color:rgba(110,247,223,.68);font-size:6px}
-.ai-actions{display:flex;align-items:center;gap:14px;flex:none}
+.ai-actions{display:flex;align-items:center;gap:10px;flex:none}
 .arena-intro button.ai-skip{font-family:var(--a-mono,"SF Mono",Menlo,monospace);font-size:8px;letter-spacing:.12em;color:rgba(232,251,247,.78);padding:7px 10px;border:1px solid rgba(110,247,223,.26);background:rgba(110,247,223,.05);transition:background .2s,border-color .2s,color .2s}
 .arena-intro button.ai-skip:hover{background:rgba(110,247,223,.12);border-color:rgba(110,247,223,.54);color:#fff}
-.arena-intro button.ai-disable{font-family:var(--a-mono,"SF Mono",Menlo,monospace);font-size:7px;letter-spacing:.08em;color:rgba(157,190,194,.46);padding:5px 0;border-bottom:1px solid rgba(157,190,194,.18);transition:color .2s,border-color .2s}
-.arena-intro button.ai-disable:hover{color:rgba(255,190,160,.82);border-color:rgba(255,150,120,.5)}
+.arena-intro button.ai-disable{font-family:var(--a-mono,"SF Mono",Menlo,monospace);font-size:8px;letter-spacing:.08em;color:rgba(232,251,247,.68);padding:6px 9px;border:1px solid rgba(157,190,194,.28);background:rgba(157,190,194,.04);transition:color .2s,border-color .2s,background .2s}
+.arena-intro button.ai-disable:hover{color:#fff;border-color:rgba(255,170,140,.62);background:rgba(255,150,120,.08)}
 
 /* 退出：内容收束，幕布拉开 */
 .arena-intro[data-phase="exit"] .ai-stage{animation:none;opacity:0;transform:scale(1.025);transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
@@ -298,7 +298,7 @@ body.arena-intro-open{overflow:hidden;overscroll-behavior:none}
   .ai-foot-note{justify-content:center;font-size:6px}
   .ai-actions{justify-content:space-between}
   .ai-skip{font-size:7px}
-  .ai-disable{font-size:6.5px}
+  .ai-disable{font-size:7.5px;padding:5px 8px}
 }
 @media (max-height:720px) and (max-width:760px){
   .arena-intro{padding:10px 12px;gap:6px}
