@@ -1022,9 +1022,12 @@
     const u = adminFindUserForDelete(term);
     if (!u) { toast('没有找到账号：' + term, 'error'); return; }
     if (u.isAdmin) { toast('开发者账号不能删号。', 'error'); return; }
-    const typed = window.prompt('删号不可恢复。请输入 @' + u.username + ' 确认：', '');
+    const typed = window.prompt('删号不可恢复。请输入 @' + u.username + ' 以确认：', '');
     if (typed === null) return;
-    if (typed.trim() !== '@' + u.username) { toast('输入不匹配，已取消。', 'error'); return; }
+    const expected = ('@' + u.username).toLowerCase();
+    const accepted = new Set([expected, expected + ' 确认', expected + '确认']);
+    const normalized = typed.trim().replace(/\s+/g, ' ').toLowerCase();
+    if (!accepted.has(normalized)) { toast('输入不匹配，已取消。应为 @' + u.username, 'error'); return; }
     const btn = $('#adminDeleteBtn');
     if (btn) btn.disabled = true;
     try {
