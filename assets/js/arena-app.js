@@ -365,6 +365,10 @@
   }
 
   async function logout() {
+    if (state.game && state.game.active) {
+      if (!window.confirm('对局进行中，退出账号会同时认输本局；主动退出不计反作弊。确定退出？')) return;
+      await forfeitMatch();
+    }
     await API.logout();
     API.clearToken();
     state.user = null;
@@ -1969,14 +1973,21 @@
   }
   async function forfeitMatch() {
     if (!state.game) return;
-    if (!window.confirm('认输并退出本局？本局会记为失败并结算。')) return;
+    // 原生确认框可能触发 blur；先暂停监考，取消后再恢复。
+    const paused = FG && FG.pause ? FG.pause() : false;
+    if (!window.confirm('认输并退出本局？本局会记为失败并结算；主动退出不计反作弊。')) {
+      if (paused && FG) FG.resume();
+      return;
+    }
     const id = state.game.match.id;
+    // 主动退出先停监考，避免 API 请求期间的 pagehide/blur 被记成切屏。
+    if (FG) FG.stop({ clear: true });
     clearGameTimers();
     state.game.done = true;
-    await API.leave(id);
+    try { await API.leave(id); } catch (err) {}
     resetGame();
     setView('home');
-    toast('已认输退出本局。', 'error');
+    toast('已认输退出本局（主动离场不计作弊）。', 'error');
     loadMe(true);
   }
 

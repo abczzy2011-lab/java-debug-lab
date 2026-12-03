@@ -229,6 +229,17 @@
       + '</span><div class="fg-notice-copy"><b>竞技监考已开启</b><span id="fgNoticeText">切屏、切标签页或打开其他网页都会被记录。</span></div>'
       + '<button class="fg-notice-close" id="fgNoticeClose" type="button" aria-label="关闭监考提示">×</button>';
 
+    const corner = document.createElement('aside');
+    corner.id = 'fgCorner';
+    corner.className = 'fg-corner';
+    corner.hidden = true;
+    corner.setAttribute('aria-label', '反作弊说明');
+    corner.innerHTML = '<div class="fg-corner-head"><span class="fg-corner-shield" aria-hidden="true">'
+      + '<svg viewBox="0 0 24 24"><path d="M12 2.8 20 6v5.5c0 5-3.3 8.3-8 9.7-4.7-1.4-8-4.7-8-9.7V6l8-3.2Z"/><path d="M12 7.5v5.2M12 16.2v.4"/></svg></span>'
+      + '<b>反作弊说明</b><span class="fg-corner-live">LIVE</span></div>'
+      + '<p id="fgCornerText">切屏、切标签或打开其他网页会记录；3 次将判负。</p>'
+      + '<small id="fgCornerHint">点「退出本局」正常离场，不计作弊。</small>';
+
     const overlay = document.createElement('div');
     overlay.id = 'fgOverlay';
     overlay.className = 'fg-overlay';
@@ -249,8 +260,9 @@
 
     document.body.appendChild(notice);
     document.body.appendChild(overlay);
+    document.body.appendChild(corner);
 
-    els = { notice, overlay };
+    els = { notice, overlay, corner };
     els.noticeText = notice.querySelector('#fgNoticeText');
     els.noticeClose = notice.querySelector('#fgNoticeClose');
     els.strikeMeta = overlay.querySelector('#fgStrikeMeta');
@@ -260,6 +272,8 @@
     els.note = overlay.querySelector('#fgNote');
     els.action = overlay.querySelector('#fgAction');
     els.matchMeta = overlay.querySelector('#fgMatchMeta');
+    els.cornerText = corner.querySelector('#fgCornerText');
+    els.cornerHint = corner.querySelector('#fgCornerHint');
 
     els.noticeClose.addEventListener('click', () => { notice.hidden = true; });
     els.action.addEventListener('click', onAction);
@@ -276,6 +290,28 @@
     noticeTimer = setTimeout(() => { ui.notice.hidden = true; }, tone === 'warn' ? 7600 : 5600);
   }
 
+  function showCorner() {
+    if (!active || !els || !els.corner) return;
+    els.corner.hidden = false;
+    updateCorner();
+  }
+
+  function hideCorner() {
+    if (els && els.corner) els.corner.hidden = true;
+  }
+
+  function updateCorner() {
+    if (!active || !els || !els.corner) return;
+    const strike = Math.min(MAX_STRIKES, active.strikes);
+    const remaining = Math.max(0, MAX_STRIKES - strike);
+    const penalty = active.opts.mode === 'team' ? '移出本局' : '判负';
+    els.cornerText.textContent = strike
+      ? '已记录 ' + strike + ' / ' + MAX_STRIKES + ' 次离开；再 ' + remaining + ' 次将' + penalty + '。'
+      : '切屏、切标签或打开其他网页会记录；3 次将' + penalty + '。';
+    els.cornerHint.textContent = '点「退出本局」正常离场，不计作弊。';
+    els.corner.classList.toggle('warn', strike > 0);
+  }
+
   function renderMeta() {
     if (!active || !els) return;
     const ui = els;
@@ -286,6 +322,7 @@
       dot.classList.toggle('danger', i < strike && strike >= MAX_STRIKES);
     });
     ui.matchMeta.textContent = 'MATCH · ' + String(active.key || '').replace(/^match:|^team:/, '').slice(0, 8).toUpperCase();
+    updateCorner();
   }
 
   function renderWarning() {
@@ -331,6 +368,7 @@
     if (!ui || !active) return;
     active.finalizing = true;
     ui.notice.hidden = true;
+    hideCorner();
     active.mode = 'final';
     if (active.metrics) active.metrics.renders += 1;
     debugEvent('render', active.finalReason || 'final');
@@ -384,6 +422,7 @@
     els.overlay.hidden = true;
     active.mode = 'idle';
     active.readyAt = 0;
+    showCorner();
     const opts = active.opts;
     if (typeof opts.onResume === 'function') {
       try { opts.onResume(); } catch (err) {}
@@ -479,7 +518,7 @@
   }
 
   function onVisibility() {
-    if (!active || active.finalized) return;
+    if (!active || active.finalized || active.suspended) return;
     if (document.hidden) {
       active.away = true;
       addStrike('tab');
@@ -493,14 +532,15 @@
   }
 
   function onBlur() {
-    if (!active || active.finalized) return;
+    if (!active || active.finalized || active.suspended) return;
     active.away = true;
     addStrike('blur');
   }
 
   function onFocus() {
-    if (!active || active.finalized) return;
+    if (!active || active.finalized || active.suspended) return;
     active.away = false;
+    if (els && els.overlay.hidden) showCorner();
     if (active.strikes > 0 && els) {
       if (active.mode === 'warn' && els.overlay.hidden) renderWarning();
       else {
@@ -511,15 +551,15 @@
   }
 
   function onPageHide() {
-    if (!active || active.finalized) return;
+    if (!active || active.finalized || active.suspended) return;
     active.away = true;
     addStrike('leave');
     // 页面即将卸载，本地记录已经落盘；下一次进入同一局会继续沿用。
   }
 
   function onBeforeUnload(event) {
-    if (!active || active.finalized) return '';
-    const message = '离开答题页会被记录为切屏，并可能被判负。确定离开？';
+    if (!active || active.finalized || active.suspended) return '';
+    const message = '答题中关闭或刷新页面可能记录一次切屏；点「退出本局」主动离场不计作弊。确定离开？';
     event.preventDefault();
     event.returnValue = message;
     return message;
@@ -679,14 +719,15 @@
   }
 
   function onFreeze() {
-    if (!active || active.finalized) return;
+    if (!active || active.finalized || active.suspended) return;
     active.away = true;
     addStrike('leave');
   }
 
   function onResume() {
-    if (!active || active.finalized) return;
+    if (!active || active.finalized || active.suspended) return;
     if (active.strikes > 0 && els && els.overlay.hidden) renderWarning();
+    if (els && els.overlay.hidden) showCorner();
   }
 
   function onPageShow(event) {
@@ -717,6 +758,7 @@
       if (!opts.key || !opts.matchId) throw new Error('FocusGuard.start requires key and matchId');
       if (active && active.key === opts.key && !active.finalized) {
         active.opts = Object.assign({}, active.opts, opts);
+        active.suspended = false;
         active.debug = Boolean(active.debug || opts.debug);
         startHeartbeat();
         if (active.debug) { ensureDebugUi(); renderDebug(); }
@@ -742,12 +784,15 @@
         finalizing: false,
         finalReady: false,
         debug: Boolean(opts.debug),
+        suspended: false,
         events: [],
         metrics: newMetrics()
       };
       if (ui) {
         ui.overlay.hidden = true;
         ui.notice.hidden = true;
+        ui.corner.hidden = false;
+        updateCorner();
       }
       if (active.strikes > 0) {
         showNotice('本局已记录 ' + active.strikes + ' 次离开答题页 · 第 3 次将'
@@ -772,7 +817,7 @@
         stopHeartbeat();
         closeTabChannel();
         if (debugEl) debugEl.hidden = true;
-        if (els) { els.overlay.hidden = true; els.notice.hidden = true; }
+        if (els) { els.overlay.hidden = true; els.notice.hidden = true; els.corner.hidden = true; }
         return;
       }
       const key = active.key;
@@ -785,11 +830,24 @@
       if (els) {
         els.overlay.hidden = true;
         els.notice.hidden = true;
+        els.corner.hidden = true;
       }
       if (opts.clear) clearStrikes(key);
     },
 
     active() { return Boolean(active && !active.finalized); },
+    pause() {
+      if (!active || active.finalized) return false;
+      active.suspended = true;
+      return true;
+    },
+    resume() {
+      if (!active || active.finalized) return false;
+      active.suspended = false;
+      active.away = false;
+      active.armedAt = now() + ARM_MS;
+      return true;
+    },
     state() { return snapshot(); },
     debugSnapshot() { return debugSnapshot(); },
     _test: {

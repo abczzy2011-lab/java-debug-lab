@@ -256,6 +256,24 @@
         + '<button class="btn btn-ghost btn-sm" id="teamLogoutBtn" type="button">退出</button>';
       const out = $('#teamLogoutBtn');
       if (out) out.addEventListener('click', async () => {
+        const m = state.match;
+        if (m) {
+          if (m.status !== 'finished') {
+            const paused = FG && FG.pause ? FG.pause() : false;
+            if (!window.confirm('对局进行中，退出账号会同时退出本局；主动退出不计作弊。确定退出？')) {
+              if (paused && FG) FG.resume();
+              return;
+            }
+            if (FG) FG.stop({ clear: true });
+            try { await API.teamForfeit(m.id); } catch (err) {}
+          }
+          stopMatchTimers();
+          state.match = null;
+          state.game = null;
+          state.resultShown = false;
+          syncMatchParam(null);
+          showView('setup');
+        }
         await API.logout();
         API.clearToken();
         state.user = null;
@@ -1195,7 +1213,7 @@
     renderPreview();
     const note = $('#teamPreviewNote');
     if (note) note.textContent = state.user
-      ? '你已登录。开始匹配后，队友与对手会按加入顺序分配；人数不足 6 秒后 AI 补位。'
+      ? '你已登录。开始匹配后，队友与对手会按加入顺序分配；人数不足 6 秒后 AI 补位（仅占位，不输出）。'
       : '登录后开始匹配，队友可能是真人，也可能是 AI。';
     updateStartLabel();
     syncMobileCta();
@@ -1443,7 +1461,7 @@
     startClock();
     startFocusGuard(match);
     if (match.aiFill && Number(match.createdAt || 0) && Date.now() - Number(match.createdAt || 0) < 15000) {
-      setTimeout(() => toast('AI 已补位 · 队伍已满'), 350);
+      setTimeout(() => toast('AI 已补位 · 仅占位，不输出'), 350);
     }
     if (match.status === 'finished') showResult();
   }
@@ -1647,10 +1665,14 @@
     const mine = Number(team.team) === Number(match.myTeam);
     const players = (team.players || []).map(p => {
       const isMe = p.profile && p.profile.id === (state.user && state.user.id);
+      const mateBot = p.isBot && mine;
+      const points = match.mode === 'coop'
+        ? (mateBot ? '旁观' : Number(p.score || 0) + ' pts')
+        : (mateBot ? '0 pts' : Number(p.score || 0) + ' pts');
       return '<div class="sb-player ' + (isMe ? 'is-me ' : '') + (p.isBot ? 'is-bot' : '') + '">'
         + '<img src="' + esc(avatar(p.profile)) + '" alt="">'
-        + '<div><b>' + esc((p.profile && (p.profile.nickname || p.profile.username)) || 'PLAYER') + '</b><span class="sb-pts">' + (match.mode === 'coop' ? (p.isBot ? 'REVIEW' : 'SHARED') : Number(p.score || 0) + ' pts') + '</span></div>'
-        + (p.isBot && match.mode !== 'coop' ? '<span class="ai-tag">AI</span>' : '') + '</div>';
+        + '<div><b>' + esc((p.profile && (p.profile.nickname || p.profile.username)) || 'PLAYER') + '</b><span class="sb-pts">' + points + '</span></div>'
+        + (p.isBot ? '<span class="ai-tag">AI</span>' : '') + '</div>';
     }).join('');
     const club = (match.clubs || {})[team.team] || (match.clubs || {})[String(team.team)] || null;
     el.innerHTML = '<div class="sb-team-label">TEAM ' + label + (mine ? ' · YOUR TEAM' : '') + '</div>'
@@ -1670,14 +1692,15 @@
       const pts = Number(p.score || 0);
       const mateHot = Date.now() - Number(state.draft.remoteAt || 0) < 9000;
       const coopStatus = p.isBot
-        ? 'AI 协审 +8/题'
+        ? 'AI 旁观 · 不输出'
         : (team.done ? '团队完成' : (isMe
           ? (state.draft.saving ? '保存中…' : state.draft.dirty ? '编辑中 · 待同步' : '草稿已同步')
           : (mateHot ? '编辑中 · 刚刚' : '共享草稿')));
       const status = match.mode === 'coop'
         ? coopStatus
-        : (p.isBot ? (p.done ? 'AI 已完成 · ' + pts + ' pts' : 'AI 作答中 · ' + pts + ' pts') : (p.done ? '已完成 · ' + pts + ' pts' : '作答中 · ' + pts + ' pts'));
-      return '<div class="roster-line ' + (p.done ? 'done ' : '') + (isMe ? 'me' : '') + '">'
+        : (p.isBot ? 'AI 旁观 · 不输出' : (p.done ? '已完成 · ' + pts + ' pts' : '作答中 · ' + pts + ' pts'));
+      const rowDone = p.isBot ? false : p.done;
+      return '<div class="roster-line ' + (rowDone ? 'done ' : '') + (isMe ? 'me' : '') + '">'
         + '<span class="rl-dot"></span><b>' + esc((p.profile && (p.profile.nickname || p.profile.username)) || 'PLAYER') + '</b>'
         + '<span>' + esc(status) + '</span></div>';
     }).join('');
@@ -1791,8 +1814,8 @@
       sub = esc(state.draft.error) + ' · 会自动重试';
       actions = action('pull', '重试');
     } else if (hasBot) {
-      title = 'AI 队友协审中';
-      sub = state.draft.dirty ? '每题团队 +8 · 你的修改待保存' : '每题团队 +8 · 共享草稿自动保存';
+      title = 'AI 队友旁观';
+      sub = state.draft.dirty ? 'AI 不编辑草稿、不提交、不计分 · 你的修改待保存' : 'AI 不编辑草稿、不提交、不计分';
       actions = action('pull', '同步');
     } else if (state.draft.dirty) {
       title = '共享草稿 · 修改待保存';
@@ -3177,7 +3200,7 @@
       ? '<div class="result-mvp"><span>本局 MVP</span><b>' + esc((mvp.profile && (mvp.profile.nickname || mvp.profile.username)) || 'PLAYER') + '</b><em>' + Number(mvp.score || 0) + ' pts</em></div>'
       : '';
     const note = m.mode === 'coop'
-      ? '合作结算：每题取团队提交分，AI 队友每题 +8 协审；胜 +25 赛季分 / 平 +8 / 负 +3，个人 rating 胜 +10 / 负 -8。'
+      ? '合作结算：每题取团队提交分，AI 队友不参与输出或计分；胜 +25 赛季分 / 平 +8 / 负 +3，个人 rating 胜 +10 / 负 -8。'
       : '各自输出：团队分为两名队员个人分相加；胜 +25 赛季分 / 平 +8 / 负 +3，个人 rating 胜 +10 / 负 -8。';
     const box = $('#teamResultInner');
     if (!box) return;
@@ -3433,10 +3456,16 @@
       }
       const confirmText = m.status === 'finished'
         ? '返回 2V2 大厅？'
-        : '退出本局会被移出对局，队友可以继续完成。确定退出？';
-      if (!window.confirm(confirmText)) return;
+        : '退出本局会被移出对局，队友可以继续完成；主动退出不计作弊。确定退出？';
+      const paused = FG && FG.pause ? FG.pause() : false;
+      if (!window.confirm(confirmText)) {
+        if (paused && FG) FG.resume();
+        return;
+      }
       if (m.mode === 'coop') persistDraftLocal();
       if (m.status !== 'finished') {
+        // 先停监考，再发退出请求；否则请求期间页面隐藏会被记成 strike。
+        if (FG) FG.stop({ clear: true });
         try { await API.teamForfeit(m.id); } catch (err) {}
       }
       stopMatchTimers();
@@ -3446,7 +3475,7 @@
       syncMatchParam(null);
       showView('setup');
       renderSetup();
-      toast(m.status === 'finished' ? '已返回大厅' : '已退出本局，服务器已记录离场');
+      toast(m.status === 'finished' ? '已返回大厅' : '已退出本局（主动离场不计作弊）');
     });
   }
 
