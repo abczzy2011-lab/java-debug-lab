@@ -205,6 +205,7 @@
       if (!data || !data.token) throw new Error('服务器没有返回登录凭证');
 
       try { localStorage.setItem(TOKEN_KEY, data.token); } catch (e) {}
+      try { sessionStorage.removeItem('arena_guest_v1'); } catch (e) {}
       if (data.user) {
         try { localStorage.setItem('arena_profile_v1', JSON.stringify(data.user)); } catch (e) {}
       }
@@ -246,13 +247,22 @@
     if (back) back.href = next;
     if (guest) guest.href = next;
 
+    function leaveAsGuest() {
+      try { sessionStorage.setItem('arena_guest_v1', '1'); } catch (e) {}
+    }
+    back?.addEventListener('click', leaveAsGuest);
+    guest?.addEventListener('click', leaveAsGuest);
+
     $('#authForm')?.addEventListener('submit', submit);
     document.addEventListener('click', (event) => {
       const tab = event.target.closest('[data-auth-tab]');
       if (tab) { event.preventDefault(); setMode(tab.dataset.authTab); }
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !busy) location.href = next;
+      if (event.key === 'Escape' && !busy) {
+        try { sessionStorage.setItem('arena_guest_v1', '1'); } catch (e) {}
+        location.href = next;
+      }
     });
 
     setMode(mode);

@@ -3,6 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<script>
+(function () {
+  try {
+    var params = new URLSearchParams(location.search);
+    if (params.get('guest') === '1') {
+      sessionStorage.setItem('arena_guest_v1', '1');
+      return;
+    }
+    if (localStorage.getItem('arena_token_v1')) return;
+    if (sessionStorage.getItem('arena_guest_v1') === '1') return;
+    var here = location.pathname + location.search + location.hash;
+    location.replace('login.html?next=' + encodeURIComponent(here));
+  } catch (e) {}
+})();
+</script>
 <meta name="theme-color" content="#04070D">
 <meta name="color-scheme" content="dark light">
 <title>竞技场 · 极光 Aurora | 1V1 / 2V2 编程竞技</title>
