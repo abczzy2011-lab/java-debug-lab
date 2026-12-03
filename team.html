@@ -10,9 +10,9 @@
 <script src="./assets/js/arena-theme.js?v=20261203z176"></script>
 <link rel="preload" href="./assets/css/arena.css?v=20261203z176" as="style">
 <link rel="stylesheet" href="./assets/css/arena.css?v=20261203z176">
-<link rel="stylesheet" href="./assets/css/team.css?v=20261203z178">
+<link rel="stylesheet" href="./assets/css/team.css?v=20261203z179">
 <link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261203z176">
-<link rel="stylesheet" href="./assets/css/team-theme.css?v=20261203z178">
+<link rel="stylesheet" href="./assets/css/team-theme.css?v=20261203z179">
 </head>
 <body class="team-page">
 <div class="arena-bg" aria-hidden="true">
@@ -38,7 +38,7 @@
   <nav class="top-nav" aria-label="主导航">
     <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261203z176" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
     <a class="nav-btn" href="./arena.html?v=20261203z176">1V1 竞技场</a>
-    <a class="nav-btn active" href="./team.html?v=20261203z178">2V2 团队战</a>
+    <a class="nav-btn active" href="./team.html?v=20261203z179">2V2 团队战</a>
     <a class="nav-btn" href="./arena.html?v=20261203z176#board">排行榜</a>
   </nav>
   <button class="icon-btn arena-theme-btn" id="arenaThemeToggle" type="button" aria-label="切换到浅色主题" aria-pressed="false" title="切换到浅色主题">
@@ -205,7 +205,14 @@
       <section class="glass editor-panel">
         <div class="editor-head">
           <div><span class="panel-kicker" id="teamEditorKicker">YOUR CODE</span><h3 id="teamEditorTitle">从零写出目标输出</h3></div>
-          <span class="mode-badge" id="teamModeBadge">SOLO</span>
+          <div class="editor-head-actions">
+            <button class="team-chat-toggle" id="teamChatToggle" type="button" aria-expanded="false" aria-controls="teamChatPanel" title="打开队友对话" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10.2H9.8L5.6 19v-3.3H4.5V5.5Z"/><path d="M8 9.2h8M8 12.4h5.6"/></svg>
+              <span>队友</span>
+              <b class="chat-unread" id="teamChatUnread" hidden>0</b>
+            </button>
+            <span class="mode-badge" id="teamModeBadge">SOLO</span>
+          </div>
         </div>
         <div class="coop-sync" id="teamCoopSync" role="status" aria-live="polite"></div>
         <textarea id="teamCodeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="代码编辑器"></textarea>
@@ -302,11 +309,31 @@
   </div>
 </div>
 
+
+<!-- 合作共写 · 队友对话 -->
+<div class="team-chat-scrim" id="teamChatScrim" hidden></div>
+<aside class="team-chat-panel" id="teamChatPanel" aria-label="队友对话" aria-hidden="true" hidden>
+  <header class="chat-head">
+    <div class="chat-head-copy">
+      <span class="chat-kicker">TEAM COMMS</span>
+      <b>队友频道</b>
+      <span>仅本队可见 · 对局结束关闭</span>
+    </div>
+    <button class="chat-close" id="teamChatClose" type="button" aria-label="关闭队友对话">✕</button>
+  </header>
+  <div class="chat-log" id="teamChatLog" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <div class="chat-state" id="teamChatStatus" role="status" aria-live="polite"></div>
+  <form class="chat-form" id="teamChatForm" novalidate>
+    <input id="teamChatInput" type="text" maxlength="240" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="和队友说点什么…" aria-label="队友聊天消息">
+    <button class="chat-send" id="teamChatSend" type="submit">发送</button>
+  </form>
+  <div class="chat-foot"><span>ENTER 发送</span><span id="teamChatCount">0 / 240</span></div>
+</aside>
 <div id="toast-root" aria-live="polite"></div>
 
 <script src="./assets/js/arena-data.js?v=20261203z174" defer></script>
-<script src="./assets/js/arena-api.js?v=20261203z174" defer></script>
-<script src="./assets/js/team-merge.js?v=20261203z178" defer></script>
-<script src="./assets/js/team-app.js?v=20261203z178" defer></script>
+<script src="./assets/js/arena-api.js?v=20261203z179" defer></script>
+<script src="./assets/js/team-merge.js?v=20261203z179" defer></script>
+<script src="./assets/js/team-app.js?v=20261203z179" defer></script>
 </body>
 </html>

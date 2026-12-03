@@ -56,6 +56,10 @@
       dirty: false, saving: false, saveAgain: false, polling: false, error: '', inflight: null,
       remoteAt: 0, remoteBy: '', channel: null, loading: false, loadedTaskId: '',
     },
+    chat: {
+      poll: null, matchId: '', messages: [], latestId: 0, unread: 0, open: false,
+      polling: false, sending: false, disabled: false, error: '',
+    },
   };
 
   function esc(value) {
@@ -1355,6 +1359,7 @@
     if (state.draft.localTimer) { clearTimeout(state.draft.localTimer); state.draft.localTimer = null; }
     if (state.draft.retryTimer) { clearTimeout(state.draft.retryTimer); state.draft.retryTimer = null; }
     openDraftChannel(match);
+    startChat(match);
     showView('game');
     renderGame();
     startMatchPolling();
@@ -1373,6 +1378,7 @@
     if (state.draft.localTimer) { clearTimeout(state.draft.localTimer); state.draft.localTimer = null; }
     if (state.draft.retryTimer) { clearTimeout(state.draft.retryTimer); state.draft.retryTimer = null; }
     closeDraftChannel();
+    stopChat();
   }
   function startMatchPolling() {
     if (state.matchPoll) clearInterval(state.matchPoll);
@@ -1975,6 +1981,314 @@
   }
   function draftOtherEdited(draft) {
     return Boolean(draft && draft.updatedBy && (!state.user || draft.updatedBy !== state.user.id));
+  }
+
+
+  /* ---------------- co-op team chat ---------------- */
+  const CHAT_POLL_MS = 1600;
+  function chatAvailable(match) {
+    return Boolean(match && match.mode === 'coop' && match.status !== 'finished' && match.status !== 'cancelled');
+  }
+  function chatTeammates(match) {
+    if (!match) return [];
+    const team = (match.teams || []).find(t => Number(t.team) === Number(match.myTeam)) || { players: [] };
+    return (team.players || []).filter(p => !p.isBot && p.profile && (!state.user || p.profile.id !== state.user.id));
+  }
+  function fmtChatTime(value) {
+    const date = new Date(Number(value) || 0);
+    if (!Number.isFinite(date.getTime()) || !Number(value)) return '--:--';
+    return String(date.getHours()).padStart(2, '0') + ':' + String(date.getMinutes()).padStart(2, '0');
+  }
+  function chatName(message) {
+    return message && (message.nickname || message.username) ? (message.nickname || message.username) : '队友';
+  }
+  function renderChatBadge() {
+    const toggle = $('#teamChatToggle');
+    const badge = $('#teamChatUnread');
+    if (toggle) toggle.hidden = !chatAvailable(state.match);
+    if (!badge) return;
+    const count = Math.max(0, Number(state.chat.unread) || 0);
+    badge.hidden = count <= 0;
+    badge.textContent = count > 9 ? '9+' : String(count);
+    if (toggle) toggle.setAttribute('aria-label', count > 0 ? '队友对话，' + count + ' 条未读' : '打开队友对话');
+  }
+  function renderChat(forceScroll) {
+    const log = $('#teamChatLog');
+    const stateEl = $('#teamChatStatus');
+    const input = $('#teamChatInput');
+    const send = $('#teamChatSend');
+    const countEl = $('#teamChatCount');
+    if (!log) return;
+    const previousTop = log.scrollTop;
+    const previousBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 44;
+    const teammates = chatTeammates(state.match);
+    const messages = state.chat.messages || [];
+    if (!messages.length) {
+      log.innerHTML = '<div class="chat-empty">'
+        + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2H9.8L5.6 19v-3.3H4.5V5.5Z"/><path d="M8 9.2h8M8 12.4h5.6"/></svg>'
+        + '<b>' + (teammates.length ? '还没有队友消息' : '当前队友是 AI') + '</b>'
+        + '<span>' + (teammates.length ? '说说你的思路，或者提醒队友先跑一遍样例。' : 'AI 队友不会回复；消息会保留在这局频道里。') + '</span>'
+        + '</div>';
+    } else {
+      log.innerHTML = messages.map(message => {
+        const mine = Boolean(state.user && message.userId === state.user.id);
+        const name = mine ? '我' : chatName(message);
+        const avatarUrl = avatar({ avatar: message.avatar || 'aurora-1' });
+        return '<div class="chat-msg' + (mine ? ' self' : '') + '">'
+          + '<img src="' + esc(avatarUrl) + '" alt="">'
+          + '<div class="chat-bubble"><div class="chat-meta"><b>' + esc(name) + '</b><time>'
+          + (message.pending ? '发送中' : fmtChatTime(message.createdAt)) + '</time></div>'
+          + '<p>' + esc(message.text || '') + '</p></div></div>';
+      }).join('');
+    }
+    if (stateEl) {
+      let status = '';
+      if (state.chat.disabled) status = '聊天服务待更新 · 刷新后再试';
+      else if (state.chat.error) status = state.chat.error;
+      else if (state.chat.sending) status = '发送中…';
+      else if (!teammates.length) status = '当前队友为 AI · 消息仅保留在本局';
+      else status = '仅本队可见 · 消息保留到本局结束';
+      stateEl.textContent = status;
+      stateEl.classList.toggle('error', Boolean(state.chat.error || state.chat.disabled));
+    }
+    if (send) send.disabled = state.chat.sending || state.chat.disabled;
+    if (input) input.disabled = state.chat.disabled;
+    if (countEl) countEl.textContent = String((input && input.value || '').length) + ' / 240';
+    if (forceScroll || previousBottom) log.scrollTop = log.scrollHeight;
+    else log.scrollTop = previousTop;
+    renderChatBadge();
+  }
+  function absorbChatMessages(list, opts) {
+    const options = opts || {};
+    const exists = new Set((state.chat.messages || []).map(message => String(message.id)));
+    let added = 0;
+    (Array.isArray(list) ? list : []).forEach(raw => {
+      if (!raw || raw.id == null) return;
+      const id = String(raw.id);
+      if (!id || exists.has(id)) return;
+      const message = {
+        id,
+        userId: String(raw.userId || ''),
+        username: String(raw.username || ''),
+        nickname: String(raw.nickname || ''),
+        avatar: String(raw.avatar || 'aurora-1'),
+        text: String(raw.text || ''),
+        createdAt: Number(raw.createdAt || 0),
+        pending: false,
+      };
+      if (!message.text) return;
+      exists.add(id);
+      state.chat.messages.push(message);
+      added++;
+      if (!state.chat.open && message.userId !== (state.user && state.user.id)) state.chat.unread += 1;
+    });
+    if (added) {
+      state.chat.messages.sort((a, b) => {
+        const ai = Number(a.id);
+        const bi = Number(b.id);
+        if (Number.isFinite(ai) && Number.isFinite(bi) && ai !== bi) return ai - bi;
+        return Number(a.createdAt || 0) - Number(b.createdAt || 0);
+      });
+      state.chat.messages = state.chat.messages.slice(-100);
+      const serverIds = state.chat.messages.map(message => Number(message.id)).filter(Number.isFinite);
+      if (serverIds.length) state.chat.latestId = Math.max(Number(state.chat.latestId) || 0, ...serverIds);
+    }
+    if (options.initial) state.chat.unread = 0;
+    renderChat(Boolean(options.forceScroll));
+  }
+  async function pollChat(initial) {
+    const match = state.match;
+    if (!match || !state.chat.matchId || match.id !== state.chat.matchId || !chatAvailable(match)) return;
+    if (state.chat.polling) return;
+    state.chat.polling = true;
+    try {
+      const data = await API.teamChat(match.id, state.chat.latestId);
+      if (!state.match || state.match.id !== match.id || state.chat.matchId !== match.id) return;
+      if (data && data.latestId) {
+        state.chat.latestId = Math.max(Number(state.chat.latestId) || 0, Number(data.latestId) || 0);
+      }
+      state.chat.disabled = false;
+      state.chat.error = '';
+      absorbChatMessages(data && data.messages, { initial: Boolean(initial), forceScroll: Boolean(initial) });
+    } catch (error) {
+      if (!state.match || state.match.id !== match.id || state.chat.matchId !== match.id) return;
+      state.chat.disabled = error && error.status === 404;
+      state.chat.error = error && error.status === 404
+        ? '聊天服务待更新 · 稍后刷新'
+        : '聊天连接中断 · 正在重试';
+      if (state.chat.open || initial) renderChat(false);
+      else renderChatBadge();
+    } finally {
+      state.chat.polling = false;
+    }
+  }
+  function startChat(match) {
+    stopChat();
+    const toggle = $('#teamChatToggle');
+    if (!chatAvailable(match)) {
+      if (toggle) toggle.hidden = true;
+      return;
+    }
+    state.chat.matchId = match.id;
+    state.chat.messages = [];
+    state.chat.latestId = 0;
+    state.chat.unread = 0;
+    state.chat.error = '';
+    state.chat.disabled = false;
+    state.chat.polling = false;
+    state.chat.sending = false;
+    if (toggle) toggle.hidden = false;
+    renderChat(true);
+    pollChat(true);
+    if (state.chat.poll) clearInterval(state.chat.poll);
+    state.chat.poll = setInterval(() => pollChat(false), CHAT_POLL_MS);
+  }
+  function stopChat() {
+    if (state.chat.poll) { clearInterval(state.chat.poll); state.chat.poll = null; }
+    state.chat.matchId = '';
+    state.chat.messages = [];
+    state.chat.latestId = 0;
+    state.chat.unread = 0;
+    state.chat.error = '';
+    state.chat.disabled = false;
+    state.chat.polling = false;
+    state.chat.sending = false;
+    state.chat.open = false;
+    const panel = $('#teamChatPanel');
+    if (panel) {
+      panel.classList.remove('open');
+      panel.hidden = true;
+      panel.setAttribute('aria-hidden', 'true');
+    }
+    const scrim = $('#teamChatScrim');
+    if (scrim) scrim.hidden = true;
+    const toggle = $('#teamChatToggle');
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.hidden = true;
+    }
+    const input = $('#teamChatInput');
+    if (input) input.value = '';
+    document.body.classList.remove('chat-open');
+    renderChatBadge();
+    if (toggle) toggle.hidden = true;
+    const badge = $('#teamChatUnread');
+    if (badge) badge.hidden = true;
+  }
+  function openChat() {
+    if (!chatAvailable(state.match) || !state.chat.matchId) return;
+    state.chat.open = true;
+    state.chat.unread = 0;
+    const panel = $('#teamChatPanel');
+    if (panel) {
+      panel.hidden = false;
+      panel.setAttribute('aria-hidden', 'false');
+      panel.classList.add('open');
+    }
+    const toggle = $('#teamChatToggle');
+    if (toggle) toggle.setAttribute('aria-expanded', 'true');
+    const mobile = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
+    const scrim = $('#teamChatScrim');
+    if (scrim) scrim.hidden = !mobile;
+    document.body.classList.toggle('chat-open', Boolean(mobile));
+    renderChat(true);
+    const input = $('#teamChatInput');
+    if (input) setTimeout(() => { if (state.chat.open) input.focus({ preventScroll: true }); }, 40);
+  }
+  function closeChat(restoreFocus) {
+    if (!state.chat.open) return;
+    state.chat.open = false;
+    const panel = $('#teamChatPanel');
+    if (panel) {
+      panel.classList.remove('open');
+      panel.hidden = true;
+      panel.setAttribute('aria-hidden', 'true');
+    }
+    const scrim = $('#teamChatScrim');
+    if (scrim) scrim.hidden = true;
+    const toggle = $('#teamChatToggle');
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', 'false');
+      if (restoreFocus !== false) toggle.focus({ preventScroll: true });
+    }
+    document.body.classList.remove('chat-open');
+    renderChatBadge();
+  }
+  async function sendChat() {
+    const match = state.match;
+    const input = $('#teamChatInput');
+    if (!input || !match || !chatAvailable(match) || state.chat.sending || state.chat.disabled) return;
+    const text = String(input.value || '').replace(/\s+/g, ' ').trim().slice(0, 240);
+    if (!text) return;
+    state.chat.sending = true;
+    state.chat.error = '';
+    input.value = '';
+    const tempId = 'local-' + Date.now();
+    state.chat.messages.push({
+      id: tempId,
+      userId: (state.user && state.user.id) || '',
+      username: (state.user && state.user.username) || '',
+      nickname: (state.user && (state.user.nickname || state.user.username)) || '我',
+      avatar: (state.user && state.user.avatar) || 'aurora-1',
+      text,
+      createdAt: Date.now(),
+      pending: true,
+    });
+    renderChat(true);
+    try {
+      const data = await API.teamChatSend(match.id, { team: Number(match.myTeam), text });
+      state.chat.messages = state.chat.messages.filter(message => message.id !== tempId);
+      if (data && data.message) absorbChatMessages([data.message], { forceScroll: true });
+      else renderChat(true);
+      state.chat.disabled = false;
+    } catch (error) {
+      state.chat.messages = state.chat.messages.filter(message => message.id !== tempId);
+      input.value = text;
+      state.chat.disabled = error && error.status === 404;
+      state.chat.error = error && error.status === 429
+        ? '发得太快 · 等一秒再发'
+        : (state.chat.disabled ? '聊天服务待更新 · 刷新后再试' : '发送失败 · 请重试');
+      renderChat(true);
+    } finally {
+      state.chat.sending = false;
+      renderChat(false);
+      setTimeout(() => { if (state.chat.open && !input.disabled) input.focus({ preventScroll: true }); }, 20);
+    }
+  }
+  function bindChatEvents() {
+    const toggle = $('#teamChatToggle');
+    const close = $('#teamChatClose');
+    const scrim = $('#teamChatScrim');
+    const form = $('#teamChatForm');
+    const input = $('#teamChatInput');
+    if (toggle) toggle.addEventListener('click', () => {
+      if (state.chat.open) closeChat(true);
+      else openChat();
+    });
+    if (close) close.addEventListener('click', () => closeChat(true));
+    if (scrim) scrim.addEventListener('click', () => closeChat(true));
+    if (form) form.addEventListener('submit', event => {
+      event.preventDefault();
+      sendChat();
+    });
+    if (input) {
+      input.addEventListener('input', () => {
+        const count = $('#teamChatCount');
+        if (count) count.textContent = String(input.value.length) + ' / 240';
+      });
+      input.addEventListener('keydown', event => {
+        if (event.key === 'Escape') { event.preventDefault(); closeChat(true); }
+      });
+    }
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && state.chat.open) closeChat(true);
+    });
+    window.addEventListener('resize', () => {
+      if (!state.chat.open) return;
+      const mobile = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
+      if (scrim) scrim.hidden = !mobile;
+      document.body.classList.toggle('chat-open', Boolean(mobile));
+    });
   }
 
   async function loadDraft() {
@@ -2636,6 +2950,7 @@
   async function init() {
     renderSetup();
     bindEvents();
+    bindChatEvents();
     if (API.loggedIn) {
       try {
         const data = await API.me();

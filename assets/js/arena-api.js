@@ -112,6 +112,8 @@
     teamSubmit(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/submit', { method: 'POST', body: payload, timeout: 16000 }); }
     teamDraft(id, team, qIndex) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/draft?team=' + team + '&qIndex=' + qIndex); }
     teamDraftSave(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/draft', { method: 'POST', body: payload }); }
+    teamChat(id, since) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/chat?since=' + encodeURIComponent(since || 0)); }
+    teamChatSend(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/chat', { method: 'POST', body: payload, timeout: 12000 }); }
 
     /* Studio mode */
     clubMine() { return this.request('/api/teams/mine'); }
