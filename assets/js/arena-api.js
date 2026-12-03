@@ -147,6 +147,7 @@
       return this.request('/api/admin/ban', { method: 'POST', body: { userId, duration, reason }, timeout: 12000 });
     }
     adminUnban(userId) { return this.request('/api/admin/unban', { method: 'POST', body: { userId }, timeout: 12000 }); }
+    adminDelete(userId) { return this.request('/api/admin/delete', { method: 'POST', body: { userId }, timeout: 16000 }); }
 
     /* Studio mode */
     clubMine() { return this.request('/api/teams/mine'); }

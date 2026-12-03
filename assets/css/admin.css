@@ -55,6 +55,23 @@
 .admin-reason input{width:100%}
 .admin-toolbar .btn{margin-left:auto}
 
+.admin-danger{
+  display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
+  margin-top:12px;padding:12px 14px;border:1px solid rgba(255,107,122,.2);border-radius:12px;
+  background:linear-gradient(100deg,rgba(255,107,122,.065),rgba(255,255,255,.012));
+}
+.admin-danger-copy{min-width:220px;flex:1}
+.admin-danger-copy b{display:block;color:#ffd9de;font-family:var(--a-mono);font-size:9px;letter-spacing:.14em}
+.admin-danger-copy span{display:block;margin-top:4px;color:var(--a-sub);font-size:10px;line-height:1.65}
+.admin-danger-controls{display:flex;gap:8px;align-items:center;min-width:330px}
+.admin-danger-controls input{
+  flex:1;min-width:0;height:36px;border-radius:10px;border:1px solid rgba(255,107,122,.25);
+  background:rgba(4,10,17,.62);color:var(--a-text);padding:0 11px;font:inherit;font-size:12px;outline:none;
+}
+.admin-danger-controls input:focus{border-color:rgba(255,107,122,.55);box-shadow:0 0 0 3px rgba(255,107,122,.08)}
+.admin-danger-controls .btn{white-space:nowrap;height:36px;padding:0 16px}
+.admin-danger-controls .btn:disabled{opacity:.5;cursor:not-allowed}
+
 .admin-table-wrap{margin-top:14px;overflow-x:auto;border:1px solid var(--a-line);border-radius:14px;background:rgba(0,0,0,.12)}
 .admin-table{width:100%;min-width:820px;border-collapse:collapse;font-size:12px}
 .admin-table th{
@@ -129,6 +146,10 @@ html[data-theme="light"] .admin-stat:nth-child(2) b{color:#B42338}
 html[data-theme="light"] .admin-stat:nth-child(3) b{color:#8A6520}
 html[data-theme="light"] .admin-toolbar input,html[data-theme="light"] .admin-toolbar select,html[data-theme="light"] .admin-ban-controls select{background:#fff;color:#15191D;border-color:rgba(35,40,45,.16)}
 html[data-theme="light"] .admin-table-wrap{background:rgba(255,255,255,.55);border-color:rgba(35,40,45,.12)}
+html[data-theme="light"] .admin-danger{background:linear-gradient(100deg,rgba(180,35,56,.055),rgba(255,255,255,.7));border-color:rgba(180,35,56,.18)}
+html[data-theme="light"] .admin-danger-copy b{color:#8E1F31}
+html[data-theme="light"] .admin-danger-copy span{color:#6B4A50}
+html[data-theme="light"] .admin-danger-controls input{background:#fff;color:#15191D;border-color:rgba(180,35,56,.24)}
 html[data-theme="light"] .admin-table th{background:#F4F6F7}
 html[data-theme="light"] .admin-table td{color:#53616A;border-bottom-color:rgba(35,40,45,.08)}
 html[data-theme="light"] .admin-user b{color:#15191D}
@@ -148,6 +169,9 @@ html[data-theme="light"] .ban-banner small{color:#7A3944}
   .admin-search input,.admin-filter select,.admin-unban,.admin-reason{width:100%}
   .admin-unban-row .btn{width:auto}
   .admin-toolbar .btn{width:100%;margin-left:0}
+  .admin-danger{align-items:stretch;gap:9px}
+  .admin-danger-controls{min-width:0;width:100%}
+  .admin-danger-controls .btn{width:auto}
   .admin-table{min-width:720px;font-size:11px}
   .admin-cheat-list{grid-template-columns:1fr}
   .admin-ban-controls{min-width:240px}

@@ -997,6 +997,45 @@
     const ok = await adminUnbanUser(u.id);
     if (ok && input) input.value = '';
   }
+  function adminFindUserForDelete(term) {
+    const raw = String(term || '').trim();
+    const q = raw.replace(/^@/, '').toLowerCase();
+    if (!q) return null;
+    return ((state.admin.data && state.admin.data.users) || []).find(u =>
+      String(u.id || '') === raw
+      || String(u.username || '').toLowerCase() === q
+    );
+  }
+  async function adminDeleteByInput() {
+    if (!state.user || !state.user.isAdmin) return;
+    const input = $('#adminDeleteTarget');
+    const term = input ? input.value.trim() : '';
+    if (!term) { toast('请输入要删除的完整用户名或用户 ID。', 'error'); return; }
+    if (!state.admin.data) {
+      loadAdminOverview(true);
+      toast('账号列表还没加载好，请稍后再试。', 'error');
+      return;
+    }
+    const u = adminFindUserForDelete(term);
+    if (!u) { toast('没有找到账号：' + term, 'error'); return; }
+    if (u.isAdmin) { toast('开发者账号不能删号。', 'error'); return; }
+    const typed = window.prompt('删号不可恢复。请输入 @' + u.username + ' 确认：', '');
+    if (typed === null) return;
+    if (typed.trim() !== '@' + u.username) { toast('输入不匹配，已取消。', 'error'); return; }
+    const btn = $('#adminDeleteBtn');
+    if (btn) btn.disabled = true;
+    try {
+      await API.adminDelete(u.id);
+      toast('已删除 @' + u.username, 'gold');
+      state.admin.data = null;
+      loadAdminOverview(true);
+      if (input) input.value = '';
+    } catch (err) {
+      toast(err.message || '删号失败', 'error');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
   function banActive(u) {
     const until = num(u && u.bannedUntil, 0);
     return until === -1 || until > Date.now();
@@ -2118,6 +2157,10 @@
     $('#adminUnbanBtn')?.addEventListener('click', adminUnbanByInput);
     $('#adminUnbanTarget')?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); adminUnbanByInput(); }
+    });
+    $('#adminDeleteBtn')?.addEventListener('click', adminDeleteByInput);
+    $('#adminDeleteTarget')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); adminDeleteByInput(); }
     });
     $('#gameBody').addEventListener('click', (e) => {
       const opt = e.target.closest('[data-opt]');
