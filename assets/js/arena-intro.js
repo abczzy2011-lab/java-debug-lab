@@ -313,6 +313,8 @@
       play({ force: true });
       return;
     }
+    // 排行榜是数据页，直达或刷新 #board 时不再重播身份核验过场。
+    if ((window.location.hash || '').replace(/^#/, '') === 'board') return;
     if (isEnabled()) play();
   }
 
