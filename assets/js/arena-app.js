@@ -1466,6 +1466,7 @@
       mode: 'match',
       debug: Boolean(state.user && state.user.isAdmin) && new URLSearchParams(location.search).has('fgdebug'),
       report: payload => API.antiCheatReport(payload),
+      beat: payload => API.antiCheatBeat(payload),
       onFinal: arenaAntiCheatFinal,
       onExit: arenaAntiCheatExit,
       onResume: () => {
@@ -1537,7 +1538,10 @@
     const language = m.language || state.matchSetup.language;
     const quizType = m.quizType || m.quiz_type || state.matchSetup.quizType;
     const seed = m.seed || m.id;
-    const questions = mode === 'quiz' ? D.pickQuestions(language, quizType, seed, 7) : D.pickCode(language, seed, 3);
+    // 题库由服务端下发：客户端只拿题干/选项，不再持有 answer 或 explain。
+    const questions = mode === 'quiz'
+      ? ((Array.isArray(m.questions) && m.questions.length) ? m.questions : D.pickQuestions(language, quizType, seed, 7))
+      : ((Array.isArray(m.tasks) && m.tasks.length) ? m.tasks : D.pickCode(language, seed, 3));
     const isBot = m.isBot;
     const botDiff = D.botDifficulty(m.botDifficulty || state.matchSetup.difficulty);
     const botTarget = isBot ? (Number(m.botTarget || m.bot_target || 0) || makeBotScore(mode, seed, botDiff.id)) : 0;
@@ -1548,6 +1552,7 @@
       streak: 0, maxStreak: 0, answers: [], results: [],
       qStart: 0, timeLeft: mode === 'quiz' ? 15 : 90, duration: mode === 'quiz' ? 15 : 90,
       timer: null, poll: null, botTimer: null, locked: false, done: false, finishing: false,
+      issueId: '', issuePromise: null, issueError: '',
       startedAt: Date.now(), submitted: {}, codeScores: []
     };
     setView('game');
@@ -1659,6 +1664,25 @@
       + '<div class="opp-status"><span class="dot"></span><span>' + (g.isBot ? '镜像正在作答，分数会实时逼近' : '分数每 2.6 秒同步一次') + '</span></div>'
       + '<div style="margin-top:11px"><button class="btn btn-danger btn-sm" id="forfeitBtn" type="button" style="width:100%">认输退出</button></div></div></aside>';
   }
+  function prepareQuestion(g) {
+    const q = g && g.questions && g.questions[g.index];
+    g.issueId = '';
+    g.issueError = '';
+    if (!q || !q.id) {
+      g.issuePromise = Promise.reject(new Error('题目缺少服务端 ID'));
+      return g.issuePromise;
+    }
+    g.issuePromise = API.issueQuestion(g.match.id, { index: g.index, qid: q.id }).then(data => {
+      if (!data || !data.issueId) throw new Error('服务端没有返回发题凭证');
+      g.issueId = data.issueId;
+      return data;
+    }).catch(err => {
+      g.issueError = err && err.message ? err.message : '发题握手失败';
+      throw err;
+    });
+    return g.issuePromise;
+  }
+
   function renderQuizQuestion(index) {
     const g = state.game; if (!g) return;
     g.index = index; g.locked = false; g.qStart = Date.now(); g.timeLeft = g.duration = 15;
@@ -1672,85 +1696,137 @@
         '<button class="option" data-opt="' + i + '" type="button"><span class="opt-key">' + String.fromCharCode(65 + i) + '</span><span>' + esc(o) + '</span><span class="opt-mark">✓</span></button>').join('') + '</div>'
       : '<div class="fill-wrap"><input id="fillInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入答案，回车提交"><button class="btn btn-primary" id="fillSubmit" type="button">提交</button></div>';
     $('#gameBody').innerHTML = '<div class="game-grid"><div class="glass game-main">'
-      + '<div class="quiz-head"><div class="q-tags"><span class="q-tag lang">' + lang.name + '</span><span class="q-tag type">' + typeName + '</span><span class="q-tag">' + (q.difficulty || '极光题库') + '</span></div>'
+      + '<div class="quiz-head"><div class="q-tags"><span class="q-tag lang">' + lang.name + '</span><span class="q-tag type">' + typeName + '</span><span class="q-tag">极光题库</span></div>'
       + '<div class="q-index"><b>Q' + (index + 1) + '</b> / ' + pad2(g.questions.length) + '</div></div>'
       + '<div class="question">' + esc(q.q).replace(/\n/g, '<br>') + '</div>' + body
       + '<div class="answer-feedback" id="answerFeedback"></div>'
-      + '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:13px;border-top:1px solid rgba(126,226,215,.08)"><div class="question-timer"><span class="timer-ring" id="timerRing"></span><span id="qTimeText">15s</span></div><span class="mono" style="font-size:8px;color:var(--a-muted)">ANSWER FAST · BONUS UP TO +50</span></div>'
+      + '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:13px;border-top:1px solid rgba(126,226,215,.08)"><div class="question-timer"><span class="timer-ring" id="timerRing"></span><span id="qTimeText">15s</span></div><span class="mono" style="font-size:8px;color:var(--a-muted)">SERVER JUDGE · BONUS UP TO +50</span></div>'
       + '</div>' + sideHtml(g) + '</div>';
     updateHud();
     const ring = $('#timerRing');
     g.timer = setInterval(() => timerTick(g, ring, () => {
       if (g.locked) return;
-      g.locked = true;
-      const correctIdx = q.answer;
-      $$('.option', $('#gameBody')).forEach((el, i) => { if (i === correctIdx) el.classList.add('correct'); el.classList.add('disabled'); });
-      settleAnswer(false, q, null, true);
+      submitQuizAnswer(g, null, null, true);
     }), 100);
+    prepareQuestion(g).catch(() => {});
   }
+
   function answerChoice(i) {
     const g = state.game; if (!g || g.locked) return;
-    g.locked = true; clearInterval(g.timer); g.timer = null;
-    const q = g.questions[g.index];
-    const correct = i === q.answer;
-    $$('.option', $('#gameBody')).forEach((el, idx) => {
+    const opts = $$('.option', $('#gameBody'));
+    opts.forEach((el, idx) => {
       el.classList.add('disabled');
-      if (idx === q.answer) el.classList.add('correct');
-      if (idx === i && !correct) el.classList.add('wrong');
+      if (idx === i) el.classList.add('selected');
     });
-    settleAnswer(correct, q, i, false);
+    submitQuizAnswer(g, i, null, false);
   }
+
   function answerFill() {
     const g = state.game; if (!g || g.locked) return;
     const input = $('#fillInput'); if (!input) return;
     const val = input.value.trim();
     if (!val) { input.focus(); return; }
-    g.locked = true; clearInterval(g.timer); g.timer = null;
-    const q = g.questions[g.index];
-    const correct = checkFill(q, val);
-    input.classList.toggle('correct', correct);
     input.disabled = true;
-    settleAnswer(correct, q, val, false);
+    submitQuizAnswer(g, null, val, false);
   }
-  function checkFill(q, value) {
-    const norm = (s) => String(s).trim().toLowerCase().replace(/\s+/g, ' ');
-    const val = norm(value);
-    const list = Array.isArray(q.answer) ? q.answer : [q.answer];
-    return list.some(a => norm(a) === val);
-  }
-  function settleAnswer(correct, q, selected, timeout) {
-    const g = state.game; if (!g) return;
-    const timeMs = clamp(Date.now() - g.qStart, 0, g.duration * 1000);
-    const remain = Math.max(0, g.duration - timeMs / 1000);
-    let gained = 0;
+
+  function applyAnswerResult(g, q, data) {
+    const result = (data && data.result) || {};
+    const correct = Boolean(result.correct);
+    const gained = Number(result.points || 0);
+    const authoritative = data && data.match && data.match.me && Number(data.match.me.score);
+    g.score = Number.isFinite(Number(authoritative)) ? Number(data.match.me.score) : (g.score + (correct ? gained : 0));
     if (correct) {
-      gained = Math.round(100 + 50 * (remain / g.duration));
-      g.score += gained;
       g.streak += 1;
       g.maxStreak = Math.max(g.maxStreak, g.streak);
       playKill(soundOf(state.user).id, g.streak);
     } else {
       g.streak = 0;
     }
-    g.answers[g.index] = { correct: !!correct, timeout: !!timeout, timeMs };
+    g.answers[g.index] = { correct, timeout: Boolean(result.timeout), timeMs: Number(result.timeMs || 0), points: gained };
     updateHud();
+
     const fb = $('#answerFeedback');
     if (fb) {
       fb.className = 'answer-feedback show ' + (correct ? 'ok' : 'bad');
-      if (correct) fb.innerHTML = '<b>+ ' + gained + '</b> 分 · 速度奖励已计入 · 连对 <b>' + g.streak + '</b> 题';
-      else {
-        const answerText = q.type === 'choice' ? (q.options && q.options[q.answer] != null ? q.options[q.answer] : '') : (Array.isArray(q.answer) ? q.answer.join(' / ') : q.answer);
-        fb.innerHTML = (timeout ? '<b>时间到。</b>' : '<b>答错了。</b>') + ' 正确答案：<b>' + esc(answerText) + '</b><br>' + esc(q.explain || '');
+      if (correct) {
+        fb.innerHTML = '<b>+ ' + gained + '</b> 分 · 服务端判定正确 · 连对 <b>' + g.streak + '</b> 题';
+      } else {
+        const answerText = result.answerText || '';
+        fb.innerHTML = (result.timeout ? '<b>时间到。</b>' : '<b>答错了。</b>')
+          + ' 正确答案：<b>' + esc(answerText) + '</b><br>' + esc(result.explain || '');
       }
     }
-    // 服务端进度：失败不阻塞本地节奏
-    API.progress(g.match.id, { index: g.index, correct: !!correct, timeMs }).catch(() => {});
+
+    // 服务端已判定后，只按服务端返回的正确答案着色；客户端不再持有 answer。
+    if (q && q.type === 'choice' && Array.isArray(q.options)) {
+      const correctIdx = q.options.findIndex(o => String(o) === String(result.answerText));
+      $$('.option', $('#gameBody')).forEach((el, idx) => {
+        if (idx === correctIdx) el.classList.add('correct');
+      });
+    }
+    if (q && q.type === 'fill') {
+      const input = $('#fillInput');
+      if (input) input.classList.add(correct ? 'correct' : 'wrong');
+    }
+
     const next = () => {
       if (!state.game || state.game.done) return;
       if (g.index + 1 >= g.questions.length) finishMatch();
       else renderQuizQuestion(g.index + 1);
     };
     g.nextTimer = setTimeout(next, correct ? 950 : 1450);
+  }
+
+  async function submitQuizAnswer(g, choice, text, timeout) {
+    if (!g || g.locked) return;
+    g.locked = true;
+    clearInterval(g.timer); g.timer = null;
+    const q = g.questions[g.index];
+    const body = { index: g.index, qid: q && q.id };
+    if (timeout) body.timeout = true;
+    else if (typeof choice === 'number') body.choice = choice;
+    else body.answer = String(text == null ? '' : text);
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        if (!g.issuePromise) prepareQuestion(g);
+        await g.issuePromise;
+        body.issueId = g.issueId;
+        const data = await API.progress(g.match.id, body);
+        if (!data || !data.result) throw new Error('服务端没有返回判题结果');
+        applyAnswerResult(g, q, data);
+        return;
+      } catch (err) {
+        const code = (err && err.data && err.data.code) || (err && err.code);
+        const retryMs = Number(err && err.data && err.data.retryAfterMs);
+        if (code === 'ANSWER_TOO_FAST' && attempt === 0) {
+          await sleep(Math.max(80, Math.min(700, retryMs || 600)));
+          continue;
+        }
+        if (code === 'QUESTION_NOT_ISSUED' && attempt === 0) {
+          prepareQuestion(g);
+          continue;
+        }
+        break;
+      }
+    }
+
+    // 失败时不产生任何本地分数；允许用户再试，避免“网络失败=白答”。
+    g.locked = false;
+    const fb = $('#answerFeedback');
+    if (fb) {
+      fb.className = 'answer-feedback show bad';
+      fb.innerHTML = '<b>提交失败。</b> 本题未计分，请检查监考心跳后重试。<br><span style="color:var(--a-muted)">'
+        + esc((g.issueError || '网络或监考服务不可用')) + '</span>';
+    }
+    $$('.option', $('#gameBody')).forEach(el => el.classList.remove('disabled', 'selected'));
+    const input = $('#fillInput');
+    if (input) input.disabled = false;
+    g.timer = setInterval(() => timerTick(g, null, () => {
+      if (g.locked) return;
+      submitQuizAnswer(g, null, null, true);
+    }), 100);
   }
 
   /* ---------------- 输出实现模式 ---------------- */
@@ -1776,6 +1852,7 @@
       + '</div><div class="run-output" id="runOutput"></div></div></div></div>'
       + '<div style="margin-top:15px">' + side + '</div>';
     updateHud();
+    prepareQuestion(g).catch(() => {});
     const ring = null;
     g.timer = setInterval(() => timerTick(g, ring, () => {
       if (g.locked) return;
@@ -1812,17 +1889,67 @@
     const ed = $('#codeEditor'); if (!ed) return;
     const task = g.questions[g.index];
     g.codeSubmitting = true;
-    const btn = $('#submitCodeBtn'); if (btn) { btn.disabled = true; btn.textContent = '评分中…'; }
-    const ev = await judgeTask(task, ed.value, g);
-    if (!state.game || state.game !== g) return;
-    g.locked = true;
-    g.codeSubmitting = false;
+    const btn = $('#submitCodeBtn'); if (btn) { btn.disabled = true; btn.textContent = '服务端评分中…'; }
+    const out = $('#runOutput'); if (out) { out.className = 'run-output show'; out.textContent = '代码已交给服务端 Judge0 评分，请稍候…'; }
     if (g.timer) { clearInterval(g.timer); g.timer = null; }
-    g.codeScores[g.index] = ev.score;
-    g.results[g.index] = ev;
-    g.answers[g.index] = { correct: ev.score >= 70, score: ev.score, done: true };
-    g.score += ev.score;
-    if (ev.score >= 70) {
+
+    let data = null;
+    let error = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        if (!g.issuePromise) prepareQuestion(g);
+        await g.issuePromise;
+        data = await API.progress(g.match.id, {
+          index: g.index,
+          qid: task && task.id,
+          issueId: g.issueId,
+          code: ed.value,
+          timeout: Boolean(auto)
+        });
+        if (!data || !data.result) throw new Error('服务端没有返回判题结果');
+        break;
+      } catch (err) {
+        error = err;
+        const code = (err && err.data && err.data.code) || (err && err.code);
+        const retryMs = Number(err && err.data && err.data.retryAfterMs);
+        if (code === 'ANSWER_TOO_FAST' && attempt === 0) {
+          await sleep(Math.max(80, Math.min(700, retryMs || 600)));
+          continue;
+        }
+        if (code === 'QUESTION_NOT_ISSUED' && attempt === 0) {
+          prepareQuestion(g);
+          continue;
+        }
+        break;
+      }
+    }
+
+    if (!state.game || state.game !== g) return;
+    g.codeSubmitting = false;
+    if (!data || !data.result) {
+      g.locked = false;
+      if (btn) { btn.disabled = false; btn.textContent = '提交本题'; }
+      if (out) {
+        out.className = 'run-output show bad';
+        out.innerHTML = '<b>提交失败。</b> 本题未计分，请检查监考心跳后重试。<br><span style="color:var(--a-muted)">'
+          + esc((error && error.message) || '网络或监考服务不可用') + '</span>';
+      }
+      g.timer = setInterval(() => timerTick(g, null, () => {
+        if (g.locked) return;
+        submitCode(true);
+      }), 200);
+      return;
+    }
+
+    const result = data.result;
+    const score = Number(result.score || result.points || 0);
+    g.locked = true;
+    g.codeScores[g.index] = score;
+    g.results[g.index] = result;
+    g.answers[g.index] = { correct: Boolean(result.correct), score, done: true, timeMs: Number(result.timeMs || 0) };
+    const authoritative = data.match && data.match.me && Number(data.match.me.score);
+    g.score = Number.isFinite(authoritative) ? authoritative : (g.score + score);
+    if (score >= 70) {
       g.streak += 1;
       g.maxStreak = Math.max(g.maxStreak, g.streak);
       playKill(soundOf(state.user).id, g.streak);
@@ -1830,14 +1957,13 @@
       g.streak = 0;
     }
     updateHud();
-    const out = $('#runOutput');
     if (out) {
-      out.className = 'run-output show ' + (ev.score >= 70 ? 'ok' : 'bad');
-      out.innerHTML = '<b>' + (ev.score >= 70 ? '✓ 通过' : '未通过') + ' · 本题 ' + ev.score + ' / 100</b><br>'
-        + (ev.outputMatch ? '输出完全匹配。' : (ev.run.ok ? '输出不匹配：<br>' + esc(ev.output || '（空）') + '<br>期望：<br>' + esc(task.target) : '运行失败：' + esc(ev.run.error || '未知错误')))
-        + (ev.run.source === 'static' ? '<br><span style="color:var(--a-gold)">结构评分（在线判题不可达）</span>' : '');
+      const run = result.run || {};
+      out.className = 'run-output show ' + (score >= 70 ? 'ok' : 'bad');
+      out.innerHTML = '<b>' + (score >= 70 ? '✓ 通过' : '未通过') + ' · 本题 ' + score + ' / 100</b><br>'
+        + (result.outputMatch ? '输出完全匹配。' : (run.ok ? '输出不匹配：<br>' + esc(result.output || '（空）') + '<br>期望：<br>' + esc(task.target) : '运行失败：' + esc(run.error || '未知错误')))
+        + '<br><span style="color:var(--a-muted)">服务端判定 · 客户端分数已失效</span>';
     }
-    API.progress(g.match.id, { index: g.index, score: ev.score, done: g.index + 1 >= g.questions.length }).catch(() => {});
     if (btn) { btn.disabled = false; btn.textContent = '提交本题'; }
     g.nextTimer = setTimeout(() => {
       if (!state.game || state.game.done) return;

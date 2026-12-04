@@ -14,6 +14,7 @@
   const STORE_TTL = 6 * 60 * 60 * 1000;
   const TAB_CHANNEL_PREFIX = 'arena_focus_guard_tab_v1:';
   const HEARTBEAT_MS = 750;
+  const SERVER_BEAT_MS = 3000;
   const DEBUG_LOG_LIMIT = 12;
 
   let active = null;
@@ -66,6 +67,8 @@
       renders: 0,
       reports: 0,
       reportErrors: 0,
+      serverBeats: 0,
+      serverBeatErrors: 0,
       lastReportMs: 0
     };
   }
@@ -582,6 +585,7 @@
     if (document.hidden) {
       active.away = true;
       addStrike('tab');
+      serverBeat(true);
     } else {
       active.away = false;
       if (active.strikes > 0 && active.mode === 'warn') {
@@ -743,6 +747,49 @@
    * - 焦点轮询从 1000ms 收紧到 750ms，切屏检测反而更快；
    * - 页面隐藏时跳过 UI 完整性检查，减少不可见状态下的样式计算。
    */
+  function serverBeat(force) {
+    const a = active;
+    if (!a || a.finalized || a.suspended || typeof a.opts.beat !== 'function') return;
+    const t = now();
+    if (!force && t - Number(a.lastServerBeatAt || 0) < SERVER_BEAT_MS) return;
+    if (a.serverBeatPending) return;
+    a.lastServerBeatAt = t;
+    const payload = {
+      matchId: a.matchId,
+      mode: a.opts.mode,
+      visibility: document.visibilityState || (document.hidden ? 'hidden' : 'visible'),
+      focus: document.hasFocus(),
+      at: t
+    };
+    let pending;
+    try { pending = a.opts.beat(payload); } catch (err) {
+      if (a.metrics) a.metrics.serverBeatErrors += 1;
+      return;
+    }
+    if (!pending || typeof pending.then !== 'function') return;
+    a.serverBeatPending = true;
+    if (a.metrics) a.metrics.serverBeats += 1;
+    Promise.resolve(pending).then(res => {
+      if (a.metrics) a.metrics.serverBeatErrors = Math.max(0, a.metrics.serverBeatErrors);
+      if (!res) return;
+      const strikes = Number(res.strikes);
+      if (Number.isFinite(strikes) && strikes > Number(a.strikes || 0)) {
+        a.strikes = Math.min(MAX_STRIKES, strikes);
+        saveStrikes(a.key, a.strikes);
+        if (!document.hidden && a.mode !== 'final') {
+          if (a.strikes >= MAX_STRIKES) finalize('server-penalty');
+          else if (a.mode === 'idle') { a.mode = 'warn'; renderWarning(); }
+        }
+      }
+      if (res.penalty && Number(res.strikes) >= MAX_STRIKES) finalize('server-penalty');
+    }).catch(() => {
+      if (a.metrics) a.metrics.serverBeatErrors += 1;
+      debugEvent('server-beat-error', 'async');
+    }).finally(() => {
+      a.serverBeatPending = false;
+    });
+  }
+
   function heartbeat() {
     if (!active) return;
     if (active.finalized) {
@@ -760,6 +807,7 @@
     metrics.lastHeartbeatAt = t0;
     metrics.heartbeats += 1;
     pollFocus();
+    serverBeat(false);
     if (!document.hidden) checkIntegrity();
     const cost = perfNow() - t0;
     metrics.heartbeatCostMs += cost;
@@ -863,6 +911,7 @@
       }
       openTabChannel(active.key);
       startHeartbeat();
+      serverBeat(true);
       if (active.debug) { ensureDebugUi(); renderDebug(); }
       if (active.strikes >= MAX_STRIKES) {
         // 刷新后仍保留第 3 次记录：直接进入判罚层。
@@ -906,6 +955,7 @@
       active.suspended = false;
       active.away = false;
       active.armedAt = now() + ARM_MS;
+      serverBeat(true);
       return true;
     },
     state() { return snapshot(); },

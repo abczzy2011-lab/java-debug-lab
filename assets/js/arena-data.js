@@ -24,71 +24,463 @@
   };
 
   const QUIZ = {
-    java: [
-      { id: 'j1', type: 'choice', q: '下面代码的输出是什么？\nString s = "5";\nint n = Integer.parseInt(s);\nSystem.out.println(n + 1);', options: ['51', '6', '编译错误', '抛出异常'], answer: 1, explain: 'parseInt 把字符串 "5" 转成整数 5，5 + 1 = 6。' },
-      { id: 'j2', type: 'fill', q: 'Java 中，一个类继承另一个类使用的关键字是 ____。', answer: ['extends'], explain: '类继承用 extends；接口实现用 implements。' },
-      { id: 'j3', type: 'choice', q: '关于 Java 数组，哪句话正确？', options: ['长度可以随时改变', '长度在创建后固定', '只能存对象', '默认值是 null'], answer: 1, explain: 'Java 数组长度创建后固定；int 数组默认值是 0。' },
-      { id: 'j4', type: 'fill', q: 'Java 程序入口 main 方法的返回类型是 ____。', answer: ['void'], explain: 'public static void main(String[] args) 是标准入口。' },
-      { id: 'j5', type: 'choice', q: '比较两个字符串的内容是否相同，应该用：', options: ['==', 'equals()', 'compare()', '='], answer: 1, explain: '== 比较引用；equals() 比较字符串内容。' },
-      { id: 'j6', type: 'fill', q: '执行 int[] a = new int[5]; 后，a[0] 的值是 ____。', answer: ['0'], explain: '整型数组元素默认初始化为 0。' },
-      { id: 'j7', type: 'choice', q: 'try / catch / finally 中，finally 块通常：', options: ['只在成功时执行', '只在异常时执行', '无论是否异常都会执行', '必须搭配 return'], answer: 2, explain: 'finally 用于释放资源，正常或异常路径都会执行（极端退出除外）。' },
-      { id: 'j8', type: 'fill', q: '声明不可变变量（常量）使用的关键字是 ____。', answer: ['final'], explain: 'final 修饰的变量只能赋值一次。' },
-      { id: 'j9', type: 'choice', q: 'HashMap 中，Key 的特点是：', options: ['可以重复', '必须有序', '不能重复', '只能是 String'], answer: 2, explain: 'HashMap 的 Key 唯一，重复 put 会覆盖旧值。' },
-      { id: 'j10', type: 'fill', q: '类实现接口使用的关键字是 ____。', answer: ['implements'], explain: 'class A implements B；类继承类才用 extends。' },
-      { id: 'j11', type: 'choice', q: 'int i = 0; int a = i++; 此时 a 和 i 分别是：', options: ['0 和 1', '1 和 1', '0 和 0', '1 和 0'], answer: 0, explain: 'i++ 先取值再自增，所以 a=0，i=1。' },
-      { id: 'j12', type: 'fill', q: '跳出当前循环使用的关键字是 ____。', answer: ['break'], explain: 'break 跳出循环；continue 跳过本次进入下一次。' },
-      { id: 'j13', type: 'choice', q: 'StringBuilder 相比 String 的主要优势是：', options: ['线程安全', '内容可变、拼接高效', '可以直接比较内容', '自动去重'], answer: 1, explain: 'String 不可变；StringBuilder 在原地追加，适合频繁拼接。' },
-      { id: 'j14', type: 'fill', q: '创建对象实例使用的关键字是 ____。', answer: ['new'], explain: 'new 在堆上分配对象并调用构造方法。' }
-    ],
-    python: [
-      { id: 'p1', type: 'choice', q: '执行 x = [1, 2].append(3) 后，x 的值是：', options: ['[1, 2, 3]', 'None', '3', '报错'], answer: 1, explain: 'append 原地修改列表并返回 None，不要写 x = list.append(...)。' },
-      { id: 'p2', type: 'fill', q: 'Python 中定义函数使用的关键字是 ____。', answer: ['def'], explain: 'def name(args): 定义函数。' },
-      { id: 'p3', type: 'choice', q: 'list(range(1, 5)) 的结果是：', options: ['[1, 2, 3, 4, 5]', '[1, 2, 3, 4]', '[0, 1, 2, 3, 4]', '[2, 3, 4, 5]'], answer: 1, explain: 'range 左闭右开，包含 1 不包含 5。' },
-      { id: 'p4', type: 'fill', q: '获取列表或字符串长度使用的内置函数是 ____。', answer: ['len'], explain: 'len(obj) 返回元素个数。' },
-      { id: 'p5', type: 'choice', q: 'd = {}; print(d.get("x")) 的输出是：', options: ['0', 'None', 'KeyError', '空字符串'], answer: 1, explain: 'dict.get 找不到键时默认返回 None，不会抛 KeyError。' },
-      { id: 'p6', type: 'fill', q: 'Python 中 else if 的写法是 ____。', answer: ['elif'], explain: 'elif 是 else if 的缩写。' },
-      { id: 'p7', type: 'choice', q: '关于 is 和 ==，正确的是：', options: ['两者完全一样', 'is 比较值，== 比较身份', 'is 比较身份，== 比较值', 'is 只能比较数字'], answer: 2, explain: 'is 判断是否为同一对象；== 调用 __eq__ 比较值。' },
-      { id: 'p8', type: 'fill', q: 'Python 中计算 2 的 10 次方使用的运算符是 ____。', answer: ['**'], explain: '2 ** 10 = 1024。' },
-      { id: 'p9', type: 'choice', q: '[x * 2 for x in range(3)] 的结果是：', options: ['[0, 2, 4]', '[2, 4, 6]', '[0, 1, 2]', '[1, 2, 3]'], answer: 0, explain: 'range(3) 生成 0,1,2，各自乘 2。' },
-      { id: 'p10', type: 'fill', q: '导入模块使用的关键字是 ____。', answer: ['import'], explain: 'import math / from math import sqrt。' },
-      { id: 'p11', type: 'choice', q: '关于 tuple，正确的是：', options: ['创建后可以修改', '是不可变序列', '只能存数字', '没有索引'], answer: 1, explain: 'tuple 不可变，支持索引与解包。' },
-      { id: 'p12', type: 'fill', q: 'Python 中表示“空值”的字面量是 ____。', answer: ['none'], explain: 'None 表示空值，注意首字母大写；判题不区分大小写。' },
-      { id: 'p13', type: 'choice', q: '"  hi  ".strip() 的结果是：', options: ['"  hi  "', '"hi"', '" hi "', '报错'], answer: 1, explain: 'strip 去掉首尾空白。' },
-      { id: 'p14', type: 'fill', q: 'f-string 中，把变量 x 插入字符串的写法是 f"{____}"。', answer: ['x'], explain: 'f"{x}" 会在运行时替换为变量值。' }
-    ],
-    cpp: [
-      { id: 'c1', type: 'choice', q: 'C++ 中 cout << 1 / 2; 输出：', options: ['0.5', '0', '1', '编译错误'], answer: 1, explain: '两个 int 相除是整数除法，结果为 0。' },
-      { id: 'c2', type: 'fill', q: '使用 std::cout 需要包含的头文件是 ____。', answer: ['iostream', '<iostream>'], explain: '#include <iostream> 提供输入输出流。' },
-      { id: 'c3', type: 'choice', q: '向 vector 末尾添加元素使用：', options: ['push_back()', 'append()', 'add()', 'insert_end()'], answer: 0, explain: 'v.push_back(x) 在末尾追加。' },
-      { id: 'c4', type: 'fill', q: 'C++ 标准库的命名空间是 ____。', answer: ['std'], explain: 'std::cout、std::vector 都在 std 命名空间。' },
-      { id: 'c5', type: 'choice', q: '空指针字面量推荐使用：', options: ['NULL', 'nullptr', '0', 'void'], answer: 1, explain: 'C++11 起用 nullptr，类型安全。' },
-      { id: 'c6', type: 'fill', q: 'C++ 中输出换行并刷新缓冲区常用 ____（写一个即可）。', answer: ['endl', 'std::endl'], explain: 'std::endl 输出换行并 flush；"\\n" 只换行。' },
-      { id: 'c7', type: 'choice', q: 'for (int i = 0; i < 3; i++) 循环体执行几次？', options: ['2', '3', '4', '无限'], answer: 1, explain: 'i=0,1,2 共三次。' },
-      { id: 'c8', type: 'fill', q: '声明只读变量的关键字是 ____。', answer: ['const'], explain: 'const int x = 5; 之后不可修改。' },
-      { id: 'c9', type: 'choice', q: '关于引用和指针，正确的是：', options: ['引用可以为空', '引用必须初始化', '指针必须初始化', '两者都不能修改所指对象'], answer: 1, explain: '引用必须绑定对象且不能改绑；指针可以为空。' },
-      { id: 'c10', type: 'fill', q: 'C++ 程序入口函数名是 ____。', answer: ['main'], explain: 'int main() 是入口。' },
-      { id: 'c11', type: 'choice', q: 'std::string s = "abc"; s.size() 返回：', options: ['2', '3', '4', '不确定'], answer: 1, explain: 'size 返回字符数，不含结尾 \\0。' },
-      { id: 'c12', type: 'fill', q: 'main 函数正常结束通常返回 ____。', answer: ['0'], explain: 'return 0; 表示正常退出。' },
-      { id: 'c13', type: 'choice', q: 'int i = 0; int a = ++i; 此时 a 和 i 是：', options: ['0 和 1', '1 和 1', '0 和 0', '1 和 0'], answer: 1, explain: '前置 ++ 先自增再取值，a=1，i=1。' },
-      { id: 'c14', type: 'fill', q: '使用 std::vector 需要包含的头文件是 ____。', answer: ['vector', '<vector>'], explain: '#include <vector>。' }
-    ],
-    javascript: [
-      { id: 'js1', type: 'choice', q: 'typeof null 的结果是：', options: ['"null"', '"object"', '"undefined"', '"boolean"'], answer: 1, explain: '这是 JavaScript 的历史遗留问题，typeof null 返回 "object"。' },
-      { id: 'js2', type: 'fill', q: '声明块级作用域变量、且不允许重复声明使用的关键字是 ____。', answer: ['let'], explain: 'let 块级作用域；const 也不允许重复声明但必须初始化。' },
-      { id: 'js3', type: 'choice', q: '表达式 [] + [] 的结果是：', options: ['[]', '""', '0', 'NaN'], answer: 1, explain: '两个数组转字符串再拼接，得到空字符串。' },
-      { id: 'js4', type: 'fill', q: '严格相等（不进行类型转换）的运算符是 ____。', answer: ['==='], explain: '=== 同时比较类型和值。' },
-      { id: 'js5', type: 'choice', q: 'async 函数 always 返回：', options: ['undefined', 'Promise', '回调', '生成器'], answer: 1, explain: 'async 函数总是返回 Promise。' },
-      { id: 'js6', type: 'fill', q: '声明常量使用的关键字是 ____。', answer: ['const'], explain: 'const 声明不能重新赋值的绑定。' },
-      { id: 'js7', type: 'choice', q: 'arr.map(fn) 的特点是：', options: ['原地修改并返回原数组', '返回新数组，长度不变', '过滤元素', '只返回第一个结果'], answer: 1, explain: 'map 对每个元素调用 fn，返回等长新数组。' },
-      { id: 'js8', type: 'fill', q: '判断一个值是否为数组，最可靠的内置方法是 Array.____。', answer: ['isarray', 'isArray'], explain: 'Array.isArray(value) 返回布尔值。' },
-      { id: 'js9', type: 'choice', q: 'NaN === NaN 的结果是：', options: ['true', 'false', 'NaN', '报错'], answer: 1, explain: 'NaN 与任何值都不相等，包括自身；用 Number.isNaN 判断。' },
-      { id: 'js10', type: 'fill', q: 'ES Module 中导出变量使用的关键字是 ____。', answer: ['export'], explain: 'export const x = 1; 或 export default。' },
-      { id: 'js11', type: 'choice', q: 'setTimeout(fn, 0) 中的 fn 会：', options: ['立刻同步执行', '在当前调用栈清空后执行', '永远不执行', '在页面卸载时执行'], answer: 1, explain: '定时器回调进入宏任务队列，等当前同步代码执行完。' },
-      { id: 'js12', type: 'fill', q: '把对象转成 JSON 字符串使用 JSON.____。', answer: ['stringify'], explain: 'JSON.stringify(obj)；JSON.parse 反向解析。' },
-      { id: 'js13', type: 'choice', q: 'arr.filter(fn) 返回：', options: ['第一个匹配项', '布尔值', '符合条件的新数组', '原数组'], answer: 2, explain: 'filter 返回由通过测试的元素组成的新数组。' },
-      { id: 'js14', type: 'fill', q: '展开数组 / 对象使用的运算符是三个点，写作 ____。', answer: ['...'], explain: '[...arr] 复制数组，{...obj} 复制对象。' }
-    ]
-  };
+  "java": [
+    {
+      "id": "j1",
+      "type": "choice",
+      "q": "下面代码的输出是什么？\nString s = \"5\";\nint n = Integer.parseInt(s);\nSystem.out.println(n + 1);",
+      "options": [
+        "51",
+        "6",
+        "编译错误",
+        "抛出异常"
+      ]
+    },
+    {
+      "id": "j2",
+      "type": "fill",
+      "q": "Java 中，一个类继承另一个类使用的关键字是 ____。"
+    },
+    {
+      "id": "j3",
+      "type": "choice",
+      "q": "关于 Java 数组，哪句话正确？",
+      "options": [
+        "长度可以随时改变",
+        "长度在创建后固定",
+        "只能存对象",
+        "默认值是 null"
+      ]
+    },
+    {
+      "id": "j4",
+      "type": "fill",
+      "q": "Java 程序入口 main 方法的返回类型是 ____。"
+    },
+    {
+      "id": "j5",
+      "type": "choice",
+      "q": "比较两个字符串的内容是否相同，应该用：",
+      "options": [
+        "==",
+        "equals()",
+        "compare()",
+        "="
+      ]
+    },
+    {
+      "id": "j6",
+      "type": "fill",
+      "q": "执行 int[] a = new int[5]; 后，a[0] 的值是 ____。"
+    },
+    {
+      "id": "j7",
+      "type": "choice",
+      "q": "try / catch / finally 中，finally 块通常：",
+      "options": [
+        "只在成功时执行",
+        "只在异常时执行",
+        "无论是否异常都会执行",
+        "必须搭配 return"
+      ]
+    },
+    {
+      "id": "j8",
+      "type": "fill",
+      "q": "声明不可变变量（常量）使用的关键字是 ____。"
+    },
+    {
+      "id": "j9",
+      "type": "choice",
+      "q": "HashMap 中，Key 的特点是：",
+      "options": [
+        "可以重复",
+        "必须有序",
+        "不能重复",
+        "只能是 String"
+      ]
+    },
+    {
+      "id": "j10",
+      "type": "fill",
+      "q": "类实现接口使用的关键字是 ____。"
+    },
+    {
+      "id": "j11",
+      "type": "choice",
+      "q": "int i = 0; int a = i++; 此时 a 和 i 分别是：",
+      "options": [
+        "0 和 1",
+        "1 和 1",
+        "0 和 0",
+        "1 和 0"
+      ]
+    },
+    {
+      "id": "j12",
+      "type": "fill",
+      "q": "跳出当前循环使用的关键字是 ____。"
+    },
+    {
+      "id": "j13",
+      "type": "choice",
+      "q": "StringBuilder 相比 String 的主要优势是：",
+      "options": [
+        "线程安全",
+        "内容可变、拼接高效",
+        "可以直接比较内容",
+        "自动去重"
+      ]
+    },
+    {
+      "id": "j14",
+      "type": "fill",
+      "q": "创建对象实例使用的关键字是 ____。"
+    }
+  ],
+  "python": [
+    {
+      "id": "p1",
+      "type": "choice",
+      "q": "执行 x = [1, 2].append(3) 后，x 的值是：",
+      "options": [
+        "[1, 2, 3]",
+        "None",
+        "3",
+        "报错"
+      ]
+    },
+    {
+      "id": "p2",
+      "type": "fill",
+      "q": "Python 中定义函数使用的关键字是 ____。"
+    },
+    {
+      "id": "p3",
+      "type": "choice",
+      "q": "list(range(1, 5)) 的结果是：",
+      "options": [
+        "[1, 2, 3, 4, 5]",
+        "[1, 2, 3, 4]",
+        "[0, 1, 2, 3, 4]",
+        "[2, 3, 4, 5]"
+      ]
+    },
+    {
+      "id": "p4",
+      "type": "fill",
+      "q": "获取列表或字符串长度使用的内置函数是 ____。"
+    },
+    {
+      "id": "p5",
+      "type": "choice",
+      "q": "d = {}; print(d.get(\"x\")) 的输出是：",
+      "options": [
+        "0",
+        "None",
+        "KeyError",
+        "空字符串"
+      ]
+    },
+    {
+      "id": "p6",
+      "type": "fill",
+      "q": "Python 中 else if 的写法是 ____。"
+    },
+    {
+      "id": "p7",
+      "type": "choice",
+      "q": "关于 is 和 ==，正确的是：",
+      "options": [
+        "两者完全一样",
+        "is 比较值，== 比较身份",
+        "is 比较身份，== 比较值",
+        "is 只能比较数字"
+      ]
+    },
+    {
+      "id": "p8",
+      "type": "fill",
+      "q": "Python 中计算 2 的 10 次方使用的运算符是 ____。"
+    },
+    {
+      "id": "p9",
+      "type": "choice",
+      "q": "[x * 2 for x in range(3)] 的结果是：",
+      "options": [
+        "[0, 2, 4]",
+        "[2, 4, 6]",
+        "[0, 1, 2]",
+        "[1, 2, 3]"
+      ]
+    },
+    {
+      "id": "p10",
+      "type": "fill",
+      "q": "导入模块使用的关键字是 ____。"
+    },
+    {
+      "id": "p11",
+      "type": "choice",
+      "q": "关于 tuple，正确的是：",
+      "options": [
+        "创建后可以修改",
+        "是不可变序列",
+        "只能存数字",
+        "没有索引"
+      ]
+    },
+    {
+      "id": "p12",
+      "type": "fill",
+      "q": "Python 中表示“空值”的字面量是 ____。"
+    },
+    {
+      "id": "p13",
+      "type": "choice",
+      "q": "\"  hi  \".strip() 的结果是：",
+      "options": [
+        "\"  hi  \"",
+        "\"hi\"",
+        "\" hi \"",
+        "报错"
+      ]
+    },
+    {
+      "id": "p14",
+      "type": "fill",
+      "q": "f-string 中，把变量 x 插入字符串的写法是 f\"{____}\"。"
+    }
+  ],
+  "cpp": [
+    {
+      "id": "c1",
+      "type": "choice",
+      "q": "C++ 中 cout << 1 / 2; 输出：",
+      "options": [
+        "0.5",
+        "0",
+        "1",
+        "编译错误"
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "fill",
+      "q": "使用 std::cout 需要包含的头文件是 ____。"
+    },
+    {
+      "id": "c3",
+      "type": "choice",
+      "q": "向 vector 末尾添加元素使用：",
+      "options": [
+        "push_back()",
+        "append()",
+        "add()",
+        "insert_end()"
+      ]
+    },
+    {
+      "id": "c4",
+      "type": "fill",
+      "q": "C++ 标准库的命名空间是 ____。"
+    },
+    {
+      "id": "c5",
+      "type": "choice",
+      "q": "空指针字面量推荐使用：",
+      "options": [
+        "NULL",
+        "nullptr",
+        "0",
+        "void"
+      ]
+    },
+    {
+      "id": "c6",
+      "type": "fill",
+      "q": "C++ 中输出换行并刷新缓冲区常用 ____（写一个即可）。"
+    },
+    {
+      "id": "c7",
+      "type": "choice",
+      "q": "for (int i = 0; i < 3; i++) 循环体执行几次？",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "无限"
+      ]
+    },
+    {
+      "id": "c8",
+      "type": "fill",
+      "q": "声明只读变量的关键字是 ____。"
+    },
+    {
+      "id": "c9",
+      "type": "choice",
+      "q": "关于引用和指针，正确的是：",
+      "options": [
+        "引用可以为空",
+        "引用必须初始化",
+        "指针必须初始化",
+        "两者都不能修改所指对象"
+      ]
+    },
+    {
+      "id": "c10",
+      "type": "fill",
+      "q": "C++ 程序入口函数名是 ____。"
+    },
+    {
+      "id": "c11",
+      "type": "choice",
+      "q": "std::string s = \"abc\"; s.size() 返回：",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "不确定"
+      ]
+    },
+    {
+      "id": "c12",
+      "type": "fill",
+      "q": "main 函数正常结束通常返回 ____。"
+    },
+    {
+      "id": "c13",
+      "type": "choice",
+      "q": "int i = 0; int a = ++i; 此时 a 和 i 是：",
+      "options": [
+        "0 和 1",
+        "1 和 1",
+        "0 和 0",
+        "1 和 0"
+      ]
+    },
+    {
+      "id": "c14",
+      "type": "fill",
+      "q": "使用 std::vector 需要包含的头文件是 ____。"
+    }
+  ],
+  "javascript": [
+    {
+      "id": "js1",
+      "type": "choice",
+      "q": "typeof null 的结果是：",
+      "options": [
+        "\"null\"",
+        "\"object\"",
+        "\"undefined\"",
+        "\"boolean\""
+      ]
+    },
+    {
+      "id": "js2",
+      "type": "fill",
+      "q": "声明块级作用域变量、且不允许重复声明使用的关键字是 ____。"
+    },
+    {
+      "id": "js3",
+      "type": "choice",
+      "q": "表达式 [] + [] 的结果是：",
+      "options": [
+        "[]",
+        "\"\"",
+        "0",
+        "NaN"
+      ]
+    },
+    {
+      "id": "js4",
+      "type": "fill",
+      "q": "严格相等（不进行类型转换）的运算符是 ____。"
+    },
+    {
+      "id": "js5",
+      "type": "choice",
+      "q": "async 函数 always 返回：",
+      "options": [
+        "undefined",
+        "Promise",
+        "回调",
+        "生成器"
+      ]
+    },
+    {
+      "id": "js6",
+      "type": "fill",
+      "q": "声明常量使用的关键字是 ____。"
+    },
+    {
+      "id": "js7",
+      "type": "choice",
+      "q": "arr.map(fn) 的特点是：",
+      "options": [
+        "原地修改并返回原数组",
+        "返回新数组，长度不变",
+        "过滤元素",
+        "只返回第一个结果"
+      ]
+    },
+    {
+      "id": "js8",
+      "type": "fill",
+      "q": "判断一个值是否为数组，最可靠的内置方法是 Array.____。"
+    },
+    {
+      "id": "js9",
+      "type": "choice",
+      "q": "NaN === NaN 的结果是：",
+      "options": [
+        "true",
+        "false",
+        "NaN",
+        "报错"
+      ]
+    },
+    {
+      "id": "js10",
+      "type": "fill",
+      "q": "ES Module 中导出变量使用的关键字是 ____。"
+    },
+    {
+      "id": "js11",
+      "type": "choice",
+      "q": "setTimeout(fn, 0) 中的 fn 会：",
+      "options": [
+        "立刻同步执行",
+        "在当前调用栈清空后执行",
+        "永远不执行",
+        "在页面卸载时执行"
+      ]
+    },
+    {
+      "id": "js12",
+      "type": "fill",
+      "q": "把对象转成 JSON 字符串使用 JSON.____。"
+    },
+    {
+      "id": "js13",
+      "type": "choice",
+      "q": "arr.filter(fn) 返回：",
+      "options": [
+        "第一个匹配项",
+        "布尔值",
+        "符合条件的新数组",
+        "原数组"
+      ]
+    },
+    {
+      "id": "js14",
+      "type": "fill",
+      "q": "展开数组 / 对象使用的运算符是三个点，写作 ____。"
+    }
+  ]
+};;
 
   const CODE = {
     java: [

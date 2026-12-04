@@ -111,7 +111,8 @@
       return this.request('/api/match/bot', { method: 'POST', body: { language, mode, quizType, difficulty } });
     }
     getMatch(id) { return this.request('/api/match/' + encodeURIComponent(id)); }
-    progress(id, payload) { return this.request('/api/match/' + encodeURIComponent(id) + '/progress', { method: 'POST', body: payload }); }
+    issueQuestion(id, payload) { return this.request('/api/match/' + encodeURIComponent(id) + '/issue', { method: 'POST', body: payload, timeout: 10000 }); }
+    progress(id, payload) { return this.request('/api/match/' + encodeURIComponent(id) + '/progress', { method: 'POST', body: payload, timeout: 30000 }); }
     finish(id, score, botScore) {
       const body = { score };
       if (typeof botScore === 'number') body.botScore = botScore;
@@ -128,8 +129,9 @@
     teamCancelQueue(ticketId) { return this.request('/api/team/queue/' + encodeURIComponent(ticketId), { method: 'DELETE' }).catch(() => null); }
     teamFill(ticketId) { return this.request('/api/team/queue/' + encodeURIComponent(ticketId) + '/fill', { method: 'POST', timeout: 16000 }); }
     teamMatch(id) { return this.request('/api/team/match/' + encodeURIComponent(id)); }
-    teamProgress(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/progress', { method: 'POST', body: payload, timeout: 16000 }); }
-    teamSubmit(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/submit', { method: 'POST', body: payload, timeout: 16000 }); }
+    teamIssue(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/issue', { method: 'POST', body: payload, timeout: 10000 }); }
+    teamProgress(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/progress', { method: 'POST', body: payload, timeout: 30000 }); }
+    teamSubmit(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/submit', { method: 'POST', body: payload, timeout: 30000 }); }
     teamDraft(id, team, qIndex) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/draft?team=' + team + '&qIndex=' + qIndex); }
     teamDraftSave(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/draft', { method: 'POST', body: payload }); }
     teamChat(id, since) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/chat?since=' + encodeURIComponent(since || 0)); }
@@ -137,6 +139,9 @@
     teamForfeit(id) { return this.request('/api/team/match/' + encodeURIComponent(id), { method: 'DELETE', timeout: 12000 }); }
 
     /* 反作弊监考 */
+    antiCheatBeat(payload) {
+      return this.request('/api/anti-cheat/beat', { method: 'POST', body: payload, timeout: 8000, keepalive: true }).catch(() => null);
+    }
     antiCheatReport(payload, options = {}) {
       return this.request('/api/anti-cheat/report', { method: 'POST', body: payload, timeout: 8000, keepalive: options.keepalive !== false }).catch(() => null);
     }

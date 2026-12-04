@@ -49,7 +49,7 @@
     game: {
       index: 0, task: null, taskId: null, code: '', locked: false,
       submitting: false, taskStart: 0, duration: ROUND_SECONDS,
-      lastScore: 0, lastMatchId: '', selfSubmittedIndex: -1, coopNotice: '',
+      lastScore: 0, lastMatchId: '', selfSubmittedIndex: -1, coopNotice: '', issueId: '', issueTaskId: '', issuePromise: null, issueError: '',
     },
     draft: {
       poll: null, saveTimer: null, localTimer: null, retryTimer: null,
@@ -250,7 +250,7 @@
     if (!slot) return;
     if (state.user) {
       const name = state.user.nickname || state.user.username || 'PLAYER';
-      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261203z201" title="打开 1V1 个人主页">'
+      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261204z202" title="打开 1V1 个人主页">'
         + '<img src="' + esc(avatar(state.user)) + '" alt="">'
         + '<div><b>' + esc(name) + '</b><small>' + esc(rankOf(state.user.rating).current.name) + ' · READY</small></div></a>'
         + '<button class="btn btn-ghost btn-sm" id="teamLogoutBtn" type="button">退出</button>';
@@ -1359,6 +1359,7 @@
       mode: 'team',
       debug: Boolean(state.user && state.user.isAdmin) && new URLSearchParams(location.search).has('fgdebug'),
       report: payload => API.antiCheatReport(payload),
+      beat: payload => API.antiCheatBeat(payload),
       onFinal: teamAntiCheatFinal,
       onExit: teamAntiCheatExit,
       onResume: () => {
@@ -1423,7 +1424,7 @@
     state.game = {
       index: soloResumeIndex(match), task: null, taskId: null, code: '', locked: false,
       submitting: false, taskStart: 0, duration: ROUND_SECONDS,
-      lastScore: 0, lastMatchId: match.id, selfSubmittedIndex: -1, coopNotice: '',
+      lastScore: 0, lastMatchId: match.id, selfSubmittedIndex: -1, coopNotice: '', issueId: '', issueTaskId: '', issuePromise: null, issueError: '',
     };
     state.draft.lastRemote = 0;
     state.draft.lastRemoteRev = 0;
@@ -1572,7 +1573,7 @@
     if (idEl) idEl.textContent = 'MATCH · ' + String(m.id || '').slice(0, 8).toUpperCase() + (m.aiFill ? ' · AI FILL' : '');
     const modeEl = $('#teamModeLabel');
     if (modeEl) modeEl.textContent = m.mode === 'coop' ? 'CO-OP EDITOR' : 'SOLO OUTPUT';
-    const tasks = AD.pickCode(m.language, m.seed, m.questionCount || 3);
+    const tasks = (Array.isArray(m.taskBank) && m.taskBank.length) ? m.taskBank : AD.pickCode(m.language, m.seed, m.questionCount || 3);
     if (m.mode === 'coop') {
       const done = new Set((m.tasks || []).filter(t => Number(t.team) === Number(m.myTeam)).map(t => Number(t.qIndex)));
       let next = 0;
@@ -1657,6 +1658,7 @@
       state.draft.loadedTaskId = state.game.taskId;
       loadDraft();
     }
+    if (m.status === 'playing' && state.game.task) prepareTeamQuestion(state.game).catch(() => {});
     setEditorEnabled(m.status === 'playing' && !state.game.locked && !state.game.submitting);
     updateSubmitLabels();
   }
@@ -1744,7 +1746,7 @@
     setEditorEnabled(false);
     updateSubmitLabels(true);
     renderRosterStatus(match);
-    renderRoundTrack(match, AD.pickCode(match.language, match.seed, match.questionCount || 3));
+    renderRoundTrack(match, (Array.isArray(match.taskBank) && match.taskBank.length) ? match.taskBank : AD.pickCode(match.language, match.seed, match.questionCount || 3));
     const clock = $('#teamClock');
     const label = $('#teamClockLabel');
     if (label) label.textContent = 'FINALIZING';
@@ -1989,6 +1991,25 @@
     if (!state.match || state.match.id !== m.id) return;
     showJudgeResult(ev, false);
   }
+  function prepareTeamQuestion(g) {
+    const m = state.match;
+    if (!g || !g.task || !m) return Promise.reject(new Error('题目或对局不存在'));
+    const key = m.id + ':' + g.task.id;
+    if (g.issueTaskId === key && g.issuePromise && !g.issueError) return g.issuePromise;
+    g.issueTaskId = key;
+    g.issueId = '';
+    g.issueError = '';
+    g.issuePromise = API.teamIssue(m.id, { qIndex: Number(g.index), qid: g.task.id }).then(data => {
+      if (!data || !data.issueId) throw new Error('服务端没有返回发题凭证');
+      g.issueId = data.issueId;
+      return data;
+    }).catch(err => {
+      g.issueError = err && err.message ? err.message : '发题握手失败';
+      throw err;
+    });
+    return g.issuePromise;
+  }
+
   async function submitCurrent(auto) {
     const m = state.match;
     const g = state.game;
@@ -2025,42 +2046,78 @@
       }
     }
     const out = $('#teamRunOutput');
-    if (out) { out.className = 'run-output show'; out.textContent = '评分中，请稍候…'; }
-    const ev = await judgeTask(g.task, ed.value, g);
+    if (out) { out.className = 'run-output show'; out.textContent = '服务端评分中，请稍候…'; }
+
+    let data = null;
+    let error = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        await prepareTeamQuestion(g);
+        const payload = {
+          qIndex: Number(g.index),
+          qid: g.task.id,
+          issueId: g.issueId,
+          code: ed.value,
+          timeout: Boolean(auto)
+        };
+        if (m.mode === 'coop') {
+          payload.team = Number(m.myTeam);
+          data = await API.teamSubmit(m.id, payload);
+        } else {
+          data = await API.teamProgress(m.id, payload);
+        }
+        if (!data || !data.result) throw new Error('服务端没有返回判题结果');
+        break;
+      } catch (err) {
+        error = err;
+        const code = (err && err.data && err.data.code) || (err && err.code);
+        const retryMs = Number(err && err.data && err.data.retryAfterMs);
+        if (code === 'ANSWER_TOO_FAST' && attempt === 0) {
+          await sleep(Math.max(80, Math.min(700, retryMs || 600)));
+          continue;
+        }
+        if (code === 'QUESTION_NOT_ISSUED' && attempt === 0) {
+          g.issueTaskId = '';
+          prepareTeamQuestion(g);
+          continue;
+        }
+        break;
+      }
+    }
+
     if (!state.match || state.match.id !== m.id) return;
     g.submitting = false;
-    g.locked = true;
-    g.lastScore = ev.score;
-    showJudgeResult(ev, true);
-    const timeMs = Math.max(0, Date.now() - (g.taskStart || Date.now()));
-    try {
-      let data;
-      if (m.mode === 'coop') {
-        data = await API.teamSubmit(m.id, { team: Number(m.myTeam), qIndex: Number(g.index), score: ev.score, timeMs });
-      } else {
-        data = await API.teamProgress(m.id, { qIndex: Number(g.index), score: ev.score, timeMs });
-      }
-      if (data && data.match) state.match = data.match;
-      if (m.mode === 'solo') rememberAnswered(m.id, g.index);
-      if (m.mode === 'coop') {
-        state.game.coopNotice = '本题已提交 · 团队分已记录';
-        state.draft.pending = null;
-        state.draft.dirty = false;
-        removeDraftCache(m.id, m.myTeam, g.index);
-      }
-      if (state.match.status === 'finished') { showResult(); return; }
-      setTimeout(() => {
-        if (!state.match || state.view !== 'game') return;
-        if (state.match.mode === 'solo') state.game.index += 1;
-        renderGame();
-      }, 1600);
-    } catch (e) {
+    if (!data || !data.result) {
       g.selfSubmittedIndex = -1;
       g.locked = false;
       setEditorEnabled(true);
       updateSubmitLabels();
-      toast(e.message || '提交失败，请重试');
+      if (out) {
+        out.className = 'run-output show bad';
+        out.innerHTML = '<b>提交失败。</b> 本题未计分，请检查监考心跳后重试。<br><span style="color:var(--a-muted)">'
+          + esc((error && error.message) || '网络或监考服务不可用') + '</span>';
+      }
+      return;
     }
+
+    const result = data.result;
+    g.locked = true;
+    g.lastScore = Number(result.score || 0);
+    showJudgeResult(result, true);
+    if (data.match) state.match = data.match;
+    if (m.mode === 'solo') rememberAnswered(m.id, g.index);
+    if (m.mode === 'coop') {
+      state.game.coopNotice = '本题已提交 · 团队分已记录';
+      state.draft.pending = null;
+      state.draft.dirty = false;
+      removeDraftCache(m.id, m.myTeam, g.index);
+    }
+    if (state.match.status === 'finished') { showResult(); return; }
+    setTimeout(() => {
+      if (!state.match || state.view !== 'game') return;
+      if (state.match.mode === 'solo') state.game.index += 1;
+      renderGame();
+    }, 1600);
   }
   function showJudgeResult(ev, submitted) {
     const out = $('#teamRunOutput');
@@ -3228,7 +3285,7 @@
       }).join('') + '</div>'
       + '<div class="result-actions"><button class="btn btn-primary" id="teamRematchBtn" type="button">再来一局 2V2</button>'
       + '<button class="btn btn-ghost" id="teamBackBtn" type="button">返回配置</button>'
-      + '<a class="btn btn-ghost" href="./arena.html?v=20261203z201">回到 1V1</a></div>'
+      + '<a class="btn btn-ghost" href="./arena.html?v=20261204z202">回到 1V1</a></div>'
       + '<p class="result-note">' + note + '</p>';
     const again = $('#teamRematchBtn');
     if (again) again.addEventListener('click', () => {
