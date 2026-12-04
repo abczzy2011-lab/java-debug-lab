@@ -1,5 +1,5 @@
 /* Arena data — 题库、代码题、视觉常量
- * 版本：z157 · 2026-12-02
+ * 版本：z204 · 2026-12-02
  * 题库与代码题均在前端本地；对局双方用同一 seed 抽同一套题。
  */
 (function () {
@@ -1046,6 +1046,7934 @@
       "id": "j124",
       "type": "fill",
       "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(43, 5));"
+    },
+    {
+      "id": "j125",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 6; int b = 2;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j126",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 7; int b = 5;\nSystem.out.println(a + b);",
+      "options": [
+        "11",
+        "75",
+        "12",
+        "13"
+      ]
+    },
+    {
+      "id": "j127",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 8; int b = 8;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j128",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 9; int b = 11;\nSystem.out.println(a + b);",
+      "options": [
+        "20",
+        "911",
+        "21",
+        "19"
+      ]
+    },
+    {
+      "id": "j129",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 10; int b = 3;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j130",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 11; int b = 6;\nSystem.out.println(a + b);",
+      "options": [
+        "16",
+        "116",
+        "17",
+        "18"
+      ]
+    },
+    {
+      "id": "j131",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 12; int b = 9;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j132",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 13; int b = 12;\nSystem.out.println(a + b);",
+      "options": [
+        "1312",
+        "24",
+        "26",
+        "25"
+      ]
+    },
+    {
+      "id": "j133",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 14; int b = 4;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j134",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 15; int b = 7;\nSystem.out.println(a + b);",
+      "options": [
+        "157",
+        "23",
+        "22",
+        "21"
+      ]
+    },
+    {
+      "id": "j135",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 16; int b = 10;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j136",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 17; int b = 2;\nSystem.out.println(a + b);",
+      "options": [
+        "18",
+        "172",
+        "19",
+        "20"
+      ]
+    },
+    {
+      "id": "j137",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 18; int b = 5;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j138",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 19; int b = 8;\nSystem.out.println(a + b);",
+      "options": [
+        "27",
+        "28",
+        "26",
+        "198"
+      ]
+    },
+    {
+      "id": "j139",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 20; int b = 11;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j140",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 21; int b = 3;\nSystem.out.println(a + b);",
+      "options": [
+        "24",
+        "23",
+        "213",
+        "25"
+      ]
+    },
+    {
+      "id": "j141",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 22; int b = 6;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j142",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 23; int b = 9;\nSystem.out.println(a + b);",
+      "options": [
+        "31",
+        "239",
+        "32",
+        "33"
+      ]
+    },
+    {
+      "id": "j143",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 24; int b = 12;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j144",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 25; int b = 4;\nSystem.out.println(a + b);",
+      "options": [
+        "29",
+        "28",
+        "254",
+        "30"
+      ]
+    },
+    {
+      "id": "j145",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 26; int b = 7;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j146",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 27; int b = 10;\nSystem.out.println(a + b);",
+      "options": [
+        "36",
+        "37",
+        "2710",
+        "38"
+      ]
+    },
+    {
+      "id": "j147",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 28; int b = 2;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j148",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 29; int b = 5;\nSystem.out.println(a + b);",
+      "options": [
+        "295",
+        "33",
+        "35",
+        "34"
+      ]
+    },
+    {
+      "id": "j149",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 30; int b = 8;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j150",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 31; int b = 11;\nSystem.out.println(a + b);",
+      "options": [
+        "41",
+        "3111",
+        "42",
+        "43"
+      ]
+    },
+    {
+      "id": "j151",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 32; int b = 3;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j152",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 33; int b = 6;\nSystem.out.println(a + b);",
+      "options": [
+        "38",
+        "39",
+        "336",
+        "40"
+      ]
+    },
+    {
+      "id": "j153",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 34; int b = 9;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j154",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 35; int b = 12;\nSystem.out.println(a + b);",
+      "options": [
+        "46",
+        "3512",
+        "47",
+        "48"
+      ]
+    },
+    {
+      "id": "j155",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 36; int b = 4;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j156",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 37; int b = 7;\nSystem.out.println(a + b);",
+      "options": [
+        "377",
+        "45",
+        "43",
+        "44"
+      ]
+    },
+    {
+      "id": "j157",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 38; int b = 10;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j158",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 39; int b = 2;\nSystem.out.println(a + b);",
+      "options": [
+        "392",
+        "40",
+        "41",
+        "42"
+      ]
+    },
+    {
+      "id": "j159",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 40; int b = 5;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j160",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 41; int b = 8;\nSystem.out.println(a + b);",
+      "options": [
+        "418",
+        "49",
+        "50",
+        "48"
+      ]
+    },
+    {
+      "id": "j161",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 42; int b = 11;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j162",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 43; int b = 3;\nSystem.out.println(a + b);",
+      "options": [
+        "433",
+        "47",
+        "46",
+        "45"
+      ]
+    },
+    {
+      "id": "j163",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 44; int b = 6;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j164",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 45; int b = 9;\nSystem.out.println(a + b);",
+      "options": [
+        "53",
+        "55",
+        "459",
+        "54"
+      ]
+    },
+    {
+      "id": "j165",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 46; int b = 12;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j166",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 47; int b = 4;\nSystem.out.println(a + b);",
+      "options": [
+        "50",
+        "52",
+        "474",
+        "51"
+      ]
+    },
+    {
+      "id": "j167",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 48; int b = 7;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j168",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 49; int b = 10;\nSystem.out.println(a + b);",
+      "options": [
+        "4910",
+        "59",
+        "58",
+        "60"
+      ]
+    },
+    {
+      "id": "j169",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 50; int b = 2;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j170",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 51; int b = 5;\nSystem.out.println(a + b);",
+      "options": [
+        "55",
+        "56",
+        "515",
+        "57"
+      ]
+    },
+    {
+      "id": "j171",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 52; int b = 8;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j172",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 53; int b = 11;\nSystem.out.println(a + b);",
+      "options": [
+        "64",
+        "63",
+        "65",
+        "5311"
+      ]
+    },
+    {
+      "id": "j173",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 54; int b = 3;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j174",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 55; int b = 6;\nSystem.out.println(a + b);",
+      "options": [
+        "61",
+        "62",
+        "60",
+        "556"
+      ]
+    },
+    {
+      "id": "j175",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 56; int b = 9;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j176",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 57; int b = 12;\nSystem.out.println(a + b);",
+      "options": [
+        "68",
+        "5712",
+        "69",
+        "70"
+      ]
+    },
+    {
+      "id": "j177",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 58; int b = 4;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j178",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 59; int b = 7;\nSystem.out.println(a + b);",
+      "options": [
+        "66",
+        "65",
+        "597",
+        "67"
+      ]
+    },
+    {
+      "id": "j179",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 60; int b = 10;\nSystem.out.println(a + b);"
+    },
+    {
+      "id": "j180",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 8; int b = 3;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j181",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 10; int b = 9;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j182",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 11; int b = 12;\nSystem.out.println(a * b);",
+      "options": [
+        "133",
+        "23",
+        "131",
+        "132"
+      ]
+    },
+    {
+      "id": "j183",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 12; int b = 4;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j184",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 13; int b = 7;\nSystem.out.println(a * b);",
+      "options": [
+        "20",
+        "90",
+        "91",
+        "92"
+      ]
+    },
+    {
+      "id": "j185",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 14; int b = 10;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j186",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 15; int b = 2;\nSystem.out.println(a * b);",
+      "options": [
+        "17",
+        "31",
+        "29",
+        "30"
+      ]
+    },
+    {
+      "id": "j187",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 16; int b = 5;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j188",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 17; int b = 8;\nSystem.out.println(a * b);",
+      "options": [
+        "135",
+        "136",
+        "25",
+        "137"
+      ]
+    },
+    {
+      "id": "j189",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 18; int b = 11;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j190",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 19; int b = 3;\nSystem.out.println(a * b);",
+      "options": [
+        "22",
+        "58",
+        "56",
+        "57"
+      ]
+    },
+    {
+      "id": "j191",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 20; int b = 6;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j192",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 21; int b = 9;\nSystem.out.println(a * b);",
+      "options": [
+        "189",
+        "190",
+        "188",
+        "30"
+      ]
+    },
+    {
+      "id": "j193",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 22; int b = 12;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j194",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 23; int b = 4;\nSystem.out.println(a * b);",
+      "options": [
+        "27",
+        "93",
+        "92",
+        "91"
+      ]
+    },
+    {
+      "id": "j195",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 24; int b = 7;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j196",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 25; int b = 10;\nSystem.out.println(a * b);",
+      "options": [
+        "251",
+        "35",
+        "250",
+        "249"
+      ]
+    },
+    {
+      "id": "j197",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 26; int b = 2;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j198",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 27; int b = 5;\nSystem.out.println(a * b);",
+      "options": [
+        "135",
+        "32",
+        "136",
+        "134"
+      ]
+    },
+    {
+      "id": "j199",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 28; int b = 8;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j200",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 29; int b = 11;\nSystem.out.println(a * b);",
+      "options": [
+        "318",
+        "319",
+        "40",
+        "320"
+      ]
+    },
+    {
+      "id": "j201",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 30; int b = 3;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j202",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 31; int b = 6;\nSystem.out.println(a * b);",
+      "options": [
+        "186",
+        "37",
+        "187",
+        "185"
+      ]
+    },
+    {
+      "id": "j203",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 32; int b = 9;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j204",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 33; int b = 12;\nSystem.out.println(a * b);",
+      "options": [
+        "45",
+        "395",
+        "396",
+        "397"
+      ]
+    },
+    {
+      "id": "j205",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 34; int b = 4;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j206",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 35; int b = 7;\nSystem.out.println(a * b);",
+      "options": [
+        "246",
+        "244",
+        "42",
+        "245"
+      ]
+    },
+    {
+      "id": "j207",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 36; int b = 10;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j208",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 37; int b = 2;\nSystem.out.println(a * b);",
+      "options": [
+        "74",
+        "39",
+        "75",
+        "73"
+      ]
+    },
+    {
+      "id": "j209",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 38; int b = 5;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j210",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 39; int b = 8;\nSystem.out.println(a * b);",
+      "options": [
+        "312",
+        "311",
+        "47",
+        "313"
+      ]
+    },
+    {
+      "id": "j211",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 40; int b = 11;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j212",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 41; int b = 3;\nSystem.out.println(a * b);",
+      "options": [
+        "44",
+        "123",
+        "122",
+        "124"
+      ]
+    },
+    {
+      "id": "j213",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 42; int b = 6;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j214",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 43; int b = 9;\nSystem.out.println(a * b);",
+      "options": [
+        "52",
+        "387",
+        "388",
+        "386"
+      ]
+    },
+    {
+      "id": "j215",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 44; int b = 12;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j216",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 45; int b = 4;\nSystem.out.println(a * b);",
+      "options": [
+        "179",
+        "181",
+        "49",
+        "180"
+      ]
+    },
+    {
+      "id": "j217",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 46; int b = 7;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j218",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 47; int b = 10;\nSystem.out.println(a * b);",
+      "options": [
+        "470",
+        "471",
+        "469",
+        "57"
+      ]
+    },
+    {
+      "id": "j219",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 48; int b = 2;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j220",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 49; int b = 5;\nSystem.out.println(a * b);",
+      "options": [
+        "244",
+        "246",
+        "245",
+        "54"
+      ]
+    },
+    {
+      "id": "j221",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 50; int b = 8;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j222",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 51; int b = 11;\nSystem.out.println(a * b);",
+      "options": [
+        "562",
+        "62",
+        "561",
+        "560"
+      ]
+    },
+    {
+      "id": "j223",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 52; int b = 3;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j224",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 53; int b = 6;\nSystem.out.println(a * b);",
+      "options": [
+        "317",
+        "319",
+        "59",
+        "318"
+      ]
+    },
+    {
+      "id": "j225",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 54; int b = 9;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j226",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 55; int b = 12;\nSystem.out.println(a * b);",
+      "options": [
+        "67",
+        "660",
+        "661",
+        "659"
+      ]
+    },
+    {
+      "id": "j227",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 56; int b = 4;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j228",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 57; int b = 7;\nSystem.out.println(a * b);",
+      "options": [
+        "399",
+        "398",
+        "64",
+        "400"
+      ]
+    },
+    {
+      "id": "j229",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 58; int b = 10;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j230",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 59; int b = 2;\nSystem.out.println(a * b);",
+      "options": [
+        "119",
+        "117",
+        "118",
+        "61"
+      ]
+    },
+    {
+      "id": "j231",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 60; int b = 5;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j232",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 61; int b = 8;\nSystem.out.println(a * b);",
+      "options": [
+        "488",
+        "487",
+        "489",
+        "69"
+      ]
+    },
+    {
+      "id": "j233",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 62; int b = 11;\nSystem.out.println(a * b);"
+    },
+    {
+      "id": "j234",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 10; int b = 4;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j235",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 11; int b = 7;\nSystem.out.println(a / b);",
+      "options": [
+        "1",
+        "0",
+        "18",
+        "2"
+      ]
+    },
+    {
+      "id": "j236",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 12; int b = 10;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j237",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 13; int b = 2;\nSystem.out.println(a / b);",
+      "options": [
+        "7",
+        "15",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "id": "j238",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 14; int b = 5;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j239",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 15; int b = 8;\nSystem.out.println(a / b);",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "23"
+      ]
+    },
+    {
+      "id": "j240",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 16; int b = 11;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j241",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 17; int b = 3;\nSystem.out.println(a / b);",
+      "options": [
+        "5",
+        "6",
+        "20",
+        "4"
+      ]
+    },
+    {
+      "id": "j242",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 18; int b = 6;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j243",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 19; int b = 9;\nSystem.out.println(a / b);",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "28"
+      ]
+    },
+    {
+      "id": "j244",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 20; int b = 12;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j245",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 21; int b = 4;\nSystem.out.println(a / b);",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "25"
+      ]
+    },
+    {
+      "id": "j246",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 22; int b = 7;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j247",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 23; int b = 10;\nSystem.out.println(a / b);",
+      "options": [
+        "2",
+        "33",
+        "1",
+        "3"
+      ]
+    },
+    {
+      "id": "j248",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 24; int b = 2;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j249",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 25; int b = 5;\nSystem.out.println(a / b);",
+      "options": [
+        "30",
+        "6",
+        "5",
+        "4"
+      ]
+    },
+    {
+      "id": "j250",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 26; int b = 8;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j251",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 27; int b = 11;\nSystem.out.println(a / b);",
+      "options": [
+        "3",
+        "1",
+        "38",
+        "2"
+      ]
+    },
+    {
+      "id": "j252",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 28; int b = 3;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j253",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 29; int b = 6;\nSystem.out.println(a / b);",
+      "options": [
+        "35",
+        "5",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "id": "j254",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 30; int b = 9;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j255",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 31; int b = 12;\nSystem.out.println(a / b);",
+      "options": [
+        "1",
+        "3",
+        "43",
+        "2"
+      ]
+    },
+    {
+      "id": "j256",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 32; int b = 4;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j257",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 33; int b = 7;\nSystem.out.println(a / b);",
+      "options": [
+        "5",
+        "3",
+        "40",
+        "4"
+      ]
+    },
+    {
+      "id": "j258",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 34; int b = 10;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j259",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 35; int b = 2;\nSystem.out.println(a / b);",
+      "options": [
+        "18",
+        "16",
+        "17",
+        "37"
+      ]
+    },
+    {
+      "id": "j260",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 36; int b = 5;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j261",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 37; int b = 8;\nSystem.out.println(a / b);",
+      "options": [
+        "5",
+        "4",
+        "3",
+        "45"
+      ]
+    },
+    {
+      "id": "j262",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 38; int b = 11;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j263",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 39; int b = 3;\nSystem.out.println(a / b);",
+      "options": [
+        "13",
+        "42",
+        "12",
+        "14"
+      ]
+    },
+    {
+      "id": "j264",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 40; int b = 6;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j265",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 41; int b = 9;\nSystem.out.println(a / b);",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "50"
+      ]
+    },
+    {
+      "id": "j266",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 42; int b = 12;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j267",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 43; int b = 4;\nSystem.out.println(a / b);",
+      "options": [
+        "47",
+        "10",
+        "11",
+        "9"
+      ]
+    },
+    {
+      "id": "j268",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 44; int b = 7;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j269",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 45; int b = 10;\nSystem.out.println(a / b);",
+      "options": [
+        "4",
+        "3",
+        "55",
+        "5"
+      ]
+    },
+    {
+      "id": "j270",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 46; int b = 2;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j271",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 47; int b = 5;\nSystem.out.println(a / b);",
+      "options": [
+        "52",
+        "9",
+        "10",
+        "8"
+      ]
+    },
+    {
+      "id": "j272",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 48; int b = 8;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j273",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 49; int b = 11;\nSystem.out.println(a / b);",
+      "options": [
+        "3",
+        "5",
+        "60",
+        "4"
+      ]
+    },
+    {
+      "id": "j274",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 50; int b = 3;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j275",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 51; int b = 6;\nSystem.out.println(a / b);",
+      "options": [
+        "57",
+        "7",
+        "9",
+        "8"
+      ]
+    },
+    {
+      "id": "j276",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 52; int b = 9;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j277",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 53; int b = 12;\nSystem.out.println(a / b);",
+      "options": [
+        "5",
+        "3",
+        "4",
+        "65"
+      ]
+    },
+    {
+      "id": "j278",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 54; int b = 4;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j279",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 55; int b = 7;\nSystem.out.println(a / b);",
+      "options": [
+        "6",
+        "62",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "id": "j280",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 56; int b = 10;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j281",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 57; int b = 2;\nSystem.out.println(a / b);",
+      "options": [
+        "29",
+        "28",
+        "59",
+        "27"
+      ]
+    },
+    {
+      "id": "j282",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 58; int b = 5;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j283",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 59; int b = 8;\nSystem.out.println(a / b);",
+      "options": [
+        "7",
+        "6",
+        "67",
+        "8"
+      ]
+    },
+    {
+      "id": "j284",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 60; int b = 11;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j285",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 61; int b = 3;\nSystem.out.println(a / b);",
+      "options": [
+        "19",
+        "21",
+        "64",
+        "20"
+      ]
+    },
+    {
+      "id": "j286",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 62; int b = 6;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j287",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 63; int b = 9;\nSystem.out.println(a / b);",
+      "options": [
+        "8",
+        "7",
+        "72",
+        "6"
+      ]
+    },
+    {
+      "id": "j288",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 64; int b = 12;\nSystem.out.println(a / b);"
+    },
+    {
+      "id": "j289",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 12; int b = 5;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j290",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 13; int b = 8;\nSystem.out.println(a % b);",
+      "options": [
+        "5",
+        "8",
+        "4",
+        "6"
+      ]
+    },
+    {
+      "id": "j291",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 14; int b = 11;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j292",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 15; int b = 3;\nSystem.out.println(a % b);",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "-1"
+      ]
+    },
+    {
+      "id": "j293",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 16; int b = 6;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j294",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 17; int b = 9;\nSystem.out.println(a % b);",
+      "options": [
+        "8",
+        "9",
+        "7",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j295",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 18; int b = 12;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j296",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 19; int b = 4;\nSystem.out.println(a % b);",
+      "options": [
+        "备选3",
+        "4",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "j297",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 20; int b = 7;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j298",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 21; int b = 10;\nSystem.out.println(a % b);",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "10"
+      ]
+    },
+    {
+      "id": "j299",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 22; int b = 2;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j300",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 23; int b = 5;\nSystem.out.println(a % b);",
+      "options": [
+        "4",
+        "2",
+        "5",
+        "3"
+      ]
+    },
+    {
+      "id": "j301",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 24; int b = 8;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j302",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 25; int b = 11;\nSystem.out.println(a % b);",
+      "options": [
+        "11",
+        "3",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "id": "j303",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 26; int b = 3;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j304",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 27; int b = 6;\nSystem.out.println(a % b);",
+      "options": [
+        "6",
+        "2",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "id": "j305",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 28; int b = 9;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j306",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 29; int b = 12;\nSystem.out.println(a % b);",
+      "options": [
+        "5",
+        "4",
+        "12",
+        "6"
+      ]
+    },
+    {
+      "id": "j307",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 30; int b = 4;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j308",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 31; int b = 7;\nSystem.out.println(a % b);",
+      "options": [
+        "4",
+        "2",
+        "7",
+        "3"
+      ]
+    },
+    {
+      "id": "j309",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 32; int b = 10;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j310",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 33; int b = 2;\nSystem.out.println(a % b);",
+      "options": [
+        "0",
+        "1",
+        "备选3",
+        "2"
+      ]
+    },
+    {
+      "id": "j311",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 34; int b = 5;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j312",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 35; int b = 8;\nSystem.out.println(a % b);",
+      "options": [
+        "3",
+        "2",
+        "8",
+        "4"
+      ]
+    },
+    {
+      "id": "j313",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 36; int b = 11;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j314",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 37; int b = 3;\nSystem.out.println(a % b);",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ]
+    },
+    {
+      "id": "j315",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 38; int b = 6;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j316",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 39; int b = 9;\nSystem.out.println(a % b);",
+      "options": [
+        "2",
+        "4",
+        "9",
+        "3"
+      ]
+    },
+    {
+      "id": "j317",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 40; int b = 12;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j318",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 41; int b = 4;\nSystem.out.println(a % b);",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "id": "j319",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 42; int b = 7;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j320",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 43; int b = 10;\nSystem.out.println(a % b);",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "10"
+      ]
+    },
+    {
+      "id": "j321",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 44; int b = 2;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j322",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 45; int b = 5;\nSystem.out.println(a % b);",
+      "options": [
+        "1",
+        "0",
+        "-1",
+        "5"
+      ]
+    },
+    {
+      "id": "j323",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 46; int b = 8;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j324",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 47; int b = 11;\nSystem.out.println(a % b);",
+      "options": [
+        "2",
+        "3",
+        "11",
+        "4"
+      ]
+    },
+    {
+      "id": "j325",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 48; int b = 3;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j326",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 49; int b = 6;\nSystem.out.println(a % b);",
+      "options": [
+        "0",
+        "1",
+        "6",
+        "2"
+      ]
+    },
+    {
+      "id": "j327",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 50; int b = 9;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j328",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 51; int b = 12;\nSystem.out.println(a % b);",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "12"
+      ]
+    },
+    {
+      "id": "j329",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 52; int b = 4;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j330",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 53; int b = 7;\nSystem.out.println(a % b);",
+      "options": [
+        "5",
+        "4",
+        "3",
+        "7"
+      ]
+    },
+    {
+      "id": "j331",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 54; int b = 10;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j332",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 55; int b = 2;\nSystem.out.println(a % b);",
+      "options": [
+        "1",
+        "备选3",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "j333",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 56; int b = 5;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j334",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 57; int b = 8;\nSystem.out.println(a % b);",
+      "options": [
+        "8",
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "j335",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 58; int b = 11;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j336",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 59; int b = 3;\nSystem.out.println(a % b);",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j337",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 60; int b = 6;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j338",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 61; int b = 9;\nSystem.out.println(a % b);",
+      "options": [
+        "9",
+        "6",
+        "8",
+        "7"
+      ]
+    },
+    {
+      "id": "j339",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 62; int b = 12;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j340",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 63; int b = 4;\nSystem.out.println(a % b);",
+      "options": [
+        "4",
+        "2",
+        "备选3",
+        "3"
+      ]
+    },
+    {
+      "id": "j341",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 64; int b = 7;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j342",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a = 65; int b = 10;\nSystem.out.println(a % b);",
+      "options": [
+        "10",
+        "4",
+        "6",
+        "5"
+      ]
+    },
+    {
+      "id": "j343",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a = 66; int b = 2;\nSystem.out.println(a % b);"
+    },
+    {
+      "id": "j344",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j345",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "15",
+        "0",
+        "16",
+        "14"
+      ]
+    },
+    {
+      "id": "j346",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j347",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "17",
+        "18",
+        "16",
+        "0"
+      ]
+    },
+    {
+      "id": "j348",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j349",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "18",
+        "19",
+        "0",
+        "20"
+      ]
+    },
+    {
+      "id": "j350",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j351",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j352",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "25",
+        "0",
+        "24",
+        "26"
+      ]
+    },
+    {
+      "id": "j353",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j354",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "26",
+        "27",
+        "28",
+        "0"
+      ]
+    },
+    {
+      "id": "j355",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j356",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "28",
+        "0",
+        "29",
+        "30"
+      ]
+    },
+    {
+      "id": "j357",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j358",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "31",
+        "30",
+        "32",
+        "0"
+      ]
+    },
+    {
+      "id": "j359",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j360",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "0",
+        "34",
+        "32",
+        "33"
+      ]
+    },
+    {
+      "id": "j361",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j362",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "36",
+        "34",
+        "0",
+        "35"
+      ]
+    },
+    {
+      "id": "j363",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j364",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "37",
+        "36",
+        "0",
+        "38"
+      ]
+    },
+    {
+      "id": "j365",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j366",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "40",
+        "38",
+        "39",
+        "0"
+      ]
+    },
+    {
+      "id": "j367",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j368",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "40",
+        "42",
+        "0",
+        "41"
+      ]
+    },
+    {
+      "id": "j369",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j370",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "42",
+        "43",
+        "0",
+        "44"
+      ]
+    },
+    {
+      "id": "j371",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j372",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "44",
+        "45",
+        "0",
+        "46"
+      ]
+    },
+    {
+      "id": "j373",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j374",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "46",
+        "0",
+        "48",
+        "47"
+      ]
+    },
+    {
+      "id": "j375",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j376",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "50",
+        "49",
+        "48",
+        "0"
+      ]
+    },
+    {
+      "id": "j377",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j378",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "51",
+        "0",
+        "50",
+        "52"
+      ]
+    },
+    {
+      "id": "j379",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j380",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "54",
+        "0",
+        "53",
+        "52"
+      ]
+    },
+    {
+      "id": "j381",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j382",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "55",
+        "54",
+        "0",
+        "56"
+      ]
+    },
+    {
+      "id": "j383",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j384",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "58",
+        "0",
+        "57",
+        "56"
+      ]
+    },
+    {
+      "id": "j385",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j386",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "59",
+        "58",
+        "0",
+        "60"
+      ]
+    },
+    {
+      "id": "j387",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j388",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "62",
+        "60",
+        "0",
+        "61"
+      ]
+    },
+    {
+      "id": "j389",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j390",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "0",
+        "64",
+        "63",
+        "62"
+      ]
+    },
+    {
+      "id": "j391",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j392",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "0",
+        "64",
+        "65",
+        "66"
+      ]
+    },
+    {
+      "id": "j393",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j394",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());",
+      "options": [
+        "66",
+        "67",
+        "68",
+        "0"
+      ]
+    },
+    {
+      "id": "j395",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nString s = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\nSystem.out.println(s.length());"
+    },
+    {
+      "id": "j396",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 16;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j397",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 17;\nSystem.out.println(i++);",
+      "options": [
+        "0",
+        "17",
+        "16",
+        "18"
+      ]
+    },
+    {
+      "id": "j398",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 18;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j399",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 19;\nSystem.out.println(i++);",
+      "options": [
+        "18",
+        "0",
+        "19",
+        "20"
+      ]
+    },
+    {
+      "id": "j400",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 20;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j401",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 21;\nSystem.out.println(i++);",
+      "options": [
+        "20",
+        "0",
+        "22",
+        "21"
+      ]
+    },
+    {
+      "id": "j402",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 22;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j403",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 23;\nSystem.out.println(i++);",
+      "options": [
+        "24",
+        "22",
+        "23",
+        "0"
+      ]
+    },
+    {
+      "id": "j404",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 24;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j405",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 28;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j406",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 29;\nSystem.out.println(i++);",
+      "options": [
+        "29",
+        "28",
+        "30",
+        "0"
+      ]
+    },
+    {
+      "id": "j407",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 30;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j408",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 31;\nSystem.out.println(i++);",
+      "options": [
+        "31",
+        "0",
+        "30",
+        "32"
+      ]
+    },
+    {
+      "id": "j409",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 32;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j410",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 33;\nSystem.out.println(i++);",
+      "options": [
+        "33",
+        "0",
+        "34",
+        "32"
+      ]
+    },
+    {
+      "id": "j411",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 34;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j412",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 35;\nSystem.out.println(i++);",
+      "options": [
+        "36",
+        "34",
+        "0",
+        "35"
+      ]
+    },
+    {
+      "id": "j413",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 36;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j414",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 37;\nSystem.out.println(i++);",
+      "options": [
+        "37",
+        "38",
+        "0",
+        "36"
+      ]
+    },
+    {
+      "id": "j415",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 38;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j416",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 39;\nSystem.out.println(i++);",
+      "options": [
+        "0",
+        "38",
+        "39",
+        "40"
+      ]
+    },
+    {
+      "id": "j417",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 40;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j418",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 41;\nSystem.out.println(i++);",
+      "options": [
+        "40",
+        "41",
+        "0",
+        "42"
+      ]
+    },
+    {
+      "id": "j419",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 42;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j420",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 43;\nSystem.out.println(i++);",
+      "options": [
+        "0",
+        "44",
+        "42",
+        "43"
+      ]
+    },
+    {
+      "id": "j421",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 44;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j422",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 45;\nSystem.out.println(i++);",
+      "options": [
+        "44",
+        "45",
+        "0",
+        "46"
+      ]
+    },
+    {
+      "id": "j423",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 46;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j424",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 47;\nSystem.out.println(i++);",
+      "options": [
+        "47",
+        "46",
+        "0",
+        "48"
+      ]
+    },
+    {
+      "id": "j425",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 48;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j426",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 49;\nSystem.out.println(i++);",
+      "options": [
+        "49",
+        "0",
+        "48",
+        "50"
+      ]
+    },
+    {
+      "id": "j427",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 50;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j428",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 51;\nSystem.out.println(i++);",
+      "options": [
+        "51",
+        "0",
+        "50",
+        "52"
+      ]
+    },
+    {
+      "id": "j429",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 52;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j430",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 53;\nSystem.out.println(i++);",
+      "options": [
+        "52",
+        "0",
+        "53",
+        "54"
+      ]
+    },
+    {
+      "id": "j431",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 54;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j432",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 55;\nSystem.out.println(i++);",
+      "options": [
+        "0",
+        "55",
+        "56",
+        "54"
+      ]
+    },
+    {
+      "id": "j433",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 56;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j434",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 57;\nSystem.out.println(i++);",
+      "options": [
+        "56",
+        "0",
+        "57",
+        "58"
+      ]
+    },
+    {
+      "id": "j435",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 58;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j436",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 59;\nSystem.out.println(i++);",
+      "options": [
+        "60",
+        "59",
+        "58",
+        "0"
+      ]
+    },
+    {
+      "id": "j437",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 60;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j438",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 61;\nSystem.out.println(i++);",
+      "options": [
+        "61",
+        "62",
+        "60",
+        "0"
+      ]
+    },
+    {
+      "id": "j439",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 62;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j440",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 63;\nSystem.out.println(i++);",
+      "options": [
+        "62",
+        "64",
+        "63",
+        "0"
+      ]
+    },
+    {
+      "id": "j441",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 64;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j442",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 65;\nSystem.out.println(i++);",
+      "options": [
+        "0",
+        "64",
+        "65",
+        "66"
+      ]
+    },
+    {
+      "id": "j443",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 66;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j444",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 67;\nSystem.out.println(i++);",
+      "options": [
+        "67",
+        "68",
+        "0",
+        "66"
+      ]
+    },
+    {
+      "id": "j445",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 68;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j446",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 69;\nSystem.out.println(i++);",
+      "options": [
+        "70",
+        "69",
+        "68",
+        "0"
+      ]
+    },
+    {
+      "id": "j447",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 70;\nSystem.out.println(i++);"
+    },
+    {
+      "id": "j448",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 18;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j449",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 19;\nSystem.out.println(++i);",
+      "options": [
+        "0",
+        "19",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "id": "j450",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 20;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j451",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 21;\nSystem.out.println(++i);",
+      "options": [
+        "0",
+        "21",
+        "22",
+        "23"
+      ]
+    },
+    {
+      "id": "j452",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 22;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j453",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 23;\nSystem.out.println(++i);",
+      "options": [
+        "23",
+        "0",
+        "25",
+        "24"
+      ]
+    },
+    {
+      "id": "j454",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 24;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j455",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 25;\nSystem.out.println(++i);",
+      "options": [
+        "0",
+        "25",
+        "26",
+        "27"
+      ]
+    },
+    {
+      "id": "j456",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 26;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j457",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 27;\nSystem.out.println(++i);",
+      "options": [
+        "27",
+        "28",
+        "29",
+        "0"
+      ]
+    },
+    {
+      "id": "j458",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 28;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j459",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 32;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j460",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 33;\nSystem.out.println(++i);",
+      "options": [
+        "34",
+        "0",
+        "35",
+        "33"
+      ]
+    },
+    {
+      "id": "j461",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 34;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j462",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 35;\nSystem.out.println(++i);",
+      "options": [
+        "37",
+        "36",
+        "35",
+        "0"
+      ]
+    },
+    {
+      "id": "j463",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 36;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j464",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 37;\nSystem.out.println(++i);",
+      "options": [
+        "0",
+        "37",
+        "39",
+        "38"
+      ]
+    },
+    {
+      "id": "j465",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 38;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j466",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 39;\nSystem.out.println(++i);",
+      "options": [
+        "39",
+        "0",
+        "40",
+        "41"
+      ]
+    },
+    {
+      "id": "j467",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 40;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j468",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 41;\nSystem.out.println(++i);",
+      "options": [
+        "0",
+        "42",
+        "43",
+        "41"
+      ]
+    },
+    {
+      "id": "j469",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 42;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j470",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 43;\nSystem.out.println(++i);",
+      "options": [
+        "45",
+        "43",
+        "0",
+        "44"
+      ]
+    },
+    {
+      "id": "j471",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 44;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j472",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 45;\nSystem.out.println(++i);",
+      "options": [
+        "47",
+        "0",
+        "45",
+        "46"
+      ]
+    },
+    {
+      "id": "j473",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 46;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j474",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 47;\nSystem.out.println(++i);",
+      "options": [
+        "0",
+        "49",
+        "48",
+        "47"
+      ]
+    },
+    {
+      "id": "j475",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 48;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j476",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 49;\nSystem.out.println(++i);",
+      "options": [
+        "49",
+        "51",
+        "50",
+        "0"
+      ]
+    },
+    {
+      "id": "j477",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 50;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j478",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 51;\nSystem.out.println(++i);",
+      "options": [
+        "51",
+        "53",
+        "0",
+        "52"
+      ]
+    },
+    {
+      "id": "j479",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 52;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j480",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 53;\nSystem.out.println(++i);",
+      "options": [
+        "53",
+        "54",
+        "0",
+        "55"
+      ]
+    },
+    {
+      "id": "j481",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 54;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j482",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 55;\nSystem.out.println(++i);",
+      "options": [
+        "56",
+        "55",
+        "57",
+        "0"
+      ]
+    },
+    {
+      "id": "j483",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 56;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j484",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 57;\nSystem.out.println(++i);",
+      "options": [
+        "0",
+        "58",
+        "57",
+        "59"
+      ]
+    },
+    {
+      "id": "j485",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 58;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j486",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 59;\nSystem.out.println(++i);",
+      "options": [
+        "60",
+        "0",
+        "61",
+        "59"
+      ]
+    },
+    {
+      "id": "j487",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 60;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j488",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 61;\nSystem.out.println(++i);",
+      "options": [
+        "0",
+        "61",
+        "62",
+        "63"
+      ]
+    },
+    {
+      "id": "j489",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 62;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j490",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 63;\nSystem.out.println(++i);",
+      "options": [
+        "64",
+        "65",
+        "63",
+        "0"
+      ]
+    },
+    {
+      "id": "j491",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 64;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j492",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 65;\nSystem.out.println(++i);",
+      "options": [
+        "67",
+        "0",
+        "66",
+        "65"
+      ]
+    },
+    {
+      "id": "j493",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 66;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j494",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 67;\nSystem.out.println(++i);",
+      "options": [
+        "67",
+        "69",
+        "68",
+        "0"
+      ]
+    },
+    {
+      "id": "j495",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 68;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j496",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 69;\nSystem.out.println(++i);",
+      "options": [
+        "0",
+        "70",
+        "69",
+        "71"
+      ]
+    },
+    {
+      "id": "j497",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 70;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j498",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i = 71;\nSystem.out.println(++i);",
+      "options": [
+        "73",
+        "72",
+        "71",
+        "0"
+      ]
+    },
+    {
+      "id": "j499",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i = 72;\nSystem.out.println(++i);"
+    },
+    {
+      "id": "j500",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[20];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j501",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[21];\nSystem.out.println(a.length);",
+      "options": [
+        "21",
+        "0",
+        "22",
+        "20"
+      ]
+    },
+    {
+      "id": "j502",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[22];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j503",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[23];\nSystem.out.println(a.length);",
+      "options": [
+        "0",
+        "22",
+        "24",
+        "23"
+      ]
+    },
+    {
+      "id": "j504",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[24];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j505",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[25];\nSystem.out.println(a.length);",
+      "options": [
+        "24",
+        "26",
+        "0",
+        "25"
+      ]
+    },
+    {
+      "id": "j506",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[26];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j507",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[27];\nSystem.out.println(a.length);",
+      "options": [
+        "26",
+        "0",
+        "28",
+        "27"
+      ]
+    },
+    {
+      "id": "j508",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[28];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j509",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[29];\nSystem.out.println(a.length);",
+      "options": [
+        "30",
+        "29",
+        "0",
+        "28"
+      ]
+    },
+    {
+      "id": "j510",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[30];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j511",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[31];\nSystem.out.println(a.length);",
+      "options": [
+        "31",
+        "30",
+        "0",
+        "32"
+      ]
+    },
+    {
+      "id": "j512",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[32];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j513",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[36];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j514",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[37];\nSystem.out.println(a.length);",
+      "options": [
+        "0",
+        "37",
+        "36",
+        "38"
+      ]
+    },
+    {
+      "id": "j515",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[38];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j516",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[39];\nSystem.out.println(a.length);",
+      "options": [
+        "38",
+        "0",
+        "40",
+        "39"
+      ]
+    },
+    {
+      "id": "j517",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[40];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j518",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[41];\nSystem.out.println(a.length);",
+      "options": [
+        "41",
+        "42",
+        "0",
+        "40"
+      ]
+    },
+    {
+      "id": "j519",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[42];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j520",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[43];\nSystem.out.println(a.length);",
+      "options": [
+        "43",
+        "42",
+        "0",
+        "44"
+      ]
+    },
+    {
+      "id": "j521",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[44];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j522",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[45];\nSystem.out.println(a.length);",
+      "options": [
+        "0",
+        "46",
+        "44",
+        "45"
+      ]
+    },
+    {
+      "id": "j523",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[46];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j524",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[47];\nSystem.out.println(a.length);",
+      "options": [
+        "0",
+        "47",
+        "48",
+        "46"
+      ]
+    },
+    {
+      "id": "j525",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[48];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j526",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[49];\nSystem.out.println(a.length);",
+      "options": [
+        "50",
+        "48",
+        "49",
+        "0"
+      ]
+    },
+    {
+      "id": "j527",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[50];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j528",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[51];\nSystem.out.println(a.length);",
+      "options": [
+        "51",
+        "0",
+        "52",
+        "50"
+      ]
+    },
+    {
+      "id": "j529",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[52];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j530",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[53];\nSystem.out.println(a.length);",
+      "options": [
+        "54",
+        "53",
+        "52",
+        "0"
+      ]
+    },
+    {
+      "id": "j531",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[54];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j532",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[55];\nSystem.out.println(a.length);",
+      "options": [
+        "56",
+        "0",
+        "54",
+        "55"
+      ]
+    },
+    {
+      "id": "j533",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[56];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j534",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[57];\nSystem.out.println(a.length);",
+      "options": [
+        "58",
+        "57",
+        "56",
+        "0"
+      ]
+    },
+    {
+      "id": "j535",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[58];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j536",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[59];\nSystem.out.println(a.length);",
+      "options": [
+        "60",
+        "58",
+        "0",
+        "59"
+      ]
+    },
+    {
+      "id": "j537",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[60];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j538",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[61];\nSystem.out.println(a.length);",
+      "options": [
+        "61",
+        "60",
+        "62",
+        "0"
+      ]
+    },
+    {
+      "id": "j539",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[62];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j540",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[63];\nSystem.out.println(a.length);",
+      "options": [
+        "64",
+        "63",
+        "62",
+        "0"
+      ]
+    },
+    {
+      "id": "j541",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[64];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j542",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[65];\nSystem.out.println(a.length);",
+      "options": [
+        "66",
+        "65",
+        "0",
+        "64"
+      ]
+    },
+    {
+      "id": "j543",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[66];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j544",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[67];\nSystem.out.println(a.length);",
+      "options": [
+        "66",
+        "0",
+        "67",
+        "68"
+      ]
+    },
+    {
+      "id": "j545",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[68];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j546",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[69];\nSystem.out.println(a.length);",
+      "options": [
+        "70",
+        "69",
+        "68",
+        "0"
+      ]
+    },
+    {
+      "id": "j547",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[70];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j548",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[71];\nSystem.out.println(a.length);",
+      "options": [
+        "0",
+        "70",
+        "72",
+        "71"
+      ]
+    },
+    {
+      "id": "j549",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[72];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j550",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint[] a = new int[73];\nSystem.out.println(a.length);",
+      "options": [
+        "74",
+        "0",
+        "73",
+        "72"
+      ]
+    },
+    {
+      "id": "j551",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint[] a = new int[74];\nSystem.out.println(a.length);"
+    },
+    {
+      "id": "j552",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 22 + 10);"
+    },
+    {
+      "id": "j553",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 23 + 2);",
+      "options": [
+        "A232",
+        "25",
+        "232",
+        "A25"
+      ]
+    },
+    {
+      "id": "j554",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 24 + 5);"
+    },
+    {
+      "id": "j555",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 25 + 8);",
+      "options": [
+        "258",
+        "A33",
+        "A258",
+        "33"
+      ]
+    },
+    {
+      "id": "j556",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 26 + 11);"
+    },
+    {
+      "id": "j557",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 27 + 3);",
+      "options": [
+        "30",
+        "A30",
+        "273",
+        "A273"
+      ]
+    },
+    {
+      "id": "j558",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 28 + 6);"
+    },
+    {
+      "id": "j559",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 29 + 9);",
+      "options": [
+        "299",
+        "A38",
+        "38",
+        "A299"
+      ]
+    },
+    {
+      "id": "j560",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 30 + 12);"
+    },
+    {
+      "id": "j561",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 31 + 4);",
+      "options": [
+        "A35",
+        "A314",
+        "35",
+        "314"
+      ]
+    },
+    {
+      "id": "j562",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 32 + 7);"
+    },
+    {
+      "id": "j563",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 33 + 10);",
+      "options": [
+        "A43",
+        "43",
+        "A3310",
+        "3310"
+      ]
+    },
+    {
+      "id": "j564",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 34 + 2);"
+    },
+    {
+      "id": "j565",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 35 + 5);",
+      "options": [
+        "A40",
+        "40",
+        "355",
+        "A355"
+      ]
+    },
+    {
+      "id": "j566",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 36 + 8);"
+    },
+    {
+      "id": "j567",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 37 + 11);",
+      "options": [
+        "3711",
+        "48",
+        "A48",
+        "A3711"
+      ]
+    },
+    {
+      "id": "j568",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 38 + 3);"
+    },
+    {
+      "id": "j569",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 39 + 6);",
+      "options": [
+        "A45",
+        "A396",
+        "396",
+        "45"
+      ]
+    },
+    {
+      "id": "j570",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 40 + 9);"
+    },
+    {
+      "id": "j571",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 41 + 12);",
+      "options": [
+        "A4112",
+        "53",
+        "4112",
+        "A53"
+      ]
+    },
+    {
+      "id": "j572",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 42 + 4);"
+    },
+    {
+      "id": "j573",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 43 + 7);",
+      "options": [
+        "A50",
+        "A437",
+        "50",
+        "437"
+      ]
+    },
+    {
+      "id": "j574",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 44 + 10);"
+    },
+    {
+      "id": "j575",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 45 + 2);",
+      "options": [
+        "452",
+        "A47",
+        "47",
+        "A452"
+      ]
+    },
+    {
+      "id": "j576",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 46 + 5);"
+    },
+    {
+      "id": "j577",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 47 + 8);",
+      "options": [
+        "478",
+        "A55",
+        "55",
+        "A478"
+      ]
+    },
+    {
+      "id": "j578",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 48 + 11);"
+    },
+    {
+      "id": "j579",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 49 + 3);",
+      "options": [
+        "52",
+        "A493",
+        "493",
+        "A52"
+      ]
+    },
+    {
+      "id": "j580",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 50 + 6);"
+    },
+    {
+      "id": "j581",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 51 + 9);",
+      "options": [
+        "A519",
+        "A60",
+        "519",
+        "60"
+      ]
+    },
+    {
+      "id": "j582",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 52 + 12);"
+    },
+    {
+      "id": "j583",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 53 + 4);",
+      "options": [
+        "A534",
+        "A57",
+        "534",
+        "57"
+      ]
+    },
+    {
+      "id": "j584",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 54 + 7);"
+    },
+    {
+      "id": "j585",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 55 + 10);",
+      "options": [
+        "A65",
+        "5510",
+        "A5510",
+        "65"
+      ]
+    },
+    {
+      "id": "j586",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 56 + 2);"
+    },
+    {
+      "id": "j587",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 57 + 5);",
+      "options": [
+        "A575",
+        "575",
+        "62",
+        "A62"
+      ]
+    },
+    {
+      "id": "j588",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 58 + 8);"
+    },
+    {
+      "id": "j589",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 59 + 11);",
+      "options": [
+        "A70",
+        "70",
+        "5911",
+        "A5911"
+      ]
+    },
+    {
+      "id": "j590",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 60 + 3);"
+    },
+    {
+      "id": "j591",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 61 + 6);",
+      "options": [
+        "A67",
+        "67",
+        "616",
+        "A616"
+      ]
+    },
+    {
+      "id": "j592",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 62 + 9);"
+    },
+    {
+      "id": "j593",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 63 + 12);",
+      "options": [
+        "75",
+        "A6312",
+        "A75",
+        "6312"
+      ]
+    },
+    {
+      "id": "j594",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 64 + 4);"
+    },
+    {
+      "id": "j595",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 65 + 7);",
+      "options": [
+        "A72",
+        "657",
+        "72",
+        "A657"
+      ]
+    },
+    {
+      "id": "j596",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 66 + 10);"
+    },
+    {
+      "id": "j597",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 67 + 2);",
+      "options": [
+        "A672",
+        "A69",
+        "672",
+        "69"
+      ]
+    },
+    {
+      "id": "j598",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 68 + 5);"
+    },
+    {
+      "id": "j599",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 69 + 8);",
+      "options": [
+        "77",
+        "A77",
+        "698",
+        "A698"
+      ]
+    },
+    {
+      "id": "j600",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 70 + 11);"
+    },
+    {
+      "id": "j601",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 71 + 3);",
+      "options": [
+        "74",
+        "A713",
+        "A74",
+        "713"
+      ]
+    },
+    {
+      "id": "j602",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 72 + 6);"
+    },
+    {
+      "id": "j603",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 73 + 9);",
+      "options": [
+        "A739",
+        "82",
+        "A82",
+        "739"
+      ]
+    },
+    {
+      "id": "j604",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 74 + 12);"
+    },
+    {
+      "id": "j605",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(\"A\" + 75 + 4);",
+      "options": [
+        "79",
+        "A754",
+        "A79",
+        "754"
+      ]
+    },
+    {
+      "id": "j606",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(\"A\" + 76 + 7);"
+    },
+    {
+      "id": "j607",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(24, 11));"
+    },
+    {
+      "id": "j608",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(25, 3));",
+      "options": [
+        "26",
+        "0",
+        "25",
+        "3"
+      ]
+    },
+    {
+      "id": "j609",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(26, 6));"
+    },
+    {
+      "id": "j610",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(27, 9));",
+      "options": [
+        "0",
+        "27",
+        "9",
+        "28"
+      ]
+    },
+    {
+      "id": "j611",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(28, 12));"
+    },
+    {
+      "id": "j612",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(29, 4));",
+      "options": [
+        "30",
+        "4",
+        "29",
+        "0"
+      ]
+    },
+    {
+      "id": "j613",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(30, 7));"
+    },
+    {
+      "id": "j614",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(31, 10));",
+      "options": [
+        "32",
+        "0",
+        "31",
+        "10"
+      ]
+    },
+    {
+      "id": "j615",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(32, 2));"
+    },
+    {
+      "id": "j616",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(33, 5));",
+      "options": [
+        "0",
+        "33",
+        "5",
+        "34"
+      ]
+    },
+    {
+      "id": "j617",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(34, 8));"
+    },
+    {
+      "id": "j618",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(35, 11));",
+      "options": [
+        "35",
+        "36",
+        "0",
+        "11"
+      ]
+    },
+    {
+      "id": "j619",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(36, 3));"
+    },
+    {
+      "id": "j620",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(37, 6));",
+      "options": [
+        "38",
+        "0",
+        "37",
+        "6"
+      ]
+    },
+    {
+      "id": "j621",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(38, 9));"
+    },
+    {
+      "id": "j622",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(39, 12));",
+      "options": [
+        "12",
+        "39",
+        "40",
+        "0"
+      ]
+    },
+    {
+      "id": "j623",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(40, 4));"
+    },
+    {
+      "id": "j624",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(41, 7));",
+      "options": [
+        "0",
+        "7",
+        "42",
+        "41"
+      ]
+    },
+    {
+      "id": "j625",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(42, 10));"
+    },
+    {
+      "id": "j626",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(43, 2));",
+      "options": [
+        "0",
+        "2",
+        "44",
+        "43"
+      ]
+    },
+    {
+      "id": "j627",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(44, 5));"
+    },
+    {
+      "id": "j628",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(45, 8));",
+      "options": [
+        "0",
+        "45",
+        "8",
+        "46"
+      ]
+    },
+    {
+      "id": "j629",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(46, 11));"
+    },
+    {
+      "id": "j630",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(47, 3));",
+      "options": [
+        "3",
+        "47",
+        "48",
+        "0"
+      ]
+    },
+    {
+      "id": "j631",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(48, 6));"
+    },
+    {
+      "id": "j632",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(49, 9));",
+      "options": [
+        "50",
+        "49",
+        "0",
+        "9"
+      ]
+    },
+    {
+      "id": "j633",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(50, 12));"
+    },
+    {
+      "id": "j634",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(51, 4));",
+      "options": [
+        "4",
+        "51",
+        "0",
+        "52"
+      ]
+    },
+    {
+      "id": "j635",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(52, 7));"
+    },
+    {
+      "id": "j636",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(53, 10));",
+      "options": [
+        "0",
+        "53",
+        "54",
+        "10"
+      ]
+    },
+    {
+      "id": "j637",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(54, 2));"
+    },
+    {
+      "id": "j638",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(55, 5));",
+      "options": [
+        "5",
+        "55",
+        "0",
+        "56"
+      ]
+    },
+    {
+      "id": "j639",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(56, 8));"
+    },
+    {
+      "id": "j640",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(57, 11));",
+      "options": [
+        "11",
+        "57",
+        "0",
+        "58"
+      ]
+    },
+    {
+      "id": "j641",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(58, 3));"
+    },
+    {
+      "id": "j642",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(59, 6));",
+      "options": [
+        "60",
+        "59",
+        "6",
+        "0"
+      ]
+    },
+    {
+      "id": "j643",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(60, 9));"
+    },
+    {
+      "id": "j644",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(61, 12));",
+      "options": [
+        "62",
+        "61",
+        "0",
+        "12"
+      ]
+    },
+    {
+      "id": "j645",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(62, 4));"
+    },
+    {
+      "id": "j646",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(63, 7));",
+      "options": [
+        "63",
+        "7",
+        "0",
+        "64"
+      ]
+    },
+    {
+      "id": "j647",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(64, 10));"
+    },
+    {
+      "id": "j648",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(65, 2));",
+      "options": [
+        "65",
+        "66",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "j649",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(66, 5));"
+    },
+    {
+      "id": "j650",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(67, 8));",
+      "options": [
+        "67",
+        "8",
+        "68",
+        "0"
+      ]
+    },
+    {
+      "id": "j651",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(68, 11));"
+    },
+    {
+      "id": "j652",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(69, 3));",
+      "options": [
+        "70",
+        "0",
+        "69",
+        "3"
+      ]
+    },
+    {
+      "id": "j653",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(70, 6));"
+    },
+    {
+      "id": "j654",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(71, 9));",
+      "options": [
+        "0",
+        "9",
+        "72",
+        "71"
+      ]
+    },
+    {
+      "id": "j655",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(72, 12));"
+    },
+    {
+      "id": "j656",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(73, 4));",
+      "options": [
+        "4",
+        "0",
+        "73",
+        "74"
+      ]
+    },
+    {
+      "id": "j657",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(74, 7));"
+    },
+    {
+      "id": "j658",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(75, 10));",
+      "options": [
+        "0",
+        "76",
+        "75",
+        "10"
+      ]
+    },
+    {
+      "id": "j659",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(76, 2));"
+    },
+    {
+      "id": "j660",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.max(77, 5));",
+      "options": [
+        "0",
+        "5",
+        "77",
+        "78"
+      ]
+    },
+    {
+      "id": "j661",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.max(78, 8));"
+    },
+    {
+      "id": "j662",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(26, 12));"
+    },
+    {
+      "id": "j663",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(27, 4));",
+      "options": [
+        "27",
+        "0",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "id": "j664",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(28, 7));"
+    },
+    {
+      "id": "j665",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(29, 10));",
+      "options": [
+        "29",
+        "0",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "id": "j666",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(30, 2));"
+    },
+    {
+      "id": "j667",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(31, 5));",
+      "options": [
+        "0",
+        "4",
+        "31",
+        "5"
+      ]
+    },
+    {
+      "id": "j668",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(32, 8));"
+    },
+    {
+      "id": "j669",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(33, 11));",
+      "options": [
+        "10",
+        "0",
+        "33",
+        "11"
+      ]
+    },
+    {
+      "id": "j670",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(34, 3));"
+    },
+    {
+      "id": "j671",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(35, 6));",
+      "options": [
+        "0",
+        "5",
+        "35",
+        "6"
+      ]
+    },
+    {
+      "id": "j672",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(36, 9));"
+    },
+    {
+      "id": "j673",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(37, 12));",
+      "options": [
+        "11",
+        "0",
+        "12",
+        "37"
+      ]
+    },
+    {
+      "id": "j674",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(38, 4));"
+    },
+    {
+      "id": "j675",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(39, 7));",
+      "options": [
+        "6",
+        "39",
+        "0",
+        "7"
+      ]
+    },
+    {
+      "id": "j676",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(40, 10));"
+    },
+    {
+      "id": "j677",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(41, 2));",
+      "options": [
+        "1",
+        "41",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "id": "j678",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(42, 5));"
+    },
+    {
+      "id": "j679",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(43, 8));",
+      "options": [
+        "0",
+        "7",
+        "8",
+        "43"
+      ]
+    },
+    {
+      "id": "j680",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(44, 11));"
+    },
+    {
+      "id": "j681",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(45, 3));",
+      "options": [
+        "0",
+        "45",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "j682",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(46, 6));"
+    },
+    {
+      "id": "j683",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(47, 9));",
+      "options": [
+        "47",
+        "9",
+        "0",
+        "8"
+      ]
+    },
+    {
+      "id": "j684",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(48, 12));"
+    },
+    {
+      "id": "j685",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(49, 4));",
+      "options": [
+        "0",
+        "49",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "id": "j686",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(50, 7));"
+    },
+    {
+      "id": "j687",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(51, 10));",
+      "options": [
+        "9",
+        "51",
+        "0",
+        "10"
+      ]
+    },
+    {
+      "id": "j688",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(52, 2));"
+    },
+    {
+      "id": "j689",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(53, 5));",
+      "options": [
+        "5",
+        "4",
+        "0",
+        "53"
+      ]
+    },
+    {
+      "id": "j690",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(54, 8));"
+    },
+    {
+      "id": "j691",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(55, 11));",
+      "options": [
+        "0",
+        "11",
+        "10",
+        "55"
+      ]
+    },
+    {
+      "id": "j692",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(56, 3));"
+    },
+    {
+      "id": "j693",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(57, 6));",
+      "options": [
+        "0",
+        "5",
+        "6",
+        "57"
+      ]
+    },
+    {
+      "id": "j694",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(58, 9));"
+    },
+    {
+      "id": "j695",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(59, 12));",
+      "options": [
+        "0",
+        "59",
+        "12",
+        "11"
+      ]
+    },
+    {
+      "id": "j696",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(60, 4));"
+    },
+    {
+      "id": "j697",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(61, 7));",
+      "options": [
+        "61",
+        "7",
+        "0",
+        "6"
+      ]
+    },
+    {
+      "id": "j698",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(62, 10));"
+    },
+    {
+      "id": "j699",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(63, 2));",
+      "options": [
+        "0",
+        "2",
+        "63",
+        "1"
+      ]
+    },
+    {
+      "id": "j700",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(64, 5));"
+    },
+    {
+      "id": "j701",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(65, 8));",
+      "options": [
+        "65",
+        "7",
+        "8",
+        "0"
+      ]
+    },
+    {
+      "id": "j702",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(66, 11));"
+    },
+    {
+      "id": "j703",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(67, 3));",
+      "options": [
+        "2",
+        "67",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "j704",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(68, 6));"
+    },
+    {
+      "id": "j705",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(69, 9));",
+      "options": [
+        "69",
+        "8",
+        "0",
+        "9"
+      ]
+    },
+    {
+      "id": "j706",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(70, 12));"
+    },
+    {
+      "id": "j707",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(71, 4));",
+      "options": [
+        "3",
+        "0",
+        "4",
+        "71"
+      ]
+    },
+    {
+      "id": "j708",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(72, 7));"
+    },
+    {
+      "id": "j709",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(73, 10));",
+      "options": [
+        "10",
+        "0",
+        "9",
+        "73"
+      ]
+    },
+    {
+      "id": "j710",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(74, 2));"
+    },
+    {
+      "id": "j711",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(75, 5));",
+      "options": [
+        "4",
+        "0",
+        "5",
+        "75"
+      ]
+    },
+    {
+      "id": "j712",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(76, 8));"
+    },
+    {
+      "id": "j713",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(77, 11));",
+      "options": [
+        "11",
+        "0",
+        "10",
+        "77"
+      ]
+    },
+    {
+      "id": "j714",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(78, 3));"
+    },
+    {
+      "id": "j715",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.min(79, 6));",
+      "options": [
+        "79",
+        "5",
+        "6",
+        "0"
+      ]
+    },
+    {
+      "id": "j716",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.min(80, 9));"
+    },
+    {
+      "id": "j717",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(28 * 28);"
+    },
+    {
+      "id": "j718",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(29 * 29);",
+      "options": [
+        "841",
+        "840",
+        "842",
+        "58"
+      ]
+    },
+    {
+      "id": "j719",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(30 * 30);"
+    },
+    {
+      "id": "j720",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(31 * 31);",
+      "options": [
+        "62",
+        "960",
+        "962",
+        "961"
+      ]
+    },
+    {
+      "id": "j721",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(32 * 32);"
+    },
+    {
+      "id": "j722",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(33 * 33);",
+      "options": [
+        "66",
+        "1088",
+        "1089",
+        "1090"
+      ]
+    },
+    {
+      "id": "j723",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(34 * 34);"
+    },
+    {
+      "id": "j724",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(35 * 35);",
+      "options": [
+        "70",
+        "1225",
+        "1226",
+        "1224"
+      ]
+    },
+    {
+      "id": "j725",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(36 * 36);"
+    },
+    {
+      "id": "j726",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(37 * 37);",
+      "options": [
+        "74",
+        "1368",
+        "1370",
+        "1369"
+      ]
+    },
+    {
+      "id": "j727",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(38 * 38);"
+    },
+    {
+      "id": "j728",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(39 * 39);",
+      "options": [
+        "1520",
+        "78",
+        "1522",
+        "1521"
+      ]
+    },
+    {
+      "id": "j729",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(40 * 40);"
+    },
+    {
+      "id": "j730",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(41 * 41);",
+      "options": [
+        "1682",
+        "1681",
+        "1680",
+        "82"
+      ]
+    },
+    {
+      "id": "j731",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(42 * 42);"
+    },
+    {
+      "id": "j732",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(43 * 43);",
+      "options": [
+        "1850",
+        "1848",
+        "86",
+        "1849"
+      ]
+    },
+    {
+      "id": "j733",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(44 * 44);"
+    },
+    {
+      "id": "j734",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(45 * 45);",
+      "options": [
+        "2025",
+        "2026",
+        "90",
+        "2024"
+      ]
+    },
+    {
+      "id": "j735",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(46 * 46);"
+    },
+    {
+      "id": "j736",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(47 * 47);",
+      "options": [
+        "2210",
+        "2208",
+        "2209",
+        "94"
+      ]
+    },
+    {
+      "id": "j737",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(48 * 48);"
+    },
+    {
+      "id": "j738",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(49 * 49);",
+      "options": [
+        "2402",
+        "2400",
+        "2401",
+        "98"
+      ]
+    },
+    {
+      "id": "j739",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(50 * 50);"
+    },
+    {
+      "id": "j740",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(51 * 51);",
+      "options": [
+        "2600",
+        "102",
+        "2601",
+        "2602"
+      ]
+    },
+    {
+      "id": "j741",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(52 * 52);"
+    },
+    {
+      "id": "j742",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(53 * 53);",
+      "options": [
+        "2809",
+        "106",
+        "2808",
+        "2810"
+      ]
+    },
+    {
+      "id": "j743",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(54 * 54);"
+    },
+    {
+      "id": "j744",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(55 * 55);",
+      "options": [
+        "3025",
+        "110",
+        "3026",
+        "3024"
+      ]
+    },
+    {
+      "id": "j745",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(56 * 56);"
+    },
+    {
+      "id": "j746",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(57 * 57);",
+      "options": [
+        "114",
+        "3248",
+        "3250",
+        "3249"
+      ]
+    },
+    {
+      "id": "j747",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(58 * 58);"
+    },
+    {
+      "id": "j748",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(59 * 59);",
+      "options": [
+        "118",
+        "3480",
+        "3482",
+        "3481"
+      ]
+    },
+    {
+      "id": "j749",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(60 * 60);"
+    },
+    {
+      "id": "j750",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(61 * 61);",
+      "options": [
+        "3722",
+        "3720",
+        "3721",
+        "122"
+      ]
+    },
+    {
+      "id": "j751",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(62 * 62);"
+    },
+    {
+      "id": "j752",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(63 * 63);",
+      "options": [
+        "3968",
+        "3970",
+        "126",
+        "3969"
+      ]
+    },
+    {
+      "id": "j753",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(64 * 64);"
+    },
+    {
+      "id": "j754",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(65 * 65);",
+      "options": [
+        "130",
+        "4225",
+        "4226",
+        "4224"
+      ]
+    },
+    {
+      "id": "j755",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(66 * 66);"
+    },
+    {
+      "id": "j756",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(67 * 67);",
+      "options": [
+        "4489",
+        "134",
+        "4488",
+        "4490"
+      ]
+    },
+    {
+      "id": "j757",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(68 * 68);"
+    },
+    {
+      "id": "j758",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(69 * 69);",
+      "options": [
+        "138",
+        "4762",
+        "4761",
+        "4760"
+      ]
+    },
+    {
+      "id": "j759",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(70 * 70);"
+    },
+    {
+      "id": "j760",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(71 * 71);",
+      "options": [
+        "5041",
+        "142",
+        "5042",
+        "5040"
+      ]
+    },
+    {
+      "id": "j761",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(72 * 72);"
+    },
+    {
+      "id": "j762",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(73 * 73);",
+      "options": [
+        "5329",
+        "5330",
+        "5328",
+        "146"
+      ]
+    },
+    {
+      "id": "j763",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(74 * 74);"
+    },
+    {
+      "id": "j764",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(75 * 75);",
+      "options": [
+        "150",
+        "5625",
+        "5626",
+        "5624"
+      ]
+    },
+    {
+      "id": "j765",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(76 * 76);"
+    },
+    {
+      "id": "j766",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(77 * 77);",
+      "options": [
+        "5928",
+        "154",
+        "5930",
+        "5929"
+      ]
+    },
+    {
+      "id": "j767",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(78 * 78);"
+    },
+    {
+      "id": "j768",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(79 * 79);",
+      "options": [
+        "6241",
+        "158",
+        "6240",
+        "6242"
+      ]
+    },
+    {
+      "id": "j769",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(80 * 80);"
+    },
+    {
+      "id": "j770",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(81 * 81);",
+      "options": [
+        "6562",
+        "6561",
+        "6560",
+        "162"
+      ]
+    },
+    {
+      "id": "j771",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(82 * 82);"
+    },
+    {
+      "id": "j772",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 30;\nx += 3;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j773",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 31;\nx += 6;\nSystem.out.println(x);",
+      "options": [
+        "36",
+        "37",
+        "186",
+        "38"
+      ]
+    },
+    {
+      "id": "j774",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 32;\nx += 9;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j775",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 33;\nx += 12;\nSystem.out.println(x);",
+      "options": [
+        "396",
+        "44",
+        "45",
+        "46"
+      ]
+    },
+    {
+      "id": "j776",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 34;\nx += 4;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j777",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 35;\nx += 7;\nSystem.out.println(x);",
+      "options": [
+        "245",
+        "41",
+        "43",
+        "42"
+      ]
+    },
+    {
+      "id": "j778",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 36;\nx += 10;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j779",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 37;\nx += 2;\nSystem.out.println(x);",
+      "options": [
+        "40",
+        "38",
+        "74",
+        "39"
+      ]
+    },
+    {
+      "id": "j780",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 38;\nx += 5;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j781",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 39;\nx += 8;\nSystem.out.println(x);",
+      "options": [
+        "46",
+        "47",
+        "312",
+        "48"
+      ]
+    },
+    {
+      "id": "j782",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 40;\nx += 11;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j783",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 41;\nx += 3;\nSystem.out.println(x);",
+      "options": [
+        "45",
+        "44",
+        "123",
+        "43"
+      ]
+    },
+    {
+      "id": "j784",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 42;\nx += 6;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j785",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 43;\nx += 9;\nSystem.out.println(x);",
+      "options": [
+        "52",
+        "51",
+        "387",
+        "53"
+      ]
+    },
+    {
+      "id": "j786",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 44;\nx += 12;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j787",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 45;\nx += 4;\nSystem.out.println(x);",
+      "options": [
+        "49",
+        "48",
+        "50",
+        "180"
+      ]
+    },
+    {
+      "id": "j788",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 46;\nx += 7;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j789",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 47;\nx += 10;\nSystem.out.println(x);",
+      "options": [
+        "56",
+        "58",
+        "470",
+        "57"
+      ]
+    },
+    {
+      "id": "j790",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 48;\nx += 2;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j791",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 49;\nx += 5;\nSystem.out.println(x);",
+      "options": [
+        "54",
+        "245",
+        "53",
+        "55"
+      ]
+    },
+    {
+      "id": "j792",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 50;\nx += 8;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j793",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 51;\nx += 11;\nSystem.out.println(x);",
+      "options": [
+        "63",
+        "561",
+        "61",
+        "62"
+      ]
+    },
+    {
+      "id": "j794",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 52;\nx += 3;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j795",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 53;\nx += 6;\nSystem.out.println(x);",
+      "options": [
+        "60",
+        "59",
+        "318",
+        "58"
+      ]
+    },
+    {
+      "id": "j796",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 54;\nx += 9;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j797",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 55;\nx += 12;\nSystem.out.println(x);",
+      "options": [
+        "660",
+        "67",
+        "66",
+        "68"
+      ]
+    },
+    {
+      "id": "j798",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 56;\nx += 4;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j799",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 57;\nx += 7;\nSystem.out.println(x);",
+      "options": [
+        "399",
+        "64",
+        "63",
+        "65"
+      ]
+    },
+    {
+      "id": "j800",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 58;\nx += 10;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j801",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 59;\nx += 2;\nSystem.out.println(x);",
+      "options": [
+        "61",
+        "60",
+        "62",
+        "118"
+      ]
+    },
+    {
+      "id": "j802",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 60;\nx += 5;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j803",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 61;\nx += 8;\nSystem.out.println(x);",
+      "options": [
+        "488",
+        "70",
+        "69",
+        "68"
+      ]
+    },
+    {
+      "id": "j804",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 62;\nx += 11;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j805",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 63;\nx += 3;\nSystem.out.println(x);",
+      "options": [
+        "189",
+        "66",
+        "65",
+        "67"
+      ]
+    },
+    {
+      "id": "j806",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 64;\nx += 6;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j807",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 65;\nx += 9;\nSystem.out.println(x);",
+      "options": [
+        "74",
+        "75",
+        "73",
+        "585"
+      ]
+    },
+    {
+      "id": "j808",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 66;\nx += 12;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j809",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 67;\nx += 4;\nSystem.out.println(x);",
+      "options": [
+        "70",
+        "71",
+        "268",
+        "72"
+      ]
+    },
+    {
+      "id": "j810",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 68;\nx += 7;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j811",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 69;\nx += 10;\nSystem.out.println(x);",
+      "options": [
+        "78",
+        "79",
+        "80",
+        "690"
+      ]
+    },
+    {
+      "id": "j812",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 70;\nx += 2;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j813",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 71;\nx += 5;\nSystem.out.println(x);",
+      "options": [
+        "75",
+        "76",
+        "355",
+        "77"
+      ]
+    },
+    {
+      "id": "j814",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 72;\nx += 8;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j815",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 73;\nx += 11;\nSystem.out.println(x);",
+      "options": [
+        "84",
+        "803",
+        "83",
+        "85"
+      ]
+    },
+    {
+      "id": "j816",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 74;\nx += 3;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j817",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 75;\nx += 6;\nSystem.out.println(x);",
+      "options": [
+        "450",
+        "80",
+        "82",
+        "81"
+      ]
+    },
+    {
+      "id": "j818",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 76;\nx += 9;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j819",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 77;\nx += 12;\nSystem.out.println(x);",
+      "options": [
+        "88",
+        "90",
+        "89",
+        "924"
+      ]
+    },
+    {
+      "id": "j820",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 78;\nx += 4;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j821",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 79;\nx += 7;\nSystem.out.println(x);",
+      "options": [
+        "553",
+        "86",
+        "85",
+        "87"
+      ]
+    },
+    {
+      "id": "j822",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 80;\nx += 10;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j823",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 81;\nx += 2;\nSystem.out.println(x);",
+      "options": [
+        "162",
+        "83",
+        "84",
+        "82"
+      ]
+    },
+    {
+      "id": "j824",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 82;\nx += 5;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j825",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x = 83;\nx += 8;\nSystem.out.println(x);",
+      "options": [
+        "91",
+        "90",
+        "664",
+        "92"
+      ]
+    },
+    {
+      "id": "j826",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x = 84;\nx += 11;\nSystem.out.println(x);"
+    },
+    {
+      "id": "j827",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(32 > 4);"
+    },
+    {
+      "id": "j828",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(33 > 7);",
+      "options": [
+        "true",
+        "0",
+        "1",
+        "false"
+      ]
+    },
+    {
+      "id": "j829",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(34 > 10);"
+    },
+    {
+      "id": "j830",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(35 > 2);",
+      "options": [
+        "true",
+        "0",
+        "1",
+        "false"
+      ]
+    },
+    {
+      "id": "j831",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(36 > 5);"
+    },
+    {
+      "id": "j832",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(37 > 8);",
+      "options": [
+        "1",
+        "false",
+        "true",
+        "0"
+      ]
+    },
+    {
+      "id": "j833",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(38 > 11);"
+    },
+    {
+      "id": "j834",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(39 > 3);",
+      "options": [
+        "1",
+        "0",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "id": "j835",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(40 > 6);"
+    },
+    {
+      "id": "j836",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(41 > 9);",
+      "options": [
+        "0",
+        "false",
+        "1",
+        "true"
+      ]
+    },
+    {
+      "id": "j837",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(42 > 12);"
+    },
+    {
+      "id": "j838",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(43 > 4);",
+      "options": [
+        "true",
+        "0",
+        "false",
+        "1"
+      ]
+    },
+    {
+      "id": "j839",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(44 > 7);"
+    },
+    {
+      "id": "j840",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(45 > 10);",
+      "options": [
+        "1",
+        "false",
+        "0",
+        "true"
+      ]
+    },
+    {
+      "id": "j841",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(46 > 2);"
+    },
+    {
+      "id": "j842",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(47 > 5);",
+      "options": [
+        "0",
+        "false",
+        "true",
+        "1"
+      ]
+    },
+    {
+      "id": "j843",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(48 > 8);"
+    },
+    {
+      "id": "j844",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(49 > 11);",
+      "options": [
+        "true",
+        "0",
+        "false",
+        "1"
+      ]
+    },
+    {
+      "id": "j845",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(50 > 3);"
+    },
+    {
+      "id": "j846",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(51 > 6);",
+      "options": [
+        "true",
+        "false",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "j847",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(52 > 9);"
+    },
+    {
+      "id": "j848",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(53 > 12);",
+      "options": [
+        "0",
+        "false",
+        "1",
+        "true"
+      ]
+    },
+    {
+      "id": "j849",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(54 > 4);"
+    },
+    {
+      "id": "j850",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(55 > 7);",
+      "options": [
+        "true",
+        "false",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "j851",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(56 > 10);"
+    },
+    {
+      "id": "j852",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(57 > 2);",
+      "options": [
+        "true",
+        "0",
+        "1",
+        "false"
+      ]
+    },
+    {
+      "id": "j853",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(58 > 5);"
+    },
+    {
+      "id": "j854",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(59 > 8);",
+      "options": [
+        "1",
+        "0",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "id": "j855",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(60 > 11);"
+    },
+    {
+      "id": "j856",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(61 > 3);",
+      "options": [
+        "0",
+        "true",
+        "false",
+        "1"
+      ]
+    },
+    {
+      "id": "j857",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(62 > 6);"
+    },
+    {
+      "id": "j858",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(63 > 9);",
+      "options": [
+        "1",
+        "true",
+        "false",
+        "0"
+      ]
+    },
+    {
+      "id": "j859",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(64 > 12);"
+    },
+    {
+      "id": "j860",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(65 > 4);",
+      "options": [
+        "0",
+        "1",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "id": "j861",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(66 > 7);"
+    },
+    {
+      "id": "j862",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(67 > 10);",
+      "options": [
+        "true",
+        "0",
+        "1",
+        "false"
+      ]
+    },
+    {
+      "id": "j863",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(68 > 2);"
+    },
+    {
+      "id": "j864",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(69 > 5);",
+      "options": [
+        "false",
+        "true",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "j865",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(70 > 8);"
+    },
+    {
+      "id": "j866",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(71 > 11);",
+      "options": [
+        "false",
+        "1",
+        "true",
+        "0"
+      ]
+    },
+    {
+      "id": "j867",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(72 > 3);"
+    },
+    {
+      "id": "j868",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(73 > 6);",
+      "options": [
+        "false",
+        "true",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "j869",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(74 > 9);"
+    },
+    {
+      "id": "j870",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(75 > 12);",
+      "options": [
+        "false",
+        "true",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "j871",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(76 > 4);"
+    },
+    {
+      "id": "j872",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(77 > 7);",
+      "options": [
+        "1",
+        "0",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "id": "j873",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(78 > 10);"
+    },
+    {
+      "id": "j874",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(79 > 2);",
+      "options": [
+        "1",
+        "true",
+        "false",
+        "0"
+      ]
+    },
+    {
+      "id": "j875",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(80 > 5);"
+    },
+    {
+      "id": "j876",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(81 > 8);",
+      "options": [
+        "1",
+        "true",
+        "false",
+        "0"
+      ]
+    },
+    {
+      "id": "j877",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(82 > 11);"
+    },
+    {
+      "id": "j878",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(83 > 3);",
+      "options": [
+        "false",
+        "1",
+        "true",
+        "0"
+      ]
+    },
+    {
+      "id": "j879",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(84 > 6);"
+    },
+    {
+      "id": "j880",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(85 > 9);",
+      "options": [
+        "true",
+        "false",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "j881",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(86 > 12);"
+    },
+    {
+      "id": "j882",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((34 + 5) * 2);"
+    },
+    {
+      "id": "j883",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((35 + 8) * 2);",
+      "options": [
+        "87",
+        "43",
+        "备选3",
+        "86"
+      ]
+    },
+    {
+      "id": "j884",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((36 + 11) * 2);"
+    },
+    {
+      "id": "j885",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((37 + 3) * 2);",
+      "options": [
+        "40",
+        "80",
+        "备选3",
+        "81"
+      ]
+    },
+    {
+      "id": "j886",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((38 + 6) * 2);"
+    },
+    {
+      "id": "j887",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((39 + 9) * 2);",
+      "options": [
+        "97",
+        "48",
+        "96",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j888",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((40 + 12) * 2);"
+    },
+    {
+      "id": "j889",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((41 + 4) * 2);",
+      "options": [
+        "45",
+        "备选3",
+        "91",
+        "90"
+      ]
+    },
+    {
+      "id": "j890",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((42 + 7) * 2);"
+    },
+    {
+      "id": "j891",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((43 + 10) * 2);",
+      "options": [
+        "107",
+        "备选3",
+        "106",
+        "53"
+      ]
+    },
+    {
+      "id": "j892",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((44 + 2) * 2);"
+    },
+    {
+      "id": "j893",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((45 + 5) * 2);",
+      "options": [
+        "101",
+        "50",
+        "100",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j894",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((46 + 8) * 2);"
+    },
+    {
+      "id": "j895",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((47 + 11) * 2);",
+      "options": [
+        "备选3",
+        "58",
+        "116",
+        "117"
+      ]
+    },
+    {
+      "id": "j896",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((48 + 3) * 2);"
+    },
+    {
+      "id": "j897",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((49 + 6) * 2);",
+      "options": [
+        "111",
+        "55",
+        "110",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j898",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((50 + 9) * 2);"
+    },
+    {
+      "id": "j899",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((51 + 12) * 2);",
+      "options": [
+        "备选3",
+        "126",
+        "127",
+        "63"
+      ]
+    },
+    {
+      "id": "j900",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((52 + 4) * 2);"
+    },
+    {
+      "id": "j901",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((53 + 7) * 2);",
+      "options": [
+        "60",
+        "120",
+        "121",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j902",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((54 + 10) * 2);"
+    },
+    {
+      "id": "j903",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((55 + 2) * 2);",
+      "options": [
+        "114",
+        "57",
+        "115",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j904",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((56 + 5) * 2);"
+    },
+    {
+      "id": "j905",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((57 + 8) * 2);",
+      "options": [
+        "65",
+        "130",
+        "131",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j906",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((58 + 11) * 2);"
+    },
+    {
+      "id": "j907",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((59 + 3) * 2);",
+      "options": [
+        "62",
+        "备选3",
+        "124",
+        "125"
+      ]
+    },
+    {
+      "id": "j908",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((60 + 6) * 2);"
+    },
+    {
+      "id": "j909",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((61 + 9) * 2);",
+      "options": [
+        "140",
+        "备选3",
+        "70",
+        "141"
+      ]
+    },
+    {
+      "id": "j910",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((62 + 12) * 2);"
+    },
+    {
+      "id": "j911",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((63 + 4) * 2);",
+      "options": [
+        "134",
+        "备选3",
+        "67",
+        "135"
+      ]
+    },
+    {
+      "id": "j912",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((64 + 7) * 2);"
+    },
+    {
+      "id": "j913",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((65 + 10) * 2);",
+      "options": [
+        "150",
+        "151",
+        "75",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j914",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((66 + 2) * 2);"
+    },
+    {
+      "id": "j915",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((67 + 5) * 2);",
+      "options": [
+        "备选3",
+        "72",
+        "145",
+        "144"
+      ]
+    },
+    {
+      "id": "j916",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((68 + 8) * 2);"
+    },
+    {
+      "id": "j917",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((69 + 11) * 2);",
+      "options": [
+        "161",
+        "80",
+        "备选3",
+        "160"
+      ]
+    },
+    {
+      "id": "j918",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((70 + 3) * 2);"
+    },
+    {
+      "id": "j919",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((71 + 6) * 2);",
+      "options": [
+        "77",
+        "154",
+        "155",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j920",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((72 + 9) * 2);"
+    },
+    {
+      "id": "j921",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((73 + 12) * 2);",
+      "options": [
+        "170",
+        "85",
+        "171",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j922",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((74 + 4) * 2);"
+    },
+    {
+      "id": "j923",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((75 + 7) * 2);",
+      "options": [
+        "165",
+        "备选3",
+        "82",
+        "164"
+      ]
+    },
+    {
+      "id": "j924",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((76 + 10) * 2);"
+    },
+    {
+      "id": "j925",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((77 + 2) * 2);",
+      "options": [
+        "158",
+        "159",
+        "79",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j926",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((78 + 5) * 2);"
+    },
+    {
+      "id": "j927",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((79 + 8) * 2);",
+      "options": [
+        "175",
+        "87",
+        "174",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j928",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((80 + 11) * 2);"
+    },
+    {
+      "id": "j929",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((81 + 3) * 2);",
+      "options": [
+        "84",
+        "169",
+        "备选3",
+        "168"
+      ]
+    },
+    {
+      "id": "j930",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((82 + 6) * 2);"
+    },
+    {
+      "id": "j931",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((83 + 9) * 2);",
+      "options": [
+        "备选3",
+        "185",
+        "184",
+        "92"
+      ]
+    },
+    {
+      "id": "j932",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((84 + 12) * 2);"
+    },
+    {
+      "id": "j933",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((85 + 4) * 2);",
+      "options": [
+        "备选3",
+        "179",
+        "89",
+        "178"
+      ]
+    },
+    {
+      "id": "j934",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((86 + 7) * 2);"
+    },
+    {
+      "id": "j935",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println((87 + 10) * 2);",
+      "options": [
+        "195",
+        "97",
+        "194",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j936",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println((88 + 2) * 2);"
+    },
+    {
+      "id": "j937",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(36 - 6));"
+    },
+    {
+      "id": "j938",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(37 - 9));",
+      "options": [
+        "备选3",
+        "29",
+        "-28",
+        "28"
+      ]
+    },
+    {
+      "id": "j939",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(38 - 12));"
+    },
+    {
+      "id": "j940",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(39 - 4));",
+      "options": [
+        "35",
+        "36",
+        "-35",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j941",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(40 - 7));"
+    },
+    {
+      "id": "j942",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(41 - 10));",
+      "options": [
+        "32",
+        "备选3",
+        "31",
+        "-31"
+      ]
+    },
+    {
+      "id": "j943",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(42 - 2));"
+    },
+    {
+      "id": "j944",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(43 - 5));",
+      "options": [
+        "-38",
+        "38",
+        "备选3",
+        "39"
+      ]
+    },
+    {
+      "id": "j945",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(44 - 8));"
+    },
+    {
+      "id": "j946",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(45 - 11));",
+      "options": [
+        "备选3",
+        "35",
+        "-34",
+        "34"
+      ]
+    },
+    {
+      "id": "j947",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(46 - 3));"
+    },
+    {
+      "id": "j948",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(47 - 6));",
+      "options": [
+        "41",
+        "42",
+        "-41",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j949",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(48 - 9));"
+    },
+    {
+      "id": "j950",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(49 - 12));",
+      "options": [
+        "-37",
+        "备选3",
+        "38",
+        "37"
+      ]
+    },
+    {
+      "id": "j951",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(50 - 4));"
+    },
+    {
+      "id": "j952",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(51 - 7));",
+      "options": [
+        "备选3",
+        "-44",
+        "45",
+        "44"
+      ]
+    },
+    {
+      "id": "j953",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(52 - 10));"
+    },
+    {
+      "id": "j954",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(53 - 2));",
+      "options": [
+        "52",
+        "51",
+        "备选3",
+        "-51"
+      ]
+    },
+    {
+      "id": "j955",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(54 - 5));"
+    },
+    {
+      "id": "j956",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(55 - 8));",
+      "options": [
+        "-47",
+        "48",
+        "47",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j957",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(56 - 11));"
+    },
+    {
+      "id": "j958",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(57 - 3));",
+      "options": [
+        "备选3",
+        "-54",
+        "55",
+        "54"
+      ]
+    },
+    {
+      "id": "j959",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(58 - 6));"
+    },
+    {
+      "id": "j960",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(59 - 9));",
+      "options": [
+        "51",
+        "-50",
+        "50",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j961",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(60 - 12));"
+    },
+    {
+      "id": "j962",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(61 - 4));",
+      "options": [
+        "58",
+        "备选3",
+        "-57",
+        "57"
+      ]
+    },
+    {
+      "id": "j963",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(62 - 7));"
+    },
+    {
+      "id": "j964",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(63 - 10));",
+      "options": [
+        "54",
+        "53",
+        "备选3",
+        "-53"
+      ]
+    },
+    {
+      "id": "j965",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(64 - 2));"
+    },
+    {
+      "id": "j966",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(65 - 5));",
+      "options": [
+        "-60",
+        "备选3",
+        "61",
+        "60"
+      ]
+    },
+    {
+      "id": "j967",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(66 - 8));"
+    },
+    {
+      "id": "j968",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(67 - 11));",
+      "options": [
+        "-56",
+        "备选3",
+        "57",
+        "56"
+      ]
+    },
+    {
+      "id": "j969",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(68 - 3));"
+    },
+    {
+      "id": "j970",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(69 - 6));",
+      "options": [
+        "64",
+        "备选3",
+        "63",
+        "-63"
+      ]
+    },
+    {
+      "id": "j971",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(70 - 9));"
+    },
+    {
+      "id": "j972",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(71 - 12));",
+      "options": [
+        "-59",
+        "60",
+        "备选3",
+        "59"
+      ]
+    },
+    {
+      "id": "j973",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(72 - 4));"
+    },
+    {
+      "id": "j974",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(73 - 7));",
+      "options": [
+        "-66",
+        "67",
+        "备选3",
+        "66"
+      ]
+    },
+    {
+      "id": "j975",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(74 - 10));"
+    },
+    {
+      "id": "j976",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(75 - 2));",
+      "options": [
+        "74",
+        "-73",
+        "备选3",
+        "73"
+      ]
+    },
+    {
+      "id": "j977",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(76 - 5));"
+    },
+    {
+      "id": "j978",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(77 - 8));",
+      "options": [
+        "-69",
+        "69",
+        "备选3",
+        "70"
+      ]
+    },
+    {
+      "id": "j979",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(78 - 11));"
+    },
+    {
+      "id": "j980",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(79 - 3));",
+      "options": [
+        "77",
+        "76",
+        "备选3",
+        "-76"
+      ]
+    },
+    {
+      "id": "j981",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(80 - 6));"
+    },
+    {
+      "id": "j982",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(81 - 9));",
+      "options": [
+        "备选3",
+        "73",
+        "-72",
+        "72"
+      ]
+    },
+    {
+      "id": "j983",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(82 - 12));"
+    },
+    {
+      "id": "j984",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(83 - 4));",
+      "options": [
+        "备选3",
+        "-79",
+        "79",
+        "80"
+      ]
+    },
+    {
+      "id": "j985",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(84 - 7));"
+    },
+    {
+      "id": "j986",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(85 - 10));",
+      "options": [
+        "75",
+        "76",
+        "-75",
+        "备选3"
+      ]
+    },
+    {
+      "id": "j987",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(86 - 2));"
+    },
+    {
+      "id": "j988",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(87 - 5));",
+      "options": [
+        "备选3",
+        "-82",
+        "82",
+        "83"
+      ]
+    },
+    {
+      "id": "j989",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(88 - 8));"
+    },
+    {
+      "id": "j990",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(Math.abs(89 - 11));",
+      "options": [
+        "79",
+        "备选3",
+        "78",
+        "-78"
+      ]
+    },
+    {
+      "id": "j991",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(Math.abs(90 - 3));"
+    },
+    {
+      "id": "j992",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(38 - 7);"
+    },
+    {
+      "id": "j993",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(39 - 10);",
+      "options": [
+        "49",
+        "-29",
+        "30",
+        "29"
+      ]
+    },
+    {
+      "id": "j994",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(40 - 2);"
+    },
+    {
+      "id": "j995",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(41 - 5);",
+      "options": [
+        "36",
+        "46",
+        "37",
+        "-36"
+      ]
+    },
+    {
+      "id": "j996",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(42 - 8);"
+    },
+    {
+      "id": "j997",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(43 - 11);",
+      "options": [
+        "32",
+        "54",
+        "33",
+        "-32"
+      ]
+    },
+    {
+      "id": "j998",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(44 - 3);"
+    },
+    {
+      "id": "j999",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(45 - 6);",
+      "options": [
+        "40",
+        "39",
+        "51",
+        "-39"
+      ]
+    },
+    {
+      "id": "j1000",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(46 - 9);"
+    },
+    {
+      "id": "j1001",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(47 - 12);",
+      "options": [
+        "-35",
+        "35",
+        "59",
+        "36"
+      ]
+    },
+    {
+      "id": "j1002",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(48 - 4);"
+    },
+    {
+      "id": "j1003",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(49 - 7);",
+      "options": [
+        "-42",
+        "56",
+        "42",
+        "43"
+      ]
+    },
+    {
+      "id": "j1004",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(50 - 10);"
+    },
+    {
+      "id": "j1005",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(51 - 2);",
+      "options": [
+        "53",
+        "49",
+        "50",
+        "-49"
+      ]
+    },
+    {
+      "id": "j1006",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(52 - 5);"
+    },
+    {
+      "id": "j1007",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(53 - 8);",
+      "options": [
+        "61",
+        "46",
+        "-45",
+        "45"
+      ]
+    },
+    {
+      "id": "j1008",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(54 - 11);"
+    },
+    {
+      "id": "j1009",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(55 - 3);",
+      "options": [
+        "53",
+        "52",
+        "58",
+        "-52"
+      ]
+    },
+    {
+      "id": "j1010",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(56 - 6);"
+    },
+    {
+      "id": "j1011",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(57 - 9);",
+      "options": [
+        "49",
+        "66",
+        "-48",
+        "48"
+      ]
+    },
+    {
+      "id": "j1012",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(58 - 12);"
+    },
+    {
+      "id": "j1013",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(59 - 4);",
+      "options": [
+        "-55",
+        "55",
+        "63",
+        "56"
+      ]
+    },
+    {
+      "id": "j1014",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(60 - 7);"
+    },
+    {
+      "id": "j1015",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(61 - 10);",
+      "options": [
+        "-51",
+        "51",
+        "71",
+        "52"
+      ]
+    },
+    {
+      "id": "j1016",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(62 - 2);"
+    },
+    {
+      "id": "j1017",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(63 - 5);",
+      "options": [
+        "-58",
+        "59",
+        "58",
+        "68"
+      ]
+    },
+    {
+      "id": "j1018",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(64 - 8);"
+    },
+    {
+      "id": "j1019",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(65 - 11);",
+      "options": [
+        "55",
+        "-54",
+        "54",
+        "76"
+      ]
+    },
+    {
+      "id": "j1020",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(66 - 3);"
+    },
+    {
+      "id": "j1021",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(67 - 6);",
+      "options": [
+        "-61",
+        "62",
+        "73",
+        "61"
+      ]
+    },
+    {
+      "id": "j1022",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(68 - 9);"
+    },
+    {
+      "id": "j1023",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(69 - 12);",
+      "options": [
+        "81",
+        "-57",
+        "58",
+        "57"
+      ]
+    },
+    {
+      "id": "j1024",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(70 - 4);"
+    },
+    {
+      "id": "j1025",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(71 - 7);",
+      "options": [
+        "-64",
+        "64",
+        "65",
+        "78"
+      ]
+    },
+    {
+      "id": "j1026",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(72 - 10);"
+    },
+    {
+      "id": "j1027",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(73 - 2);",
+      "options": [
+        "75",
+        "71",
+        "72",
+        "-71"
+      ]
+    },
+    {
+      "id": "j1028",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(74 - 5);"
+    },
+    {
+      "id": "j1029",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(75 - 8);",
+      "options": [
+        "-67",
+        "67",
+        "83",
+        "68"
+      ]
+    },
+    {
+      "id": "j1030",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(76 - 11);"
+    },
+    {
+      "id": "j1031",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(77 - 3);",
+      "options": [
+        "74",
+        "-74",
+        "80",
+        "75"
+      ]
+    },
+    {
+      "id": "j1032",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(78 - 6);"
+    },
+    {
+      "id": "j1033",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(79 - 9);",
+      "options": [
+        "88",
+        "70",
+        "71",
+        "-70"
+      ]
+    },
+    {
+      "id": "j1034",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(80 - 12);"
+    },
+    {
+      "id": "j1035",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(81 - 4);",
+      "options": [
+        "-77",
+        "85",
+        "78",
+        "77"
+      ]
+    },
+    {
+      "id": "j1036",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(82 - 7);"
+    },
+    {
+      "id": "j1037",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(83 - 10);",
+      "options": [
+        "-73",
+        "93",
+        "73",
+        "74"
+      ]
+    },
+    {
+      "id": "j1038",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(84 - 2);"
+    },
+    {
+      "id": "j1039",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(85 - 5);",
+      "options": [
+        "80",
+        "-80",
+        "90",
+        "81"
+      ]
+    },
+    {
+      "id": "j1040",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(86 - 8);"
+    },
+    {
+      "id": "j1041",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(87 - 11);",
+      "options": [
+        "77",
+        "76",
+        "-76",
+        "98"
+      ]
+    },
+    {
+      "id": "j1042",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(88 - 3);"
+    },
+    {
+      "id": "j1043",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(89 - 6);",
+      "options": [
+        "84",
+        "95",
+        "-83",
+        "83"
+      ]
+    },
+    {
+      "id": "j1044",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(90 - 9);"
+    },
+    {
+      "id": "j1045",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(91 - 12);",
+      "options": [
+        "79",
+        "80",
+        "103",
+        "-79"
+      ]
+    },
+    {
+      "id": "j1046",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(92 - 4);"
+    },
+    {
+      "id": "j1047",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(40 + 8 * 2);"
+    },
+    {
+      "id": "j1048",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(41 + 11 * 2);",
+      "options": [
+        "104",
+        "63",
+        "52",
+        "64"
+      ]
+    },
+    {
+      "id": "j1049",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(42 + 3 * 2);"
+    },
+    {
+      "id": "j1050",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(43 + 6 * 2);",
+      "options": [
+        "98",
+        "55",
+        "49",
+        "56"
+      ]
+    },
+    {
+      "id": "j1051",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(44 + 9 * 2);"
+    },
+    {
+      "id": "j1052",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(45 + 12 * 2);",
+      "options": [
+        "70",
+        "57",
+        "69",
+        "114"
+      ]
+    },
+    {
+      "id": "j1053",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(46 + 4 * 2);"
+    },
+    {
+      "id": "j1054",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(47 + 7 * 2);",
+      "options": [
+        "61",
+        "108",
+        "54",
+        "62"
+      ]
+    },
+    {
+      "id": "j1055",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(48 + 10 * 2);"
+    },
+    {
+      "id": "j1056",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(49 + 2 * 2);",
+      "options": [
+        "53",
+        "54",
+        "102",
+        "51"
+      ]
+    },
+    {
+      "id": "j1057",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(50 + 5 * 2);"
+    },
+    {
+      "id": "j1058",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(51 + 8 * 2);",
+      "options": [
+        "59",
+        "118",
+        "67",
+        "68"
+      ]
+    },
+    {
+      "id": "j1059",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(52 + 11 * 2);"
+    },
+    {
+      "id": "j1060",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(53 + 3 * 2);",
+      "options": [
+        "56",
+        "112",
+        "60",
+        "59"
+      ]
+    },
+    {
+      "id": "j1061",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(54 + 6 * 2);"
+    },
+    {
+      "id": "j1062",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(55 + 9 * 2);",
+      "options": [
+        "73",
+        "128",
+        "64",
+        "74"
+      ]
+    },
+    {
+      "id": "j1063",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(56 + 12 * 2);"
+    },
+    {
+      "id": "j1064",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(57 + 4 * 2);",
+      "options": [
+        "122",
+        "66",
+        "61",
+        "65"
+      ]
+    },
+    {
+      "id": "j1065",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(58 + 7 * 2);"
+    },
+    {
+      "id": "j1066",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(59 + 10 * 2);",
+      "options": [
+        "138",
+        "69",
+        "79",
+        "80"
+      ]
+    },
+    {
+      "id": "j1067",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(60 + 2 * 2);"
+    },
+    {
+      "id": "j1068",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(61 + 5 * 2);",
+      "options": [
+        "66",
+        "132",
+        "71",
+        "72"
+      ]
+    },
+    {
+      "id": "j1069",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(62 + 8 * 2);"
+    },
+    {
+      "id": "j1070",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(63 + 11 * 2);",
+      "options": [
+        "85",
+        "148",
+        "74",
+        "86"
+      ]
+    },
+    {
+      "id": "j1071",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(64 + 3 * 2);"
+    },
+    {
+      "id": "j1072",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(65 + 6 * 2);",
+      "options": [
+        "142",
+        "71",
+        "77",
+        "78"
+      ]
+    },
+    {
+      "id": "j1073",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(66 + 9 * 2);"
+    },
+    {
+      "id": "j1074",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(67 + 12 * 2);",
+      "options": [
+        "79",
+        "92",
+        "91",
+        "158"
+      ]
+    },
+    {
+      "id": "j1075",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(68 + 4 * 2);"
+    },
+    {
+      "id": "j1076",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(69 + 7 * 2);",
+      "options": [
+        "152",
+        "76",
+        "83",
+        "84"
+      ]
+    },
+    {
+      "id": "j1077",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(70 + 10 * 2);"
+    },
+    {
+      "id": "j1078",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(71 + 2 * 2);",
+      "options": [
+        "75",
+        "76",
+        "146",
+        "73"
+      ]
+    },
+    {
+      "id": "j1079",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(72 + 5 * 2);"
+    },
+    {
+      "id": "j1080",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(73 + 8 * 2);",
+      "options": [
+        "81",
+        "162",
+        "90",
+        "89"
+      ]
+    },
+    {
+      "id": "j1081",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(74 + 11 * 2);"
+    },
+    {
+      "id": "j1082",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(75 + 3 * 2);",
+      "options": [
+        "82",
+        "78",
+        "81",
+        "156"
+      ]
+    },
+    {
+      "id": "j1083",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(76 + 6 * 2);"
+    },
+    {
+      "id": "j1084",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(77 + 9 * 2);",
+      "options": [
+        "86",
+        "95",
+        "96",
+        "172"
+      ]
+    },
+    {
+      "id": "j1085",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(78 + 12 * 2);"
+    },
+    {
+      "id": "j1086",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(79 + 4 * 2);",
+      "options": [
+        "166",
+        "83",
+        "87",
+        "88"
+      ]
+    },
+    {
+      "id": "j1087",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(80 + 7 * 2);"
+    },
+    {
+      "id": "j1088",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(81 + 10 * 2);",
+      "options": [
+        "91",
+        "182",
+        "101",
+        "102"
+      ]
+    },
+    {
+      "id": "j1089",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(82 + 2 * 2);"
+    },
+    {
+      "id": "j1090",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(83 + 5 * 2);",
+      "options": [
+        "93",
+        "88",
+        "176",
+        "94"
+      ]
+    },
+    {
+      "id": "j1091",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(84 + 8 * 2);"
+    },
+    {
+      "id": "j1092",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(85 + 11 * 2);",
+      "options": [
+        "108",
+        "96",
+        "192",
+        "107"
+      ]
+    },
+    {
+      "id": "j1093",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(86 + 3 * 2);"
+    },
+    {
+      "id": "j1094",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(87 + 6 * 2);",
+      "options": [
+        "186",
+        "100",
+        "99",
+        "93"
+      ]
+    },
+    {
+      "id": "j1095",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(88 + 9 * 2);"
+    },
+    {
+      "id": "j1096",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(89 + 12 * 2);",
+      "options": [
+        "101",
+        "113",
+        "114",
+        "202"
+      ]
+    },
+    {
+      "id": "j1097",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(90 + 4 * 2);"
+    },
+    {
+      "id": "j1098",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(91 + 7 * 2);",
+      "options": [
+        "105",
+        "98",
+        "196",
+        "106"
+      ]
+    },
+    {
+      "id": "j1099",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(92 + 10 * 2);"
+    },
+    {
+      "id": "j1100",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(93 + 2 * 2);",
+      "options": [
+        "190",
+        "98",
+        "97",
+        "95"
+      ]
+    },
+    {
+      "id": "j1101",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(94 + 5 * 2);"
+    },
+    {
+      "id": "j1102",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(42 * 2 + 9);"
+    },
+    {
+      "id": "j1103",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(43 * 2 + 12);",
+      "options": [
+        "98",
+        "99",
+        "67",
+        "74"
+      ]
+    },
+    {
+      "id": "j1104",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(44 * 2 + 4);"
+    },
+    {
+      "id": "j1105",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(45 * 2 + 7);",
+      "options": [
+        "59",
+        "97",
+        "83",
+        "98"
+      ]
+    },
+    {
+      "id": "j1106",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(46 * 2 + 10);"
+    },
+    {
+      "id": "j1107",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(47 * 2 + 2);",
+      "options": [
+        "92",
+        "97",
+        "96",
+        "51"
+      ]
+    },
+    {
+      "id": "j1108",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(48 * 2 + 5);"
+    },
+    {
+      "id": "j1109",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(49 * 2 + 8);",
+      "options": [
+        "107",
+        "65",
+        "106",
+        "90"
+      ]
+    },
+    {
+      "id": "j1110",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(50 * 2 + 11);"
+    },
+    {
+      "id": "j1111",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(51 * 2 + 3);",
+      "options": [
+        "105",
+        "99",
+        "106",
+        "57"
+      ]
+    },
+    {
+      "id": "j1112",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(52 * 2 + 6);"
+    },
+    {
+      "id": "j1113",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(53 * 2 + 9);",
+      "options": [
+        "97",
+        "116",
+        "71",
+        "115"
+      ]
+    },
+    {
+      "id": "j1114",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(54 * 2 + 12);"
+    },
+    {
+      "id": "j1115",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(55 * 2 + 4);",
+      "options": [
+        "106",
+        "114",
+        "63",
+        "115"
+      ]
+    },
+    {
+      "id": "j1116",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(56 * 2 + 7);"
+    },
+    {
+      "id": "j1117",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(57 * 2 + 10);",
+      "options": [
+        "77",
+        "125",
+        "104",
+        "124"
+      ]
+    },
+    {
+      "id": "j1118",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(58 * 2 + 2);"
+    },
+    {
+      "id": "j1119",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(59 * 2 + 5);",
+      "options": [
+        "113",
+        "124",
+        "69",
+        "123"
+      ]
+    },
+    {
+      "id": "j1120",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(60 * 2 + 8);"
+    },
+    {
+      "id": "j1121",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(61 * 2 + 11);",
+      "options": [
+        "111",
+        "134",
+        "133",
+        "83"
+      ]
+    },
+    {
+      "id": "j1122",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(62 * 2 + 3);"
+    },
+    {
+      "id": "j1123",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nSystem.out.println(63 * 2 + 6);",
+      "options": [
+        "132",
+        "120",
+        "75",
+        "133"
+      ]
+    },
+    {
+      "id": "j1124",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nSystem.out.println(64 * 2 + 9);"
     }
   ],
   "python": [
@@ -2000,6 +9928,7829 @@
       "id": "p116",
       "type": "fill",
       "q": "执行以下代码，输出是 ____。\nprint(bool(5))"
+    },
+    {
+      "id": "p117",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 + 6)"
+    },
+    {
+      "id": "p118",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 + 7)",
+      "options": [
+        "57",
+        "12",
+        "13",
+        "11"
+      ]
+    },
+    {
+      "id": "p119",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 + 8)"
+    },
+    {
+      "id": "p120",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 + 11)",
+      "options": [
+        "19",
+        "911",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "id": "p121",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 + 10)"
+    },
+    {
+      "id": "p122",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 + 11)",
+      "options": [
+        "611",
+        "18",
+        "16",
+        "17"
+      ]
+    },
+    {
+      "id": "p123",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 + 12)"
+    },
+    {
+      "id": "p124",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 + 13)",
+      "options": [
+        "26",
+        "25",
+        "24",
+        "1213"
+      ]
+    },
+    {
+      "id": "p125",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 + 14)"
+    },
+    {
+      "id": "p126",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 + 15)",
+      "options": [
+        "22",
+        "715",
+        "23",
+        "21"
+      ]
+    },
+    {
+      "id": "p127",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 + 16)"
+    },
+    {
+      "id": "p128",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 + 17)",
+      "options": [
+        "217",
+        "19",
+        "20",
+        "18"
+      ]
+    },
+    {
+      "id": "p129",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 + 18)"
+    },
+    {
+      "id": "p130",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 + 19)",
+      "options": [
+        "26",
+        "28",
+        "27",
+        "819"
+      ]
+    },
+    {
+      "id": "p131",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 + 20)"
+    },
+    {
+      "id": "p132",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 + 21)",
+      "options": [
+        "25",
+        "321",
+        "23",
+        "24"
+      ]
+    },
+    {
+      "id": "p133",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 + 22)"
+    },
+    {
+      "id": "p134",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 + 23)",
+      "options": [
+        "32",
+        "31",
+        "33",
+        "923"
+      ]
+    },
+    {
+      "id": "p135",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 + 24)"
+    },
+    {
+      "id": "p136",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 + 25)",
+      "options": [
+        "425",
+        "30",
+        "28",
+        "29"
+      ]
+    },
+    {
+      "id": "p137",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 + 26)"
+    },
+    {
+      "id": "p138",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 + 27)",
+      "options": [
+        "36",
+        "38",
+        "37",
+        "1027"
+      ]
+    },
+    {
+      "id": "p139",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 + 28)"
+    },
+    {
+      "id": "p140",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 + 29)",
+      "options": [
+        "529",
+        "33",
+        "34",
+        "35"
+      ]
+    },
+    {
+      "id": "p141",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 + 30)"
+    },
+    {
+      "id": "p142",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 + 31)",
+      "options": [
+        "42",
+        "41",
+        "1131",
+        "43"
+      ]
+    },
+    {
+      "id": "p143",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 + 32)"
+    },
+    {
+      "id": "p144",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 + 33)",
+      "options": [
+        "40",
+        "39",
+        "633",
+        "38"
+      ]
+    },
+    {
+      "id": "p145",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 + 34)"
+    },
+    {
+      "id": "p146",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 + 35)",
+      "options": [
+        "46",
+        "48",
+        "1235",
+        "47"
+      ]
+    },
+    {
+      "id": "p147",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 + 36)"
+    },
+    {
+      "id": "p148",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 + 37)",
+      "options": [
+        "737",
+        "45",
+        "43",
+        "44"
+      ]
+    },
+    {
+      "id": "p149",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 + 38)"
+    },
+    {
+      "id": "p150",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 + 39)",
+      "options": [
+        "42",
+        "41",
+        "40",
+        "239"
+      ]
+    },
+    {
+      "id": "p151",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 + 40)"
+    },
+    {
+      "id": "p152",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 + 41)",
+      "options": [
+        "49",
+        "48",
+        "841",
+        "50"
+      ]
+    },
+    {
+      "id": "p153",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 + 42)"
+    },
+    {
+      "id": "p154",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 + 43)",
+      "options": [
+        "46",
+        "45",
+        "47",
+        "343"
+      ]
+    },
+    {
+      "id": "p155",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 + 44)"
+    },
+    {
+      "id": "p156",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 + 45)",
+      "options": [
+        "945",
+        "55",
+        "53",
+        "54"
+      ]
+    },
+    {
+      "id": "p157",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 + 46)"
+    },
+    {
+      "id": "p158",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 + 47)",
+      "options": [
+        "447",
+        "50",
+        "52",
+        "51"
+      ]
+    },
+    {
+      "id": "p159",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 + 48)"
+    },
+    {
+      "id": "p160",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 + 49)",
+      "options": [
+        "59",
+        "1049",
+        "58",
+        "60"
+      ]
+    },
+    {
+      "id": "p161",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 + 50)"
+    },
+    {
+      "id": "p162",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 + 51)",
+      "options": [
+        "56",
+        "57",
+        "551",
+        "55"
+      ]
+    },
+    {
+      "id": "p163",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 + 52)"
+    },
+    {
+      "id": "p164",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 + 53)",
+      "options": [
+        "65",
+        "1153",
+        "64",
+        "63"
+      ]
+    },
+    {
+      "id": "p165",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 + 54)"
+    },
+    {
+      "id": "p166",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 + 55)",
+      "options": [
+        "62",
+        "61",
+        "655",
+        "60"
+      ]
+    },
+    {
+      "id": "p167",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 + 56)"
+    },
+    {
+      "id": "p168",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 + 57)",
+      "options": [
+        "69",
+        "70",
+        "1257",
+        "68"
+      ]
+    },
+    {
+      "id": "p169",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 + 58)"
+    },
+    {
+      "id": "p170",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 + 59)",
+      "options": [
+        "65",
+        "66",
+        "67",
+        "759"
+      ]
+    },
+    {
+      "id": "p171",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 + 60)"
+    },
+    {
+      "id": "p172",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 * 8)"
+    },
+    {
+      "id": "p173",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 * 10)"
+    },
+    {
+      "id": "p174",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 * 12)",
+      "options": [
+        "132",
+        "131",
+        "23",
+        "133"
+      ]
+    },
+    {
+      "id": "p175",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 * 12)"
+    },
+    {
+      "id": "p176",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 * 13)",
+      "options": [
+        "90",
+        "20",
+        "92",
+        "91"
+      ]
+    },
+    {
+      "id": "p177",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 * 14)"
+    },
+    {
+      "id": "p178",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 * 15)",
+      "options": [
+        "17",
+        "30",
+        "31",
+        "29"
+      ]
+    },
+    {
+      "id": "p179",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 * 16)"
+    },
+    {
+      "id": "p180",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 * 17)",
+      "options": [
+        "136",
+        "135",
+        "137",
+        "25"
+      ]
+    },
+    {
+      "id": "p181",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 * 18)"
+    },
+    {
+      "id": "p182",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 * 19)",
+      "options": [
+        "58",
+        "56",
+        "22",
+        "57"
+      ]
+    },
+    {
+      "id": "p183",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 * 20)"
+    },
+    {
+      "id": "p184",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 * 21)",
+      "options": [
+        "190",
+        "189",
+        "188",
+        "30"
+      ]
+    },
+    {
+      "id": "p185",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 * 22)"
+    },
+    {
+      "id": "p186",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 * 23)",
+      "options": [
+        "27",
+        "92",
+        "91",
+        "93"
+      ]
+    },
+    {
+      "id": "p187",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 * 24)"
+    },
+    {
+      "id": "p188",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 * 25)",
+      "options": [
+        "251",
+        "35",
+        "250",
+        "249"
+      ]
+    },
+    {
+      "id": "p189",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 * 26)"
+    },
+    {
+      "id": "p190",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 * 27)",
+      "options": [
+        "136",
+        "134",
+        "32",
+        "135"
+      ]
+    },
+    {
+      "id": "p191",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 * 28)"
+    },
+    {
+      "id": "p192",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 * 29)",
+      "options": [
+        "320",
+        "40",
+        "318",
+        "319"
+      ]
+    },
+    {
+      "id": "p193",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 * 30)"
+    },
+    {
+      "id": "p194",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 * 31)",
+      "options": [
+        "186",
+        "187",
+        "185",
+        "37"
+      ]
+    },
+    {
+      "id": "p195",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 * 32)"
+    },
+    {
+      "id": "p196",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 * 33)",
+      "options": [
+        "396",
+        "45",
+        "397",
+        "395"
+      ]
+    },
+    {
+      "id": "p197",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 * 34)"
+    },
+    {
+      "id": "p198",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 * 35)",
+      "options": [
+        "246",
+        "245",
+        "244",
+        "42"
+      ]
+    },
+    {
+      "id": "p199",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 * 36)"
+    },
+    {
+      "id": "p200",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 * 37)",
+      "options": [
+        "39",
+        "74",
+        "75",
+        "73"
+      ]
+    },
+    {
+      "id": "p201",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 * 38)"
+    },
+    {
+      "id": "p202",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 * 39)",
+      "options": [
+        "311",
+        "312",
+        "313",
+        "47"
+      ]
+    },
+    {
+      "id": "p203",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 * 40)"
+    },
+    {
+      "id": "p204",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 * 41)",
+      "options": [
+        "124",
+        "123",
+        "44",
+        "122"
+      ]
+    },
+    {
+      "id": "p205",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 * 42)"
+    },
+    {
+      "id": "p206",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 * 43)",
+      "options": [
+        "52",
+        "388",
+        "387",
+        "386"
+      ]
+    },
+    {
+      "id": "p207",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 * 44)"
+    },
+    {
+      "id": "p208",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 * 45)",
+      "options": [
+        "181",
+        "180",
+        "179",
+        "49"
+      ]
+    },
+    {
+      "id": "p209",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 * 46)"
+    },
+    {
+      "id": "p210",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 * 47)",
+      "options": [
+        "57",
+        "469",
+        "470",
+        "471"
+      ]
+    },
+    {
+      "id": "p211",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 * 48)"
+    },
+    {
+      "id": "p212",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 * 49)",
+      "options": [
+        "246",
+        "245",
+        "54",
+        "244"
+      ]
+    },
+    {
+      "id": "p213",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 * 50)"
+    },
+    {
+      "id": "p214",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 * 51)",
+      "options": [
+        "560",
+        "62",
+        "562",
+        "561"
+      ]
+    },
+    {
+      "id": "p215",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 * 52)"
+    },
+    {
+      "id": "p216",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 * 53)",
+      "options": [
+        "319",
+        "59",
+        "318",
+        "317"
+      ]
+    },
+    {
+      "id": "p217",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 * 54)"
+    },
+    {
+      "id": "p218",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 * 55)",
+      "options": [
+        "67",
+        "660",
+        "661",
+        "659"
+      ]
+    },
+    {
+      "id": "p219",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 * 56)"
+    },
+    {
+      "id": "p220",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 * 57)",
+      "options": [
+        "64",
+        "398",
+        "400",
+        "399"
+      ]
+    },
+    {
+      "id": "p221",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 * 58)"
+    },
+    {
+      "id": "p222",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 * 59)",
+      "options": [
+        "119",
+        "61",
+        "117",
+        "118"
+      ]
+    },
+    {
+      "id": "p223",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 * 60)"
+    },
+    {
+      "id": "p224",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 * 61)",
+      "options": [
+        "489",
+        "69",
+        "487",
+        "488"
+      ]
+    },
+    {
+      "id": "p225",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 * 62)"
+    },
+    {
+      "id": "p226",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 // 10)"
+    },
+    {
+      "id": "p227",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 // 11)",
+      "options": [
+        "0",
+        "-1",
+        "0.6363636363636364",
+        "1"
+      ]
+    },
+    {
+      "id": "p228",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 // 12)"
+    },
+    {
+      "id": "p229",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 // 13)",
+      "options": [
+        "0.15384615384615385",
+        "0",
+        "1",
+        "-1"
+      ]
+    },
+    {
+      "id": "p230",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 // 14)"
+    },
+    {
+      "id": "p231",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 // 15)",
+      "options": [
+        "1",
+        "0.5333333333333333",
+        "-1",
+        "0"
+      ]
+    },
+    {
+      "id": "p232",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 // 16)"
+    },
+    {
+      "id": "p233",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 // 17)",
+      "options": [
+        "-1",
+        "0",
+        "1",
+        "0.17647058823529413"
+      ]
+    },
+    {
+      "id": "p234",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 // 18)"
+    },
+    {
+      "id": "p235",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 // 19)",
+      "options": [
+        "1",
+        "-1",
+        "0.47368421052631576",
+        "0"
+      ]
+    },
+    {
+      "id": "p236",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 // 20)"
+    },
+    {
+      "id": "p237",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 // 21)",
+      "options": [
+        "0.19047619047619047",
+        "1",
+        "0",
+        "-1"
+      ]
+    },
+    {
+      "id": "p238",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 // 22)"
+    },
+    {
+      "id": "p239",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 // 23)",
+      "options": [
+        "0",
+        "-1",
+        "0.43478260869565216",
+        "1"
+      ]
+    },
+    {
+      "id": "p240",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 // 24)"
+    },
+    {
+      "id": "p241",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 // 25)",
+      "options": [
+        "1",
+        "0",
+        "0.2",
+        "-1"
+      ]
+    },
+    {
+      "id": "p242",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 // 26)"
+    },
+    {
+      "id": "p243",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 // 27)",
+      "options": [
+        "-1",
+        "0",
+        "1",
+        "0.4074074074074074"
+      ]
+    },
+    {
+      "id": "p244",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 // 28)"
+    },
+    {
+      "id": "p245",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 // 29)",
+      "options": [
+        "0",
+        "0.20689655172413793",
+        "-1",
+        "1"
+      ]
+    },
+    {
+      "id": "p246",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 // 30)"
+    },
+    {
+      "id": "p247",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 // 31)",
+      "options": [
+        "0.3870967741935484",
+        "-1",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "p248",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 // 32)"
+    },
+    {
+      "id": "p249",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 // 33)",
+      "options": [
+        "-1",
+        "1",
+        "0",
+        "0.21212121212121213"
+      ]
+    },
+    {
+      "id": "p250",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 // 34)"
+    },
+    {
+      "id": "p251",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 // 35)",
+      "options": [
+        "0",
+        "1",
+        "0.05714285714285714",
+        "-1"
+      ]
+    },
+    {
+      "id": "p252",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 // 36)"
+    },
+    {
+      "id": "p253",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 // 37)",
+      "options": [
+        "0",
+        "0.21621621621621623",
+        "1",
+        "-1"
+      ]
+    },
+    {
+      "id": "p254",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 // 38)"
+    },
+    {
+      "id": "p255",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 // 39)",
+      "options": [
+        "1",
+        "0.07692307692307693",
+        "-1",
+        "0"
+      ]
+    },
+    {
+      "id": "p256",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 // 40)"
+    },
+    {
+      "id": "p257",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 // 41)",
+      "options": [
+        "1",
+        "0.21951219512195122",
+        "-1",
+        "0"
+      ]
+    },
+    {
+      "id": "p258",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 // 42)"
+    },
+    {
+      "id": "p259",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 // 43)",
+      "options": [
+        "0",
+        "0.09302325581395349",
+        "1",
+        "-1"
+      ]
+    },
+    {
+      "id": "p260",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 // 44)"
+    },
+    {
+      "id": "p261",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 // 45)",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "0.2222222222222222"
+      ]
+    },
+    {
+      "id": "p262",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 // 46)"
+    },
+    {
+      "id": "p263",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 // 47)",
+      "options": [
+        "0.10638297872340426",
+        "0",
+        "-1",
+        "1"
+      ]
+    },
+    {
+      "id": "p264",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 // 48)"
+    },
+    {
+      "id": "p265",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 // 49)",
+      "options": [
+        "0",
+        "-1",
+        "1",
+        "0.22448979591836735"
+      ]
+    },
+    {
+      "id": "p266",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 // 50)"
+    },
+    {
+      "id": "p267",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 // 51)",
+      "options": [
+        "0",
+        "-1",
+        "0.11764705882352941",
+        "1"
+      ]
+    },
+    {
+      "id": "p268",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 // 52)"
+    },
+    {
+      "id": "p269",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 // 53)",
+      "options": [
+        "1",
+        "-1",
+        "0.22641509433962265",
+        "0"
+      ]
+    },
+    {
+      "id": "p270",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 // 54)"
+    },
+    {
+      "id": "p271",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 // 55)",
+      "options": [
+        "-1",
+        "1",
+        "0",
+        "0.12727272727272726"
+      ]
+    },
+    {
+      "id": "p272",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 // 56)"
+    },
+    {
+      "id": "p273",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 // 57)",
+      "options": [
+        "1",
+        "0",
+        "0.03508771929824561",
+        "-1"
+      ]
+    },
+    {
+      "id": "p274",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 // 58)"
+    },
+    {
+      "id": "p275",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 // 59)",
+      "options": [
+        "-1",
+        "0.13559322033898305",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "p276",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 // 60)"
+    },
+    {
+      "id": "p277",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 // 61)",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "0.04918032786885246"
+      ]
+    },
+    {
+      "id": "p278",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 // 62)"
+    },
+    {
+      "id": "p279",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 // 63)",
+      "options": [
+        "0",
+        "0.14285714285714285",
+        "1",
+        "-1"
+      ]
+    },
+    {
+      "id": "p280",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 // 64)"
+    },
+    {
+      "id": "p281",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 % 12)"
+    },
+    {
+      "id": "p282",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 % 13)",
+      "options": [
+        "7",
+        "13",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "p283",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 % 14)"
+    },
+    {
+      "id": "p284",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 % 15)",
+      "options": [
+        "2",
+        "15",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "id": "p285",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 % 16)"
+    },
+    {
+      "id": "p286",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 % 17)",
+      "options": [
+        "9",
+        "10",
+        "17",
+        "8"
+      ]
+    },
+    {
+      "id": "p287",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 % 18)"
+    },
+    {
+      "id": "p288",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 % 19)",
+      "options": [
+        "19",
+        "4",
+        "3",
+        "5"
+      ]
+    },
+    {
+      "id": "p289",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 % 20)"
+    },
+    {
+      "id": "p290",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 % 21)",
+      "options": [
+        "9",
+        "11",
+        "21",
+        "10"
+      ]
+    },
+    {
+      "id": "p291",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 % 22)"
+    },
+    {
+      "id": "p292",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 % 23)",
+      "options": [
+        "6",
+        "4",
+        "23",
+        "5"
+      ]
+    },
+    {
+      "id": "p293",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 % 24)"
+    },
+    {
+      "id": "p294",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 % 25)",
+      "options": [
+        "25",
+        "11",
+        "12",
+        "10"
+      ]
+    },
+    {
+      "id": "p295",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 % 26)"
+    },
+    {
+      "id": "p296",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 % 27)",
+      "options": [
+        "7",
+        "6",
+        "5",
+        "27"
+      ]
+    },
+    {
+      "id": "p297",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 % 28)"
+    },
+    {
+      "id": "p298",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 % 29)",
+      "options": [
+        "12",
+        "13",
+        "29",
+        "11"
+      ]
+    },
+    {
+      "id": "p299",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 % 30)"
+    },
+    {
+      "id": "p300",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 % 31)",
+      "options": [
+        "31",
+        "6",
+        "8",
+        "7"
+      ]
+    },
+    {
+      "id": "p301",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 % 32)"
+    },
+    {
+      "id": "p302",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 % 33)",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "33"
+      ]
+    },
+    {
+      "id": "p303",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 % 34)"
+    },
+    {
+      "id": "p304",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 % 35)",
+      "options": [
+        "7",
+        "8",
+        "35",
+        "9"
+      ]
+    },
+    {
+      "id": "p305",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 % 36)"
+    },
+    {
+      "id": "p306",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 % 37)",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "37"
+      ]
+    },
+    {
+      "id": "p307",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 % 38)"
+    },
+    {
+      "id": "p308",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 % 39)",
+      "options": [
+        "39",
+        "10",
+        "9",
+        "8"
+      ]
+    },
+    {
+      "id": "p309",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 % 40)"
+    },
+    {
+      "id": "p310",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 % 41)",
+      "options": [
+        "5",
+        "41",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "p311",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 % 42)"
+    },
+    {
+      "id": "p312",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 % 43)",
+      "options": [
+        "10",
+        "43",
+        "9",
+        "11"
+      ]
+    },
+    {
+      "id": "p313",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 % 44)"
+    },
+    {
+      "id": "p314",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 % 45)",
+      "options": [
+        "4",
+        "5",
+        "45",
+        "6"
+      ]
+    },
+    {
+      "id": "p315",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 % 46)"
+    },
+    {
+      "id": "p316",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 % 47)",
+      "options": [
+        "47",
+        "10",
+        "12",
+        "11"
+      ]
+    },
+    {
+      "id": "p317",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 % 48)"
+    },
+    {
+      "id": "p318",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 % 49)",
+      "options": [
+        "5",
+        "7",
+        "6",
+        "49"
+      ]
+    },
+    {
+      "id": "p319",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 % 50)"
+    },
+    {
+      "id": "p320",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 % 51)",
+      "options": [
+        "12",
+        "13",
+        "11",
+        "51"
+      ]
+    },
+    {
+      "id": "p321",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 % 52)"
+    },
+    {
+      "id": "p322",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 % 53)",
+      "options": [
+        "53",
+        "7",
+        "8",
+        "6"
+      ]
+    },
+    {
+      "id": "p323",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 % 54)"
+    },
+    {
+      "id": "p324",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 % 55)",
+      "options": [
+        "55",
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "id": "p325",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 % 56)"
+    },
+    {
+      "id": "p326",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 % 57)",
+      "options": [
+        "57",
+        "8",
+        "7",
+        "9"
+      ]
+    },
+    {
+      "id": "p327",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 % 58)"
+    },
+    {
+      "id": "p328",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 % 59)",
+      "options": [
+        "2",
+        "59",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "p329",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 % 60)"
+    },
+    {
+      "id": "p330",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 % 61)",
+      "options": [
+        "61",
+        "8",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "id": "p331",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 % 62)"
+    },
+    {
+      "id": "p332",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 % 63)",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "63"
+      ]
+    },
+    {
+      "id": "p333",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 % 64)"
+    },
+    {
+      "id": "p334",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 % 65)",
+      "options": [
+        "11",
+        "10",
+        "9",
+        "65"
+      ]
+    },
+    {
+      "id": "p335",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 % 66)"
+    },
+    {
+      "id": "p336",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len(\"xxxxxxxxx\"))",
+      "options": [
+        "0",
+        "10",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "p337",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len(\"xxxxxxxxxxxx\"))"
+    },
+    {
+      "id": "p338",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len(\"xxxxxxx\"))"
+    },
+    {
+      "id": "p339",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len(\"xxxxxxxxxx\"))",
+      "options": [
+        "0",
+        "10",
+        "9",
+        "11"
+      ]
+    },
+    {
+      "id": "p340",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len(\"xx\"))"
+    },
+    {
+      "id": "p341",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len(\"xxxxxxxx\"))"
+    },
+    {
+      "id": "p342",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len(\"xxxxxxxxxxx\"))",
+      "options": [
+        "0",
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "id": "p343",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len(\"xxx\"))"
+    },
+    {
+      "id": "p344",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len(\"xxxxxxxxx\"))"
+    },
+    {
+      "id": "p345",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len(\"xxxxxxxxxxxx\"))",
+      "options": [
+        "12",
+        "11",
+        "13",
+        "0"
+      ]
+    },
+    {
+      "id": "p346",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len(\"xxxxxxxxxx\"))"
+    },
+    {
+      "id": "p347",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len(\"xx\"))",
+      "options": [
+        "0",
+        "3",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "p348",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len(\"xxxxxxxx\"))",
+      "options": [
+        "7",
+        "0",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "p349",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len(\"xxxxxxxxxxx\"))"
+    },
+    {
+      "id": "p350",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len(\"xxx\"))",
+      "options": [
+        "0",
+        "3",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "id": "p351",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(7) + str(16))"
+    },
+    {
+      "id": "p352",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(10) + str(17))",
+      "options": [
+        "1017",
+        "A27",
+        "A1017",
+        "27"
+      ]
+    },
+    {
+      "id": "p353",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(2) + str(18))"
+    },
+    {
+      "id": "p354",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(5) + str(19))",
+      "options": [
+        "24",
+        "A519",
+        "519",
+        "A24"
+      ]
+    },
+    {
+      "id": "p355",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(8) + str(20))"
+    },
+    {
+      "id": "p356",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(11) + str(21))",
+      "options": [
+        "32",
+        "A32",
+        "A1121",
+        "1121"
+      ]
+    },
+    {
+      "id": "p357",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(3) + str(22))"
+    },
+    {
+      "id": "p358",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(6) + str(23))",
+      "options": [
+        "A623",
+        "623",
+        "29",
+        "A29"
+      ]
+    },
+    {
+      "id": "p359",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(9) + str(24))"
+    },
+    {
+      "id": "p360",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(12) + str(25))",
+      "options": [
+        "1225",
+        "A1225",
+        "37",
+        "A37"
+      ]
+    },
+    {
+      "id": "p361",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(4) + str(26))"
+    },
+    {
+      "id": "p362",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(7) + str(27))",
+      "options": [
+        "A727",
+        "34",
+        "A34",
+        "727"
+      ]
+    },
+    {
+      "id": "p363",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(10) + str(28))"
+    },
+    {
+      "id": "p364",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(2) + str(29))",
+      "options": [
+        "A31",
+        "31",
+        "229",
+        "A229"
+      ]
+    },
+    {
+      "id": "p365",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(5) + str(30))"
+    },
+    {
+      "id": "p366",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(8) + str(31))",
+      "options": [
+        "39",
+        "831",
+        "A39",
+        "A831"
+      ]
+    },
+    {
+      "id": "p367",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(11) + str(32))"
+    },
+    {
+      "id": "p368",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(3) + str(33))",
+      "options": [
+        "A333",
+        "36",
+        "A36",
+        "333"
+      ]
+    },
+    {
+      "id": "p369",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(6) + str(34))"
+    },
+    {
+      "id": "p370",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(9) + str(35))",
+      "options": [
+        "A44",
+        "44",
+        "A935",
+        "935"
+      ]
+    },
+    {
+      "id": "p371",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(12) + str(36))"
+    },
+    {
+      "id": "p372",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(4) + str(37))",
+      "options": [
+        "41",
+        "437",
+        "A41",
+        "A437"
+      ]
+    },
+    {
+      "id": "p373",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(7) + str(38))"
+    },
+    {
+      "id": "p374",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(10) + str(39))",
+      "options": [
+        "A1039",
+        "1039",
+        "49",
+        "A49"
+      ]
+    },
+    {
+      "id": "p375",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(2) + str(40))"
+    },
+    {
+      "id": "p376",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(5) + str(41))",
+      "options": [
+        "46",
+        "A541",
+        "A46",
+        "541"
+      ]
+    },
+    {
+      "id": "p377",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(8) + str(42))"
+    },
+    {
+      "id": "p378",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(11) + str(43))",
+      "options": [
+        "1143",
+        "A54",
+        "54",
+        "A1143"
+      ]
+    },
+    {
+      "id": "p379",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(3) + str(44))"
+    },
+    {
+      "id": "p380",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(6) + str(45))",
+      "options": [
+        "A51",
+        "645",
+        "A645",
+        "51"
+      ]
+    },
+    {
+      "id": "p381",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(9) + str(46))"
+    },
+    {
+      "id": "p382",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(12) + str(47))",
+      "options": [
+        "59",
+        "1247",
+        "A59",
+        "A1247"
+      ]
+    },
+    {
+      "id": "p383",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(4) + str(48))"
+    },
+    {
+      "id": "p384",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(7) + str(49))",
+      "options": [
+        "56",
+        "749",
+        "A749",
+        "A56"
+      ]
+    },
+    {
+      "id": "p385",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(10) + str(50))"
+    },
+    {
+      "id": "p386",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(2) + str(51))",
+      "options": [
+        "53",
+        "A53",
+        "A251",
+        "251"
+      ]
+    },
+    {
+      "id": "p387",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(5) + str(52))"
+    },
+    {
+      "id": "p388",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(8) + str(53))",
+      "options": [
+        "853",
+        "A61",
+        "61",
+        "A853"
+      ]
+    },
+    {
+      "id": "p389",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(11) + str(54))"
+    },
+    {
+      "id": "p390",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(3) + str(55))",
+      "options": [
+        "355",
+        "A58",
+        "58",
+        "A355"
+      ]
+    },
+    {
+      "id": "p391",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(6) + str(56))"
+    },
+    {
+      "id": "p392",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(9) + str(57))",
+      "options": [
+        "A957",
+        "A66",
+        "66",
+        "957"
+      ]
+    },
+    {
+      "id": "p393",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(12) + str(58))"
+    },
+    {
+      "id": "p394",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(4) + str(59))",
+      "options": [
+        "A459",
+        "A63",
+        "459",
+        "63"
+      ]
+    },
+    {
+      "id": "p395",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(7) + str(60))"
+    },
+    {
+      "id": "p396",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(10) + str(61))",
+      "options": [
+        "A1061",
+        "A71",
+        "1061",
+        "71"
+      ]
+    },
+    {
+      "id": "p397",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(2) + str(62))"
+    },
+    {
+      "id": "p398",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(5) + str(63))",
+      "options": [
+        "A563",
+        "563",
+        "68",
+        "A68"
+      ]
+    },
+    {
+      "id": "p399",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(8) + str(64))"
+    },
+    {
+      "id": "p400",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(11) + str(65))",
+      "options": [
+        "1165",
+        "A76",
+        "A1165",
+        "76"
+      ]
+    },
+    {
+      "id": "p401",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(3) + str(66))"
+    },
+    {
+      "id": "p402",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(6) + str(67))",
+      "options": [
+        "73",
+        "A73",
+        "667",
+        "A667"
+      ]
+    },
+    {
+      "id": "p403",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(9) + str(68))"
+    },
+    {
+      "id": "p404",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(\"A\" + str(12) + str(69))",
+      "options": [
+        "81",
+        "1269",
+        "A1269",
+        "A81"
+      ]
+    },
+    {
+      "id": "p405",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(\"A\" + str(4) + str(70))"
+    },
+    {
+      "id": "p406",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 ** 2)"
+    },
+    {
+      "id": "p407",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 ** 2)",
+      "options": [
+        "22",
+        "121",
+        "120",
+        "122"
+      ]
+    },
+    {
+      "id": "p408",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 ** 2)"
+    },
+    {
+      "id": "p409",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 ** 2)"
+    },
+    {
+      "id": "p410",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 ** 2)",
+      "options": [
+        "24",
+        "144",
+        "145",
+        "143"
+      ]
+    },
+    {
+      "id": "p411",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 ** 2)"
+    },
+    {
+      "id": "p412",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 ** 2)"
+    },
+    {
+      "id": "p413",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 ** 2)",
+      "options": [
+        "备选3",
+        "3",
+        "5",
+        "4"
+      ]
+    },
+    {
+      "id": "p414",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 ** 2)"
+    },
+    {
+      "id": "p415",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 ** 2)",
+      "options": [
+        "10",
+        "6",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "p416",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 ** 2)",
+      "options": [
+        "18",
+        "80",
+        "82",
+        "81"
+      ]
+    },
+    {
+      "id": "p417",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 ** 2)"
+    },
+    {
+      "id": "p418",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 ** 2)",
+      "options": [
+        "17",
+        "15",
+        "16",
+        "8"
+      ]
+    },
+    {
+      "id": "p419",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 ** 2)",
+      "options": [
+        "101",
+        "20",
+        "100",
+        "99"
+      ]
+    },
+    {
+      "id": "p420",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 ** 2)"
+    },
+    {
+      "id": "p421",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(9, 20))"
+    },
+    {
+      "id": "p422",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(12, 21))",
+      "options": [
+        "12",
+        "21",
+        "22",
+        "0"
+      ]
+    },
+    {
+      "id": "p423",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(4, 22))"
+    },
+    {
+      "id": "p424",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(7, 23))",
+      "options": [
+        "24",
+        "23",
+        "0",
+        "7"
+      ]
+    },
+    {
+      "id": "p425",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(10, 24))"
+    },
+    {
+      "id": "p426",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(2, 25))",
+      "options": [
+        "25",
+        "0",
+        "26",
+        "2"
+      ]
+    },
+    {
+      "id": "p427",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(5, 26))"
+    },
+    {
+      "id": "p428",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(8, 27))",
+      "options": [
+        "28",
+        "0",
+        "27",
+        "8"
+      ]
+    },
+    {
+      "id": "p429",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(11, 28))"
+    },
+    {
+      "id": "p430",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(3, 29))",
+      "options": [
+        "30",
+        "0",
+        "29",
+        "3"
+      ]
+    },
+    {
+      "id": "p431",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(6, 30))"
+    },
+    {
+      "id": "p432",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(9, 31))",
+      "options": [
+        "9",
+        "0",
+        "31",
+        "32"
+      ]
+    },
+    {
+      "id": "p433",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(12, 32))"
+    },
+    {
+      "id": "p434",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(4, 33))",
+      "options": [
+        "0",
+        "4",
+        "34",
+        "33"
+      ]
+    },
+    {
+      "id": "p435",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(7, 34))"
+    },
+    {
+      "id": "p436",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(10, 35))",
+      "options": [
+        "0",
+        "36",
+        "10",
+        "35"
+      ]
+    },
+    {
+      "id": "p437",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(2, 36))"
+    },
+    {
+      "id": "p438",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(5, 37))",
+      "options": [
+        "0",
+        "5",
+        "37",
+        "38"
+      ]
+    },
+    {
+      "id": "p439",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(8, 38))"
+    },
+    {
+      "id": "p440",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(11, 39))",
+      "options": [
+        "39",
+        "40",
+        "0",
+        "11"
+      ]
+    },
+    {
+      "id": "p441",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(3, 40))"
+    },
+    {
+      "id": "p442",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(6, 41))",
+      "options": [
+        "41",
+        "6",
+        "42",
+        "0"
+      ]
+    },
+    {
+      "id": "p443",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(9, 42))"
+    },
+    {
+      "id": "p444",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(12, 43))",
+      "options": [
+        "44",
+        "12",
+        "0",
+        "43"
+      ]
+    },
+    {
+      "id": "p445",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(4, 44))"
+    },
+    {
+      "id": "p446",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(7, 45))",
+      "options": [
+        "46",
+        "45",
+        "0",
+        "7"
+      ]
+    },
+    {
+      "id": "p447",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(10, 46))"
+    },
+    {
+      "id": "p448",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(2, 47))",
+      "options": [
+        "2",
+        "48",
+        "47",
+        "0"
+      ]
+    },
+    {
+      "id": "p449",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(5, 48))"
+    },
+    {
+      "id": "p450",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(8, 49))",
+      "options": [
+        "0",
+        "8",
+        "50",
+        "49"
+      ]
+    },
+    {
+      "id": "p451",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(11, 50))"
+    },
+    {
+      "id": "p452",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(3, 51))",
+      "options": [
+        "3",
+        "51",
+        "52",
+        "0"
+      ]
+    },
+    {
+      "id": "p453",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(6, 52))"
+    },
+    {
+      "id": "p454",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(9, 53))",
+      "options": [
+        "53",
+        "54",
+        "9",
+        "0"
+      ]
+    },
+    {
+      "id": "p455",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(12, 54))"
+    },
+    {
+      "id": "p456",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(4, 55))",
+      "options": [
+        "0",
+        "55",
+        "56",
+        "4"
+      ]
+    },
+    {
+      "id": "p457",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(7, 56))"
+    },
+    {
+      "id": "p458",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(10, 57))",
+      "options": [
+        "57",
+        "0",
+        "10",
+        "58"
+      ]
+    },
+    {
+      "id": "p459",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(2, 58))"
+    },
+    {
+      "id": "p460",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(5, 59))",
+      "options": [
+        "0",
+        "5",
+        "59",
+        "60"
+      ]
+    },
+    {
+      "id": "p461",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(8, 60))"
+    },
+    {
+      "id": "p462",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(11, 61))",
+      "options": [
+        "61",
+        "62",
+        "0",
+        "11"
+      ]
+    },
+    {
+      "id": "p463",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(3, 62))"
+    },
+    {
+      "id": "p464",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(6, 63))",
+      "options": [
+        "6",
+        "63",
+        "0",
+        "64"
+      ]
+    },
+    {
+      "id": "p465",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(9, 64))"
+    },
+    {
+      "id": "p466",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(12, 65))",
+      "options": [
+        "0",
+        "12",
+        "66",
+        "65"
+      ]
+    },
+    {
+      "id": "p467",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(4, 66))"
+    },
+    {
+      "id": "p468",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(7, 67))",
+      "options": [
+        "67",
+        "68",
+        "7",
+        "0"
+      ]
+    },
+    {
+      "id": "p469",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(10, 68))"
+    },
+    {
+      "id": "p470",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(2, 69))",
+      "options": [
+        "0",
+        "2",
+        "69",
+        "70"
+      ]
+    },
+    {
+      "id": "p471",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(5, 70))"
+    },
+    {
+      "id": "p472",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(8, 71))",
+      "options": [
+        "8",
+        "72",
+        "71",
+        "0"
+      ]
+    },
+    {
+      "id": "p473",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(11, 72))"
+    },
+    {
+      "id": "p474",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(max(3, 73))",
+      "options": [
+        "73",
+        "0",
+        "74",
+        "3"
+      ]
+    },
+    {
+      "id": "p475",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(max(6, 74))"
+    },
+    {
+      "id": "p476",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(10, 22))"
+    },
+    {
+      "id": "p477",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(2, 23))",
+      "options": [
+        "23",
+        "1",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "id": "p478",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(5, 24))"
+    },
+    {
+      "id": "p479",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(8, 25))",
+      "options": [
+        "0",
+        "7",
+        "25",
+        "8"
+      ]
+    },
+    {
+      "id": "p480",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(11, 26))"
+    },
+    {
+      "id": "p481",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(3, 27))",
+      "options": [
+        "2",
+        "3",
+        "0",
+        "27"
+      ]
+    },
+    {
+      "id": "p482",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(6, 28))"
+    },
+    {
+      "id": "p483",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(9, 29))",
+      "options": [
+        "29",
+        "8",
+        "0",
+        "9"
+      ]
+    },
+    {
+      "id": "p484",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(12, 30))"
+    },
+    {
+      "id": "p485",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(4, 31))",
+      "options": [
+        "3",
+        "0",
+        "31",
+        "4"
+      ]
+    },
+    {
+      "id": "p486",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(7, 32))"
+    },
+    {
+      "id": "p487",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(10, 33))",
+      "options": [
+        "33",
+        "10",
+        "9",
+        "0"
+      ]
+    },
+    {
+      "id": "p488",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(2, 34))"
+    },
+    {
+      "id": "p489",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(5, 35))",
+      "options": [
+        "35",
+        "4",
+        "5",
+        "0"
+      ]
+    },
+    {
+      "id": "p490",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(8, 36))"
+    },
+    {
+      "id": "p491",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(11, 37))",
+      "options": [
+        "11",
+        "0",
+        "37",
+        "10"
+      ]
+    },
+    {
+      "id": "p492",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(3, 38))"
+    },
+    {
+      "id": "p493",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(6, 39))",
+      "options": [
+        "0",
+        "5",
+        "6",
+        "39"
+      ]
+    },
+    {
+      "id": "p494",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(9, 40))"
+    },
+    {
+      "id": "p495",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(12, 41))",
+      "options": [
+        "0",
+        "41",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "id": "p496",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(4, 42))"
+    },
+    {
+      "id": "p497",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(7, 43))",
+      "options": [
+        "7",
+        "0",
+        "6",
+        "43"
+      ]
+    },
+    {
+      "id": "p498",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(10, 44))"
+    },
+    {
+      "id": "p499",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(2, 45))",
+      "options": [
+        "1",
+        "0",
+        "45",
+        "2"
+      ]
+    },
+    {
+      "id": "p500",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(5, 46))"
+    },
+    {
+      "id": "p501",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(8, 47))",
+      "options": [
+        "8",
+        "47",
+        "7",
+        "0"
+      ]
+    },
+    {
+      "id": "p502",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(11, 48))"
+    },
+    {
+      "id": "p503",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(3, 49))",
+      "options": [
+        "3",
+        "2",
+        "49",
+        "0"
+      ]
+    },
+    {
+      "id": "p504",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(6, 50))"
+    },
+    {
+      "id": "p505",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(9, 51))",
+      "options": [
+        "51",
+        "8",
+        "9",
+        "0"
+      ]
+    },
+    {
+      "id": "p506",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(12, 52))"
+    },
+    {
+      "id": "p507",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(4, 53))",
+      "options": [
+        "3",
+        "0",
+        "4",
+        "53"
+      ]
+    },
+    {
+      "id": "p508",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(7, 54))"
+    },
+    {
+      "id": "p509",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(10, 55))",
+      "options": [
+        "55",
+        "0",
+        "10",
+        "9"
+      ]
+    },
+    {
+      "id": "p510",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(2, 56))"
+    },
+    {
+      "id": "p511",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(5, 57))",
+      "options": [
+        "0",
+        "5",
+        "57",
+        "4"
+      ]
+    },
+    {
+      "id": "p512",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(8, 58))"
+    },
+    {
+      "id": "p513",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(11, 59))",
+      "options": [
+        "0",
+        "59",
+        "11",
+        "10"
+      ]
+    },
+    {
+      "id": "p514",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(3, 60))"
+    },
+    {
+      "id": "p515",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(6, 61))",
+      "options": [
+        "61",
+        "5",
+        "0",
+        "6"
+      ]
+    },
+    {
+      "id": "p516",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(9, 62))"
+    },
+    {
+      "id": "p517",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(12, 63))",
+      "options": [
+        "63",
+        "11",
+        "12",
+        "0"
+      ]
+    },
+    {
+      "id": "p518",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(4, 64))"
+    },
+    {
+      "id": "p519",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(7, 65))",
+      "options": [
+        "0",
+        "65",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "id": "p520",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(10, 66))"
+    },
+    {
+      "id": "p521",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(2, 67))",
+      "options": [
+        "67",
+        "0",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "id": "p522",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(5, 68))"
+    },
+    {
+      "id": "p523",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(8, 69))",
+      "options": [
+        "69",
+        "8",
+        "0",
+        "7"
+      ]
+    },
+    {
+      "id": "p524",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(11, 70))"
+    },
+    {
+      "id": "p525",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(3, 71))",
+      "options": [
+        "2",
+        "3",
+        "0",
+        "71"
+      ]
+    },
+    {
+      "id": "p526",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(6, 72))"
+    },
+    {
+      "id": "p527",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(9, 73))",
+      "options": [
+        "73",
+        "0",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "p528",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(12, 74))"
+    },
+    {
+      "id": "p529",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(min(4, 75))",
+      "options": [
+        "75",
+        "3",
+        "0",
+        "4"
+      ]
+    },
+    {
+      "id": "p530",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(min(7, 76))"
+    },
+    {
+      "id": "p531",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 > 24)"
+    },
+    {
+      "id": "p532",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 > 25)",
+      "options": [
+        "False",
+        "0",
+        "1",
+        "True"
+      ]
+    },
+    {
+      "id": "p533",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 > 26)"
+    },
+    {
+      "id": "p534",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 > 27)",
+      "options": [
+        "False",
+        "0",
+        "1",
+        "True"
+      ]
+    },
+    {
+      "id": "p535",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 > 28)"
+    },
+    {
+      "id": "p536",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 > 29)",
+      "options": [
+        "False",
+        "True",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "p537",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 > 30)"
+    },
+    {
+      "id": "p538",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 > 31)",
+      "options": [
+        "False",
+        "0",
+        "True",
+        "1"
+      ]
+    },
+    {
+      "id": "p539",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 > 32)"
+    },
+    {
+      "id": "p540",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 > 33)",
+      "options": [
+        "0",
+        "1",
+        "True",
+        "False"
+      ]
+    },
+    {
+      "id": "p541",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 > 34)"
+    },
+    {
+      "id": "p542",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 > 35)",
+      "options": [
+        "True",
+        "False",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "p543",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 > 36)"
+    },
+    {
+      "id": "p544",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 > 37)",
+      "options": [
+        "False",
+        "0",
+        "True",
+        "1"
+      ]
+    },
+    {
+      "id": "p545",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 > 38)"
+    },
+    {
+      "id": "p546",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 > 39)",
+      "options": [
+        "1",
+        "False",
+        "0",
+        "True"
+      ]
+    },
+    {
+      "id": "p547",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 > 40)"
+    },
+    {
+      "id": "p548",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 > 41)",
+      "options": [
+        "False",
+        "0",
+        "1",
+        "True"
+      ]
+    },
+    {
+      "id": "p549",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 > 42)"
+    },
+    {
+      "id": "p550",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 > 43)",
+      "options": [
+        "0",
+        "False",
+        "1",
+        "True"
+      ]
+    },
+    {
+      "id": "p551",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 > 44)"
+    },
+    {
+      "id": "p552",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 > 45)",
+      "options": [
+        "False",
+        "0",
+        "True",
+        "1"
+      ]
+    },
+    {
+      "id": "p553",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 > 46)"
+    },
+    {
+      "id": "p554",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 > 47)",
+      "options": [
+        "True",
+        "1",
+        "False",
+        "0"
+      ]
+    },
+    {
+      "id": "p555",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 > 48)"
+    },
+    {
+      "id": "p556",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 > 49)",
+      "options": [
+        "0",
+        "True",
+        "False",
+        "1"
+      ]
+    },
+    {
+      "id": "p557",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 > 50)"
+    },
+    {
+      "id": "p558",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 > 51)",
+      "options": [
+        "1",
+        "True",
+        "False",
+        "0"
+      ]
+    },
+    {
+      "id": "p559",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 > 52)"
+    },
+    {
+      "id": "p560",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 > 53)",
+      "options": [
+        "True",
+        "0",
+        "1",
+        "False"
+      ]
+    },
+    {
+      "id": "p561",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 > 54)"
+    },
+    {
+      "id": "p562",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 > 55)",
+      "options": [
+        "1",
+        "True",
+        "False",
+        "0"
+      ]
+    },
+    {
+      "id": "p563",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 > 56)"
+    },
+    {
+      "id": "p564",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 > 57)",
+      "options": [
+        "False",
+        "0",
+        "1",
+        "True"
+      ]
+    },
+    {
+      "id": "p565",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 > 58)"
+    },
+    {
+      "id": "p566",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 > 59)",
+      "options": [
+        "True",
+        "0",
+        "1",
+        "False"
+      ]
+    },
+    {
+      "id": "p567",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 > 60)"
+    },
+    {
+      "id": "p568",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 > 61)",
+      "options": [
+        "0",
+        "False",
+        "1",
+        "True"
+      ]
+    },
+    {
+      "id": "p569",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 > 62)"
+    },
+    {
+      "id": "p570",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 > 63)",
+      "options": [
+        "0",
+        "1",
+        "True",
+        "False"
+      ]
+    },
+    {
+      "id": "p571",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 > 64)"
+    },
+    {
+      "id": "p572",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 > 65)",
+      "options": [
+        "0",
+        "False",
+        "True",
+        "1"
+      ]
+    },
+    {
+      "id": "p573",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 > 66)"
+    },
+    {
+      "id": "p574",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 > 67)",
+      "options": [
+        "True",
+        "False",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "p575",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 > 68)"
+    },
+    {
+      "id": "p576",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 > 69)",
+      "options": [
+        "0",
+        "True",
+        "False",
+        "1"
+      ]
+    },
+    {
+      "id": "p577",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 > 70)"
+    },
+    {
+      "id": "p578",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 > 71)",
+      "options": [
+        "1",
+        "0",
+        "True",
+        "False"
+      ]
+    },
+    {
+      "id": "p579",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 > 72)"
+    },
+    {
+      "id": "p580",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 > 73)",
+      "options": [
+        "1",
+        "False",
+        "True",
+        "0"
+      ]
+    },
+    {
+      "id": "p581",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 > 74)"
+    },
+    {
+      "id": "p582",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 > 75)",
+      "options": [
+        "1",
+        "True",
+        "False",
+        "0"
+      ]
+    },
+    {
+      "id": "p583",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 > 76)"
+    },
+    {
+      "id": "p584",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 > 77)",
+      "options": [
+        "False",
+        "1",
+        "0",
+        "True"
+      ]
+    },
+    {
+      "id": "p585",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 > 78)"
+    },
+    {
+      "id": "p586",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((12 + 26) * 2)"
+    },
+    {
+      "id": "p587",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((4 + 27) * 2)",
+      "options": [
+        "62",
+        "63",
+        "备选3",
+        "31"
+      ]
+    },
+    {
+      "id": "p588",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((7 + 28) * 2)"
+    },
+    {
+      "id": "p589",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((10 + 29) * 2)",
+      "options": [
+        "备选3",
+        "39",
+        "79",
+        "78"
+      ]
+    },
+    {
+      "id": "p590",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((2 + 30) * 2)"
+    },
+    {
+      "id": "p591",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((5 + 31) * 2)",
+      "options": [
+        "73",
+        "72",
+        "备选3",
+        "36"
+      ]
+    },
+    {
+      "id": "p592",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((8 + 32) * 2)"
+    },
+    {
+      "id": "p593",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((11 + 33) * 2)",
+      "options": [
+        "44",
+        "89",
+        "88",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p594",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((3 + 34) * 2)"
+    },
+    {
+      "id": "p595",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((6 + 35) * 2)",
+      "options": [
+        "83",
+        "备选3",
+        "41",
+        "82"
+      ]
+    },
+    {
+      "id": "p596",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((9 + 36) * 2)"
+    },
+    {
+      "id": "p597",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((12 + 37) * 2)",
+      "options": [
+        "99",
+        "49",
+        "98",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p598",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((4 + 38) * 2)"
+    },
+    {
+      "id": "p599",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((7 + 39) * 2)",
+      "options": [
+        "46",
+        "备选3",
+        "92",
+        "93"
+      ]
+    },
+    {
+      "id": "p600",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((10 + 40) * 2)"
+    },
+    {
+      "id": "p601",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((2 + 41) * 2)",
+      "options": [
+        "87",
+        "86",
+        "43",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p602",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((5 + 42) * 2)"
+    },
+    {
+      "id": "p603",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((8 + 43) * 2)",
+      "options": [
+        "103",
+        "备选3",
+        "51",
+        "102"
+      ]
+    },
+    {
+      "id": "p604",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((11 + 44) * 2)"
+    },
+    {
+      "id": "p605",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((3 + 45) * 2)",
+      "options": [
+        "97",
+        "备选3",
+        "48",
+        "96"
+      ]
+    },
+    {
+      "id": "p606",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((6 + 46) * 2)"
+    },
+    {
+      "id": "p607",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((9 + 47) * 2)",
+      "options": [
+        "备选3",
+        "112",
+        "113",
+        "56"
+      ]
+    },
+    {
+      "id": "p608",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((12 + 48) * 2)"
+    },
+    {
+      "id": "p609",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((4 + 49) * 2)",
+      "options": [
+        "106",
+        "备选3",
+        "107",
+        "53"
+      ]
+    },
+    {
+      "id": "p610",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((7 + 50) * 2)"
+    },
+    {
+      "id": "p611",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((10 + 51) * 2)",
+      "options": [
+        "61",
+        "123",
+        "备选3",
+        "122"
+      ]
+    },
+    {
+      "id": "p612",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((2 + 52) * 2)"
+    },
+    {
+      "id": "p613",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((5 + 53) * 2)",
+      "options": [
+        "备选3",
+        "58",
+        "116",
+        "117"
+      ]
+    },
+    {
+      "id": "p614",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((8 + 54) * 2)"
+    },
+    {
+      "id": "p615",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((11 + 55) * 2)",
+      "options": [
+        "132",
+        "133",
+        "66",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p616",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((3 + 56) * 2)"
+    },
+    {
+      "id": "p617",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((6 + 57) * 2)",
+      "options": [
+        "63",
+        "126",
+        "备选3",
+        "127"
+      ]
+    },
+    {
+      "id": "p618",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((9 + 58) * 2)"
+    },
+    {
+      "id": "p619",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((12 + 59) * 2)",
+      "options": [
+        "143",
+        "备选3",
+        "142",
+        "71"
+      ]
+    },
+    {
+      "id": "p620",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((4 + 60) * 2)"
+    },
+    {
+      "id": "p621",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((7 + 61) * 2)",
+      "options": [
+        "备选3",
+        "136",
+        "68",
+        "137"
+      ]
+    },
+    {
+      "id": "p622",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((10 + 62) * 2)"
+    },
+    {
+      "id": "p623",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((2 + 63) * 2)",
+      "options": [
+        "备选3",
+        "65",
+        "131",
+        "130"
+      ]
+    },
+    {
+      "id": "p624",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((5 + 64) * 2)"
+    },
+    {
+      "id": "p625",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((8 + 65) * 2)",
+      "options": [
+        "73",
+        "146",
+        "147",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p626",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((11 + 66) * 2)"
+    },
+    {
+      "id": "p627",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((3 + 67) * 2)",
+      "options": [
+        "70",
+        "140",
+        "备选3",
+        "141"
+      ]
+    },
+    {
+      "id": "p628",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((6 + 68) * 2)"
+    },
+    {
+      "id": "p629",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((9 + 69) * 2)",
+      "options": [
+        "78",
+        "备选3",
+        "156",
+        "157"
+      ]
+    },
+    {
+      "id": "p630",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((12 + 70) * 2)"
+    },
+    {
+      "id": "p631",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((4 + 71) * 2)",
+      "options": [
+        "150",
+        "151",
+        "75",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p632",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((7 + 72) * 2)"
+    },
+    {
+      "id": "p633",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((10 + 73) * 2)",
+      "options": [
+        "167",
+        "166",
+        "83",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p634",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((2 + 74) * 2)"
+    },
+    {
+      "id": "p635",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((5 + 75) * 2)",
+      "options": [
+        "备选3",
+        "160",
+        "80",
+        "161"
+      ]
+    },
+    {
+      "id": "p636",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((8 + 76) * 2)"
+    },
+    {
+      "id": "p637",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((11 + 77) * 2)",
+      "options": [
+        "177",
+        "88",
+        "176",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p638",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((3 + 78) * 2)"
+    },
+    {
+      "id": "p639",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((6 + 79) * 2)",
+      "options": [
+        "170",
+        "171",
+        "备选3",
+        "85"
+      ]
+    },
+    {
+      "id": "p640",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((9 + 80) * 2)"
+    },
+    {
+      "id": "p641",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(2 - 28))"
+    },
+    {
+      "id": "p642",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(5 - 29))",
+      "options": [
+        "备选3",
+        "25",
+        "24",
+        "-24"
+      ]
+    },
+    {
+      "id": "p643",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(8 - 30))"
+    },
+    {
+      "id": "p644",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(11 - 31))",
+      "options": [
+        "21",
+        "20",
+        "-20",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p645",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(3 - 32))"
+    },
+    {
+      "id": "p646",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(6 - 33))",
+      "options": [
+        "-27",
+        "备选3",
+        "27",
+        "28"
+      ]
+    },
+    {
+      "id": "p647",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(9 - 34))"
+    },
+    {
+      "id": "p648",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(12 - 35))",
+      "options": [
+        "24",
+        "23",
+        "-23",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p649",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(4 - 36))"
+    },
+    {
+      "id": "p650",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(7 - 37))",
+      "options": [
+        "30",
+        "31",
+        "-30",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p651",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(10 - 38))"
+    },
+    {
+      "id": "p652",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(2 - 39))",
+      "options": [
+        "38",
+        "-37",
+        "备选3",
+        "37"
+      ]
+    },
+    {
+      "id": "p653",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(5 - 40))"
+    },
+    {
+      "id": "p654",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(8 - 41))",
+      "options": [
+        "33",
+        "34",
+        "备选3",
+        "-33"
+      ]
+    },
+    {
+      "id": "p655",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(11 - 42))"
+    },
+    {
+      "id": "p656",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(3 - 43))",
+      "options": [
+        "41",
+        "备选3",
+        "-40",
+        "40"
+      ]
+    },
+    {
+      "id": "p657",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(6 - 44))"
+    },
+    {
+      "id": "p658",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(9 - 45))",
+      "options": [
+        "备选3",
+        "36",
+        "37",
+        "-36"
+      ]
+    },
+    {
+      "id": "p659",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(12 - 46))"
+    },
+    {
+      "id": "p660",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(4 - 47))",
+      "options": [
+        "备选3",
+        "43",
+        "44",
+        "-43"
+      ]
+    },
+    {
+      "id": "p661",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(7 - 48))"
+    },
+    {
+      "id": "p662",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(10 - 49))",
+      "options": [
+        "39",
+        "40",
+        "备选3",
+        "-39"
+      ]
+    },
+    {
+      "id": "p663",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(2 - 50))"
+    },
+    {
+      "id": "p664",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(5 - 51))",
+      "options": [
+        "备选3",
+        "47",
+        "46",
+        "-46"
+      ]
+    },
+    {
+      "id": "p665",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(8 - 52))"
+    },
+    {
+      "id": "p666",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(11 - 53))",
+      "options": [
+        "42",
+        "备选3",
+        "43",
+        "-42"
+      ]
+    },
+    {
+      "id": "p667",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(3 - 54))"
+    },
+    {
+      "id": "p668",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(6 - 55))",
+      "options": [
+        "-49",
+        "备选3",
+        "50",
+        "49"
+      ]
+    },
+    {
+      "id": "p669",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(9 - 56))"
+    },
+    {
+      "id": "p670",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(12 - 57))",
+      "options": [
+        "-45",
+        "备选3",
+        "46",
+        "45"
+      ]
+    },
+    {
+      "id": "p671",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(4 - 58))"
+    },
+    {
+      "id": "p672",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(7 - 59))",
+      "options": [
+        "-52",
+        "53",
+        "52",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p673",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(10 - 60))"
+    },
+    {
+      "id": "p674",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(2 - 61))",
+      "options": [
+        "59",
+        "备选3",
+        "60",
+        "-59"
+      ]
+    },
+    {
+      "id": "p675",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(5 - 62))"
+    },
+    {
+      "id": "p676",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(8 - 63))",
+      "options": [
+        "56",
+        "55",
+        "-55",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p677",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(11 - 64))"
+    },
+    {
+      "id": "p678",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(3 - 65))",
+      "options": [
+        "63",
+        "-62",
+        "62",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p679",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(6 - 66))"
+    },
+    {
+      "id": "p680",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(9 - 67))",
+      "options": [
+        "59",
+        "备选3",
+        "-58",
+        "58"
+      ]
+    },
+    {
+      "id": "p681",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(12 - 68))"
+    },
+    {
+      "id": "p682",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(4 - 69))",
+      "options": [
+        "备选3",
+        "-65",
+        "65",
+        "66"
+      ]
+    },
+    {
+      "id": "p683",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(7 - 70))"
+    },
+    {
+      "id": "p684",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(10 - 71))",
+      "options": [
+        "61",
+        "62",
+        "-61",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p685",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(2 - 72))"
+    },
+    {
+      "id": "p686",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(5 - 73))",
+      "options": [
+        "69",
+        "-68",
+        "备选3",
+        "68"
+      ]
+    },
+    {
+      "id": "p687",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(8 - 74))"
+    },
+    {
+      "id": "p688",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(11 - 75))",
+      "options": [
+        "64",
+        "备选3",
+        "-64",
+        "65"
+      ]
+    },
+    {
+      "id": "p689",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(3 - 76))"
+    },
+    {
+      "id": "p690",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(6 - 77))",
+      "options": [
+        "71",
+        "72",
+        "-71",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p691",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(9 - 78))"
+    },
+    {
+      "id": "p692",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(12 - 79))",
+      "options": [
+        "67",
+        "备选3",
+        "68",
+        "-67"
+      ]
+    },
+    {
+      "id": "p693",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(4 - 80))"
+    },
+    {
+      "id": "p694",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(abs(7 - 81))",
+      "options": [
+        "75",
+        "74",
+        "备选3",
+        "-74"
+      ]
+    },
+    {
+      "id": "p695",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(abs(10 - 82))"
+    },
+    {
+      "id": "p696",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 - 30)"
+    },
+    {
+      "id": "p697",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 - 31)",
+      "options": [
+        "-25",
+        "25",
+        "37",
+        "-24"
+      ]
+    },
+    {
+      "id": "p698",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 - 32)"
+    },
+    {
+      "id": "p699",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 - 33)",
+      "options": [
+        "21",
+        "45",
+        "-21",
+        "-20"
+      ]
+    },
+    {
+      "id": "p700",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 - 34)"
+    },
+    {
+      "id": "p701",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 - 35)",
+      "options": [
+        "42",
+        "28",
+        "-27",
+        "-28"
+      ]
+    },
+    {
+      "id": "p702",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 - 36)"
+    },
+    {
+      "id": "p703",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 - 37)",
+      "options": [
+        "-35",
+        "-34",
+        "39",
+        "35"
+      ]
+    },
+    {
+      "id": "p704",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 - 38)"
+    },
+    {
+      "id": "p705",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 - 39)",
+      "options": [
+        "-30",
+        "47",
+        "31",
+        "-31"
+      ]
+    },
+    {
+      "id": "p706",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 - 40)"
+    },
+    {
+      "id": "p707",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 - 41)",
+      "options": [
+        "44",
+        "38",
+        "-38",
+        "-37"
+      ]
+    },
+    {
+      "id": "p708",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 - 42)"
+    },
+    {
+      "id": "p709",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 - 43)",
+      "options": [
+        "-33",
+        "34",
+        "52",
+        "-34"
+      ]
+    },
+    {
+      "id": "p710",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 - 44)"
+    },
+    {
+      "id": "p711",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 - 45)",
+      "options": [
+        "-40",
+        "-41",
+        "49",
+        "41"
+      ]
+    },
+    {
+      "id": "p712",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 - 46)"
+    },
+    {
+      "id": "p713",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 - 47)",
+      "options": [
+        "57",
+        "-37",
+        "37",
+        "-36"
+      ]
+    },
+    {
+      "id": "p714",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 - 48)"
+    },
+    {
+      "id": "p715",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 - 49)",
+      "options": [
+        "-43",
+        "54",
+        "-44",
+        "44"
+      ]
+    },
+    {
+      "id": "p716",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 - 50)"
+    },
+    {
+      "id": "p717",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 - 51)",
+      "options": [
+        "-39",
+        "40",
+        "62",
+        "-40"
+      ]
+    },
+    {
+      "id": "p718",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 - 52)"
+    },
+    {
+      "id": "p719",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 - 53)",
+      "options": [
+        "-46",
+        "-47",
+        "47",
+        "59"
+      ]
+    },
+    {
+      "id": "p720",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 - 54)"
+    },
+    {
+      "id": "p721",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 - 55)",
+      "options": [
+        "67",
+        "-42",
+        "-43",
+        "43"
+      ]
+    },
+    {
+      "id": "p722",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 - 56)"
+    },
+    {
+      "id": "p723",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 - 57)",
+      "options": [
+        "-49",
+        "-50",
+        "64",
+        "50"
+      ]
+    },
+    {
+      "id": "p724",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 - 58)"
+    },
+    {
+      "id": "p725",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 - 59)",
+      "options": [
+        "-56",
+        "61",
+        "57",
+        "-57"
+      ]
+    },
+    {
+      "id": "p726",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 - 60)"
+    },
+    {
+      "id": "p727",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 - 61)",
+      "options": [
+        "-52",
+        "69",
+        "53",
+        "-53"
+      ]
+    },
+    {
+      "id": "p728",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 - 62)"
+    },
+    {
+      "id": "p729",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 - 63)",
+      "options": [
+        "-59",
+        "60",
+        "66",
+        "-60"
+      ]
+    },
+    {
+      "id": "p730",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 - 64)"
+    },
+    {
+      "id": "p731",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 - 65)",
+      "options": [
+        "-56",
+        "56",
+        "-55",
+        "74"
+      ]
+    },
+    {
+      "id": "p732",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 - 66)"
+    },
+    {
+      "id": "p733",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 - 67)",
+      "options": [
+        "71",
+        "-62",
+        "-63",
+        "63"
+      ]
+    },
+    {
+      "id": "p734",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 - 68)"
+    },
+    {
+      "id": "p735",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 - 69)",
+      "options": [
+        "-58",
+        "59",
+        "-59",
+        "79"
+      ]
+    },
+    {
+      "id": "p736",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 - 70)"
+    },
+    {
+      "id": "p737",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 - 71)",
+      "options": [
+        "66",
+        "-65",
+        "76",
+        "-66"
+      ]
+    },
+    {
+      "id": "p738",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 - 72)"
+    },
+    {
+      "id": "p739",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 - 73)",
+      "options": [
+        "-61",
+        "84",
+        "-62",
+        "62"
+      ]
+    },
+    {
+      "id": "p740",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 - 74)"
+    },
+    {
+      "id": "p741",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 - 75)",
+      "options": [
+        "81",
+        "-68",
+        "69",
+        "-69"
+      ]
+    },
+    {
+      "id": "p742",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 - 76)"
+    },
+    {
+      "id": "p743",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 - 77)",
+      "options": [
+        "89",
+        "-65",
+        "-64",
+        "65"
+      ]
+    },
+    {
+      "id": "p744",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 - 78)"
+    },
+    {
+      "id": "p745",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 - 79)",
+      "options": [
+        "-71",
+        "72",
+        "-72",
+        "86"
+      ]
+    },
+    {
+      "id": "p746",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 - 80)"
+    },
+    {
+      "id": "p747",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 - 81)",
+      "options": [
+        "83",
+        "79",
+        "-78",
+        "-79"
+      ]
+    },
+    {
+      "id": "p748",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 - 82)"
+    },
+    {
+      "id": "p749",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 - 83)",
+      "options": [
+        "75",
+        "-75",
+        "91",
+        "-74"
+      ]
+    },
+    {
+      "id": "p750",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 - 84)"
+    },
+    {
+      "id": "p751",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 + 32 * 2)"
+    },
+    {
+      "id": "p752",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 + 33 * 2)",
+      "options": [
+        "80",
+        "40",
+        "73",
+        "74"
+      ]
+    },
+    {
+      "id": "p753",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 + 34 * 2)"
+    },
+    {
+      "id": "p754",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 + 35 * 2)",
+      "options": [
+        "37",
+        "73",
+        "74",
+        "72"
+      ]
+    },
+    {
+      "id": "p755",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 + 36 * 2)"
+    },
+    {
+      "id": "p756",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 + 37 * 2)",
+      "options": [
+        "45",
+        "82",
+        "83",
+        "90"
+      ]
+    },
+    {
+      "id": "p757",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 + 38 * 2)"
+    },
+    {
+      "id": "p758",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 + 39 * 2)",
+      "options": [
+        "42",
+        "82",
+        "81",
+        "84"
+      ]
+    },
+    {
+      "id": "p759",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 + 40 * 2)"
+    },
+    {
+      "id": "p760",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 + 41 * 2)",
+      "options": [
+        "50",
+        "91",
+        "100",
+        "92"
+      ]
+    },
+    {
+      "id": "p761",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 + 42 * 2)"
+    },
+    {
+      "id": "p762",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 + 43 * 2)",
+      "options": [
+        "47",
+        "94",
+        "91",
+        "90"
+      ]
+    },
+    {
+      "id": "p763",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 + 44 * 2)"
+    },
+    {
+      "id": "p764",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 + 45 * 2)",
+      "options": [
+        "110",
+        "101",
+        "100",
+        "55"
+      ]
+    },
+    {
+      "id": "p765",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 + 46 * 2)"
+    },
+    {
+      "id": "p766",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 + 47 * 2)",
+      "options": [
+        "52",
+        "99",
+        "104",
+        "100"
+      ]
+    },
+    {
+      "id": "p767",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 + 48 * 2)"
+    },
+    {
+      "id": "p768",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 + 49 * 2)",
+      "options": [
+        "110",
+        "60",
+        "109",
+        "120"
+      ]
+    },
+    {
+      "id": "p769",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 + 50 * 2)"
+    },
+    {
+      "id": "p770",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 + 51 * 2)",
+      "options": [
+        "57",
+        "109",
+        "114",
+        "108"
+      ]
+    },
+    {
+      "id": "p771",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 + 52 * 2)"
+    },
+    {
+      "id": "p772",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 + 53 * 2)",
+      "options": [
+        "118",
+        "130",
+        "119",
+        "65"
+      ]
+    },
+    {
+      "id": "p773",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 + 54 * 2)"
+    },
+    {
+      "id": "p774",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 + 55 * 2)",
+      "options": [
+        "62",
+        "117",
+        "118",
+        "124"
+      ]
+    },
+    {
+      "id": "p775",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 + 56 * 2)"
+    },
+    {
+      "id": "p776",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 + 57 * 2)",
+      "options": [
+        "117",
+        "118",
+        "116",
+        "59"
+      ]
+    },
+    {
+      "id": "p777",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 + 58 * 2)"
+    },
+    {
+      "id": "p778",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 + 59 * 2)",
+      "options": [
+        "134",
+        "67",
+        "127",
+        "126"
+      ]
+    },
+    {
+      "id": "p779",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 + 60 * 2)"
+    },
+    {
+      "id": "p780",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 + 61 * 2)",
+      "options": [
+        "126",
+        "125",
+        "128",
+        "64"
+      ]
+    },
+    {
+      "id": "p781",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 + 62 * 2)"
+    },
+    {
+      "id": "p782",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 + 63 * 2)",
+      "options": [
+        "72",
+        "135",
+        "136",
+        "144"
+      ]
+    },
+    {
+      "id": "p783",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 + 64 * 2)"
+    },
+    {
+      "id": "p784",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 + 65 * 2)",
+      "options": [
+        "134",
+        "69",
+        "135",
+        "138"
+      ]
+    },
+    {
+      "id": "p785",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 + 66 * 2)"
+    },
+    {
+      "id": "p786",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 + 67 * 2)",
+      "options": [
+        "145",
+        "144",
+        "154",
+        "77"
+      ]
+    },
+    {
+      "id": "p787",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 + 68 * 2)"
+    },
+    {
+      "id": "p788",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 + 69 * 2)",
+      "options": [
+        "148",
+        "143",
+        "74",
+        "144"
+      ]
+    },
+    {
+      "id": "p789",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 + 70 * 2)"
+    },
+    {
+      "id": "p790",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 + 71 * 2)",
+      "options": [
+        "82",
+        "153",
+        "154",
+        "164"
+      ]
+    },
+    {
+      "id": "p791",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 + 72 * 2)"
+    },
+    {
+      "id": "p792",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 + 73 * 2)",
+      "options": [
+        "152",
+        "79",
+        "153",
+        "158"
+      ]
+    },
+    {
+      "id": "p793",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 + 74 * 2)"
+    },
+    {
+      "id": "p794",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 + 75 * 2)",
+      "options": [
+        "162",
+        "87",
+        "163",
+        "174"
+      ]
+    },
+    {
+      "id": "p795",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 + 76 * 2)"
+    },
+    {
+      "id": "p796",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 + 77 * 2)",
+      "options": [
+        "162",
+        "161",
+        "168",
+        "84"
+      ]
+    },
+    {
+      "id": "p797",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 + 78 * 2)"
+    },
+    {
+      "id": "p798",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 + 79 * 2)",
+      "options": [
+        "161",
+        "81",
+        "162",
+        "160"
+      ]
+    },
+    {
+      "id": "p799",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 + 80 * 2)"
+    },
+    {
+      "id": "p800",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 + 81 * 2)",
+      "options": [
+        "89",
+        "171",
+        "178",
+        "170"
+      ]
+    },
+    {
+      "id": "p801",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 + 82 * 2)"
+    },
+    {
+      "id": "p802",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 + 83 * 2)",
+      "options": [
+        "172",
+        "170",
+        "169",
+        "86"
+      ]
+    },
+    {
+      "id": "p803",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 + 84 * 2)"
+    },
+    {
+      "id": "p804",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 + 85 * 2)",
+      "options": [
+        "180",
+        "94",
+        "179",
+        "188"
+      ]
+    },
+    {
+      "id": "p805",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 + 86 * 2)"
+    },
+    {
+      "id": "p806",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 * 2 + 34)"
+    },
+    {
+      "id": "p807",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 * 2 + 35)",
+      "options": [
+        "52",
+        "51",
+        "-19",
+        "78"
+      ]
+    },
+    {
+      "id": "p808",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 * 2 + 36)"
+    },
+    {
+      "id": "p809",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 * 2 + 37)",
+      "options": [
+        "77",
+        "-31",
+        "44",
+        "43"
+      ]
+    },
+    {
+      "id": "p810",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 * 2 + 38)"
+    },
+    {
+      "id": "p811",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 * 2 + 39)",
+      "options": [
+        "-21",
+        "58",
+        "87",
+        "57"
+      ]
+    },
+    {
+      "id": "p812",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 * 2 + 40)"
+    },
+    {
+      "id": "p813",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 * 2 + 41)",
+      "options": [
+        "50",
+        "86",
+        "49",
+        "-33"
+      ]
+    },
+    {
+      "id": "p814",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 * 2 + 42)"
+    },
+    {
+      "id": "p815",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 * 2 + 43)",
+      "options": [
+        "64",
+        "-23",
+        "63",
+        "96"
+      ]
+    },
+    {
+      "id": "p816",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 * 2 + 44)"
+    },
+    {
+      "id": "p817",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 * 2 + 45)",
+      "options": [
+        "95",
+        "56",
+        "55",
+        "-35"
+      ]
+    },
+    {
+      "id": "p818",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 * 2 + 46)"
+    },
+    {
+      "id": "p819",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 * 2 + 47)",
+      "options": [
+        "69",
+        "-25",
+        "105",
+        "70"
+      ]
+    },
+    {
+      "id": "p820",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 * 2 + 48)"
+    },
+    {
+      "id": "p821",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 * 2 + 49)",
+      "options": [
+        "-37",
+        "62",
+        "104",
+        "61"
+      ]
+    },
+    {
+      "id": "p822",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 * 2 + 50)"
+    },
+    {
+      "id": "p823",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 * 2 + 51)",
+      "options": [
+        "76",
+        "75",
+        "-27",
+        "114"
+      ]
+    },
+    {
+      "id": "p824",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 * 2 + 52)"
+    },
+    {
+      "id": "p825",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 * 2 + 53)",
+      "options": [
+        "67",
+        "68",
+        "113",
+        "-39"
+      ]
+    },
+    {
+      "id": "p826",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 * 2 + 54)"
+    },
+    {
+      "id": "p827",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 * 2 + 55)",
+      "options": [
+        "59",
+        "-51",
+        "112",
+        "60"
+      ]
+    },
+    {
+      "id": "p828",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 * 2 + 56)"
+    },
+    {
+      "id": "p829",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 * 2 + 57)",
+      "options": [
+        "-41",
+        "73",
+        "122",
+        "74"
+      ]
+    },
+    {
+      "id": "p830",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 * 2 + 58)"
+    },
+    {
+      "id": "p831",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 * 2 + 59)",
+      "options": [
+        "65",
+        "-53",
+        "121",
+        "66"
+      ]
+    },
+    {
+      "id": "p832",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 * 2 + 60)"
+    },
+    {
+      "id": "p833",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 * 2 + 61)",
+      "options": [
+        "79",
+        "131",
+        "-43",
+        "80"
+      ]
+    },
+    {
+      "id": "p834",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 * 2 + 62)"
+    },
+    {
+      "id": "p835",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 * 2 + 63)",
+      "options": [
+        "-55",
+        "71",
+        "72",
+        "130"
+      ]
+    },
+    {
+      "id": "p836",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 * 2 + 64)"
+    },
+    {
+      "id": "p837",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 * 2 + 65)",
+      "options": [
+        "-45",
+        "85",
+        "86",
+        "140"
+      ]
+    },
+    {
+      "id": "p838",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 * 2 + 66)"
+    },
+    {
+      "id": "p839",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 * 2 + 67)",
+      "options": [
+        "78",
+        "139",
+        "-57",
+        "77"
+      ]
+    },
+    {
+      "id": "p840",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 * 2 + 68)"
+    },
+    {
+      "id": "p841",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 * 2 + 69)",
+      "options": [
+        "92",
+        "-47",
+        "149",
+        "91"
+      ]
+    },
+    {
+      "id": "p842",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 * 2 + 70)"
+    },
+    {
+      "id": "p843",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 * 2 + 71)",
+      "options": [
+        "-59",
+        "83",
+        "84",
+        "148"
+      ]
+    },
+    {
+      "id": "p844",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 * 2 + 72)"
+    },
+    {
+      "id": "p845",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 * 2 + 73)",
+      "options": [
+        "158",
+        "97",
+        "98",
+        "-49"
+      ]
+    },
+    {
+      "id": "p846",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 * 2 + 74)"
+    },
+    {
+      "id": "p847",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 * 2 + 75)",
+      "options": [
+        "157",
+        "89",
+        "-61",
+        "90"
+      ]
+    },
+    {
+      "id": "p848",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 * 2 + 76)"
+    },
+    {
+      "id": "p849",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 * 2 + 77)",
+      "options": [
+        "81",
+        "-73",
+        "156",
+        "82"
+      ]
+    },
+    {
+      "id": "p850",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 * 2 + 78)"
+    },
+    {
+      "id": "p851",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 * 2 + 79)",
+      "options": [
+        "95",
+        "96",
+        "-63",
+        "166"
+      ]
+    },
+    {
+      "id": "p852",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 * 2 + 80)"
+    },
+    {
+      "id": "p853",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 * 2 + 81)",
+      "options": [
+        "-75",
+        "88",
+        "165",
+        "87"
+      ]
+    },
+    {
+      "id": "p854",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 * 2 + 82)"
+    },
+    {
+      "id": "p855",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 * 2 + 83)",
+      "options": [
+        "102",
+        "175",
+        "101",
+        "-65"
+      ]
+    },
+    {
+      "id": "p856",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 * 2 + 84)"
+    },
+    {
+      "id": "p857",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 * 2 + 85)",
+      "options": [
+        "174",
+        "-77",
+        "94",
+        "93"
+      ]
+    },
+    {
+      "id": "p858",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 * 2 + 86)"
+    },
+    {
+      "id": "p859",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 * 2 + 87)",
+      "options": [
+        "108",
+        "107",
+        "-67",
+        "184"
+      ]
+    },
+    {
+      "id": "p860",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 * 2 + 88)"
+    },
+    {
+      "id": "p861",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((6 + 36) // 2)"
+    },
+    {
+      "id": "p862",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((9 + 37) // 2)",
+      "options": [
+        "22",
+        "23",
+        "23.0",
+        "24"
+      ]
+    },
+    {
+      "id": "p863",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((12 + 38) // 2)"
+    },
+    {
+      "id": "p864",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((4 + 39) // 2)",
+      "options": [
+        "21.5",
+        "21",
+        "22",
+        "20"
+      ]
+    },
+    {
+      "id": "p865",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((7 + 40) // 2)"
+    },
+    {
+      "id": "p866",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((10 + 41) // 2)",
+      "options": [
+        "26",
+        "25.5",
+        "24",
+        "25"
+      ]
+    },
+    {
+      "id": "p867",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((2 + 42) // 2)"
+    },
+    {
+      "id": "p868",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((5 + 43) // 2)",
+      "options": [
+        "24.0",
+        "25",
+        "24",
+        "23"
+      ]
+    },
+    {
+      "id": "p869",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((8 + 44) // 2)"
+    },
+    {
+      "id": "p870",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((11 + 45) // 2)",
+      "options": [
+        "29",
+        "27",
+        "28",
+        "28.0"
+      ]
+    },
+    {
+      "id": "p871",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((3 + 46) // 2)"
+    },
+    {
+      "id": "p872",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((6 + 47) // 2)",
+      "options": [
+        "26",
+        "27",
+        "25",
+        "26.5"
+      ]
+    },
+    {
+      "id": "p873",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((9 + 48) // 2)"
+    },
+    {
+      "id": "p874",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((12 + 49) // 2)",
+      "options": [
+        "30",
+        "30.5",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "id": "p875",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((4 + 50) // 2)"
+    },
+    {
+      "id": "p876",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((7 + 51) // 2)",
+      "options": [
+        "28",
+        "29",
+        "29.0",
+        "30"
+      ]
+    },
+    {
+      "id": "p877",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((10 + 52) // 2)"
+    },
+    {
+      "id": "p878",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((2 + 53) // 2)",
+      "options": [
+        "27",
+        "26",
+        "27.5",
+        "28"
+      ]
+    },
+    {
+      "id": "p879",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((5 + 54) // 2)"
+    },
+    {
+      "id": "p880",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((8 + 55) // 2)",
+      "options": [
+        "32",
+        "31",
+        "31.5",
+        "30"
+      ]
+    },
+    {
+      "id": "p881",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((11 + 56) // 2)"
+    },
+    {
+      "id": "p882",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((3 + 57) // 2)",
+      "options": [
+        "30.0",
+        "31",
+        "29",
+        "30"
+      ]
+    },
+    {
+      "id": "p883",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((6 + 58) // 2)"
+    },
+    {
+      "id": "p884",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((9 + 59) // 2)",
+      "options": [
+        "33",
+        "34.0",
+        "34",
+        "35"
+      ]
+    },
+    {
+      "id": "p885",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((12 + 60) // 2)"
+    },
+    {
+      "id": "p886",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((4 + 61) // 2)",
+      "options": [
+        "32.5",
+        "32",
+        "31",
+        "33"
+      ]
+    },
+    {
+      "id": "p887",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((7 + 62) // 2)"
+    },
+    {
+      "id": "p888",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((10 + 63) // 2)",
+      "options": [
+        "36.5",
+        "37",
+        "35",
+        "36"
+      ]
+    },
+    {
+      "id": "p889",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((2 + 64) // 2)"
+    },
+    {
+      "id": "p890",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((5 + 65) // 2)",
+      "options": [
+        "36",
+        "35.0",
+        "35",
+        "34"
+      ]
+    },
+    {
+      "id": "p891",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((8 + 66) // 2)"
+    },
+    {
+      "id": "p892",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((11 + 67) // 2)",
+      "options": [
+        "39.0",
+        "38",
+        "39",
+        "40"
+      ]
+    },
+    {
+      "id": "p893",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((3 + 68) // 2)"
+    },
+    {
+      "id": "p894",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((6 + 69) // 2)",
+      "options": [
+        "38",
+        "37",
+        "36",
+        "37.5"
+      ]
+    },
+    {
+      "id": "p895",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((9 + 70) // 2)"
+    },
+    {
+      "id": "p896",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((12 + 71) // 2)",
+      "options": [
+        "41.5",
+        "40",
+        "41",
+        "42"
+      ]
+    },
+    {
+      "id": "p897",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((4 + 72) // 2)"
+    },
+    {
+      "id": "p898",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((7 + 73) // 2)",
+      "options": [
+        "41",
+        "39",
+        "40.0",
+        "40"
+      ]
+    },
+    {
+      "id": "p899",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((10 + 74) // 2)"
+    },
+    {
+      "id": "p900",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((2 + 75) // 2)",
+      "options": [
+        "38",
+        "37",
+        "38.5",
+        "39"
+      ]
+    },
+    {
+      "id": "p901",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((5 + 76) // 2)"
+    },
+    {
+      "id": "p902",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((8 + 77) // 2)",
+      "options": [
+        "42.5",
+        "41",
+        "42",
+        "43"
+      ]
+    },
+    {
+      "id": "p903",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((11 + 78) // 2)"
+    },
+    {
+      "id": "p904",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((3 + 79) // 2)",
+      "options": [
+        "40",
+        "42",
+        "41.0",
+        "41"
+      ]
+    },
+    {
+      "id": "p905",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((6 + 80) // 2)"
+    },
+    {
+      "id": "p906",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((9 + 81) // 2)",
+      "options": [
+        "46",
+        "44",
+        "45.0",
+        "45"
+      ]
+    },
+    {
+      "id": "p907",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((12 + 82) // 2)"
+    },
+    {
+      "id": "p908",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((4 + 83) // 2)",
+      "options": [
+        "44",
+        "43",
+        "43.5",
+        "42"
+      ]
+    },
+    {
+      "id": "p909",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((7 + 84) // 2)"
+    },
+    {
+      "id": "p910",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((10 + 85) // 2)",
+      "options": [
+        "46",
+        "48",
+        "47",
+        "47.5"
+      ]
+    },
+    {
+      "id": "p911",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((2 + 86) // 2)"
+    },
+    {
+      "id": "p912",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((5 + 87) // 2)",
+      "options": [
+        "46",
+        "46.0",
+        "45",
+        "47"
+      ]
+    },
+    {
+      "id": "p913",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((8 + 88) // 2)"
+    },
+    {
+      "id": "p914",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint((11 + 89) // 2)",
+      "options": [
+        "49",
+        "50.0",
+        "51",
+        "50"
+      ]
+    },
+    {
+      "id": "p915",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint((3 + 90) // 2)"
+    },
+    {
+      "id": "p916",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(10, 39)))",
+      "options": [
+        "[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]",
+        "[11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]",
+        "[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p917",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(2, 40)))"
+    },
+    {
+      "id": "p918",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(5, 41)))",
+      "options": [
+        "[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]",
+        "[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41]",
+        "备选3",
+        "[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]"
+      ]
+    },
+    {
+      "id": "p919",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(8, 42)))"
+    },
+    {
+      "id": "p920",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(11, 43)))",
+      "options": [
+        "[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]",
+        "备选3",
+        "[11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]",
+        "[11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43]"
+      ]
+    },
+    {
+      "id": "p921",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(3, 44)))"
+    },
+    {
+      "id": "p922",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(6, 45)))",
+      "options": [
+        "备选3",
+        "[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]",
+        "[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]",
+        "[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]"
+      ]
+    },
+    {
+      "id": "p923",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(9, 46)))"
+    },
+    {
+      "id": "p924",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(12, 47)))",
+      "options": [
+        "[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]",
+        "备选3",
+        "[13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]",
+        "[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]"
+      ]
+    },
+    {
+      "id": "p925",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(4, 48)))"
+    },
+    {
+      "id": "p926",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(7, 49)))",
+      "options": [
+        "[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]",
+        "备选3",
+        "[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]",
+        "[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]"
+      ]
+    },
+    {
+      "id": "p927",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(10, 50)))"
+    },
+    {
+      "id": "p928",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(2, 51)))",
+      "options": [
+        "备选3",
+        "[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]",
+        "[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]",
+        "[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]"
+      ]
+    },
+    {
+      "id": "p929",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(5, 52)))"
+    },
+    {
+      "id": "p930",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(8, 53)))",
+      "options": [
+        "[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]",
+        "备选3",
+        "[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]",
+        "[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]"
+      ]
+    },
+    {
+      "id": "p931",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(11, 54)))"
+    },
+    {
+      "id": "p932",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(3, 55)))",
+      "options": [
+        "备选3",
+        "[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]",
+        "[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54]",
+        "[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54]"
+      ]
+    },
+    {
+      "id": "p933",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(6, 56)))"
+    },
+    {
+      "id": "p934",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(9, 57)))",
+      "options": [
+        "[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]",
+        "[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57]",
+        "备选3",
+        "[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]"
+      ]
+    },
+    {
+      "id": "p935",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(12, 58)))"
+    },
+    {
+      "id": "p936",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(4, 59)))",
+      "options": [
+        "[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58]",
+        "[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]",
+        "备选3",
+        "[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58]"
+      ]
+    },
+    {
+      "id": "p937",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(7, 60)))"
+    },
+    {
+      "id": "p938",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(10, 61)))",
+      "options": [
+        "[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60]",
+        "备选3",
+        "[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61]",
+        "[11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60]"
+      ]
+    },
+    {
+      "id": "p939",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(2, 62)))"
+    },
+    {
+      "id": "p940",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(5, 63)))",
+      "options": [
+        "[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62]",
+        "[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]",
+        "[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62]",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p941",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(8, 64)))"
+    },
+    {
+      "id": "p942",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(11, 65)))",
+      "options": [
+        "备选3",
+        "[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64]",
+        "[11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64]",
+        "[11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]"
+      ]
+    },
+    {
+      "id": "p943",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(3, 66)))"
+    },
+    {
+      "id": "p944",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(6, 67)))",
+      "options": [
+        "[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66]",
+        "[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67]",
+        "[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66]",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p945",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(9, 68)))"
+    },
+    {
+      "id": "p946",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(12, 69)))",
+      "options": [
+        "[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69]",
+        "[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68]",
+        "[13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68]",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p947",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(4, 70)))"
+    },
+    {
+      "id": "p948",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(7, 71)))",
+      "options": [
+        "[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70]",
+        "[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70]",
+        "备选3",
+        "[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]"
+      ]
+    },
+    {
+      "id": "p949",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(10, 72)))"
+    },
+    {
+      "id": "p950",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(2, 73)))",
+      "options": [
+        "[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73]",
+        "[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72]",
+        "备选3",
+        "[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72]"
+      ]
+    },
+    {
+      "id": "p951",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(5, 74)))"
+    },
+    {
+      "id": "p952",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(8, 75)))",
+      "options": [
+        "备选3",
+        "[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75]",
+        "[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74]",
+        "[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74]"
+      ]
+    },
+    {
+      "id": "p953",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(11, 76)))"
+    },
+    {
+      "id": "p954",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(3, 77)))",
+      "options": [
+        "[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76]",
+        "[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76]",
+        "[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77]",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p955",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(6, 78)))"
+    },
+    {
+      "id": "p956",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(9, 79)))",
+      "options": [
+        "[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78]",
+        "[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78]",
+        "[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79]",
+        "备选3"
+      ]
+    },
+    {
+      "id": "p957",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(12, 80)))"
+    },
+    {
+      "id": "p958",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(4, 81)))",
+      "options": [
+        "[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81]",
+        "备选3",
+        "[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80]",
+        "[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80]"
+      ]
+    },
+    {
+      "id": "p959",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(7, 82)))"
+    },
+    {
+      "id": "p960",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(10, 83)))",
+      "options": [
+        "[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82]",
+        "[11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82]",
+        "备选3",
+        "[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83]"
+      ]
+    },
+    {
+      "id": "p961",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(2, 84)))"
+    },
+    {
+      "id": "p962",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(5, 85)))",
+      "options": [
+        "[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84]",
+        "备选3",
+        "[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84]",
+        "[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]"
+      ]
+    },
+    {
+      "id": "p963",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(8, 86)))"
+    },
+    {
+      "id": "p964",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(11, 87)))",
+      "options": [
+        "[11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86]",
+        "备选3",
+        "[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86]",
+        "[11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87]"
+      ]
+    },
+    {
+      "id": "p965",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(3, 88)))"
+    },
+    {
+      "id": "p966",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(6, 89)))",
+      "options": [
+        "[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89]",
+        "备选3",
+        "[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88]",
+        "[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88]"
+      ]
+    },
+    {
+      "id": "p967",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(9, 90)))"
+    },
+    {
+      "id": "p968",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(list(range(12, 91)))",
+      "options": [
+        "备选3",
+        "[13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90]",
+        "[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90]",
+        "[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]"
+      ]
+    },
+    {
+      "id": "p969",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(list(range(4, 92)))"
+    },
+    {
+      "id": "p970",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([8, 40, 8]))"
+    },
+    {
+      "id": "p971",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([11, 41, 11]))",
+      "options": [
+        "0",
+        "3",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "id": "p972",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([3, 42, 3]))"
+    },
+    {
+      "id": "p973",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([6, 43, 6]))",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "0"
+      ]
+    },
+    {
+      "id": "p974",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([9, 44, 9]))"
+    },
+    {
+      "id": "p975",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([12, 45, 12]))",
+      "options": [
+        "3",
+        "0",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "id": "p976",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([4, 46, 4]))"
+    },
+    {
+      "id": "p977",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([7, 47, 7]))",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "id": "p978",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([10, 48, 10]))"
+    },
+    {
+      "id": "p979",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([2, 49, 2]))",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "4"
+      ]
+    },
+    {
+      "id": "p980",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([5, 50, 5]))"
+    },
+    {
+      "id": "p981",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([8, 51, 8]))",
+      "options": [
+        "4",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "p982",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([11, 52, 11]))"
+    },
+    {
+      "id": "p983",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([3, 53, 3]))",
+      "options": [
+        "4",
+        "3",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "p984",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([6, 54, 6]))"
+    },
+    {
+      "id": "p985",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([9, 55, 9]))",
+      "options": [
+        "3",
+        "4",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "p986",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([12, 56, 12]))"
+    },
+    {
+      "id": "p987",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([4, 57, 4]))",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "0"
+      ]
+    },
+    {
+      "id": "p988",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([7, 58, 7]))"
+    },
+    {
+      "id": "p989",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([10, 59, 10]))",
+      "options": [
+        "0",
+        "3",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "id": "p990",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([2, 60, 2]))"
+    },
+    {
+      "id": "p991",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([5, 61, 5]))",
+      "options": [
+        "4",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "p992",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([8, 62, 8]))"
+    },
+    {
+      "id": "p993",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([11, 63, 11]))",
+      "options": [
+        "4",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "p994",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([3, 64, 3]))"
+    },
+    {
+      "id": "p995",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([6, 65, 6]))",
+      "options": [
+        "0",
+        "3",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "id": "p996",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([9, 66, 9]))"
+    },
+    {
+      "id": "p997",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([12, 67, 12]))",
+      "options": [
+        "3",
+        "4",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "p998",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([4, 68, 4]))"
+    },
+    {
+      "id": "p999",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([7, 69, 7]))",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "id": "p1000",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([10, 70, 10]))"
+    },
+    {
+      "id": "p1001",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([2, 71, 2]))",
+      "options": [
+        "0",
+        "2",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "id": "p1002",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([5, 72, 5]))"
+    },
+    {
+      "id": "p1003",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([8, 73, 8]))",
+      "options": [
+        "3",
+        "4",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "p1004",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([11, 74, 11]))"
+    },
+    {
+      "id": "p1005",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([3, 75, 3]))",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "0"
+      ]
+    },
+    {
+      "id": "p1006",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([6, 76, 6]))"
+    },
+    {
+      "id": "p1007",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([9, 77, 9]))",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "0"
+      ]
+    },
+    {
+      "id": "p1008",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([12, 78, 12]))"
+    },
+    {
+      "id": "p1009",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([4, 79, 4]))",
+      "options": [
+        "2",
+        "3",
+        "0",
+        "4"
+      ]
+    },
+    {
+      "id": "p1010",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([7, 80, 7]))"
+    },
+    {
+      "id": "p1011",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([10, 81, 10]))",
+      "options": [
+        "0",
+        "3",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "id": "p1012",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([2, 82, 2]))"
+    },
+    {
+      "id": "p1013",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([5, 83, 5]))",
+      "options": [
+        "0",
+        "3",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "id": "p1014",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([8, 84, 8]))"
+    },
+    {
+      "id": "p1015",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([11, 85, 11]))",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "0"
+      ]
+    },
+    {
+      "id": "p1016",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([3, 86, 3]))"
+    },
+    {
+      "id": "p1017",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([6, 87, 6]))",
+      "options": [
+        "2",
+        "0",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "p1018",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([9, 88, 9]))"
+    },
+    {
+      "id": "p1019",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([12, 89, 12]))",
+      "options": [
+        "0",
+        "4",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "p1020",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([4, 90, 4]))"
+    },
+    {
+      "id": "p1021",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([7, 91, 7]))",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "0"
+      ]
+    },
+    {
+      "id": "p1022",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([10, 92, 10]))"
+    },
+    {
+      "id": "p1023",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(len([2, 93, 2]))",
+      "options": [
+        "3",
+        "0",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "id": "p1024",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(len([5, 94, 5]))"
+    },
+    {
+      "id": "p1025",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 if 9 > 42 else 42)"
+    },
+    {
+      "id": "p1026",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 if 12 > 43 else 43)",
+      "options": [
+        "43",
+        "12",
+        "44",
+        "0"
+      ]
+    },
+    {
+      "id": "p1027",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 if 4 > 44 else 44)"
+    },
+    {
+      "id": "p1028",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 if 7 > 45 else 45)",
+      "options": [
+        "45",
+        "0",
+        "7",
+        "46"
+      ]
+    },
+    {
+      "id": "p1029",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 if 10 > 46 else 46)"
+    },
+    {
+      "id": "p1030",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 if 2 > 47 else 47)",
+      "options": [
+        "2",
+        "0",
+        "48",
+        "47"
+      ]
+    },
+    {
+      "id": "p1031",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 if 5 > 48 else 48)"
+    },
+    {
+      "id": "p1032",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 if 8 > 49 else 49)",
+      "options": [
+        "8",
+        "50",
+        "0",
+        "49"
+      ]
+    },
+    {
+      "id": "p1033",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 if 11 > 50 else 50)"
+    },
+    {
+      "id": "p1034",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 if 3 > 51 else 51)",
+      "options": [
+        "51",
+        "3",
+        "0",
+        "52"
+      ]
+    },
+    {
+      "id": "p1035",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 if 6 > 52 else 52)"
+    },
+    {
+      "id": "p1036",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 if 9 > 53 else 53)",
+      "options": [
+        "54",
+        "0",
+        "9",
+        "53"
+      ]
+    },
+    {
+      "id": "p1037",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 if 12 > 54 else 54)"
+    },
+    {
+      "id": "p1038",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 if 4 > 55 else 55)",
+      "options": [
+        "4",
+        "55",
+        "56",
+        "0"
+      ]
+    },
+    {
+      "id": "p1039",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 if 7 > 56 else 56)"
+    },
+    {
+      "id": "p1040",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 if 10 > 57 else 57)",
+      "options": [
+        "0",
+        "57",
+        "10",
+        "58"
+      ]
+    },
+    {
+      "id": "p1041",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 if 2 > 58 else 58)"
+    },
+    {
+      "id": "p1042",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 if 5 > 59 else 59)",
+      "options": [
+        "59",
+        "0",
+        "60",
+        "5"
+      ]
+    },
+    {
+      "id": "p1043",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 if 8 > 60 else 60)"
+    },
+    {
+      "id": "p1044",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 if 11 > 61 else 61)",
+      "options": [
+        "0",
+        "61",
+        "62",
+        "11"
+      ]
+    },
+    {
+      "id": "p1045",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 if 3 > 62 else 62)"
+    },
+    {
+      "id": "p1046",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 if 6 > 63 else 63)",
+      "options": [
+        "64",
+        "0",
+        "6",
+        "63"
+      ]
+    },
+    {
+      "id": "p1047",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 if 9 > 64 else 64)"
+    },
+    {
+      "id": "p1048",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 if 12 > 65 else 65)",
+      "options": [
+        "66",
+        "0",
+        "12",
+        "65"
+      ]
+    },
+    {
+      "id": "p1049",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 if 4 > 66 else 66)"
+    },
+    {
+      "id": "p1050",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 if 7 > 67 else 67)",
+      "options": [
+        "68",
+        "7",
+        "0",
+        "67"
+      ]
+    },
+    {
+      "id": "p1051",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 if 10 > 68 else 68)"
+    },
+    {
+      "id": "p1052",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 if 2 > 69 else 69)",
+      "options": [
+        "69",
+        "2",
+        "0",
+        "70"
+      ]
+    },
+    {
+      "id": "p1053",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 if 5 > 70 else 70)"
+    },
+    {
+      "id": "p1054",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 if 8 > 71 else 71)",
+      "options": [
+        "71",
+        "0",
+        "8",
+        "72"
+      ]
+    },
+    {
+      "id": "p1055",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 if 11 > 72 else 72)"
+    },
+    {
+      "id": "p1056",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 if 3 > 73 else 73)",
+      "options": [
+        "0",
+        "74",
+        "3",
+        "73"
+      ]
+    },
+    {
+      "id": "p1057",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 if 6 > 74 else 74)"
+    },
+    {
+      "id": "p1058",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 if 9 > 75 else 75)",
+      "options": [
+        "75",
+        "76",
+        "0",
+        "9"
+      ]
+    },
+    {
+      "id": "p1059",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 if 12 > 76 else 76)"
+    },
+    {
+      "id": "p1060",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 if 4 > 77 else 77)",
+      "options": [
+        "0",
+        "78",
+        "4",
+        "77"
+      ]
+    },
+    {
+      "id": "p1061",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 if 7 > 78 else 78)"
+    },
+    {
+      "id": "p1062",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 if 10 > 79 else 79)",
+      "options": [
+        "80",
+        "79",
+        "0",
+        "10"
+      ]
+    },
+    {
+      "id": "p1063",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 if 2 > 80 else 80)"
+    },
+    {
+      "id": "p1064",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 if 5 > 81 else 81)",
+      "options": [
+        "5",
+        "82",
+        "0",
+        "81"
+      ]
+    },
+    {
+      "id": "p1065",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 if 8 > 82 else 82)"
+    },
+    {
+      "id": "p1066",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 if 11 > 83 else 83)",
+      "options": [
+        "11",
+        "0",
+        "83",
+        "84"
+      ]
+    },
+    {
+      "id": "p1067",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 if 3 > 84 else 84)"
+    },
+    {
+      "id": "p1068",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 if 6 > 85 else 85)",
+      "options": [
+        "85",
+        "86",
+        "0",
+        "6"
+      ]
+    },
+    {
+      "id": "p1069",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 if 9 > 86 else 86)"
+    },
+    {
+      "id": "p1070",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 if 12 > 87 else 87)",
+      "options": [
+        "87",
+        "0",
+        "88",
+        "12"
+      ]
+    },
+    {
+      "id": "p1071",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 if 4 > 88 else 88)"
+    },
+    {
+      "id": "p1072",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 if 7 > 89 else 89)",
+      "options": [
+        "90",
+        "7",
+        "89",
+        "0"
+      ]
+    },
+    {
+      "id": "p1073",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 if 10 > 90 else 90)"
+    },
+    {
+      "id": "p1074",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 if 2 > 91 else 91)",
+      "options": [
+        "91",
+        "92",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "id": "p1075",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 if 5 > 92 else 92)"
+    },
+    {
+      "id": "p1076",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 if 8 > 93 else 93)",
+      "options": [
+        "8",
+        "0",
+        "94",
+        "93"
+      ]
+    },
+    {
+      "id": "p1077",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 if 11 > 94 else 94)"
+    },
+    {
+      "id": "p1078",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 if 3 > 95 else 95)",
+      "options": [
+        "3",
+        "96",
+        "0",
+        "95"
+      ]
+    },
+    {
+      "id": "p1079",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 if 6 > 96 else 96)"
+    },
+    {
+      "id": "p1080",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(10 ** 3)"
+    },
+    {
+      "id": "p1081",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(2 ** 3)",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "6"
+      ]
+    },
+    {
+      "id": "p1082",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(5 ** 3)"
+    },
+    {
+      "id": "p1083",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(8 ** 3)",
+      "options": [
+        "513",
+        "512",
+        "24",
+        "511"
+      ]
+    },
+    {
+      "id": "p1084",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(11 ** 3)"
+    },
+    {
+      "id": "p1085",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(3 ** 3)",
+      "options": [
+        "9",
+        "28",
+        "26",
+        "27"
+      ]
+    },
+    {
+      "id": "p1086",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(6 ** 3)"
+    },
+    {
+      "id": "p1087",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(9 ** 3)",
+      "options": [
+        "728",
+        "27",
+        "729",
+        "730"
+      ]
+    },
+    {
+      "id": "p1088",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(12 ** 3)"
+    },
+    {
+      "id": "p1089",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(4 ** 3)",
+      "options": [
+        "64",
+        "12",
+        "63",
+        "65"
+      ]
+    },
+    {
+      "id": "p1090",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(7 ** 3)"
+    },
+    {
+      "id": "p1091",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(10 ** 3)",
+      "options": [
+        "1000",
+        "30",
+        "999",
+        "1001"
+      ]
+    },
+    {
+      "id": "p1092",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(2 ** 3)"
+    },
+    {
+      "id": "p1093",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(5 ** 3)",
+      "options": [
+        "124",
+        "15",
+        "125",
+        "126"
+      ]
+    },
+    {
+      "id": "p1094",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(8 ** 3)"
+    },
+    {
+      "id": "p1095",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(11 ** 3)",
+      "options": [
+        "1331",
+        "1330",
+        "1332",
+        "33"
+      ]
+    },
+    {
+      "id": "p1096",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(3 ** 3)"
+    },
+    {
+      "id": "p1097",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(6 ** 3)",
+      "options": [
+        "217",
+        "215",
+        "216",
+        "18"
+      ]
+    },
+    {
+      "id": "p1098",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(9 ** 3)"
+    },
+    {
+      "id": "p1099",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(12 ** 3)",
+      "options": [
+        "36",
+        "1729",
+        "1728",
+        "1727"
+      ]
+    },
+    {
+      "id": "p1100",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nprint(4 ** 3)"
+    },
+    {
+      "id": "p1101",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nprint(7 ** 3)",
+      "options": [
+        "343",
+        "344",
+        "21",
+        "342"
+      ]
     }
   ],
   "cpp": [
@@ -2971,6 +18722,7934 @@
       "id": "c117",
       "type": "fill",
       "q": "执行以下代码，输出是 ____。\ncout << (43 > 5);"
+    },
+    {
+      "id": "c118",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=6, b=2;\ncout << a + b;"
+    },
+    {
+      "id": "c119",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=7, b=5;\ncout << a + b;",
+      "options": [
+        "11",
+        "75",
+        "12",
+        "13"
+      ]
+    },
+    {
+      "id": "c120",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=8, b=8;\ncout << a + b;"
+    },
+    {
+      "id": "c121",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=9, b=11;\ncout << a + b;",
+      "options": [
+        "20",
+        "911",
+        "19",
+        "21"
+      ]
+    },
+    {
+      "id": "c122",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=10, b=3;\ncout << a + b;"
+    },
+    {
+      "id": "c123",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=11, b=6;\ncout << a + b;",
+      "options": [
+        "18",
+        "116",
+        "17",
+        "16"
+      ]
+    },
+    {
+      "id": "c124",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=12, b=9;\ncout << a + b;"
+    },
+    {
+      "id": "c125",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=13, b=12;\ncout << a + b;",
+      "options": [
+        "25",
+        "24",
+        "1312",
+        "26"
+      ]
+    },
+    {
+      "id": "c126",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=14, b=4;\ncout << a + b;"
+    },
+    {
+      "id": "c127",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=15, b=7;\ncout << a + b;",
+      "options": [
+        "157",
+        "23",
+        "21",
+        "22"
+      ]
+    },
+    {
+      "id": "c128",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=16, b=10;\ncout << a + b;"
+    },
+    {
+      "id": "c129",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=17, b=2;\ncout << a + b;",
+      "options": [
+        "172",
+        "20",
+        "19",
+        "18"
+      ]
+    },
+    {
+      "id": "c130",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=18, b=5;\ncout << a + b;"
+    },
+    {
+      "id": "c131",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=19, b=8;\ncout << a + b;",
+      "options": [
+        "198",
+        "26",
+        "28",
+        "27"
+      ]
+    },
+    {
+      "id": "c132",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=20, b=11;\ncout << a + b;"
+    },
+    {
+      "id": "c133",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=21, b=3;\ncout << a + b;",
+      "options": [
+        "24",
+        "25",
+        "213",
+        "23"
+      ]
+    },
+    {
+      "id": "c134",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=22, b=6;\ncout << a + b;"
+    },
+    {
+      "id": "c135",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=23, b=9;\ncout << a + b;",
+      "options": [
+        "33",
+        "239",
+        "31",
+        "32"
+      ]
+    },
+    {
+      "id": "c136",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=24, b=12;\ncout << a + b;"
+    },
+    {
+      "id": "c137",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=25, b=4;\ncout << a + b;",
+      "options": [
+        "254",
+        "28",
+        "29",
+        "30"
+      ]
+    },
+    {
+      "id": "c138",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=26, b=7;\ncout << a + b;"
+    },
+    {
+      "id": "c139",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=27, b=10;\ncout << a + b;",
+      "options": [
+        "2710",
+        "37",
+        "36",
+        "38"
+      ]
+    },
+    {
+      "id": "c140",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=28, b=2;\ncout << a + b;"
+    },
+    {
+      "id": "c141",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=29, b=5;\ncout << a + b;",
+      "options": [
+        "34",
+        "295",
+        "35",
+        "33"
+      ]
+    },
+    {
+      "id": "c142",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=30, b=8;\ncout << a + b;"
+    },
+    {
+      "id": "c143",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=31, b=11;\ncout << a + b;",
+      "options": [
+        "3111",
+        "43",
+        "42",
+        "41"
+      ]
+    },
+    {
+      "id": "c144",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=32, b=3;\ncout << a + b;"
+    },
+    {
+      "id": "c145",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=33, b=6;\ncout << a + b;",
+      "options": [
+        "39",
+        "40",
+        "38",
+        "336"
+      ]
+    },
+    {
+      "id": "c146",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=34, b=9;\ncout << a + b;"
+    },
+    {
+      "id": "c147",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=35, b=12;\ncout << a + b;",
+      "options": [
+        "47",
+        "48",
+        "46",
+        "3512"
+      ]
+    },
+    {
+      "id": "c148",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=36, b=4;\ncout << a + b;"
+    },
+    {
+      "id": "c149",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=37, b=7;\ncout << a + b;",
+      "options": [
+        "377",
+        "43",
+        "45",
+        "44"
+      ]
+    },
+    {
+      "id": "c150",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=38, b=10;\ncout << a + b;"
+    },
+    {
+      "id": "c151",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=39, b=2;\ncout << a + b;",
+      "options": [
+        "42",
+        "40",
+        "41",
+        "392"
+      ]
+    },
+    {
+      "id": "c152",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=40, b=5;\ncout << a + b;"
+    },
+    {
+      "id": "c153",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=41, b=8;\ncout << a + b;",
+      "options": [
+        "50",
+        "418",
+        "49",
+        "48"
+      ]
+    },
+    {
+      "id": "c154",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=42, b=11;\ncout << a + b;"
+    },
+    {
+      "id": "c155",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=43, b=3;\ncout << a + b;",
+      "options": [
+        "433",
+        "45",
+        "46",
+        "47"
+      ]
+    },
+    {
+      "id": "c156",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=44, b=6;\ncout << a + b;"
+    },
+    {
+      "id": "c157",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=45, b=9;\ncout << a + b;",
+      "options": [
+        "53",
+        "459",
+        "55",
+        "54"
+      ]
+    },
+    {
+      "id": "c158",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=46, b=12;\ncout << a + b;"
+    },
+    {
+      "id": "c159",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=47, b=4;\ncout << a + b;",
+      "options": [
+        "51",
+        "50",
+        "474",
+        "52"
+      ]
+    },
+    {
+      "id": "c160",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=48, b=7;\ncout << a + b;"
+    },
+    {
+      "id": "c161",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=49, b=10;\ncout << a + b;",
+      "options": [
+        "58",
+        "4910",
+        "60",
+        "59"
+      ]
+    },
+    {
+      "id": "c162",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=50, b=2;\ncout << a + b;"
+    },
+    {
+      "id": "c163",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=51, b=5;\ncout << a + b;",
+      "options": [
+        "57",
+        "515",
+        "55",
+        "56"
+      ]
+    },
+    {
+      "id": "c164",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=52, b=8;\ncout << a + b;"
+    },
+    {
+      "id": "c165",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=53, b=11;\ncout << a + b;",
+      "options": [
+        "63",
+        "65",
+        "5311",
+        "64"
+      ]
+    },
+    {
+      "id": "c166",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=54, b=3;\ncout << a + b;"
+    },
+    {
+      "id": "c167",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=55, b=6;\ncout << a + b;",
+      "options": [
+        "61",
+        "60",
+        "556",
+        "62"
+      ]
+    },
+    {
+      "id": "c168",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=56, b=9;\ncout << a + b;"
+    },
+    {
+      "id": "c169",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=57, b=12;\ncout << a + b;",
+      "options": [
+        "68",
+        "69",
+        "5712",
+        "70"
+      ]
+    },
+    {
+      "id": "c170",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=58, b=4;\ncout << a + b;"
+    },
+    {
+      "id": "c171",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=59, b=7;\ncout << a + b;",
+      "options": [
+        "65",
+        "66",
+        "597",
+        "67"
+      ]
+    },
+    {
+      "id": "c172",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=60, b=10;\ncout << a + b;"
+    },
+    {
+      "id": "c173",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=8, b=3;\ncout << a * b;"
+    },
+    {
+      "id": "c174",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=10, b=9;\ncout << a * b;"
+    },
+    {
+      "id": "c175",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=11, b=12;\ncout << a * b;",
+      "options": [
+        "132",
+        "23",
+        "131",
+        "133"
+      ]
+    },
+    {
+      "id": "c176",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=12, b=4;\ncout << a * b;"
+    },
+    {
+      "id": "c177",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=13, b=7;\ncout << a * b;",
+      "options": [
+        "91",
+        "20",
+        "90",
+        "92"
+      ]
+    },
+    {
+      "id": "c178",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=14, b=10;\ncout << a * b;"
+    },
+    {
+      "id": "c179",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=15, b=2;\ncout << a * b;",
+      "options": [
+        "17",
+        "29",
+        "31",
+        "30"
+      ]
+    },
+    {
+      "id": "c180",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=16, b=5;\ncout << a * b;"
+    },
+    {
+      "id": "c181",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=17, b=8;\ncout << a * b;",
+      "options": [
+        "136",
+        "135",
+        "25",
+        "137"
+      ]
+    },
+    {
+      "id": "c182",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=18, b=11;\ncout << a * b;"
+    },
+    {
+      "id": "c183",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=19, b=3;\ncout << a * b;",
+      "options": [
+        "22",
+        "57",
+        "58",
+        "56"
+      ]
+    },
+    {
+      "id": "c184",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=20, b=6;\ncout << a * b;"
+    },
+    {
+      "id": "c185",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=21, b=9;\ncout << a * b;",
+      "options": [
+        "190",
+        "188",
+        "30",
+        "189"
+      ]
+    },
+    {
+      "id": "c186",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=22, b=12;\ncout << a * b;"
+    },
+    {
+      "id": "c187",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=23, b=4;\ncout << a * b;",
+      "options": [
+        "27",
+        "93",
+        "92",
+        "91"
+      ]
+    },
+    {
+      "id": "c188",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=24, b=7;\ncout << a * b;"
+    },
+    {
+      "id": "c189",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=25, b=10;\ncout << a * b;",
+      "options": [
+        "249",
+        "250",
+        "35",
+        "251"
+      ]
+    },
+    {
+      "id": "c190",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=26, b=2;\ncout << a * b;"
+    },
+    {
+      "id": "c191",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=27, b=5;\ncout << a * b;",
+      "options": [
+        "135",
+        "134",
+        "32",
+        "136"
+      ]
+    },
+    {
+      "id": "c192",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=28, b=8;\ncout << a * b;"
+    },
+    {
+      "id": "c193",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=29, b=11;\ncout << a * b;",
+      "options": [
+        "318",
+        "40",
+        "320",
+        "319"
+      ]
+    },
+    {
+      "id": "c194",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=30, b=3;\ncout << a * b;"
+    },
+    {
+      "id": "c195",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=31, b=6;\ncout << a * b;",
+      "options": [
+        "187",
+        "37",
+        "185",
+        "186"
+      ]
+    },
+    {
+      "id": "c196",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=32, b=9;\ncout << a * b;"
+    },
+    {
+      "id": "c197",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=33, b=12;\ncout << a * b;",
+      "options": [
+        "45",
+        "396",
+        "397",
+        "395"
+      ]
+    },
+    {
+      "id": "c198",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=34, b=4;\ncout << a * b;"
+    },
+    {
+      "id": "c199",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=35, b=7;\ncout << a * b;",
+      "options": [
+        "244",
+        "42",
+        "246",
+        "245"
+      ]
+    },
+    {
+      "id": "c200",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=36, b=10;\ncout << a * b;"
+    },
+    {
+      "id": "c201",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=37, b=2;\ncout << a * b;",
+      "options": [
+        "39",
+        "74",
+        "75",
+        "73"
+      ]
+    },
+    {
+      "id": "c202",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=38, b=5;\ncout << a * b;"
+    },
+    {
+      "id": "c203",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=39, b=8;\ncout << a * b;",
+      "options": [
+        "47",
+        "311",
+        "313",
+        "312"
+      ]
+    },
+    {
+      "id": "c204",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=40, b=11;\ncout << a * b;"
+    },
+    {
+      "id": "c205",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=41, b=3;\ncout << a * b;",
+      "options": [
+        "122",
+        "44",
+        "123",
+        "124"
+      ]
+    },
+    {
+      "id": "c206",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=42, b=6;\ncout << a * b;"
+    },
+    {
+      "id": "c207",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=43, b=9;\ncout << a * b;",
+      "options": [
+        "387",
+        "386",
+        "52",
+        "388"
+      ]
+    },
+    {
+      "id": "c208",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=44, b=12;\ncout << a * b;"
+    },
+    {
+      "id": "c209",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=45, b=4;\ncout << a * b;",
+      "options": [
+        "180",
+        "49",
+        "181",
+        "179"
+      ]
+    },
+    {
+      "id": "c210",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=46, b=7;\ncout << a * b;"
+    },
+    {
+      "id": "c211",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=47, b=10;\ncout << a * b;",
+      "options": [
+        "471",
+        "57",
+        "470",
+        "469"
+      ]
+    },
+    {
+      "id": "c212",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=48, b=2;\ncout << a * b;"
+    },
+    {
+      "id": "c213",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=49, b=5;\ncout << a * b;",
+      "options": [
+        "244",
+        "246",
+        "54",
+        "245"
+      ]
+    },
+    {
+      "id": "c214",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=50, b=8;\ncout << a * b;"
+    },
+    {
+      "id": "c215",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=51, b=11;\ncout << a * b;",
+      "options": [
+        "561",
+        "62",
+        "560",
+        "562"
+      ]
+    },
+    {
+      "id": "c216",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=52, b=3;\ncout << a * b;"
+    },
+    {
+      "id": "c217",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=53, b=6;\ncout << a * b;",
+      "options": [
+        "59",
+        "319",
+        "318",
+        "317"
+      ]
+    },
+    {
+      "id": "c218",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=54, b=9;\ncout << a * b;"
+    },
+    {
+      "id": "c219",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=55, b=12;\ncout << a * b;",
+      "options": [
+        "659",
+        "660",
+        "67",
+        "661"
+      ]
+    },
+    {
+      "id": "c220",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=56, b=4;\ncout << a * b;"
+    },
+    {
+      "id": "c221",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=57, b=7;\ncout << a * b;",
+      "options": [
+        "400",
+        "398",
+        "399",
+        "64"
+      ]
+    },
+    {
+      "id": "c222",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=58, b=10;\ncout << a * b;"
+    },
+    {
+      "id": "c223",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=59, b=2;\ncout << a * b;",
+      "options": [
+        "119",
+        "117",
+        "118",
+        "61"
+      ]
+    },
+    {
+      "id": "c224",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=60, b=5;\ncout << a * b;"
+    },
+    {
+      "id": "c225",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint a=61, b=8;\ncout << a * b;",
+      "options": [
+        "69",
+        "488",
+        "487",
+        "489"
+      ]
+    },
+    {
+      "id": "c226",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint a=62, b=11;\ncout << a * b;"
+    },
+    {
+      "id": "c227",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 10 / 4;"
+    },
+    {
+      "id": "c228",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 11 / 7;",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "1.5714285714285714"
+      ]
+    },
+    {
+      "id": "c229",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 12 / 10;"
+    },
+    {
+      "id": "c230",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 13 / 2;",
+      "options": [
+        "7",
+        "6",
+        "5",
+        "6.5"
+      ]
+    },
+    {
+      "id": "c231",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 14 / 5;"
+    },
+    {
+      "id": "c232",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 15 / 8;",
+      "options": [
+        "0",
+        "1",
+        "1.875",
+        "2"
+      ]
+    },
+    {
+      "id": "c233",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 16 / 11;"
+    },
+    {
+      "id": "c234",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 17 / 3;",
+      "options": [
+        "5.666666666666667",
+        "6",
+        "5",
+        "4"
+      ]
+    },
+    {
+      "id": "c235",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 18 / 6;"
+    },
+    {
+      "id": "c236",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 19 / 9;",
+      "options": [
+        "1",
+        "2",
+        "2.111111111111111",
+        "3"
+      ]
+    },
+    {
+      "id": "c237",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 20 / 12;"
+    },
+    {
+      "id": "c238",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 21 / 4;",
+      "options": [
+        "5.25",
+        "5",
+        "6",
+        "4"
+      ]
+    },
+    {
+      "id": "c239",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 22 / 7;"
+    },
+    {
+      "id": "c240",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 23 / 10;",
+      "options": [
+        "1",
+        "2.3",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "c241",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 24 / 2;"
+    },
+    {
+      "id": "c242",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 25 / 5;",
+      "options": [
+        "5.0",
+        "5",
+        "4",
+        "6"
+      ]
+    },
+    {
+      "id": "c243",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 26 / 8;"
+    },
+    {
+      "id": "c244",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 27 / 11;",
+      "options": [
+        "3",
+        "2.4545454545454546",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "id": "c245",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 28 / 3;"
+    },
+    {
+      "id": "c246",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 29 / 6;",
+      "options": [
+        "5",
+        "4",
+        "4.833333333333333",
+        "3"
+      ]
+    },
+    {
+      "id": "c247",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 30 / 9;"
+    },
+    {
+      "id": "c248",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 31 / 12;",
+      "options": [
+        "2",
+        "3",
+        "2.5833333333333335",
+        "1"
+      ]
+    },
+    {
+      "id": "c249",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 32 / 4;"
+    },
+    {
+      "id": "c250",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 33 / 7;",
+      "options": [
+        "4.714285714285714",
+        "3",
+        "5",
+        "4"
+      ]
+    },
+    {
+      "id": "c251",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 34 / 10;"
+    },
+    {
+      "id": "c252",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 35 / 2;",
+      "options": [
+        "17",
+        "16",
+        "17.5",
+        "18"
+      ]
+    },
+    {
+      "id": "c253",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 36 / 5;"
+    },
+    {
+      "id": "c254",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 37 / 8;",
+      "options": [
+        "5",
+        "4.625",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "id": "c255",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 38 / 11;"
+    },
+    {
+      "id": "c256",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 39 / 3;",
+      "options": [
+        "13.0",
+        "12",
+        "13",
+        "14"
+      ]
+    },
+    {
+      "id": "c257",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 40 / 6;"
+    },
+    {
+      "id": "c258",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 41 / 9;",
+      "options": [
+        "4.555555555555555",
+        "3",
+        "5",
+        "4"
+      ]
+    },
+    {
+      "id": "c259",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 42 / 12;"
+    },
+    {
+      "id": "c260",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 43 / 4;",
+      "options": [
+        "9",
+        "10",
+        "10.75",
+        "11"
+      ]
+    },
+    {
+      "id": "c261",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 44 / 7;"
+    },
+    {
+      "id": "c262",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 45 / 10;",
+      "options": [
+        "4",
+        "3",
+        "4.5",
+        "5"
+      ]
+    },
+    {
+      "id": "c263",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 46 / 2;"
+    },
+    {
+      "id": "c264",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 47 / 5;",
+      "options": [
+        "9",
+        "10",
+        "9.4",
+        "8"
+      ]
+    },
+    {
+      "id": "c265",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 48 / 8;"
+    },
+    {
+      "id": "c266",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 49 / 11;",
+      "options": [
+        "4.454545454545454",
+        "4",
+        "3",
+        "5"
+      ]
+    },
+    {
+      "id": "c267",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 50 / 3;"
+    },
+    {
+      "id": "c268",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 51 / 6;",
+      "options": [
+        "8.5",
+        "9",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "id": "c269",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 52 / 9;"
+    },
+    {
+      "id": "c270",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 53 / 12;",
+      "options": [
+        "4",
+        "3",
+        "4.416666666666667",
+        "5"
+      ]
+    },
+    {
+      "id": "c271",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 54 / 4;"
+    },
+    {
+      "id": "c272",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 55 / 7;",
+      "options": [
+        "7",
+        "6",
+        "7.857142857142857",
+        "8"
+      ]
+    },
+    {
+      "id": "c273",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 56 / 10;"
+    },
+    {
+      "id": "c274",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 57 / 2;",
+      "options": [
+        "28",
+        "27",
+        "29",
+        "28.5"
+      ]
+    },
+    {
+      "id": "c275",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 58 / 5;"
+    },
+    {
+      "id": "c276",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 59 / 8;",
+      "options": [
+        "7.375",
+        "8",
+        "7",
+        "6"
+      ]
+    },
+    {
+      "id": "c277",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 60 / 11;"
+    },
+    {
+      "id": "c278",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 61 / 3;",
+      "options": [
+        "19",
+        "20",
+        "20.333333333333332",
+        "21"
+      ]
+    },
+    {
+      "id": "c279",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 62 / 6;"
+    },
+    {
+      "id": "c280",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 63 / 9;",
+      "options": [
+        "8",
+        "7.0",
+        "7",
+        "6"
+      ]
+    },
+    {
+      "id": "c281",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 64 / 12;"
+    },
+    {
+      "id": "c282",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 12 % 5;"
+    },
+    {
+      "id": "c283",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 13 % 8;",
+      "options": [
+        "5",
+        "4",
+        "8",
+        "6"
+      ]
+    },
+    {
+      "id": "c284",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 14 % 11;"
+    },
+    {
+      "id": "c285",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 15 % 3;",
+      "options": [
+        "3",
+        "1",
+        "-1",
+        "0"
+      ]
+    },
+    {
+      "id": "c286",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 16 % 6;"
+    },
+    {
+      "id": "c287",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 17 % 9;",
+      "options": [
+        "8",
+        "备选3",
+        "7",
+        "9"
+      ]
+    },
+    {
+      "id": "c288",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 18 % 12;"
+    },
+    {
+      "id": "c289",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 19 % 4;",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c290",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 20 % 7;"
+    },
+    {
+      "id": "c291",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 21 % 10;",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "10"
+      ]
+    },
+    {
+      "id": "c292",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 22 % 2;"
+    },
+    {
+      "id": "c293",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 23 % 5;",
+      "options": [
+        "3",
+        "2",
+        "5",
+        "4"
+      ]
+    },
+    {
+      "id": "c294",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 24 % 8;"
+    },
+    {
+      "id": "c295",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 25 % 11;",
+      "options": [
+        "11",
+        "3",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "id": "c296",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 26 % 3;"
+    },
+    {
+      "id": "c297",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 27 % 6;",
+      "options": [
+        "6",
+        "2",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "id": "c298",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 28 % 9;"
+    },
+    {
+      "id": "c299",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 29 % 12;",
+      "options": [
+        "12",
+        "4",
+        "6",
+        "5"
+      ]
+    },
+    {
+      "id": "c300",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 30 % 4;"
+    },
+    {
+      "id": "c301",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 31 % 7;",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "7"
+      ]
+    },
+    {
+      "id": "c302",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 32 % 10;"
+    },
+    {
+      "id": "c303",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 33 % 2;",
+      "options": [
+        "0",
+        "备选3",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "c304",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 34 % 5;"
+    },
+    {
+      "id": "c305",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 35 % 8;",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ]
+    },
+    {
+      "id": "c306",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 36 % 11;"
+    },
+    {
+      "id": "c307",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 37 % 3;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "c308",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 38 % 6;"
+    },
+    {
+      "id": "c309",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 39 % 9;",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "9"
+      ]
+    },
+    {
+      "id": "c310",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 40 % 12;"
+    },
+    {
+      "id": "c311",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 41 % 4;",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "0"
+      ]
+    },
+    {
+      "id": "c312",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 42 % 7;"
+    },
+    {
+      "id": "c313",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 43 % 10;",
+      "options": [
+        "4",
+        "2",
+        "10",
+        "3"
+      ]
+    },
+    {
+      "id": "c314",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 44 % 2;"
+    },
+    {
+      "id": "c315",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 45 % 5;",
+      "options": [
+        "0",
+        "5",
+        "-1",
+        "1"
+      ]
+    },
+    {
+      "id": "c316",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 46 % 8;"
+    },
+    {
+      "id": "c317",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 47 % 11;",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "11"
+      ]
+    },
+    {
+      "id": "c318",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 48 % 3;"
+    },
+    {
+      "id": "c319",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 49 % 6;",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "6"
+      ]
+    },
+    {
+      "id": "c320",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 50 % 9;"
+    },
+    {
+      "id": "c321",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 51 % 12;",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "12"
+      ]
+    },
+    {
+      "id": "c322",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 52 % 4;"
+    },
+    {
+      "id": "c323",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 53 % 7;",
+      "options": [
+        "5",
+        "7",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "c324",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 54 % 10;"
+    },
+    {
+      "id": "c325",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 55 % 2;",
+      "options": [
+        "2",
+        "备选3",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "c326",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 56 % 5;"
+    },
+    {
+      "id": "c327",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 57 % 8;",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "8"
+      ]
+    },
+    {
+      "id": "c328",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 58 % 11;"
+    },
+    {
+      "id": "c329",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 59 % 3;",
+      "options": [
+        "1",
+        "2",
+        "备选3",
+        "3"
+      ]
+    },
+    {
+      "id": "c330",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 60 % 6;"
+    },
+    {
+      "id": "c331",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 61 % 9;",
+      "options": [
+        "9",
+        "8",
+        "7",
+        "6"
+      ]
+    },
+    {
+      "id": "c332",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 62 % 12;"
+    },
+    {
+      "id": "c333",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 63 % 4;",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c334",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 64 % 7;"
+    },
+    {
+      "id": "c335",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 65 % 10;",
+      "options": [
+        "5",
+        "4",
+        "10",
+        "6"
+      ]
+    },
+    {
+      "id": "c336",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 66 % 2;"
+    },
+    {
+      "id": "c337",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c338",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "16",
+        "14",
+        "15",
+        "0"
+      ]
+    },
+    {
+      "id": "c339",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c340",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "16",
+        "18",
+        "0",
+        "17"
+      ]
+    },
+    {
+      "id": "c341",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c342",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "19",
+        "20",
+        "18",
+        "0"
+      ]
+    },
+    {
+      "id": "c343",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c344",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c345",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "0",
+        "24",
+        "26",
+        "25"
+      ]
+    },
+    {
+      "id": "c346",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c347",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "27",
+        "26",
+        "28",
+        "0"
+      ]
+    },
+    {
+      "id": "c348",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c349",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "0",
+        "28",
+        "29",
+        "30"
+      ]
+    },
+    {
+      "id": "c350",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c351",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "31",
+        "30",
+        "32",
+        "0"
+      ]
+    },
+    {
+      "id": "c352",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c353",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "0",
+        "32",
+        "33",
+        "34"
+      ]
+    },
+    {
+      "id": "c354",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c355",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "0",
+        "36",
+        "35",
+        "34"
+      ]
+    },
+    {
+      "id": "c356",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c357",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "37",
+        "36",
+        "38",
+        "0"
+      ]
+    },
+    {
+      "id": "c358",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c359",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "38",
+        "40",
+        "39",
+        "0"
+      ]
+    },
+    {
+      "id": "c360",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c361",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "0",
+        "42",
+        "40",
+        "41"
+      ]
+    },
+    {
+      "id": "c362",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c363",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "44",
+        "43",
+        "42",
+        "0"
+      ]
+    },
+    {
+      "id": "c364",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c365",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "45",
+        "44",
+        "0",
+        "46"
+      ]
+    },
+    {
+      "id": "c366",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c367",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "0",
+        "47",
+        "48",
+        "46"
+      ]
+    },
+    {
+      "id": "c368",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c369",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "50",
+        "48",
+        "0",
+        "49"
+      ]
+    },
+    {
+      "id": "c370",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c371",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "51",
+        "0",
+        "50",
+        "52"
+      ]
+    },
+    {
+      "id": "c372",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c373",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "53",
+        "52",
+        "0",
+        "54"
+      ]
+    },
+    {
+      "id": "c374",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c375",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "56",
+        "0",
+        "54",
+        "55"
+      ]
+    },
+    {
+      "id": "c376",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c377",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "58",
+        "0",
+        "56",
+        "57"
+      ]
+    },
+    {
+      "id": "c378",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c379",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "0",
+        "59",
+        "60",
+        "58"
+      ]
+    },
+    {
+      "id": "c380",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c381",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "60",
+        "0",
+        "62",
+        "61"
+      ]
+    },
+    {
+      "id": "c382",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c383",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "0",
+        "63",
+        "62",
+        "64"
+      ]
+    },
+    {
+      "id": "c384",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c385",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "65",
+        "64",
+        "66",
+        "0"
+      ]
+    },
+    {
+      "id": "c386",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c387",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();",
+      "options": [
+        "66",
+        "67",
+        "68",
+        "0"
+      ]
+    },
+    {
+      "id": "c388",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nstring s=\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\";\ncout << s.size();"
+    },
+    {
+      "id": "c389",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=16;\ncout << i++;"
+    },
+    {
+      "id": "c390",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=17;\ncout << i++;",
+      "options": [
+        "0",
+        "18",
+        "16",
+        "17"
+      ]
+    },
+    {
+      "id": "c391",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=18;\ncout << i++;"
+    },
+    {
+      "id": "c392",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=19;\ncout << i++;",
+      "options": [
+        "19",
+        "20",
+        "18",
+        "0"
+      ]
+    },
+    {
+      "id": "c393",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=20;\ncout << i++;"
+    },
+    {
+      "id": "c394",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=21;\ncout << i++;",
+      "options": [
+        "20",
+        "21",
+        "22",
+        "0"
+      ]
+    },
+    {
+      "id": "c395",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=22;\ncout << i++;"
+    },
+    {
+      "id": "c396",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=23;\ncout << i++;",
+      "options": [
+        "24",
+        "23",
+        "0",
+        "22"
+      ]
+    },
+    {
+      "id": "c397",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=24;\ncout << i++;"
+    },
+    {
+      "id": "c398",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=28;\ncout << i++;"
+    },
+    {
+      "id": "c399",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=29;\ncout << i++;",
+      "options": [
+        "28",
+        "30",
+        "29",
+        "0"
+      ]
+    },
+    {
+      "id": "c400",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=30;\ncout << i++;"
+    },
+    {
+      "id": "c401",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=31;\ncout << i++;",
+      "options": [
+        "0",
+        "31",
+        "32",
+        "30"
+      ]
+    },
+    {
+      "id": "c402",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=32;\ncout << i++;"
+    },
+    {
+      "id": "c403",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=33;\ncout << i++;",
+      "options": [
+        "34",
+        "32",
+        "33",
+        "0"
+      ]
+    },
+    {
+      "id": "c404",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=34;\ncout << i++;"
+    },
+    {
+      "id": "c405",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=35;\ncout << i++;",
+      "options": [
+        "0",
+        "34",
+        "36",
+        "35"
+      ]
+    },
+    {
+      "id": "c406",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=36;\ncout << i++;"
+    },
+    {
+      "id": "c407",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=37;\ncout << i++;",
+      "options": [
+        "37",
+        "0",
+        "38",
+        "36"
+      ]
+    },
+    {
+      "id": "c408",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=38;\ncout << i++;"
+    },
+    {
+      "id": "c409",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=39;\ncout << i++;",
+      "options": [
+        "0",
+        "38",
+        "39",
+        "40"
+      ]
+    },
+    {
+      "id": "c410",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=40;\ncout << i++;"
+    },
+    {
+      "id": "c411",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=41;\ncout << i++;",
+      "options": [
+        "42",
+        "41",
+        "0",
+        "40"
+      ]
+    },
+    {
+      "id": "c412",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=42;\ncout << i++;"
+    },
+    {
+      "id": "c413",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=43;\ncout << i++;",
+      "options": [
+        "42",
+        "43",
+        "0",
+        "44"
+      ]
+    },
+    {
+      "id": "c414",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=44;\ncout << i++;"
+    },
+    {
+      "id": "c415",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=45;\ncout << i++;",
+      "options": [
+        "44",
+        "45",
+        "46",
+        "0"
+      ]
+    },
+    {
+      "id": "c416",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=46;\ncout << i++;"
+    },
+    {
+      "id": "c417",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=47;\ncout << i++;",
+      "options": [
+        "46",
+        "47",
+        "0",
+        "48"
+      ]
+    },
+    {
+      "id": "c418",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=48;\ncout << i++;"
+    },
+    {
+      "id": "c419",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=49;\ncout << i++;",
+      "options": [
+        "0",
+        "50",
+        "49",
+        "48"
+      ]
+    },
+    {
+      "id": "c420",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=50;\ncout << i++;"
+    },
+    {
+      "id": "c421",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=51;\ncout << i++;",
+      "options": [
+        "50",
+        "52",
+        "0",
+        "51"
+      ]
+    },
+    {
+      "id": "c422",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=52;\ncout << i++;"
+    },
+    {
+      "id": "c423",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=53;\ncout << i++;",
+      "options": [
+        "53",
+        "54",
+        "52",
+        "0"
+      ]
+    },
+    {
+      "id": "c424",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=54;\ncout << i++;"
+    },
+    {
+      "id": "c425",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=55;\ncout << i++;",
+      "options": [
+        "0",
+        "55",
+        "54",
+        "56"
+      ]
+    },
+    {
+      "id": "c426",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=56;\ncout << i++;"
+    },
+    {
+      "id": "c427",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=57;\ncout << i++;",
+      "options": [
+        "58",
+        "0",
+        "57",
+        "56"
+      ]
+    },
+    {
+      "id": "c428",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=58;\ncout << i++;"
+    },
+    {
+      "id": "c429",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=59;\ncout << i++;",
+      "options": [
+        "0",
+        "58",
+        "60",
+        "59"
+      ]
+    },
+    {
+      "id": "c430",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=60;\ncout << i++;"
+    },
+    {
+      "id": "c431",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=61;\ncout << i++;",
+      "options": [
+        "61",
+        "0",
+        "62",
+        "60"
+      ]
+    },
+    {
+      "id": "c432",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=62;\ncout << i++;"
+    },
+    {
+      "id": "c433",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=63;\ncout << i++;",
+      "options": [
+        "62",
+        "0",
+        "63",
+        "64"
+      ]
+    },
+    {
+      "id": "c434",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=64;\ncout << i++;"
+    },
+    {
+      "id": "c435",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=65;\ncout << i++;",
+      "options": [
+        "0",
+        "64",
+        "65",
+        "66"
+      ]
+    },
+    {
+      "id": "c436",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=66;\ncout << i++;"
+    },
+    {
+      "id": "c437",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=67;\ncout << i++;",
+      "options": [
+        "67",
+        "68",
+        "66",
+        "0"
+      ]
+    },
+    {
+      "id": "c438",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=68;\ncout << i++;"
+    },
+    {
+      "id": "c439",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=69;\ncout << i++;",
+      "options": [
+        "69",
+        "68",
+        "0",
+        "70"
+      ]
+    },
+    {
+      "id": "c440",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=70;\ncout << i++;"
+    },
+    {
+      "id": "c441",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=18;\ncout << ++i;"
+    },
+    {
+      "id": "c442",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=19;\ncout << ++i;",
+      "options": [
+        "20",
+        "0",
+        "21",
+        "19"
+      ]
+    },
+    {
+      "id": "c443",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=20;\ncout << ++i;"
+    },
+    {
+      "id": "c444",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=21;\ncout << ++i;",
+      "options": [
+        "21",
+        "22",
+        "0",
+        "23"
+      ]
+    },
+    {
+      "id": "c445",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=22;\ncout << ++i;"
+    },
+    {
+      "id": "c446",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=23;\ncout << ++i;",
+      "options": [
+        "23",
+        "0",
+        "24",
+        "25"
+      ]
+    },
+    {
+      "id": "c447",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=24;\ncout << ++i;"
+    },
+    {
+      "id": "c448",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=25;\ncout << ++i;",
+      "options": [
+        "0",
+        "26",
+        "27",
+        "25"
+      ]
+    },
+    {
+      "id": "c449",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=26;\ncout << ++i;"
+    },
+    {
+      "id": "c450",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=27;\ncout << ++i;",
+      "options": [
+        "27",
+        "0",
+        "29",
+        "28"
+      ]
+    },
+    {
+      "id": "c451",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=28;\ncout << ++i;"
+    },
+    {
+      "id": "c452",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=32;\ncout << ++i;"
+    },
+    {
+      "id": "c453",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=33;\ncout << ++i;",
+      "options": [
+        "34",
+        "35",
+        "33",
+        "0"
+      ]
+    },
+    {
+      "id": "c454",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=34;\ncout << ++i;"
+    },
+    {
+      "id": "c455",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=35;\ncout << ++i;",
+      "options": [
+        "0",
+        "35",
+        "36",
+        "37"
+      ]
+    },
+    {
+      "id": "c456",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=36;\ncout << ++i;"
+    },
+    {
+      "id": "c457",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=37;\ncout << ++i;",
+      "options": [
+        "39",
+        "0",
+        "37",
+        "38"
+      ]
+    },
+    {
+      "id": "c458",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=38;\ncout << ++i;"
+    },
+    {
+      "id": "c459",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=39;\ncout << ++i;",
+      "options": [
+        "39",
+        "0",
+        "40",
+        "41"
+      ]
+    },
+    {
+      "id": "c460",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=40;\ncout << ++i;"
+    },
+    {
+      "id": "c461",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=41;\ncout << ++i;",
+      "options": [
+        "43",
+        "42",
+        "41",
+        "0"
+      ]
+    },
+    {
+      "id": "c462",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=42;\ncout << ++i;"
+    },
+    {
+      "id": "c463",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=43;\ncout << ++i;",
+      "options": [
+        "44",
+        "0",
+        "45",
+        "43"
+      ]
+    },
+    {
+      "id": "c464",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=44;\ncout << ++i;"
+    },
+    {
+      "id": "c465",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=45;\ncout << ++i;",
+      "options": [
+        "0",
+        "47",
+        "45",
+        "46"
+      ]
+    },
+    {
+      "id": "c466",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=46;\ncout << ++i;"
+    },
+    {
+      "id": "c467",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=47;\ncout << ++i;",
+      "options": [
+        "47",
+        "0",
+        "49",
+        "48"
+      ]
+    },
+    {
+      "id": "c468",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=48;\ncout << ++i;"
+    },
+    {
+      "id": "c469",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=49;\ncout << ++i;",
+      "options": [
+        "49",
+        "51",
+        "0",
+        "50"
+      ]
+    },
+    {
+      "id": "c470",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=50;\ncout << ++i;"
+    },
+    {
+      "id": "c471",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=51;\ncout << ++i;",
+      "options": [
+        "52",
+        "53",
+        "0",
+        "51"
+      ]
+    },
+    {
+      "id": "c472",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=52;\ncout << ++i;"
+    },
+    {
+      "id": "c473",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=53;\ncout << ++i;",
+      "options": [
+        "55",
+        "0",
+        "53",
+        "54"
+      ]
+    },
+    {
+      "id": "c474",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=54;\ncout << ++i;"
+    },
+    {
+      "id": "c475",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=55;\ncout << ++i;",
+      "options": [
+        "57",
+        "55",
+        "0",
+        "56"
+      ]
+    },
+    {
+      "id": "c476",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=56;\ncout << ++i;"
+    },
+    {
+      "id": "c477",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=57;\ncout << ++i;",
+      "options": [
+        "57",
+        "0",
+        "58",
+        "59"
+      ]
+    },
+    {
+      "id": "c478",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=58;\ncout << ++i;"
+    },
+    {
+      "id": "c479",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=59;\ncout << ++i;",
+      "options": [
+        "60",
+        "0",
+        "61",
+        "59"
+      ]
+    },
+    {
+      "id": "c480",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=60;\ncout << ++i;"
+    },
+    {
+      "id": "c481",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=61;\ncout << ++i;",
+      "options": [
+        "63",
+        "0",
+        "62",
+        "61"
+      ]
+    },
+    {
+      "id": "c482",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=62;\ncout << ++i;"
+    },
+    {
+      "id": "c483",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=63;\ncout << ++i;",
+      "options": [
+        "0",
+        "64",
+        "65",
+        "63"
+      ]
+    },
+    {
+      "id": "c484",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=64;\ncout << ++i;"
+    },
+    {
+      "id": "c485",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=65;\ncout << ++i;",
+      "options": [
+        "65",
+        "66",
+        "0",
+        "67"
+      ]
+    },
+    {
+      "id": "c486",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=66;\ncout << ++i;"
+    },
+    {
+      "id": "c487",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=67;\ncout << ++i;",
+      "options": [
+        "0",
+        "68",
+        "67",
+        "69"
+      ]
+    },
+    {
+      "id": "c488",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=68;\ncout << ++i;"
+    },
+    {
+      "id": "c489",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=69;\ncout << ++i;",
+      "options": [
+        "70",
+        "0",
+        "69",
+        "71"
+      ]
+    },
+    {
+      "id": "c490",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=70;\ncout << ++i;"
+    },
+    {
+      "id": "c491",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint i=71;\ncout << ++i;",
+      "options": [
+        "73",
+        "71",
+        "72",
+        "0"
+      ]
+    },
+    {
+      "id": "c492",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint i=72;\ncout << ++i;"
+    },
+    {
+      "id": "c493",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 20 << 9;"
+    },
+    {
+      "id": "c494",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 21 << 12;",
+      "options": [
+        "33",
+        "2112",
+        "A2112",
+        "A33"
+      ]
+    },
+    {
+      "id": "c495",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 22 << 4;"
+    },
+    {
+      "id": "c496",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 23 << 7;",
+      "options": [
+        "30",
+        "A237",
+        "237",
+        "A30"
+      ]
+    },
+    {
+      "id": "c497",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 24 << 10;"
+    },
+    {
+      "id": "c498",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 25 << 2;",
+      "options": [
+        "27",
+        "A252",
+        "252",
+        "A27"
+      ]
+    },
+    {
+      "id": "c499",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 26 << 5;"
+    },
+    {
+      "id": "c500",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 27 << 8;",
+      "options": [
+        "A35",
+        "35",
+        "278",
+        "A278"
+      ]
+    },
+    {
+      "id": "c501",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 28 << 11;"
+    },
+    {
+      "id": "c502",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 29 << 3;",
+      "options": [
+        "A293",
+        "32",
+        "A32",
+        "293"
+      ]
+    },
+    {
+      "id": "c503",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 30 << 6;"
+    },
+    {
+      "id": "c504",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 31 << 9;",
+      "options": [
+        "319",
+        "A40",
+        "40",
+        "A319"
+      ]
+    },
+    {
+      "id": "c505",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 32 << 12;"
+    },
+    {
+      "id": "c506",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 33 << 4;",
+      "options": [
+        "A334",
+        "A37",
+        "334",
+        "37"
+      ]
+    },
+    {
+      "id": "c507",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 34 << 7;"
+    },
+    {
+      "id": "c508",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 35 << 10;",
+      "options": [
+        "A45",
+        "45",
+        "A3510",
+        "3510"
+      ]
+    },
+    {
+      "id": "c509",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 36 << 2;"
+    },
+    {
+      "id": "c510",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 37 << 5;",
+      "options": [
+        "A42",
+        "A375",
+        "375",
+        "42"
+      ]
+    },
+    {
+      "id": "c511",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 38 << 8;"
+    },
+    {
+      "id": "c512",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 39 << 11;",
+      "options": [
+        "A3911",
+        "50",
+        "A50",
+        "3911"
+      ]
+    },
+    {
+      "id": "c513",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 40 << 3;"
+    },
+    {
+      "id": "c514",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 41 << 6;",
+      "options": [
+        "A47",
+        "416",
+        "A416",
+        "47"
+      ]
+    },
+    {
+      "id": "c515",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 42 << 9;"
+    },
+    {
+      "id": "c516",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 43 << 12;",
+      "options": [
+        "A4312",
+        "4312",
+        "A55",
+        "55"
+      ]
+    },
+    {
+      "id": "c517",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 44 << 4;"
+    },
+    {
+      "id": "c518",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 45 << 7;",
+      "options": [
+        "A52",
+        "A457",
+        "457",
+        "52"
+      ]
+    },
+    {
+      "id": "c519",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 46 << 10;"
+    },
+    {
+      "id": "c520",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 47 << 2;",
+      "options": [
+        "A49",
+        "A472",
+        "49",
+        "472"
+      ]
+    },
+    {
+      "id": "c521",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 48 << 5;"
+    },
+    {
+      "id": "c522",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 49 << 8;",
+      "options": [
+        "A57",
+        "57",
+        "498",
+        "A498"
+      ]
+    },
+    {
+      "id": "c523",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 50 << 11;"
+    },
+    {
+      "id": "c524",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 51 << 3;",
+      "options": [
+        "A54",
+        "A513",
+        "513",
+        "54"
+      ]
+    },
+    {
+      "id": "c525",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 52 << 6;"
+    },
+    {
+      "id": "c526",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 53 << 9;",
+      "options": [
+        "62",
+        "A62",
+        "539",
+        "A539"
+      ]
+    },
+    {
+      "id": "c527",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 54 << 12;"
+    },
+    {
+      "id": "c528",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 55 << 4;",
+      "options": [
+        "A554",
+        "554",
+        "A59",
+        "59"
+      ]
+    },
+    {
+      "id": "c529",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 56 << 7;"
+    },
+    {
+      "id": "c530",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 57 << 10;",
+      "options": [
+        "5710",
+        "67",
+        "A67",
+        "A5710"
+      ]
+    },
+    {
+      "id": "c531",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 58 << 2;"
+    },
+    {
+      "id": "c532",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 59 << 5;",
+      "options": [
+        "A595",
+        "A64",
+        "64",
+        "595"
+      ]
+    },
+    {
+      "id": "c533",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 60 << 8;"
+    },
+    {
+      "id": "c534",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 61 << 11;",
+      "options": [
+        "A6111",
+        "6111",
+        "72",
+        "A72"
+      ]
+    },
+    {
+      "id": "c535",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 62 << 3;"
+    },
+    {
+      "id": "c536",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 63 << 6;",
+      "options": [
+        "69",
+        "A69",
+        "636",
+        "A636"
+      ]
+    },
+    {
+      "id": "c537",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 64 << 9;"
+    },
+    {
+      "id": "c538",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 65 << 12;",
+      "options": [
+        "A6512",
+        "A77",
+        "77",
+        "6512"
+      ]
+    },
+    {
+      "id": "c539",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 66 << 4;"
+    },
+    {
+      "id": "c540",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 67 << 7;",
+      "options": [
+        "A677",
+        "677",
+        "74",
+        "A74"
+      ]
+    },
+    {
+      "id": "c541",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 68 << 10;"
+    },
+    {
+      "id": "c542",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 69 << 2;",
+      "options": [
+        "692",
+        "A692",
+        "A71",
+        "71"
+      ]
+    },
+    {
+      "id": "c543",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 70 << 5;"
+    },
+    {
+      "id": "c544",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 71 << 8;",
+      "options": [
+        "718",
+        "79",
+        "A79",
+        "A718"
+      ]
+    },
+    {
+      "id": "c545",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 72 << 11;"
+    },
+    {
+      "id": "c546",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << \"A\" << 73 << 3;",
+      "options": [
+        "A733",
+        "76",
+        "A76",
+        "733"
+      ]
+    },
+    {
+      "id": "c547",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << \"A\" << 74 << 6;"
+    },
+    {
+      "id": "c548",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(22, 10);"
+    },
+    {
+      "id": "c549",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(23, 2);",
+      "options": [
+        "24",
+        "2",
+        "0",
+        "23"
+      ]
+    },
+    {
+      "id": "c550",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(24, 5);"
+    },
+    {
+      "id": "c551",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(25, 8);",
+      "options": [
+        "8",
+        "26",
+        "0",
+        "25"
+      ]
+    },
+    {
+      "id": "c552",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(26, 11);"
+    },
+    {
+      "id": "c553",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(27, 3);",
+      "options": [
+        "28",
+        "3",
+        "27",
+        "0"
+      ]
+    },
+    {
+      "id": "c554",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(28, 6);"
+    },
+    {
+      "id": "c555",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(29, 9);",
+      "options": [
+        "29",
+        "30",
+        "0",
+        "9"
+      ]
+    },
+    {
+      "id": "c556",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(30, 12);"
+    },
+    {
+      "id": "c557",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(31, 4);",
+      "options": [
+        "0",
+        "32",
+        "31",
+        "4"
+      ]
+    },
+    {
+      "id": "c558",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(32, 7);"
+    },
+    {
+      "id": "c559",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(33, 10);",
+      "options": [
+        "34",
+        "10",
+        "33",
+        "0"
+      ]
+    },
+    {
+      "id": "c560",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(34, 2);"
+    },
+    {
+      "id": "c561",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(35, 5);",
+      "options": [
+        "36",
+        "35",
+        "0",
+        "5"
+      ]
+    },
+    {
+      "id": "c562",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(36, 8);"
+    },
+    {
+      "id": "c563",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(37, 11);",
+      "options": [
+        "38",
+        "11",
+        "0",
+        "37"
+      ]
+    },
+    {
+      "id": "c564",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(38, 3);"
+    },
+    {
+      "id": "c565",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(39, 6);",
+      "options": [
+        "39",
+        "6",
+        "40",
+        "0"
+      ]
+    },
+    {
+      "id": "c566",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(40, 9);"
+    },
+    {
+      "id": "c567",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(41, 12);",
+      "options": [
+        "0",
+        "41",
+        "12",
+        "42"
+      ]
+    },
+    {
+      "id": "c568",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(42, 4);"
+    },
+    {
+      "id": "c569",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(43, 7);",
+      "options": [
+        "7",
+        "44",
+        "0",
+        "43"
+      ]
+    },
+    {
+      "id": "c570",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(44, 10);"
+    },
+    {
+      "id": "c571",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(45, 2);",
+      "options": [
+        "2",
+        "0",
+        "45",
+        "46"
+      ]
+    },
+    {
+      "id": "c572",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(46, 5);"
+    },
+    {
+      "id": "c573",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(47, 8);",
+      "options": [
+        "8",
+        "0",
+        "48",
+        "47"
+      ]
+    },
+    {
+      "id": "c574",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(48, 11);"
+    },
+    {
+      "id": "c575",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(49, 3);",
+      "options": [
+        "50",
+        "3",
+        "0",
+        "49"
+      ]
+    },
+    {
+      "id": "c576",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(50, 6);"
+    },
+    {
+      "id": "c577",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(51, 9);",
+      "options": [
+        "0",
+        "52",
+        "9",
+        "51"
+      ]
+    },
+    {
+      "id": "c578",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(52, 12);"
+    },
+    {
+      "id": "c579",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(53, 4);",
+      "options": [
+        "0",
+        "4",
+        "54",
+        "53"
+      ]
+    },
+    {
+      "id": "c580",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(54, 7);"
+    },
+    {
+      "id": "c581",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(55, 10);",
+      "options": [
+        "10",
+        "0",
+        "56",
+        "55"
+      ]
+    },
+    {
+      "id": "c582",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(56, 2);"
+    },
+    {
+      "id": "c583",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(57, 5);",
+      "options": [
+        "0",
+        "58",
+        "57",
+        "5"
+      ]
+    },
+    {
+      "id": "c584",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(58, 8);"
+    },
+    {
+      "id": "c585",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(59, 11);",
+      "options": [
+        "60",
+        "59",
+        "0",
+        "11"
+      ]
+    },
+    {
+      "id": "c586",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(60, 3);"
+    },
+    {
+      "id": "c587",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(61, 6);",
+      "options": [
+        "62",
+        "0",
+        "61",
+        "6"
+      ]
+    },
+    {
+      "id": "c588",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(62, 9);"
+    },
+    {
+      "id": "c589",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(63, 12);",
+      "options": [
+        "64",
+        "0",
+        "63",
+        "12"
+      ]
+    },
+    {
+      "id": "c590",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(64, 4);"
+    },
+    {
+      "id": "c591",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(65, 7);",
+      "options": [
+        "65",
+        "0",
+        "7",
+        "66"
+      ]
+    },
+    {
+      "id": "c592",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(66, 10);"
+    },
+    {
+      "id": "c593",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(67, 2);",
+      "options": [
+        "68",
+        "2",
+        "0",
+        "67"
+      ]
+    },
+    {
+      "id": "c594",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(68, 5);"
+    },
+    {
+      "id": "c595",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(69, 8);",
+      "options": [
+        "8",
+        "69",
+        "0",
+        "70"
+      ]
+    },
+    {
+      "id": "c596",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(70, 11);"
+    },
+    {
+      "id": "c597",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(71, 3);",
+      "options": [
+        "0",
+        "3",
+        "72",
+        "71"
+      ]
+    },
+    {
+      "id": "c598",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(72, 6);"
+    },
+    {
+      "id": "c599",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(73, 9);",
+      "options": [
+        "0",
+        "73",
+        "74",
+        "9"
+      ]
+    },
+    {
+      "id": "c600",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(74, 12);"
+    },
+    {
+      "id": "c601",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << max(75, 4);",
+      "options": [
+        "4",
+        "76",
+        "75",
+        "0"
+      ]
+    },
+    {
+      "id": "c602",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << max(76, 7);"
+    },
+    {
+      "id": "c603",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(24, 11);"
+    },
+    {
+      "id": "c604",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(25, 3);",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "25"
+      ]
+    },
+    {
+      "id": "c605",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(26, 6);"
+    },
+    {
+      "id": "c606",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(27, 9);",
+      "options": [
+        "8",
+        "27",
+        "9",
+        "0"
+      ]
+    },
+    {
+      "id": "c607",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(28, 12);"
+    },
+    {
+      "id": "c608",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(29, 4);",
+      "options": [
+        "0",
+        "29",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "id": "c609",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(30, 7);"
+    },
+    {
+      "id": "c610",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(31, 10);",
+      "options": [
+        "10",
+        "0",
+        "31",
+        "9"
+      ]
+    },
+    {
+      "id": "c611",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(32, 2);"
+    },
+    {
+      "id": "c612",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(33, 5);",
+      "options": [
+        "5",
+        "0",
+        "33",
+        "4"
+      ]
+    },
+    {
+      "id": "c613",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(34, 8);"
+    },
+    {
+      "id": "c614",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(35, 11);",
+      "options": [
+        "0",
+        "35",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "id": "c615",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(36, 3);"
+    },
+    {
+      "id": "c616",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(37, 6);",
+      "options": [
+        "0",
+        "6",
+        "5",
+        "37"
+      ]
+    },
+    {
+      "id": "c617",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(38, 9);"
+    },
+    {
+      "id": "c618",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(39, 12);",
+      "options": [
+        "12",
+        "39",
+        "0",
+        "11"
+      ]
+    },
+    {
+      "id": "c619",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(40, 4);"
+    },
+    {
+      "id": "c620",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(41, 7);",
+      "options": [
+        "0",
+        "41",
+        "7",
+        "6"
+      ]
+    },
+    {
+      "id": "c621",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(42, 10);"
+    },
+    {
+      "id": "c622",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(43, 2);",
+      "options": [
+        "2",
+        "1",
+        "43",
+        "0"
+      ]
+    },
+    {
+      "id": "c623",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(44, 5);"
+    },
+    {
+      "id": "c624",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(45, 8);",
+      "options": [
+        "7",
+        "8",
+        "45",
+        "0"
+      ]
+    },
+    {
+      "id": "c625",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(46, 11);"
+    },
+    {
+      "id": "c626",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(47, 3);",
+      "options": [
+        "47",
+        "0",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "c627",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(48, 6);"
+    },
+    {
+      "id": "c628",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(49, 9);",
+      "options": [
+        "49",
+        "9",
+        "0",
+        "8"
+      ]
+    },
+    {
+      "id": "c629",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(50, 12);"
+    },
+    {
+      "id": "c630",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(51, 4);",
+      "options": [
+        "4",
+        "3",
+        "51",
+        "0"
+      ]
+    },
+    {
+      "id": "c631",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(52, 7);"
+    },
+    {
+      "id": "c632",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(53, 10);",
+      "options": [
+        "0",
+        "9",
+        "53",
+        "10"
+      ]
+    },
+    {
+      "id": "c633",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(54, 2);"
+    },
+    {
+      "id": "c634",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(55, 5);",
+      "options": [
+        "5",
+        "0",
+        "4",
+        "55"
+      ]
+    },
+    {
+      "id": "c635",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(56, 8);"
+    },
+    {
+      "id": "c636",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(57, 11);",
+      "options": [
+        "11",
+        "0",
+        "57",
+        "10"
+      ]
+    },
+    {
+      "id": "c637",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(58, 3);"
+    },
+    {
+      "id": "c638",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(59, 6);",
+      "options": [
+        "5",
+        "0",
+        "6",
+        "59"
+      ]
+    },
+    {
+      "id": "c639",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(60, 9);"
+    },
+    {
+      "id": "c640",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(61, 12);",
+      "options": [
+        "11",
+        "0",
+        "12",
+        "61"
+      ]
+    },
+    {
+      "id": "c641",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(62, 4);"
+    },
+    {
+      "id": "c642",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(63, 7);",
+      "options": [
+        "0",
+        "63",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "id": "c643",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(64, 10);"
+    },
+    {
+      "id": "c644",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(65, 2);",
+      "options": [
+        "65",
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "c645",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(66, 5);"
+    },
+    {
+      "id": "c646",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(67, 8);",
+      "options": [
+        "7",
+        "67",
+        "0",
+        "8"
+      ]
+    },
+    {
+      "id": "c647",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(68, 11);"
+    },
+    {
+      "id": "c648",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(69, 3);",
+      "options": [
+        "69",
+        "3",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "c649",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(70, 6);"
+    },
+    {
+      "id": "c650",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(71, 9);",
+      "options": [
+        "8",
+        "71",
+        "0",
+        "9"
+      ]
+    },
+    {
+      "id": "c651",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(72, 12);"
+    },
+    {
+      "id": "c652",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(73, 4);",
+      "options": [
+        "4",
+        "73",
+        "3",
+        "0"
+      ]
+    },
+    {
+      "id": "c653",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(74, 7);"
+    },
+    {
+      "id": "c654",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(75, 10);",
+      "options": [
+        "75",
+        "0",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "id": "c655",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(76, 2);"
+    },
+    {
+      "id": "c656",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << min(77, 5);",
+      "options": [
+        "5",
+        "4",
+        "77",
+        "0"
+      ]
+    },
+    {
+      "id": "c657",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << min(78, 8);"
+    },
+    {
+      "id": "c658",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 26 * 26;"
+    },
+    {
+      "id": "c659",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 27 * 27;",
+      "options": [
+        "730",
+        "729",
+        "728",
+        "54"
+      ]
+    },
+    {
+      "id": "c660",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 28 * 28;"
+    },
+    {
+      "id": "c661",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 29 * 29;",
+      "options": [
+        "840",
+        "842",
+        "58",
+        "841"
+      ]
+    },
+    {
+      "id": "c662",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 30 * 30;"
+    },
+    {
+      "id": "c663",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 31 * 31;",
+      "options": [
+        "960",
+        "62",
+        "962",
+        "961"
+      ]
+    },
+    {
+      "id": "c664",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 32 * 32;"
+    },
+    {
+      "id": "c665",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 33 * 33;",
+      "options": [
+        "1090",
+        "1089",
+        "1088",
+        "66"
+      ]
+    },
+    {
+      "id": "c666",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 34 * 34;"
+    },
+    {
+      "id": "c667",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 35 * 35;",
+      "options": [
+        "1225",
+        "70",
+        "1224",
+        "1226"
+      ]
+    },
+    {
+      "id": "c668",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 36 * 36;"
+    },
+    {
+      "id": "c669",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 37 * 37;",
+      "options": [
+        "1369",
+        "1368",
+        "1370",
+        "74"
+      ]
+    },
+    {
+      "id": "c670",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 38 * 38;"
+    },
+    {
+      "id": "c671",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 39 * 39;",
+      "options": [
+        "1520",
+        "1522",
+        "1521",
+        "78"
+      ]
+    },
+    {
+      "id": "c672",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 40 * 40;"
+    },
+    {
+      "id": "c673",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 41 * 41;",
+      "options": [
+        "82",
+        "1680",
+        "1681",
+        "1682"
+      ]
+    },
+    {
+      "id": "c674",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 42 * 42;"
+    },
+    {
+      "id": "c675",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 43 * 43;",
+      "options": [
+        "1849",
+        "1850",
+        "86",
+        "1848"
+      ]
+    },
+    {
+      "id": "c676",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 44 * 44;"
+    },
+    {
+      "id": "c677",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 45 * 45;",
+      "options": [
+        "90",
+        "2024",
+        "2025",
+        "2026"
+      ]
+    },
+    {
+      "id": "c678",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 46 * 46;"
+    },
+    {
+      "id": "c679",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 47 * 47;",
+      "options": [
+        "2210",
+        "2208",
+        "2209",
+        "94"
+      ]
+    },
+    {
+      "id": "c680",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 48 * 48;"
+    },
+    {
+      "id": "c681",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 49 * 49;",
+      "options": [
+        "98",
+        "2400",
+        "2401",
+        "2402"
+      ]
+    },
+    {
+      "id": "c682",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 50 * 50;"
+    },
+    {
+      "id": "c683",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 51 * 51;",
+      "options": [
+        "2601",
+        "2600",
+        "102",
+        "2602"
+      ]
+    },
+    {
+      "id": "c684",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 52 * 52;"
+    },
+    {
+      "id": "c685",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 53 * 53;",
+      "options": [
+        "2808",
+        "2809",
+        "106",
+        "2810"
+      ]
+    },
+    {
+      "id": "c686",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 54 * 54;"
+    },
+    {
+      "id": "c687",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 55 * 55;",
+      "options": [
+        "110",
+        "3024",
+        "3026",
+        "3025"
+      ]
+    },
+    {
+      "id": "c688",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 56 * 56;"
+    },
+    {
+      "id": "c689",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 57 * 57;",
+      "options": [
+        "3250",
+        "3248",
+        "114",
+        "3249"
+      ]
+    },
+    {
+      "id": "c690",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 58 * 58;"
+    },
+    {
+      "id": "c691",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 59 * 59;",
+      "options": [
+        "118",
+        "3480",
+        "3482",
+        "3481"
+      ]
+    },
+    {
+      "id": "c692",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 60 * 60;"
+    },
+    {
+      "id": "c693",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 61 * 61;",
+      "options": [
+        "3721",
+        "122",
+        "3720",
+        "3722"
+      ]
+    },
+    {
+      "id": "c694",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 62 * 62;"
+    },
+    {
+      "id": "c695",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 63 * 63;",
+      "options": [
+        "3968",
+        "126",
+        "3969",
+        "3970"
+      ]
+    },
+    {
+      "id": "c696",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 64 * 64;"
+    },
+    {
+      "id": "c697",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 65 * 65;",
+      "options": [
+        "130",
+        "4225",
+        "4226",
+        "4224"
+      ]
+    },
+    {
+      "id": "c698",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 66 * 66;"
+    },
+    {
+      "id": "c699",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 67 * 67;",
+      "options": [
+        "4489",
+        "134",
+        "4490",
+        "4488"
+      ]
+    },
+    {
+      "id": "c700",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 68 * 68;"
+    },
+    {
+      "id": "c701",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 69 * 69;",
+      "options": [
+        "4761",
+        "4760",
+        "138",
+        "4762"
+      ]
+    },
+    {
+      "id": "c702",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 70 * 70;"
+    },
+    {
+      "id": "c703",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 71 * 71;",
+      "options": [
+        "5041",
+        "142",
+        "5042",
+        "5040"
+      ]
+    },
+    {
+      "id": "c704",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 72 * 72;"
+    },
+    {
+      "id": "c705",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 73 * 73;",
+      "options": [
+        "5328",
+        "5329",
+        "146",
+        "5330"
+      ]
+    },
+    {
+      "id": "c706",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 74 * 74;"
+    },
+    {
+      "id": "c707",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 75 * 75;",
+      "options": [
+        "150",
+        "5626",
+        "5625",
+        "5624"
+      ]
+    },
+    {
+      "id": "c708",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 76 * 76;"
+    },
+    {
+      "id": "c709",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 77 * 77;",
+      "options": [
+        "5928",
+        "5929",
+        "5930",
+        "154"
+      ]
+    },
+    {
+      "id": "c710",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 78 * 78;"
+    },
+    {
+      "id": "c711",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 79 * 79;",
+      "options": [
+        "6241",
+        "6242",
+        "158",
+        "6240"
+      ]
+    },
+    {
+      "id": "c712",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 80 * 80;"
+    },
+    {
+      "id": "c713",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=28; x += 2; cout << x;"
+    },
+    {
+      "id": "c714",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=29; x += 5; cout << x;",
+      "options": [
+        "35",
+        "33",
+        "145",
+        "34"
+      ]
+    },
+    {
+      "id": "c715",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=30; x += 8; cout << x;"
+    },
+    {
+      "id": "c716",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=31; x += 11; cout << x;",
+      "options": [
+        "41",
+        "42",
+        "43",
+        "341"
+      ]
+    },
+    {
+      "id": "c717",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=32; x += 3; cout << x;"
+    },
+    {
+      "id": "c718",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=33; x += 6; cout << x;",
+      "options": [
+        "39",
+        "198",
+        "38",
+        "40"
+      ]
+    },
+    {
+      "id": "c719",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=34; x += 9; cout << x;"
+    },
+    {
+      "id": "c720",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=35; x += 12; cout << x;",
+      "options": [
+        "46",
+        "47",
+        "420",
+        "48"
+      ]
+    },
+    {
+      "id": "c721",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=36; x += 4; cout << x;"
+    },
+    {
+      "id": "c722",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=37; x += 7; cout << x;",
+      "options": [
+        "259",
+        "45",
+        "44",
+        "43"
+      ]
+    },
+    {
+      "id": "c723",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=38; x += 10; cout << x;"
+    },
+    {
+      "id": "c724",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=39; x += 2; cout << x;",
+      "options": [
+        "42",
+        "40",
+        "41",
+        "78"
+      ]
+    },
+    {
+      "id": "c725",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=40; x += 5; cout << x;"
+    },
+    {
+      "id": "c726",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=41; x += 8; cout << x;",
+      "options": [
+        "49",
+        "328",
+        "50",
+        "48"
+      ]
+    },
+    {
+      "id": "c727",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=42; x += 11; cout << x;"
+    },
+    {
+      "id": "c728",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=43; x += 3; cout << x;",
+      "options": [
+        "45",
+        "46",
+        "129",
+        "47"
+      ]
+    },
+    {
+      "id": "c729",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=44; x += 6; cout << x;"
+    },
+    {
+      "id": "c730",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=45; x += 9; cout << x;",
+      "options": [
+        "55",
+        "405",
+        "54",
+        "53"
+      ]
+    },
+    {
+      "id": "c731",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=46; x += 12; cout << x;"
+    },
+    {
+      "id": "c732",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=47; x += 4; cout << x;",
+      "options": [
+        "50",
+        "51",
+        "52",
+        "188"
+      ]
+    },
+    {
+      "id": "c733",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=48; x += 7; cout << x;"
+    },
+    {
+      "id": "c734",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=49; x += 10; cout << x;",
+      "options": [
+        "59",
+        "60",
+        "58",
+        "490"
+      ]
+    },
+    {
+      "id": "c735",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=50; x += 2; cout << x;"
+    },
+    {
+      "id": "c736",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=51; x += 5; cout << x;",
+      "options": [
+        "56",
+        "55",
+        "57",
+        "255"
+      ]
+    },
+    {
+      "id": "c737",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=52; x += 8; cout << x;"
+    },
+    {
+      "id": "c738",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=53; x += 11; cout << x;",
+      "options": [
+        "64",
+        "63",
+        "65",
+        "583"
+      ]
+    },
+    {
+      "id": "c739",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=54; x += 3; cout << x;"
+    },
+    {
+      "id": "c740",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=55; x += 6; cout << x;",
+      "options": [
+        "61",
+        "60",
+        "62",
+        "330"
+      ]
+    },
+    {
+      "id": "c741",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=56; x += 9; cout << x;"
+    },
+    {
+      "id": "c742",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=57; x += 12; cout << x;",
+      "options": [
+        "68",
+        "69",
+        "70",
+        "684"
+      ]
+    },
+    {
+      "id": "c743",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=58; x += 4; cout << x;"
+    },
+    {
+      "id": "c744",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=59; x += 7; cout << x;",
+      "options": [
+        "65",
+        "413",
+        "67",
+        "66"
+      ]
+    },
+    {
+      "id": "c745",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=60; x += 10; cout << x;"
+    },
+    {
+      "id": "c746",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=61; x += 2; cout << x;",
+      "options": [
+        "64",
+        "63",
+        "122",
+        "62"
+      ]
+    },
+    {
+      "id": "c747",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=62; x += 5; cout << x;"
+    },
+    {
+      "id": "c748",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=63; x += 8; cout << x;",
+      "options": [
+        "72",
+        "504",
+        "71",
+        "70"
+      ]
+    },
+    {
+      "id": "c749",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=64; x += 11; cout << x;"
+    },
+    {
+      "id": "c750",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=65; x += 3; cout << x;",
+      "options": [
+        "69",
+        "68",
+        "67",
+        "195"
+      ]
+    },
+    {
+      "id": "c751",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=66; x += 6; cout << x;"
+    },
+    {
+      "id": "c752",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=67; x += 9; cout << x;",
+      "options": [
+        "77",
+        "76",
+        "603",
+        "75"
+      ]
+    },
+    {
+      "id": "c753",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=68; x += 12; cout << x;"
+    },
+    {
+      "id": "c754",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=69; x += 4; cout << x;",
+      "options": [
+        "276",
+        "72",
+        "73",
+        "74"
+      ]
+    },
+    {
+      "id": "c755",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=70; x += 7; cout << x;"
+    },
+    {
+      "id": "c756",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=71; x += 10; cout << x;",
+      "options": [
+        "80",
+        "82",
+        "81",
+        "710"
+      ]
+    },
+    {
+      "id": "c757",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=72; x += 2; cout << x;"
+    },
+    {
+      "id": "c758",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=73; x += 5; cout << x;",
+      "options": [
+        "79",
+        "78",
+        "77",
+        "365"
+      ]
+    },
+    {
+      "id": "c759",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=74; x += 8; cout << x;"
+    },
+    {
+      "id": "c760",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=75; x += 11; cout << x;",
+      "options": [
+        "825",
+        "86",
+        "85",
+        "87"
+      ]
+    },
+    {
+      "id": "c761",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=76; x += 3; cout << x;"
+    },
+    {
+      "id": "c762",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=77; x += 6; cout << x;",
+      "options": [
+        "83",
+        "82",
+        "462",
+        "84"
+      ]
+    },
+    {
+      "id": "c763",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=78; x += 9; cout << x;"
+    },
+    {
+      "id": "c764",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=79; x += 12; cout << x;",
+      "options": [
+        "91",
+        "948",
+        "90",
+        "92"
+      ]
+    },
+    {
+      "id": "c765",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=80; x += 4; cout << x;"
+    },
+    {
+      "id": "c766",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nint x=81; x += 7; cout << x;",
+      "options": [
+        "89",
+        "87",
+        "88",
+        "567"
+      ]
+    },
+    {
+      "id": "c767",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nint x=82; x += 10; cout << x;"
+    },
+    {
+      "id": "c768",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (30 > 3);"
+    },
+    {
+      "id": "c769",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (31 > 6);",
+      "options": [
+        "0",
+        "true",
+        "false",
+        "1"
+      ]
+    },
+    {
+      "id": "c770",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (32 > 9);"
+    },
+    {
+      "id": "c771",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (33 > 12);",
+      "options": [
+        "1",
+        "false",
+        "true",
+        "0"
+      ]
+    },
+    {
+      "id": "c772",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (34 > 4);"
+    },
+    {
+      "id": "c773",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (35 > 7);",
+      "options": [
+        "false",
+        "true",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "c774",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (36 > 10);"
+    },
+    {
+      "id": "c775",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (37 > 2);",
+      "options": [
+        "1",
+        "false",
+        "0",
+        "true"
+      ]
+    },
+    {
+      "id": "c776",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (38 > 5);"
+    },
+    {
+      "id": "c777",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (39 > 8);",
+      "options": [
+        "false",
+        "true",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "c778",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (40 > 11);"
+    },
+    {
+      "id": "c779",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (42 > 6);"
+    },
+    {
+      "id": "c780",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (43 > 9);",
+      "options": [
+        "0",
+        "true",
+        "1",
+        "false"
+      ]
+    },
+    {
+      "id": "c781",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (44 > 12);"
+    },
+    {
+      "id": "c782",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (45 > 4);",
+      "options": [
+        "true",
+        "1",
+        "false",
+        "0"
+      ]
+    },
+    {
+      "id": "c783",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (46 > 7);"
+    },
+    {
+      "id": "c784",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (47 > 10);",
+      "options": [
+        "true",
+        "0",
+        "false",
+        "1"
+      ]
+    },
+    {
+      "id": "c785",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (48 > 2);"
+    },
+    {
+      "id": "c786",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (49 > 5);",
+      "options": [
+        "false",
+        "true",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "c787",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (50 > 8);"
+    },
+    {
+      "id": "c788",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (51 > 11);",
+      "options": [
+        "false",
+        "1",
+        "true",
+        "0"
+      ]
+    },
+    {
+      "id": "c789",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (52 > 3);"
+    },
+    {
+      "id": "c790",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (53 > 6);",
+      "options": [
+        "false",
+        "0",
+        "true",
+        "1"
+      ]
+    },
+    {
+      "id": "c791",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (54 > 9);"
+    },
+    {
+      "id": "c792",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (55 > 12);",
+      "options": [
+        "true",
+        "false",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "c793",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (56 > 4);"
+    },
+    {
+      "id": "c794",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (57 > 7);",
+      "options": [
+        "false",
+        "0",
+        "true",
+        "1"
+      ]
+    },
+    {
+      "id": "c795",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (58 > 10);"
+    },
+    {
+      "id": "c796",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (59 > 2);",
+      "options": [
+        "0",
+        "false",
+        "true",
+        "1"
+      ]
+    },
+    {
+      "id": "c797",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (60 > 5);"
+    },
+    {
+      "id": "c798",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (61 > 8);",
+      "options": [
+        "false",
+        "0",
+        "1",
+        "true"
+      ]
+    },
+    {
+      "id": "c799",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (62 > 11);"
+    },
+    {
+      "id": "c800",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (63 > 3);",
+      "options": [
+        "1",
+        "true",
+        "false",
+        "0"
+      ]
+    },
+    {
+      "id": "c801",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (64 > 6);"
+    },
+    {
+      "id": "c802",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (65 > 9);",
+      "options": [
+        "false",
+        "0",
+        "true",
+        "1"
+      ]
+    },
+    {
+      "id": "c803",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (66 > 12);"
+    },
+    {
+      "id": "c804",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (67 > 4);",
+      "options": [
+        "0",
+        "1",
+        "true",
+        "false"
+      ]
+    },
+    {
+      "id": "c805",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (68 > 7);"
+    },
+    {
+      "id": "c806",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (69 > 10);",
+      "options": [
+        "false",
+        "true",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "c807",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (70 > 2);"
+    },
+    {
+      "id": "c808",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (71 > 5);",
+      "options": [
+        "true",
+        "false",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "c809",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (72 > 8);"
+    },
+    {
+      "id": "c810",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (73 > 11);",
+      "options": [
+        "0",
+        "1",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "id": "c811",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (74 > 3);"
+    },
+    {
+      "id": "c812",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (75 > 6);",
+      "options": [
+        "0",
+        "true",
+        "false",
+        "1"
+      ]
+    },
+    {
+      "id": "c813",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (76 > 9);"
+    },
+    {
+      "id": "c814",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (77 > 12);",
+      "options": [
+        "true",
+        "0",
+        "false",
+        "1"
+      ]
+    },
+    {
+      "id": "c815",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (78 > 4);"
+    },
+    {
+      "id": "c816",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (79 > 7);",
+      "options": [
+        "0",
+        "false",
+        "1",
+        "true"
+      ]
+    },
+    {
+      "id": "c817",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (80 > 10);"
+    },
+    {
+      "id": "c818",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (81 > 2);",
+      "options": [
+        "0",
+        "false",
+        "true",
+        "1"
+      ]
+    },
+    {
+      "id": "c819",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (82 > 5);"
+    },
+    {
+      "id": "c820",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (83 > 8);",
+      "options": [
+        "true",
+        "1",
+        "0",
+        "false"
+      ]
+    },
+    {
+      "id": "c821",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (84 > 11);"
+    },
+    {
+      "id": "c822",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (32 + 4) * 2;"
+    },
+    {
+      "id": "c823",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (33 + 7) * 2;",
+      "options": [
+        "40",
+        "81",
+        "备选3",
+        "80"
+      ]
+    },
+    {
+      "id": "c824",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (34 + 10) * 2;"
+    },
+    {
+      "id": "c825",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (35 + 2) * 2;",
+      "options": [
+        "备选3",
+        "75",
+        "37",
+        "74"
+      ]
+    },
+    {
+      "id": "c826",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (36 + 5) * 2;"
+    },
+    {
+      "id": "c827",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (37 + 8) * 2;",
+      "options": [
+        "备选3",
+        "91",
+        "45",
+        "90"
+      ]
+    },
+    {
+      "id": "c828",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (38 + 11) * 2;"
+    },
+    {
+      "id": "c829",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (39 + 3) * 2;",
+      "options": [
+        "84",
+        "备选3",
+        "85",
+        "42"
+      ]
+    },
+    {
+      "id": "c830",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (40 + 6) * 2;"
+    },
+    {
+      "id": "c831",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (41 + 9) * 2;",
+      "options": [
+        "101",
+        "100",
+        "备选3",
+        "50"
+      ]
+    },
+    {
+      "id": "c832",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (42 + 12) * 2;"
+    },
+    {
+      "id": "c833",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (43 + 4) * 2;",
+      "options": [
+        "95",
+        "47",
+        "备选3",
+        "94"
+      ]
+    },
+    {
+      "id": "c834",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (44 + 7) * 2;"
+    },
+    {
+      "id": "c835",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (45 + 10) * 2;",
+      "options": [
+        "备选3",
+        "55",
+        "110",
+        "111"
+      ]
+    },
+    {
+      "id": "c836",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (46 + 2) * 2;"
+    },
+    {
+      "id": "c837",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (47 + 5) * 2;",
+      "options": [
+        "备选3",
+        "52",
+        "104",
+        "105"
+      ]
+    },
+    {
+      "id": "c838",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (48 + 8) * 2;"
+    },
+    {
+      "id": "c839",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (49 + 11) * 2;",
+      "options": [
+        "121",
+        "备选3",
+        "120",
+        "60"
+      ]
+    },
+    {
+      "id": "c840",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (50 + 3) * 2;"
+    },
+    {
+      "id": "c841",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (51 + 6) * 2;",
+      "options": [
+        "115",
+        "114",
+        "57",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c842",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (52 + 9) * 2;"
+    },
+    {
+      "id": "c843",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (53 + 12) * 2;",
+      "options": [
+        "130",
+        "65",
+        "131",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c844",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (54 + 4) * 2;"
+    },
+    {
+      "id": "c845",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (55 + 7) * 2;",
+      "options": [
+        "124",
+        "125",
+        "62",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c846",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (56 + 10) * 2;"
+    },
+    {
+      "id": "c847",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (57 + 2) * 2;",
+      "options": [
+        "119",
+        "118",
+        "备选3",
+        "59"
+      ]
+    },
+    {
+      "id": "c848",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (58 + 5) * 2;"
+    },
+    {
+      "id": "c849",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (59 + 8) * 2;",
+      "options": [
+        "67",
+        "135",
+        "备选3",
+        "134"
+      ]
+    },
+    {
+      "id": "c850",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (60 + 11) * 2;"
+    },
+    {
+      "id": "c851",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (61 + 3) * 2;",
+      "options": [
+        "128",
+        "129",
+        "备选3",
+        "64"
+      ]
+    },
+    {
+      "id": "c852",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (62 + 6) * 2;"
+    },
+    {
+      "id": "c853",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (63 + 9) * 2;",
+      "options": [
+        "145",
+        "备选3",
+        "72",
+        "144"
+      ]
+    },
+    {
+      "id": "c854",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (64 + 12) * 2;"
+    },
+    {
+      "id": "c855",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (65 + 4) * 2;",
+      "options": [
+        "139",
+        "69",
+        "138",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c856",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (66 + 7) * 2;"
+    },
+    {
+      "id": "c857",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (67 + 10) * 2;",
+      "options": [
+        "77",
+        "备选3",
+        "155",
+        "154"
+      ]
+    },
+    {
+      "id": "c858",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (68 + 2) * 2;"
+    },
+    {
+      "id": "c859",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (69 + 5) * 2;",
+      "options": [
+        "备选3",
+        "149",
+        "74",
+        "148"
+      ]
+    },
+    {
+      "id": "c860",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (70 + 8) * 2;"
+    },
+    {
+      "id": "c861",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (71 + 11) * 2;",
+      "options": [
+        "165",
+        "164",
+        "82",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c862",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (72 + 3) * 2;"
+    },
+    {
+      "id": "c863",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (73 + 6) * 2;",
+      "options": [
+        "备选3",
+        "158",
+        "79",
+        "159"
+      ]
+    },
+    {
+      "id": "c864",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (74 + 9) * 2;"
+    },
+    {
+      "id": "c865",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (75 + 12) * 2;",
+      "options": [
+        "175",
+        "174",
+        "87",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c866",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (76 + 4) * 2;"
+    },
+    {
+      "id": "c867",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (77 + 7) * 2;",
+      "options": [
+        "169",
+        "84",
+        "备选3",
+        "168"
+      ]
+    },
+    {
+      "id": "c868",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (78 + 10) * 2;"
+    },
+    {
+      "id": "c869",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (79 + 2) * 2;",
+      "options": [
+        "备选3",
+        "162",
+        "81",
+        "163"
+      ]
+    },
+    {
+      "id": "c870",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (80 + 5) * 2;"
+    },
+    {
+      "id": "c871",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (81 + 8) * 2;",
+      "options": [
+        "89",
+        "178",
+        "备选3",
+        "179"
+      ]
+    },
+    {
+      "id": "c872",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (82 + 11) * 2;"
+    },
+    {
+      "id": "c873",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (83 + 3) * 2;",
+      "options": [
+        "172",
+        "173",
+        "备选3",
+        "86"
+      ]
+    },
+    {
+      "id": "c874",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (84 + 6) * 2;"
+    },
+    {
+      "id": "c875",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (85 + 9) * 2;",
+      "options": [
+        "94",
+        "188",
+        "189",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c876",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (86 + 12) * 2;"
+    },
+    {
+      "id": "c877",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(34 - 5);"
+    },
+    {
+      "id": "c878",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(35 - 8);",
+      "options": [
+        "28",
+        "27",
+        "-27",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c879",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(36 - 11);"
+    },
+    {
+      "id": "c880",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(37 - 3);",
+      "options": [
+        "备选3",
+        "34",
+        "35",
+        "-34"
+      ]
+    },
+    {
+      "id": "c881",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(38 - 6);"
+    },
+    {
+      "id": "c882",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(39 - 9);",
+      "options": [
+        "-30",
+        "30",
+        "备选3",
+        "31"
+      ]
+    },
+    {
+      "id": "c883",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(40 - 12);"
+    },
+    {
+      "id": "c884",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(41 - 4);",
+      "options": [
+        "备选3",
+        "-37",
+        "38",
+        "37"
+      ]
+    },
+    {
+      "id": "c885",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(42 - 7);"
+    },
+    {
+      "id": "c886",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(43 - 10);",
+      "options": [
+        "备选3",
+        "33",
+        "-33",
+        "34"
+      ]
+    },
+    {
+      "id": "c887",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(44 - 2);"
+    },
+    {
+      "id": "c888",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(45 - 5);",
+      "options": [
+        "备选3",
+        "-40",
+        "41",
+        "40"
+      ]
+    },
+    {
+      "id": "c889",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(46 - 8);"
+    },
+    {
+      "id": "c890",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(47 - 11);",
+      "options": [
+        "37",
+        "备选3",
+        "36",
+        "-36"
+      ]
+    },
+    {
+      "id": "c891",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(48 - 3);"
+    },
+    {
+      "id": "c892",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(49 - 6);",
+      "options": [
+        "44",
+        "43",
+        "备选3",
+        "-43"
+      ]
+    },
+    {
+      "id": "c893",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(50 - 9);"
+    },
+    {
+      "id": "c894",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(51 - 12);",
+      "options": [
+        "39",
+        "备选3",
+        "40",
+        "-39"
+      ]
+    },
+    {
+      "id": "c895",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(52 - 4);"
+    },
+    {
+      "id": "c896",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(53 - 7);",
+      "options": [
+        "备选3",
+        "47",
+        "46",
+        "-46"
+      ]
+    },
+    {
+      "id": "c897",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(54 - 10);"
+    },
+    {
+      "id": "c898",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(55 - 2);",
+      "options": [
+        "备选3",
+        "54",
+        "-53",
+        "53"
+      ]
+    },
+    {
+      "id": "c899",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(56 - 5);"
+    },
+    {
+      "id": "c900",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(57 - 8);",
+      "options": [
+        "50",
+        "-49",
+        "备选3",
+        "49"
+      ]
+    },
+    {
+      "id": "c901",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(58 - 11);"
+    },
+    {
+      "id": "c902",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(59 - 3);",
+      "options": [
+        "-56",
+        "57",
+        "56",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c903",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(60 - 6);"
+    },
+    {
+      "id": "c904",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(61 - 9);",
+      "options": [
+        "52",
+        "-52",
+        "备选3",
+        "53"
+      ]
+    },
+    {
+      "id": "c905",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(62 - 12);"
+    },
+    {
+      "id": "c906",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(63 - 4);",
+      "options": [
+        "备选3",
+        "59",
+        "60",
+        "-59"
+      ]
+    },
+    {
+      "id": "c907",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(64 - 7);"
+    },
+    {
+      "id": "c908",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(65 - 10);",
+      "options": [
+        "55",
+        "56",
+        "-55",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c909",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(66 - 2);"
+    },
+    {
+      "id": "c910",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(67 - 5);",
+      "options": [
+        "63",
+        "62",
+        "备选3",
+        "-62"
+      ]
+    },
+    {
+      "id": "c911",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(68 - 8);"
+    },
+    {
+      "id": "c912",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(69 - 11);",
+      "options": [
+        "-58",
+        "59",
+        "58",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c913",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(70 - 3);"
+    },
+    {
+      "id": "c914",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(71 - 6);",
+      "options": [
+        "-65",
+        "备选3",
+        "65",
+        "66"
+      ]
+    },
+    {
+      "id": "c915",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(72 - 9);"
+    },
+    {
+      "id": "c916",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(73 - 12);",
+      "options": [
+        "备选3",
+        "-61",
+        "62",
+        "61"
+      ]
+    },
+    {
+      "id": "c917",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(74 - 4);"
+    },
+    {
+      "id": "c918",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(75 - 7);",
+      "options": [
+        "69",
+        "68",
+        "-68",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c919",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(76 - 10);"
+    },
+    {
+      "id": "c920",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(77 - 2);",
+      "options": [
+        "-75",
+        "75",
+        "备选3",
+        "76"
+      ]
+    },
+    {
+      "id": "c921",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(78 - 5);"
+    },
+    {
+      "id": "c922",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(79 - 8);",
+      "options": [
+        "71",
+        "72",
+        "-71",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c923",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(80 - 11);"
+    },
+    {
+      "id": "c924",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(81 - 3);",
+      "options": [
+        "79",
+        "78",
+        "备选3",
+        "-78"
+      ]
+    },
+    {
+      "id": "c925",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(82 - 6);"
+    },
+    {
+      "id": "c926",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(83 - 9);",
+      "options": [
+        "备选3",
+        "-74",
+        "75",
+        "74"
+      ]
+    },
+    {
+      "id": "c927",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(84 - 12);"
+    },
+    {
+      "id": "c928",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(85 - 4);",
+      "options": [
+        "备选3",
+        "-81",
+        "82",
+        "81"
+      ]
+    },
+    {
+      "id": "c929",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(86 - 7);"
+    },
+    {
+      "id": "c930",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << abs(87 - 10);",
+      "options": [
+        "77",
+        "-77",
+        "78",
+        "备选3"
+      ]
+    },
+    {
+      "id": "c931",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << abs(88 - 2);"
+    },
+    {
+      "id": "c932",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 36 - 6;"
+    },
+    {
+      "id": "c933",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 37 - 9;",
+      "options": [
+        "28",
+        "29",
+        "-28",
+        "46"
+      ]
+    },
+    {
+      "id": "c934",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 38 - 12;"
+    },
+    {
+      "id": "c935",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 39 - 4;",
+      "options": [
+        "35",
+        "-35",
+        "36",
+        "43"
+      ]
+    },
+    {
+      "id": "c936",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 40 - 7;"
+    },
+    {
+      "id": "c937",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 41 - 10;",
+      "options": [
+        "-31",
+        "32",
+        "51",
+        "31"
+      ]
+    },
+    {
+      "id": "c938",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 42 - 2;"
+    },
+    {
+      "id": "c939",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 43 - 5;",
+      "options": [
+        "39",
+        "-38",
+        "48",
+        "38"
+      ]
+    },
+    {
+      "id": "c940",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 44 - 8;"
+    },
+    {
+      "id": "c941",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 45 - 11;",
+      "options": [
+        "-34",
+        "56",
+        "34",
+        "35"
+      ]
+    },
+    {
+      "id": "c942",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 46 - 3;"
+    },
+    {
+      "id": "c943",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 47 - 6;",
+      "options": [
+        "-41",
+        "42",
+        "41",
+        "53"
+      ]
+    },
+    {
+      "id": "c944",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 48 - 9;"
+    },
+    {
+      "id": "c945",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 49 - 12;",
+      "options": [
+        "38",
+        "61",
+        "-37",
+        "37"
+      ]
+    },
+    {
+      "id": "c946",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 50 - 4;"
+    },
+    {
+      "id": "c947",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 51 - 7;",
+      "options": [
+        "-44",
+        "58",
+        "44",
+        "45"
+      ]
+    },
+    {
+      "id": "c948",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 52 - 10;"
+    },
+    {
+      "id": "c949",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 53 - 2;",
+      "options": [
+        "-51",
+        "51",
+        "55",
+        "52"
+      ]
+    },
+    {
+      "id": "c950",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 54 - 5;"
+    },
+    {
+      "id": "c951",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 55 - 8;",
+      "options": [
+        "63",
+        "47",
+        "-47",
+        "48"
+      ]
+    },
+    {
+      "id": "c952",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 56 - 11;"
+    },
+    {
+      "id": "c953",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 57 - 3;",
+      "options": [
+        "54",
+        "55",
+        "-54",
+        "60"
+      ]
+    },
+    {
+      "id": "c954",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 58 - 6;"
+    },
+    {
+      "id": "c955",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 59 - 9;",
+      "options": [
+        "-50",
+        "51",
+        "68",
+        "50"
+      ]
+    },
+    {
+      "id": "c956",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 60 - 12;"
+    },
+    {
+      "id": "c957",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 61 - 4;",
+      "options": [
+        "58",
+        "65",
+        "-57",
+        "57"
+      ]
+    },
+    {
+      "id": "c958",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 62 - 7;"
+    },
+    {
+      "id": "c959",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 63 - 10;",
+      "options": [
+        "53",
+        "54",
+        "73",
+        "-53"
+      ]
+    },
+    {
+      "id": "c960",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 64 - 2;"
+    },
+    {
+      "id": "c961",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 65 - 5;",
+      "options": [
+        "-60",
+        "70",
+        "61",
+        "60"
+      ]
+    },
+    {
+      "id": "c962",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 66 - 8;"
+    },
+    {
+      "id": "c963",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 67 - 11;",
+      "options": [
+        "56",
+        "57",
+        "-56",
+        "78"
+      ]
+    },
+    {
+      "id": "c964",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 68 - 3;"
+    },
+    {
+      "id": "c965",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 69 - 6;",
+      "options": [
+        "-63",
+        "63",
+        "75",
+        "64"
+      ]
+    },
+    {
+      "id": "c966",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 70 - 9;"
+    },
+    {
+      "id": "c967",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 71 - 12;",
+      "options": [
+        "60",
+        "59",
+        "-59",
+        "83"
+      ]
+    },
+    {
+      "id": "c968",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 72 - 4;"
+    },
+    {
+      "id": "c969",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 73 - 7;",
+      "options": [
+        "67",
+        "-66",
+        "66",
+        "80"
+      ]
+    },
+    {
+      "id": "c970",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 74 - 10;"
+    },
+    {
+      "id": "c971",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 75 - 2;",
+      "options": [
+        "-73",
+        "77",
+        "74",
+        "73"
+      ]
+    },
+    {
+      "id": "c972",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 76 - 5;"
+    },
+    {
+      "id": "c973",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 77 - 8;",
+      "options": [
+        "-69",
+        "69",
+        "70",
+        "85"
+      ]
+    },
+    {
+      "id": "c974",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 78 - 11;"
+    },
+    {
+      "id": "c975",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 79 - 3;",
+      "options": [
+        "77",
+        "76",
+        "-76",
+        "82"
+      ]
+    },
+    {
+      "id": "c976",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 80 - 6;"
+    },
+    {
+      "id": "c977",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 81 - 9;",
+      "options": [
+        "72",
+        "90",
+        "73",
+        "-72"
+      ]
+    },
+    {
+      "id": "c978",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 82 - 12;"
+    },
+    {
+      "id": "c979",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 83 - 4;",
+      "options": [
+        "80",
+        "87",
+        "79",
+        "-79"
+      ]
+    },
+    {
+      "id": "c980",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 84 - 7;"
+    },
+    {
+      "id": "c981",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 85 - 10;",
+      "options": [
+        "75",
+        "76",
+        "-75",
+        "95"
+      ]
+    },
+    {
+      "id": "c982",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 86 - 2;"
+    },
+    {
+      "id": "c983",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 87 - 5;",
+      "options": [
+        "83",
+        "82",
+        "92",
+        "-82"
+      ]
+    },
+    {
+      "id": "c984",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 88 - 8;"
+    },
+    {
+      "id": "c985",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 89 - 11;",
+      "options": [
+        "78",
+        "100",
+        "79",
+        "-78"
+      ]
+    },
+    {
+      "id": "c986",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 90 - 3;"
+    },
+    {
+      "id": "c987",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 38 + 7 * 2;"
+    },
+    {
+      "id": "c988",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 39 + 10 * 2;",
+      "options": [
+        "59",
+        "60",
+        "98",
+        "49"
+      ]
+    },
+    {
+      "id": "c989",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 40 + 2 * 2;"
+    },
+    {
+      "id": "c990",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 41 + 5 * 2;",
+      "options": [
+        "46",
+        "51",
+        "92",
+        "52"
+      ]
+    },
+    {
+      "id": "c991",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 42 + 8 * 2;"
+    },
+    {
+      "id": "c992",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 43 + 11 * 2;",
+      "options": [
+        "54",
+        "108",
+        "66",
+        "65"
+      ]
+    },
+    {
+      "id": "c993",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 44 + 3 * 2;"
+    },
+    {
+      "id": "c994",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 45 + 6 * 2;",
+      "options": [
+        "57",
+        "51",
+        "58",
+        "102"
+      ]
+    },
+    {
+      "id": "c995",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 46 + 9 * 2;"
+    },
+    {
+      "id": "c996",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 47 + 12 * 2;",
+      "options": [
+        "71",
+        "118",
+        "59",
+        "72"
+      ]
+    },
+    {
+      "id": "c997",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 48 + 4 * 2;"
+    },
+    {
+      "id": "c998",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 49 + 7 * 2;",
+      "options": [
+        "63",
+        "112",
+        "64",
+        "56"
+      ]
+    },
+    {
+      "id": "c999",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 50 + 10 * 2;"
+    },
+    {
+      "id": "c1000",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 51 + 2 * 2;",
+      "options": [
+        "106",
+        "53",
+        "56",
+        "55"
+      ]
+    },
+    {
+      "id": "c1001",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 52 + 5 * 2;"
+    },
+    {
+      "id": "c1002",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 53 + 8 * 2;",
+      "options": [
+        "122",
+        "69",
+        "61",
+        "70"
+      ]
+    },
+    {
+      "id": "c1003",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 54 + 11 * 2;"
+    },
+    {
+      "id": "c1004",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 55 + 3 * 2;",
+      "options": [
+        "58",
+        "61",
+        "116",
+        "62"
+      ]
+    },
+    {
+      "id": "c1005",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 56 + 6 * 2;"
+    },
+    {
+      "id": "c1006",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 57 + 9 * 2;",
+      "options": [
+        "75",
+        "132",
+        "66",
+        "76"
+      ]
+    },
+    {
+      "id": "c1007",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 58 + 12 * 2;"
+    },
+    {
+      "id": "c1008",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 59 + 4 * 2;",
+      "options": [
+        "63",
+        "68",
+        "126",
+        "67"
+      ]
+    },
+    {
+      "id": "c1009",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 60 + 7 * 2;"
+    },
+    {
+      "id": "c1010",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 61 + 10 * 2;",
+      "options": [
+        "82",
+        "142",
+        "81",
+        "71"
+      ]
+    },
+    {
+      "id": "c1011",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 62 + 2 * 2;"
+    },
+    {
+      "id": "c1012",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 63 + 5 * 2;",
+      "options": [
+        "74",
+        "136",
+        "68",
+        "73"
+      ]
+    },
+    {
+      "id": "c1013",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 64 + 8 * 2;"
+    },
+    {
+      "id": "c1014",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 65 + 11 * 2;",
+      "options": [
+        "87",
+        "88",
+        "152",
+        "76"
+      ]
+    },
+    {
+      "id": "c1015",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 66 + 3 * 2;"
+    },
+    {
+      "id": "c1016",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 67 + 6 * 2;",
+      "options": [
+        "73",
+        "80",
+        "79",
+        "146"
+      ]
+    },
+    {
+      "id": "c1017",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 68 + 9 * 2;"
+    },
+    {
+      "id": "c1018",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 69 + 12 * 2;",
+      "options": [
+        "162",
+        "94",
+        "81",
+        "93"
+      ]
+    },
+    {
+      "id": "c1019",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 70 + 4 * 2;"
+    },
+    {
+      "id": "c1020",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 71 + 7 * 2;",
+      "options": [
+        "78",
+        "86",
+        "156",
+        "85"
+      ]
+    },
+    {
+      "id": "c1021",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 72 + 10 * 2;"
+    },
+    {
+      "id": "c1022",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 73 + 2 * 2;",
+      "options": [
+        "150",
+        "77",
+        "75",
+        "78"
+      ]
+    },
+    {
+      "id": "c1023",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 74 + 5 * 2;"
+    },
+    {
+      "id": "c1024",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 75 + 8 * 2;",
+      "options": [
+        "91",
+        "166",
+        "92",
+        "83"
+      ]
+    },
+    {
+      "id": "c1025",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 76 + 11 * 2;"
+    },
+    {
+      "id": "c1026",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 77 + 3 * 2;",
+      "options": [
+        "160",
+        "80",
+        "84",
+        "83"
+      ]
+    },
+    {
+      "id": "c1027",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 78 + 6 * 2;"
+    },
+    {
+      "id": "c1028",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 79 + 9 * 2;",
+      "options": [
+        "176",
+        "88",
+        "97",
+        "98"
+      ]
+    },
+    {
+      "id": "c1029",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 80 + 12 * 2;"
+    },
+    {
+      "id": "c1030",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 81 + 4 * 2;",
+      "options": [
+        "170",
+        "85",
+        "89",
+        "90"
+      ]
+    },
+    {
+      "id": "c1031",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 82 + 7 * 2;"
+    },
+    {
+      "id": "c1032",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 83 + 10 * 2;",
+      "options": [
+        "186",
+        "103",
+        "93",
+        "104"
+      ]
+    },
+    {
+      "id": "c1033",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 84 + 2 * 2;"
+    },
+    {
+      "id": "c1034",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 85 + 5 * 2;",
+      "options": [
+        "180",
+        "90",
+        "95",
+        "96"
+      ]
+    },
+    {
+      "id": "c1035",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 86 + 8 * 2;"
+    },
+    {
+      "id": "c1036",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 87 + 11 * 2;",
+      "options": [
+        "98",
+        "109",
+        "110",
+        "196"
+      ]
+    },
+    {
+      "id": "c1037",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 88 + 3 * 2;"
+    },
+    {
+      "id": "c1038",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 89 + 6 * 2;",
+      "options": [
+        "95",
+        "102",
+        "190",
+        "101"
+      ]
+    },
+    {
+      "id": "c1039",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 90 + 9 * 2;"
+    },
+    {
+      "id": "c1040",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 91 + 12 * 2;",
+      "options": [
+        "116",
+        "103",
+        "115",
+        "206"
+      ]
+    },
+    {
+      "id": "c1041",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 92 + 4 * 2;"
+    },
+    {
+      "id": "c1042",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 40 * 2 + 8;"
+    },
+    {
+      "id": "c1043",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 41 * 2 + 11;",
+      "options": [
+        "94",
+        "71",
+        "63",
+        "93"
+      ]
+    },
+    {
+      "id": "c1044",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 42 * 2 + 3;"
+    },
+    {
+      "id": "c1045",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 43 * 2 + 6;",
+      "options": [
+        "80",
+        "55",
+        "93",
+        "92"
+      ]
+    },
+    {
+      "id": "c1046",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 44 * 2 + 9;"
+    },
+    {
+      "id": "c1047",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 45 * 2 + 12;",
+      "options": [
+        "102",
+        "103",
+        "69",
+        "78"
+      ]
+    },
+    {
+      "id": "c1048",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 46 * 2 + 4;"
+    },
+    {
+      "id": "c1049",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 47 * 2 + 7;",
+      "options": [
+        "87",
+        "102",
+        "61",
+        "101"
+      ]
+    },
+    {
+      "id": "c1050",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 48 * 2 + 10;"
+    },
+    {
+      "id": "c1051",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 49 * 2 + 2;",
+      "options": [
+        "101",
+        "100",
+        "96",
+        "53"
+      ]
+    },
+    {
+      "id": "c1052",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 50 * 2 + 5;"
+    },
+    {
+      "id": "c1053",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 51 * 2 + 8;",
+      "options": [
+        "67",
+        "111",
+        "94",
+        "110"
+      ]
+    },
+    {
+      "id": "c1054",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 52 * 2 + 11;"
+    },
+    {
+      "id": "c1055",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 53 * 2 + 3;",
+      "options": [
+        "109",
+        "103",
+        "110",
+        "59"
+      ]
+    },
+    {
+      "id": "c1056",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 54 * 2 + 6;"
+    },
+    {
+      "id": "c1057",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 55 * 2 + 9;",
+      "options": [
+        "120",
+        "73",
+        "119",
+        "101"
+      ]
+    },
+    {
+      "id": "c1058",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 56 * 2 + 12;"
+    },
+    {
+      "id": "c1059",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 57 * 2 + 4;",
+      "options": [
+        "118",
+        "119",
+        "65",
+        "110"
+      ]
+    },
+    {
+      "id": "c1060",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 58 * 2 + 7;"
+    },
+    {
+      "id": "c1061",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 59 * 2 + 10;",
+      "options": [
+        "128",
+        "129",
+        "108",
+        "79"
+      ]
+    },
+    {
+      "id": "c1062",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 60 * 2 + 2;"
+    },
+    {
+      "id": "c1063",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 61 * 2 + 5;",
+      "options": [
+        "128",
+        "117",
+        "127",
+        "71"
+      ]
+    },
+    {
+      "id": "c1064",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 62 * 2 + 8;"
+    },
+    {
+      "id": "c1065",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 63 * 2 + 11;",
+      "options": [
+        "85",
+        "138",
+        "115",
+        "137"
+      ]
+    },
+    {
+      "id": "c1066",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 64 * 2 + 3;"
+    },
+    {
+      "id": "c1067",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 65 * 2 + 6;",
+      "options": [
+        "124",
+        "137",
+        "77",
+        "136"
+      ]
+    },
+    {
+      "id": "c1068",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 66 * 2 + 9;"
+    },
+    {
+      "id": "c1069",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 67 * 2 + 12;",
+      "options": [
+        "147",
+        "146",
+        "122",
+        "91"
+      ]
+    },
+    {
+      "id": "c1070",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 68 * 2 + 4;"
+    },
+    {
+      "id": "c1071",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 69 * 2 + 7;",
+      "options": [
+        "83",
+        "146",
+        "131",
+        "145"
+      ]
+    },
+    {
+      "id": "c1072",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 70 * 2 + 10;"
+    },
+    {
+      "id": "c1073",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 71 * 2 + 2;",
+      "options": [
+        "144",
+        "75",
+        "145",
+        "140"
+      ]
+    },
+    {
+      "id": "c1074",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 72 * 2 + 5;"
+    },
+    {
+      "id": "c1075",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 73 * 2 + 8;",
+      "options": [
+        "138",
+        "155",
+        "89",
+        "154"
+      ]
+    },
+    {
+      "id": "c1076",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 74 * 2 + 11;"
+    },
+    {
+      "id": "c1077",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 75 * 2 + 3;",
+      "options": [
+        "154",
+        "81",
+        "153",
+        "147"
+      ]
+    },
+    {
+      "id": "c1078",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 76 * 2 + 6;"
+    },
+    {
+      "id": "c1079",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 77 * 2 + 9;",
+      "options": [
+        "145",
+        "163",
+        "164",
+        "95"
+      ]
+    },
+    {
+      "id": "c1080",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 78 * 2 + 12;"
+    },
+    {
+      "id": "c1081",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 79 * 2 + 4;",
+      "options": [
+        "87",
+        "162",
+        "154",
+        "163"
+      ]
+    },
+    {
+      "id": "c1082",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 80 * 2 + 7;"
+    },
+    {
+      "id": "c1083",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 81 * 2 + 10;",
+      "options": [
+        "101",
+        "172",
+        "152",
+        "173"
+      ]
+    },
+    {
+      "id": "c1084",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 82 * 2 + 2;"
+    },
+    {
+      "id": "c1085",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 83 * 2 + 5;",
+      "options": [
+        "93",
+        "172",
+        "161",
+        "171"
+      ]
+    },
+    {
+      "id": "c1086",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 84 * 2 + 8;"
+    },
+    {
+      "id": "c1087",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 85 * 2 + 11;",
+      "options": [
+        "107",
+        "182",
+        "181",
+        "159"
+      ]
+    },
+    {
+      "id": "c1088",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 86 * 2 + 3;"
+    },
+    {
+      "id": "c1089",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 87 * 2 + 6;",
+      "options": [
+        "168",
+        "181",
+        "99",
+        "180"
+      ]
+    },
+    {
+      "id": "c1090",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 88 * 2 + 9;"
+    },
+    {
+      "id": "c1091",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 89 * 2 + 12;",
+      "options": [
+        "190",
+        "191",
+        "166",
+        "113"
+      ]
+    },
+    {
+      "id": "c1092",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 90 * 2 + 4;"
+    },
+    {
+      "id": "c1093",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 91 * 2 + 7;",
+      "options": [
+        "189",
+        "190",
+        "175",
+        "105"
+      ]
+    },
+    {
+      "id": "c1094",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 92 * 2 + 10;"
+    },
+    {
+      "id": "c1095",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << 93 * 2 + 2;",
+      "options": [
+        "97",
+        "189",
+        "188",
+        "184"
+      ]
+    },
+    {
+      "id": "c1096",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << 94 * 2 + 5;"
+    },
+    {
+      "id": "c1097",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (42 + 9) / 2;"
+    },
+    {
+      "id": "c1098",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (43 + 12) / 2;",
+      "options": [
+        "28",
+        "27.5",
+        "27",
+        "26"
+      ]
+    },
+    {
+      "id": "c1099",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (44 + 4) / 2;"
+    },
+    {
+      "id": "c1100",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (45 + 7) / 2;",
+      "options": [
+        "25",
+        "26",
+        "26.0",
+        "27"
+      ]
+    },
+    {
+      "id": "c1101",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (46 + 10) / 2;"
+    },
+    {
+      "id": "c1102",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (47 + 2) / 2;",
+      "options": [
+        "25",
+        "23",
+        "24",
+        "24.5"
+      ]
+    },
+    {
+      "id": "c1103",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (48 + 5) / 2;"
+    },
+    {
+      "id": "c1104",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (49 + 8) / 2;",
+      "options": [
+        "28.5",
+        "28",
+        "29",
+        "27"
+      ]
+    },
+    {
+      "id": "c1105",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (50 + 11) / 2;"
+    },
+    {
+      "id": "c1106",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (51 + 3) / 2;",
+      "options": [
+        "28",
+        "27.0",
+        "26",
+        "27"
+      ]
+    },
+    {
+      "id": "c1107",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (52 + 6) / 2;"
+    },
+    {
+      "id": "c1108",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (53 + 9) / 2;",
+      "options": [
+        "31",
+        "32",
+        "30",
+        "31.0"
+      ]
+    },
+    {
+      "id": "c1109",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (54 + 12) / 2;"
+    },
+    {
+      "id": "c1110",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (55 + 4) / 2;",
+      "options": [
+        "30",
+        "29.5",
+        "29",
+        "28"
+      ]
+    },
+    {
+      "id": "c1111",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (56 + 7) / 2;"
+    },
+    {
+      "id": "c1112",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (57 + 10) / 2;",
+      "options": [
+        "33",
+        "33.5",
+        "32",
+        "34"
+      ]
+    },
+    {
+      "id": "c1113",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (58 + 2) / 2;"
+    },
+    {
+      "id": "c1114",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (59 + 5) / 2;",
+      "options": [
+        "32.0",
+        "32",
+        "33",
+        "31"
+      ]
+    },
+    {
+      "id": "c1115",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (60 + 8) / 2;"
+    },
+    {
+      "id": "c1116",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\ncout << (61 + 11) / 2;",
+      "options": [
+        "35",
+        "36",
+        "36.0",
+        "37"
+      ]
+    },
+    {
+      "id": "c1117",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\ncout << (62 + 3) / 2;"
     }
   ],
   "javascript": [
@@ -3942,6 +27621,7940 @@
       "id": "js117",
       "type": "fill",
       "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(43))"
+    },
+    {
+      "id": "js118",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(6 + 2)"
+    },
+    {
+      "id": "js119",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(7 + 5)",
+      "options": [
+        "12",
+        "13",
+        "75",
+        "11"
+      ]
+    },
+    {
+      "id": "js120",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(8 + 8)"
+    },
+    {
+      "id": "js121",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(9 + 11)",
+      "options": [
+        "20",
+        "911",
+        "19",
+        "21"
+      ]
+    },
+    {
+      "id": "js122",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(10 + 3)"
+    },
+    {
+      "id": "js123",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(11 + 6)",
+      "options": [
+        "16",
+        "18",
+        "17",
+        "116"
+      ]
+    },
+    {
+      "id": "js124",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(12 + 9)"
+    },
+    {
+      "id": "js125",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(13 + 12)",
+      "options": [
+        "24",
+        "1312",
+        "26",
+        "25"
+      ]
+    },
+    {
+      "id": "js126",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(14 + 4)"
+    },
+    {
+      "id": "js127",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(15 + 7)",
+      "options": [
+        "22",
+        "157",
+        "23",
+        "21"
+      ]
+    },
+    {
+      "id": "js128",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(16 + 10)"
+    },
+    {
+      "id": "js129",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(17 + 2)",
+      "options": [
+        "20",
+        "172",
+        "19",
+        "18"
+      ]
+    },
+    {
+      "id": "js130",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(18 + 5)"
+    },
+    {
+      "id": "js131",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(19 + 8)",
+      "options": [
+        "28",
+        "26",
+        "27",
+        "198"
+      ]
+    },
+    {
+      "id": "js132",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(20 + 11)"
+    },
+    {
+      "id": "js133",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(21 + 3)",
+      "options": [
+        "25",
+        "23",
+        "213",
+        "24"
+      ]
+    },
+    {
+      "id": "js134",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(22 + 6)"
+    },
+    {
+      "id": "js135",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(23 + 9)",
+      "options": [
+        "239",
+        "31",
+        "32",
+        "33"
+      ]
+    },
+    {
+      "id": "js136",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(24 + 12)"
+    },
+    {
+      "id": "js137",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(25 + 4)",
+      "options": [
+        "30",
+        "254",
+        "29",
+        "28"
+      ]
+    },
+    {
+      "id": "js138",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(26 + 7)"
+    },
+    {
+      "id": "js139",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(27 + 10)",
+      "options": [
+        "36",
+        "38",
+        "37",
+        "2710"
+      ]
+    },
+    {
+      "id": "js140",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(28 + 2)"
+    },
+    {
+      "id": "js141",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(29 + 5)",
+      "options": [
+        "295",
+        "33",
+        "34",
+        "35"
+      ]
+    },
+    {
+      "id": "js142",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(30 + 8)"
+    },
+    {
+      "id": "js143",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(31 + 11)",
+      "options": [
+        "41",
+        "3111",
+        "43",
+        "42"
+      ]
+    },
+    {
+      "id": "js144",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(32 + 3)"
+    },
+    {
+      "id": "js145",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(33 + 6)",
+      "options": [
+        "336",
+        "38",
+        "39",
+        "40"
+      ]
+    },
+    {
+      "id": "js146",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(34 + 9)"
+    },
+    {
+      "id": "js147",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(35 + 12)",
+      "options": [
+        "3512",
+        "47",
+        "48",
+        "46"
+      ]
+    },
+    {
+      "id": "js148",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(36 + 4)"
+    },
+    {
+      "id": "js149",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(37 + 7)",
+      "options": [
+        "45",
+        "43",
+        "377",
+        "44"
+      ]
+    },
+    {
+      "id": "js150",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(38 + 10)"
+    },
+    {
+      "id": "js151",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(39 + 2)",
+      "options": [
+        "41",
+        "392",
+        "40",
+        "42"
+      ]
+    },
+    {
+      "id": "js152",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(40 + 5)"
+    },
+    {
+      "id": "js153",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(41 + 8)",
+      "options": [
+        "418",
+        "49",
+        "48",
+        "50"
+      ]
+    },
+    {
+      "id": "js154",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(42 + 11)"
+    },
+    {
+      "id": "js155",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(43 + 3)",
+      "options": [
+        "46",
+        "433",
+        "45",
+        "47"
+      ]
+    },
+    {
+      "id": "js156",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(44 + 6)"
+    },
+    {
+      "id": "js157",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(45 + 9)",
+      "options": [
+        "54",
+        "55",
+        "459",
+        "53"
+      ]
+    },
+    {
+      "id": "js158",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(46 + 12)"
+    },
+    {
+      "id": "js159",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(47 + 4)",
+      "options": [
+        "52",
+        "50",
+        "51",
+        "474"
+      ]
+    },
+    {
+      "id": "js160",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(48 + 7)"
+    },
+    {
+      "id": "js161",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(49 + 10)",
+      "options": [
+        "58",
+        "4910",
+        "60",
+        "59"
+      ]
+    },
+    {
+      "id": "js162",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(50 + 2)"
+    },
+    {
+      "id": "js163",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(51 + 5)",
+      "options": [
+        "57",
+        "515",
+        "56",
+        "55"
+      ]
+    },
+    {
+      "id": "js164",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(52 + 8)"
+    },
+    {
+      "id": "js165",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(53 + 11)",
+      "options": [
+        "65",
+        "64",
+        "63",
+        "5311"
+      ]
+    },
+    {
+      "id": "js166",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(54 + 3)"
+    },
+    {
+      "id": "js167",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(55 + 6)",
+      "options": [
+        "61",
+        "60",
+        "62",
+        "556"
+      ]
+    },
+    {
+      "id": "js168",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(56 + 9)"
+    },
+    {
+      "id": "js169",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(57 + 12)",
+      "options": [
+        "5712",
+        "68",
+        "69",
+        "70"
+      ]
+    },
+    {
+      "id": "js170",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(58 + 4)"
+    },
+    {
+      "id": "js171",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(59 + 7)",
+      "options": [
+        "66",
+        "67",
+        "65",
+        "597"
+      ]
+    },
+    {
+      "id": "js172",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(60 + 10)"
+    },
+    {
+      "id": "js173",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(8 * 3)"
+    },
+    {
+      "id": "js174",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(10 * 9)"
+    },
+    {
+      "id": "js175",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(11 * 12)",
+      "options": [
+        "132",
+        "133",
+        "131",
+        "23"
+      ]
+    },
+    {
+      "id": "js176",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(12 * 4)"
+    },
+    {
+      "id": "js177",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(13 * 7)",
+      "options": [
+        "90",
+        "92",
+        "20",
+        "91"
+      ]
+    },
+    {
+      "id": "js178",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(14 * 10)"
+    },
+    {
+      "id": "js179",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(15 * 2)",
+      "options": [
+        "30",
+        "17",
+        "29",
+        "31"
+      ]
+    },
+    {
+      "id": "js180",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(16 * 5)"
+    },
+    {
+      "id": "js181",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(17 * 8)",
+      "options": [
+        "136",
+        "137",
+        "25",
+        "135"
+      ]
+    },
+    {
+      "id": "js182",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(18 * 11)"
+    },
+    {
+      "id": "js183",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(19 * 3)",
+      "options": [
+        "58",
+        "56",
+        "57",
+        "22"
+      ]
+    },
+    {
+      "id": "js184",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(20 * 6)"
+    },
+    {
+      "id": "js185",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(21 * 9)",
+      "options": [
+        "30",
+        "190",
+        "188",
+        "189"
+      ]
+    },
+    {
+      "id": "js186",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(22 * 12)"
+    },
+    {
+      "id": "js187",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(23 * 4)",
+      "options": [
+        "93",
+        "92",
+        "91",
+        "27"
+      ]
+    },
+    {
+      "id": "js188",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(24 * 7)"
+    },
+    {
+      "id": "js189",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(25 * 10)",
+      "options": [
+        "249",
+        "35",
+        "250",
+        "251"
+      ]
+    },
+    {
+      "id": "js190",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(26 * 2)"
+    },
+    {
+      "id": "js191",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(27 * 5)",
+      "options": [
+        "134",
+        "32",
+        "135",
+        "136"
+      ]
+    },
+    {
+      "id": "js192",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(28 * 8)"
+    },
+    {
+      "id": "js193",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(29 * 11)",
+      "options": [
+        "320",
+        "40",
+        "319",
+        "318"
+      ]
+    },
+    {
+      "id": "js194",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(30 * 3)"
+    },
+    {
+      "id": "js195",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(31 * 6)",
+      "options": [
+        "187",
+        "186",
+        "185",
+        "37"
+      ]
+    },
+    {
+      "id": "js196",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(32 * 9)"
+    },
+    {
+      "id": "js197",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(33 * 12)",
+      "options": [
+        "45",
+        "397",
+        "396",
+        "395"
+      ]
+    },
+    {
+      "id": "js198",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(34 * 4)"
+    },
+    {
+      "id": "js199",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(35 * 7)",
+      "options": [
+        "246",
+        "245",
+        "42",
+        "244"
+      ]
+    },
+    {
+      "id": "js200",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(36 * 10)"
+    },
+    {
+      "id": "js201",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(37 * 2)",
+      "options": [
+        "75",
+        "74",
+        "39",
+        "73"
+      ]
+    },
+    {
+      "id": "js202",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(38 * 5)"
+    },
+    {
+      "id": "js203",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(39 * 8)",
+      "options": [
+        "311",
+        "312",
+        "313",
+        "47"
+      ]
+    },
+    {
+      "id": "js204",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(40 * 11)"
+    },
+    {
+      "id": "js205",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(41 * 3)",
+      "options": [
+        "44",
+        "122",
+        "124",
+        "123"
+      ]
+    },
+    {
+      "id": "js206",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(42 * 6)"
+    },
+    {
+      "id": "js207",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(43 * 9)",
+      "options": [
+        "52",
+        "386",
+        "388",
+        "387"
+      ]
+    },
+    {
+      "id": "js208",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(44 * 12)"
+    },
+    {
+      "id": "js209",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(45 * 4)",
+      "options": [
+        "179",
+        "49",
+        "181",
+        "180"
+      ]
+    },
+    {
+      "id": "js210",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(46 * 7)"
+    },
+    {
+      "id": "js211",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(47 * 10)",
+      "options": [
+        "470",
+        "469",
+        "57",
+        "471"
+      ]
+    },
+    {
+      "id": "js212",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(48 * 2)"
+    },
+    {
+      "id": "js213",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(49 * 5)",
+      "options": [
+        "245",
+        "244",
+        "54",
+        "246"
+      ]
+    },
+    {
+      "id": "js214",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(50 * 8)"
+    },
+    {
+      "id": "js215",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(51 * 11)",
+      "options": [
+        "561",
+        "560",
+        "62",
+        "562"
+      ]
+    },
+    {
+      "id": "js216",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(52 * 3)"
+    },
+    {
+      "id": "js217",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(53 * 6)",
+      "options": [
+        "59",
+        "318",
+        "319",
+        "317"
+      ]
+    },
+    {
+      "id": "js218",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(54 * 9)"
+    },
+    {
+      "id": "js219",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(55 * 12)",
+      "options": [
+        "67",
+        "659",
+        "660",
+        "661"
+      ]
+    },
+    {
+      "id": "js220",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(56 * 4)"
+    },
+    {
+      "id": "js221",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(57 * 7)",
+      "options": [
+        "400",
+        "399",
+        "64",
+        "398"
+      ]
+    },
+    {
+      "id": "js222",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(58 * 10)"
+    },
+    {
+      "id": "js223",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(59 * 2)",
+      "options": [
+        "118",
+        "117",
+        "61",
+        "119"
+      ]
+    },
+    {
+      "id": "js224",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(60 * 5)"
+    },
+    {
+      "id": "js225",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(61 * 8)",
+      "options": [
+        "488",
+        "487",
+        "489",
+        "69"
+      ]
+    },
+    {
+      "id": "js226",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(62 * 11)"
+    },
+    {
+      "id": "js227",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 10 + 4)"
+    },
+    {
+      "id": "js228",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 11 + 7)",
+      "options": [
+        "A117",
+        "18",
+        "117",
+        "A18"
+      ]
+    },
+    {
+      "id": "js229",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 12 + 10)"
+    },
+    {
+      "id": "js230",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 13 + 2)",
+      "options": [
+        "15",
+        "A132",
+        "A15",
+        "132"
+      ]
+    },
+    {
+      "id": "js231",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 14 + 5)"
+    },
+    {
+      "id": "js232",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 15 + 8)",
+      "options": [
+        "A23",
+        "A158",
+        "23",
+        "158"
+      ]
+    },
+    {
+      "id": "js233",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 16 + 11)"
+    },
+    {
+      "id": "js234",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 17 + 3)",
+      "options": [
+        "A173",
+        "20",
+        "173",
+        "A20"
+      ]
+    },
+    {
+      "id": "js235",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 18 + 6)"
+    },
+    {
+      "id": "js236",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 19 + 9)",
+      "options": [
+        "A199",
+        "28",
+        "199",
+        "A28"
+      ]
+    },
+    {
+      "id": "js237",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 20 + 12)"
+    },
+    {
+      "id": "js238",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 21 + 4)",
+      "options": [
+        "214",
+        "A214",
+        "A25",
+        "25"
+      ]
+    },
+    {
+      "id": "js239",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 22 + 7)"
+    },
+    {
+      "id": "js240",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 23 + 10)",
+      "options": [
+        "A2310",
+        "33",
+        "2310",
+        "A33"
+      ]
+    },
+    {
+      "id": "js241",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 24 + 2)"
+    },
+    {
+      "id": "js242",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 25 + 5)",
+      "options": [
+        "A30",
+        "255",
+        "A255",
+        "30"
+      ]
+    },
+    {
+      "id": "js243",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 26 + 8)"
+    },
+    {
+      "id": "js244",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 27 + 11)",
+      "options": [
+        "2711",
+        "38",
+        "A2711",
+        "A38"
+      ]
+    },
+    {
+      "id": "js245",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 28 + 3)"
+    },
+    {
+      "id": "js246",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 29 + 6)",
+      "options": [
+        "A296",
+        "A35",
+        "35",
+        "296"
+      ]
+    },
+    {
+      "id": "js247",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 30 + 9)"
+    },
+    {
+      "id": "js248",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 31 + 12)",
+      "options": [
+        "3112",
+        "A3112",
+        "A43",
+        "43"
+      ]
+    },
+    {
+      "id": "js249",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 32 + 4)"
+    },
+    {
+      "id": "js250",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 33 + 7)",
+      "options": [
+        "337",
+        "A337",
+        "40",
+        "A40"
+      ]
+    },
+    {
+      "id": "js251",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 34 + 10)"
+    },
+    {
+      "id": "js252",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 35 + 2)",
+      "options": [
+        "A352",
+        "37",
+        "A37",
+        "352"
+      ]
+    },
+    {
+      "id": "js253",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 36 + 5)"
+    },
+    {
+      "id": "js254",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 37 + 8)",
+      "options": [
+        "45",
+        "A45",
+        "378",
+        "A378"
+      ]
+    },
+    {
+      "id": "js255",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 38 + 11)"
+    },
+    {
+      "id": "js256",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 39 + 3)",
+      "options": [
+        "A393",
+        "A42",
+        "42",
+        "393"
+      ]
+    },
+    {
+      "id": "js257",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 40 + 6)"
+    },
+    {
+      "id": "js258",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 41 + 9)",
+      "options": [
+        "50",
+        "A419",
+        "419",
+        "A50"
+      ]
+    },
+    {
+      "id": "js259",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 42 + 12)"
+    },
+    {
+      "id": "js260",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 43 + 4)",
+      "options": [
+        "434",
+        "47",
+        "A47",
+        "A434"
+      ]
+    },
+    {
+      "id": "js261",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 44 + 7)"
+    },
+    {
+      "id": "js262",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 45 + 10)",
+      "options": [
+        "4510",
+        "A4510",
+        "A55",
+        "55"
+      ]
+    },
+    {
+      "id": "js263",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 46 + 2)"
+    },
+    {
+      "id": "js264",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 47 + 5)",
+      "options": [
+        "A52",
+        "475",
+        "52",
+        "A475"
+      ]
+    },
+    {
+      "id": "js265",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 48 + 8)"
+    },
+    {
+      "id": "js266",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 49 + 11)",
+      "options": [
+        "A60",
+        "4911",
+        "60",
+        "A4911"
+      ]
+    },
+    {
+      "id": "js267",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 50 + 3)"
+    },
+    {
+      "id": "js268",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 51 + 6)",
+      "options": [
+        "57",
+        "A516",
+        "A57",
+        "516"
+      ]
+    },
+    {
+      "id": "js269",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 52 + 9)"
+    },
+    {
+      "id": "js270",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 53 + 12)",
+      "options": [
+        "65",
+        "A5312",
+        "5312",
+        "A65"
+      ]
+    },
+    {
+      "id": "js271",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 54 + 4)"
+    },
+    {
+      "id": "js272",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 55 + 7)",
+      "options": [
+        "62",
+        "A62",
+        "A557",
+        "557"
+      ]
+    },
+    {
+      "id": "js273",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 56 + 10)"
+    },
+    {
+      "id": "js274",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 57 + 2)",
+      "options": [
+        "A59",
+        "A572",
+        "572",
+        "59"
+      ]
+    },
+    {
+      "id": "js275",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 58 + 5)"
+    },
+    {
+      "id": "js276",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 59 + 8)",
+      "options": [
+        "67",
+        "A67",
+        "598",
+        "A598"
+      ]
+    },
+    {
+      "id": "js277",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 60 + 11)"
+    },
+    {
+      "id": "js278",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 61 + 3)",
+      "options": [
+        "613",
+        "A613",
+        "A64",
+        "64"
+      ]
+    },
+    {
+      "id": "js279",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 62 + 6)"
+    },
+    {
+      "id": "js280",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(\"A\" + 63 + 9)",
+      "options": [
+        "A639",
+        "639",
+        "72",
+        "A72"
+      ]
+    },
+    {
+      "id": "js281",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(\"A\" + 64 + 12)"
+    },
+    {
+      "id": "js282",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([12, 5].length)"
+    },
+    {
+      "id": "js283",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([13, 8].length)",
+      "options": [
+        "2",
+        "3",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "js284",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([14, 11].length)"
+    },
+    {
+      "id": "js285",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([15, 3].length)",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "js286",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([16, 6].length)"
+    },
+    {
+      "id": "js287",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([17, 9].length)",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "js288",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([18, 12].length)"
+    },
+    {
+      "id": "js289",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([19, 4].length)",
+      "options": [
+        "2",
+        "3",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "js290",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([20, 7].length)"
+    },
+    {
+      "id": "js291",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([21, 10].length)",
+      "options": [
+        "2",
+        "3",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "js292",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([22, 2].length)"
+    },
+    {
+      "id": "js293",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([23, 5].length)",
+      "options": [
+        "2",
+        "0",
+        "3",
+        "1"
+      ]
+    },
+    {
+      "id": "js294",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([24, 8].length)"
+    },
+    {
+      "id": "js295",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([25, 11].length)",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "id": "js296",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([26, 3].length)"
+    },
+    {
+      "id": "js297",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([27, 6].length)",
+      "options": [
+        "0",
+        "3",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "js298",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([28, 9].length)"
+    },
+    {
+      "id": "js299",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([29, 12].length)",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "js300",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([30, 4].length)"
+    },
+    {
+      "id": "js301",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([31, 7].length)",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "js302",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([32, 10].length)"
+    },
+    {
+      "id": "js303",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([33, 2].length)",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "js304",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([34, 5].length)"
+    },
+    {
+      "id": "js305",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([35, 8].length)",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "js306",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([36, 11].length)"
+    },
+    {
+      "id": "js307",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([37, 3].length)",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ]
+    },
+    {
+      "id": "js308",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([38, 6].length)"
+    },
+    {
+      "id": "js309",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([39, 9].length)",
+      "options": [
+        "3",
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "js310",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([40, 12].length)"
+    },
+    {
+      "id": "js311",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([41, 4].length)",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "js312",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([42, 7].length)"
+    },
+    {
+      "id": "js313",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([43, 10].length)",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "js314",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([44, 2].length)"
+    },
+    {
+      "id": "js315",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([45, 5].length)",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "js316",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([46, 8].length)"
+    },
+    {
+      "id": "js317",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([47, 11].length)",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "js318",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([48, 3].length)"
+    },
+    {
+      "id": "js319",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([49, 6].length)",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "id": "js320",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([50, 9].length)"
+    },
+    {
+      "id": "js321",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([51, 12].length)",
+      "options": [
+        "3",
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "js322",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([52, 4].length)"
+    },
+    {
+      "id": "js323",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([53, 7].length)",
+      "options": [
+        "2",
+        "3",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "js324",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([54, 10].length)"
+    },
+    {
+      "id": "js325",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([55, 2].length)",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "id": "js326",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([56, 5].length)"
+    },
+    {
+      "id": "js327",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([57, 8].length)",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "id": "js328",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([58, 11].length)"
+    },
+    {
+      "id": "js329",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([59, 3].length)",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "js330",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([60, 6].length)"
+    },
+    {
+      "id": "js331",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([61, 9].length)",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "js332",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([62, 12].length)"
+    },
+    {
+      "id": "js333",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([63, 4].length)",
+      "options": [
+        "3",
+        "0",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "id": "js334",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([64, 7].length)"
+    },
+    {
+      "id": "js335",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([65, 10].length)",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "js336",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([66, 2].length)"
+    },
+    {
+      "id": "js337",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(14 % 6)"
+    },
+    {
+      "id": "js338",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(15 % 9)",
+      "options": [
+        "7",
+        "9",
+        "6",
+        "5"
+      ]
+    },
+    {
+      "id": "js339",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(16 % 12)"
+    },
+    {
+      "id": "js340",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(17 % 4)",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "id": "js341",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(18 % 7)"
+    },
+    {
+      "id": "js342",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(19 % 10)",
+      "options": [
+        "8",
+        "9",
+        "备选3",
+        "10"
+      ]
+    },
+    {
+      "id": "js343",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(20 % 2)"
+    },
+    {
+      "id": "js344",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(21 % 5)",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "5"
+      ]
+    },
+    {
+      "id": "js345",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(22 % 8)"
+    },
+    {
+      "id": "js346",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(23 % 11)",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "11"
+      ]
+    },
+    {
+      "id": "js347",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(24 % 3)"
+    },
+    {
+      "id": "js348",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(25 % 6)",
+      "options": [
+        "1",
+        "2",
+        "6",
+        "0"
+      ]
+    },
+    {
+      "id": "js349",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(26 % 9)"
+    },
+    {
+      "id": "js350",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(27 % 12)",
+      "options": [
+        "12",
+        "4",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "id": "js351",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(28 % 4)"
+    },
+    {
+      "id": "js352",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(29 % 7)",
+      "options": [
+        "1",
+        "0",
+        "7",
+        "2"
+      ]
+    },
+    {
+      "id": "js353",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(30 % 10)"
+    },
+    {
+      "id": "js354",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(31 % 2)",
+      "options": [
+        "0",
+        "2",
+        "备选3",
+        "1"
+      ]
+    },
+    {
+      "id": "js355",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(32 % 5)"
+    },
+    {
+      "id": "js356",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(33 % 8)",
+      "options": [
+        "8",
+        "1",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "js357",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(34 % 11)"
+    },
+    {
+      "id": "js358",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(35 % 3)",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "备选3"
+      ]
+    },
+    {
+      "id": "js359",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(36 % 6)"
+    },
+    {
+      "id": "js360",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(37 % 9)",
+      "options": [
+        "9",
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "js361",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(38 % 12)"
+    },
+    {
+      "id": "js362",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(39 % 4)",
+      "options": [
+        "4",
+        "3",
+        "备选3",
+        "2"
+      ]
+    },
+    {
+      "id": "js363",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(40 % 7)"
+    },
+    {
+      "id": "js364",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(41 % 10)",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "10"
+      ]
+    },
+    {
+      "id": "js365",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(42 % 2)"
+    },
+    {
+      "id": "js366",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(43 % 5)",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "id": "js367",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(44 % 8)"
+    },
+    {
+      "id": "js368",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(45 % 11)",
+      "options": [
+        "2",
+        "0",
+        "11",
+        "1"
+      ]
+    },
+    {
+      "id": "js369",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(46 % 3)"
+    },
+    {
+      "id": "js370",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(47 % 6)",
+      "options": [
+        "5",
+        "备选3",
+        "6",
+        "4"
+      ]
+    },
+    {
+      "id": "js371",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(48 % 9)"
+    },
+    {
+      "id": "js372",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(49 % 12)",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "12"
+      ]
+    },
+    {
+      "id": "js373",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(50 % 4)"
+    },
+    {
+      "id": "js374",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(51 % 7)",
+      "options": [
+        "7",
+        "2",
+        "1",
+        "3"
+      ]
+    },
+    {
+      "id": "js375",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(52 % 10)"
+    },
+    {
+      "id": "js376",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(53 % 2)",
+      "options": [
+        "0",
+        "2",
+        "备选3",
+        "1"
+      ]
+    },
+    {
+      "id": "js377",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(54 % 5)"
+    },
+    {
+      "id": "js378",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(55 % 8)",
+      "options": [
+        "备选3",
+        "6",
+        "8",
+        "7"
+      ]
+    },
+    {
+      "id": "js379",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(56 % 11)"
+    },
+    {
+      "id": "js380",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(57 % 3)",
+      "options": [
+        "0",
+        "3",
+        "1",
+        "-1"
+      ]
+    },
+    {
+      "id": "js381",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(58 % 6)"
+    },
+    {
+      "id": "js382",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(59 % 9)",
+      "options": [
+        "6",
+        "9",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": "js383",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(60 % 12)"
+    },
+    {
+      "id": "js384",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(61 % 4)",
+      "options": [
+        "4",
+        "1",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "js385",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(62 % 7)"
+    },
+    {
+      "id": "js386",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(63 % 10)",
+      "options": [
+        "3",
+        "10",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "id": "js387",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(64 % 2)"
+    },
+    {
+      "id": "js388",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(65 % 5)",
+      "options": [
+        "1",
+        "-1",
+        "5",
+        "0"
+      ]
+    },
+    {
+      "id": "js389",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(66 % 8)"
+    },
+    {
+      "id": "js390",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(67 % 11)",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "11"
+      ]
+    },
+    {
+      "id": "js391",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(68 % 3)"
+    },
+    {
+      "id": "js392",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(16, 7))"
+    },
+    {
+      "id": "js393",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(17, 10))",
+      "options": [
+        "18",
+        "10",
+        "17",
+        "0"
+      ]
+    },
+    {
+      "id": "js394",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(18, 2))"
+    },
+    {
+      "id": "js395",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(19, 5))",
+      "options": [
+        "20",
+        "5",
+        "0",
+        "19"
+      ]
+    },
+    {
+      "id": "js396",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(20, 8))"
+    },
+    {
+      "id": "js397",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(21, 11))",
+      "options": [
+        "11",
+        "0",
+        "22",
+        "21"
+      ]
+    },
+    {
+      "id": "js398",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(22, 3))"
+    },
+    {
+      "id": "js399",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(23, 6))",
+      "options": [
+        "0",
+        "23",
+        "24",
+        "6"
+      ]
+    },
+    {
+      "id": "js400",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(24, 9))"
+    },
+    {
+      "id": "js401",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(25, 12))",
+      "options": [
+        "12",
+        "26",
+        "25",
+        "0"
+      ]
+    },
+    {
+      "id": "js402",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(26, 4))"
+    },
+    {
+      "id": "js403",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(27, 7))",
+      "options": [
+        "28",
+        "0",
+        "27",
+        "7"
+      ]
+    },
+    {
+      "id": "js404",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(28, 10))"
+    },
+    {
+      "id": "js405",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(29, 2))",
+      "options": [
+        "2",
+        "29",
+        "0",
+        "30"
+      ]
+    },
+    {
+      "id": "js406",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(30, 5))"
+    },
+    {
+      "id": "js407",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(31, 8))",
+      "options": [
+        "8",
+        "0",
+        "32",
+        "31"
+      ]
+    },
+    {
+      "id": "js408",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(32, 11))"
+    },
+    {
+      "id": "js409",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(33, 3))",
+      "options": [
+        "3",
+        "33",
+        "34",
+        "0"
+      ]
+    },
+    {
+      "id": "js410",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(34, 6))"
+    },
+    {
+      "id": "js411",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(35, 9))",
+      "options": [
+        "0",
+        "35",
+        "36",
+        "9"
+      ]
+    },
+    {
+      "id": "js412",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(36, 12))"
+    },
+    {
+      "id": "js413",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(37, 4))",
+      "options": [
+        "38",
+        "0",
+        "37",
+        "4"
+      ]
+    },
+    {
+      "id": "js414",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(38, 7))"
+    },
+    {
+      "id": "js415",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(39, 10))",
+      "options": [
+        "40",
+        "10",
+        "0",
+        "39"
+      ]
+    },
+    {
+      "id": "js416",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(40, 2))"
+    },
+    {
+      "id": "js417",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(41, 5))",
+      "options": [
+        "42",
+        "41",
+        "0",
+        "5"
+      ]
+    },
+    {
+      "id": "js418",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(42, 8))"
+    },
+    {
+      "id": "js419",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(43, 11))",
+      "options": [
+        "0",
+        "44",
+        "43",
+        "11"
+      ]
+    },
+    {
+      "id": "js420",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(44, 3))"
+    },
+    {
+      "id": "js421",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(45, 6))",
+      "options": [
+        "45",
+        "6",
+        "0",
+        "46"
+      ]
+    },
+    {
+      "id": "js422",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(46, 9))"
+    },
+    {
+      "id": "js423",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(47, 12))",
+      "options": [
+        "12",
+        "0",
+        "48",
+        "47"
+      ]
+    },
+    {
+      "id": "js424",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(48, 4))"
+    },
+    {
+      "id": "js425",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(49, 7))",
+      "options": [
+        "49",
+        "7",
+        "0",
+        "50"
+      ]
+    },
+    {
+      "id": "js426",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(50, 10))"
+    },
+    {
+      "id": "js427",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(51, 2))",
+      "options": [
+        "52",
+        "51",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "id": "js428",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(52, 5))"
+    },
+    {
+      "id": "js429",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(53, 8))",
+      "options": [
+        "0",
+        "53",
+        "54",
+        "8"
+      ]
+    },
+    {
+      "id": "js430",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(54, 11))"
+    },
+    {
+      "id": "js431",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(55, 3))",
+      "options": [
+        "56",
+        "55",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "js432",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(56, 6))"
+    },
+    {
+      "id": "js433",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(57, 9))",
+      "options": [
+        "57",
+        "58",
+        "0",
+        "9"
+      ]
+    },
+    {
+      "id": "js434",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(58, 12))"
+    },
+    {
+      "id": "js435",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(59, 4))",
+      "options": [
+        "0",
+        "4",
+        "59",
+        "60"
+      ]
+    },
+    {
+      "id": "js436",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(60, 7))"
+    },
+    {
+      "id": "js437",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(61, 10))",
+      "options": [
+        "61",
+        "0",
+        "10",
+        "62"
+      ]
+    },
+    {
+      "id": "js438",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(62, 2))"
+    },
+    {
+      "id": "js439",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(63, 5))",
+      "options": [
+        "5",
+        "63",
+        "0",
+        "64"
+      ]
+    },
+    {
+      "id": "js440",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(64, 8))"
+    },
+    {
+      "id": "js441",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(65, 11))",
+      "options": [
+        "0",
+        "11",
+        "65",
+        "66"
+      ]
+    },
+    {
+      "id": "js442",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(66, 3))"
+    },
+    {
+      "id": "js443",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(67, 6))",
+      "options": [
+        "68",
+        "6",
+        "67",
+        "0"
+      ]
+    },
+    {
+      "id": "js444",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(68, 9))"
+    },
+    {
+      "id": "js445",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.max(69, 12))",
+      "options": [
+        "0",
+        "69",
+        "12",
+        "70"
+      ]
+    },
+    {
+      "id": "js446",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.max(70, 4))"
+    },
+    {
+      "id": "js447",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(18, 8))"
+    },
+    {
+      "id": "js448",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(19, 11))",
+      "options": [
+        "0",
+        "19",
+        "11",
+        "10"
+      ]
+    },
+    {
+      "id": "js449",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(20, 3))"
+    },
+    {
+      "id": "js450",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(21, 6))",
+      "options": [
+        "6",
+        "5",
+        "21",
+        "0"
+      ]
+    },
+    {
+      "id": "js451",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(22, 9))"
+    },
+    {
+      "id": "js452",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(23, 12))",
+      "options": [
+        "0",
+        "23",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "id": "js453",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(24, 4))"
+    },
+    {
+      "id": "js454",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(25, 7))",
+      "options": [
+        "0",
+        "7",
+        "25",
+        "6"
+      ]
+    },
+    {
+      "id": "js455",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(26, 10))"
+    },
+    {
+      "id": "js456",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(27, 2))",
+      "options": [
+        "0",
+        "27",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "id": "js457",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(28, 5))"
+    },
+    {
+      "id": "js458",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(29, 8))",
+      "options": [
+        "29",
+        "7",
+        "8",
+        "0"
+      ]
+    },
+    {
+      "id": "js459",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(30, 11))"
+    },
+    {
+      "id": "js460",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(31, 3))",
+      "options": [
+        "31",
+        "0",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "js461",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(32, 6))"
+    },
+    {
+      "id": "js462",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(33, 9))",
+      "options": [
+        "0",
+        "33",
+        "9",
+        "8"
+      ]
+    },
+    {
+      "id": "js463",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(34, 12))"
+    },
+    {
+      "id": "js464",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(35, 4))",
+      "options": [
+        "35",
+        "3",
+        "0",
+        "4"
+      ]
+    },
+    {
+      "id": "js465",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(36, 7))"
+    },
+    {
+      "id": "js466",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(37, 10))",
+      "options": [
+        "37",
+        "10",
+        "0",
+        "9"
+      ]
+    },
+    {
+      "id": "js467",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(38, 2))"
+    },
+    {
+      "id": "js468",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(39, 5))",
+      "options": [
+        "4",
+        "39",
+        "0",
+        "5"
+      ]
+    },
+    {
+      "id": "js469",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(40, 8))"
+    },
+    {
+      "id": "js470",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(41, 11))",
+      "options": [
+        "11",
+        "0",
+        "10",
+        "41"
+      ]
+    },
+    {
+      "id": "js471",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(42, 3))"
+    },
+    {
+      "id": "js472",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(43, 6))",
+      "options": [
+        "5",
+        "43",
+        "6",
+        "0"
+      ]
+    },
+    {
+      "id": "js473",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(44, 9))"
+    },
+    {
+      "id": "js474",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(45, 12))",
+      "options": [
+        "0",
+        "11",
+        "45",
+        "12"
+      ]
+    },
+    {
+      "id": "js475",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(46, 4))"
+    },
+    {
+      "id": "js476",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(47, 7))",
+      "options": [
+        "6",
+        "7",
+        "47",
+        "0"
+      ]
+    },
+    {
+      "id": "js477",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(48, 10))"
+    },
+    {
+      "id": "js478",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(49, 2))",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "49"
+      ]
+    },
+    {
+      "id": "js479",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(50, 5))"
+    },
+    {
+      "id": "js480",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(51, 8))",
+      "options": [
+        "7",
+        "51",
+        "0",
+        "8"
+      ]
+    },
+    {
+      "id": "js481",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(52, 11))"
+    },
+    {
+      "id": "js482",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(53, 3))",
+      "options": [
+        "2",
+        "0",
+        "3",
+        "53"
+      ]
+    },
+    {
+      "id": "js483",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(54, 6))"
+    },
+    {
+      "id": "js484",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(55, 9))",
+      "options": [
+        "9",
+        "8",
+        "0",
+        "55"
+      ]
+    },
+    {
+      "id": "js485",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(56, 12))"
+    },
+    {
+      "id": "js486",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(57, 4))",
+      "options": [
+        "57",
+        "0",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "id": "js487",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(58, 7))"
+    },
+    {
+      "id": "js488",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(59, 10))",
+      "options": [
+        "59",
+        "10",
+        "0",
+        "9"
+      ]
+    },
+    {
+      "id": "js489",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(60, 2))"
+    },
+    {
+      "id": "js490",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(61, 5))",
+      "options": [
+        "0",
+        "61",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": "js491",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(62, 8))"
+    },
+    {
+      "id": "js492",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(63, 11))",
+      "options": [
+        "11",
+        "0",
+        "10",
+        "63"
+      ]
+    },
+    {
+      "id": "js493",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(64, 3))"
+    },
+    {
+      "id": "js494",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(65, 6))",
+      "options": [
+        "65",
+        "0",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "id": "js495",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(66, 9))"
+    },
+    {
+      "id": "js496",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(67, 12))",
+      "options": [
+        "0",
+        "67",
+        "12",
+        "11"
+      ]
+    },
+    {
+      "id": "js497",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(68, 4))"
+    },
+    {
+      "id": "js498",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(69, 7))",
+      "options": [
+        "0",
+        "7",
+        "6",
+        "69"
+      ]
+    },
+    {
+      "id": "js499",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(70, 10))"
+    },
+    {
+      "id": "js500",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.min(71, 2))",
+      "options": [
+        "71",
+        "1",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "js501",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.min(72, 5))"
+    },
+    {
+      "id": "js502",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(20 ** 2)"
+    },
+    {
+      "id": "js503",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(21 ** 2)",
+      "options": [
+        "440",
+        "441",
+        "42",
+        "442"
+      ]
+    },
+    {
+      "id": "js504",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(22 ** 2)"
+    },
+    {
+      "id": "js505",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(23 ** 2)",
+      "options": [
+        "530",
+        "46",
+        "528",
+        "529"
+      ]
+    },
+    {
+      "id": "js506",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(24 ** 2)"
+    },
+    {
+      "id": "js507",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(25 ** 2)",
+      "options": [
+        "625",
+        "50",
+        "626",
+        "624"
+      ]
+    },
+    {
+      "id": "js508",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(26 ** 2)"
+    },
+    {
+      "id": "js509",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(27 ** 2)",
+      "options": [
+        "729",
+        "54",
+        "730",
+        "728"
+      ]
+    },
+    {
+      "id": "js510",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(28 ** 2)"
+    },
+    {
+      "id": "js511",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(29 ** 2)",
+      "options": [
+        "840",
+        "842",
+        "58",
+        "841"
+      ]
+    },
+    {
+      "id": "js512",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(30 ** 2)"
+    },
+    {
+      "id": "js513",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(31 ** 2)",
+      "options": [
+        "962",
+        "62",
+        "961",
+        "960"
+      ]
+    },
+    {
+      "id": "js514",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(32 ** 2)"
+    },
+    {
+      "id": "js515",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(36 ** 2)"
+    },
+    {
+      "id": "js516",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(37 ** 2)",
+      "options": [
+        "74",
+        "1369",
+        "1370",
+        "1368"
+      ]
+    },
+    {
+      "id": "js517",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(38 ** 2)"
+    },
+    {
+      "id": "js518",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(39 ** 2)",
+      "options": [
+        "1520",
+        "1521",
+        "78",
+        "1522"
+      ]
+    },
+    {
+      "id": "js519",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(40 ** 2)"
+    },
+    {
+      "id": "js520",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(41 ** 2)",
+      "options": [
+        "1682",
+        "1681",
+        "1680",
+        "82"
+      ]
+    },
+    {
+      "id": "js521",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(42 ** 2)"
+    },
+    {
+      "id": "js522",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(43 ** 2)",
+      "options": [
+        "1848",
+        "86",
+        "1850",
+        "1849"
+      ]
+    },
+    {
+      "id": "js523",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(44 ** 2)"
+    },
+    {
+      "id": "js524",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(45 ** 2)",
+      "options": [
+        "2025",
+        "2024",
+        "2026",
+        "90"
+      ]
+    },
+    {
+      "id": "js525",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(46 ** 2)"
+    },
+    {
+      "id": "js526",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(47 ** 2)",
+      "options": [
+        "2209",
+        "2208",
+        "94",
+        "2210"
+      ]
+    },
+    {
+      "id": "js527",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(48 ** 2)"
+    },
+    {
+      "id": "js528",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(49 ** 2)",
+      "options": [
+        "2402",
+        "98",
+        "2401",
+        "2400"
+      ]
+    },
+    {
+      "id": "js529",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(50 ** 2)"
+    },
+    {
+      "id": "js530",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(51 ** 2)",
+      "options": [
+        "2601",
+        "2600",
+        "102",
+        "2602"
+      ]
+    },
+    {
+      "id": "js531",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(52 ** 2)"
+    },
+    {
+      "id": "js532",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(53 ** 2)",
+      "options": [
+        "106",
+        "2810",
+        "2808",
+        "2809"
+      ]
+    },
+    {
+      "id": "js533",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(54 ** 2)"
+    },
+    {
+      "id": "js534",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(55 ** 2)",
+      "options": [
+        "110",
+        "3026",
+        "3025",
+        "3024"
+      ]
+    },
+    {
+      "id": "js535",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(56 ** 2)"
+    },
+    {
+      "id": "js536",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(57 ** 2)",
+      "options": [
+        "114",
+        "3250",
+        "3249",
+        "3248"
+      ]
+    },
+    {
+      "id": "js537",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(58 ** 2)"
+    },
+    {
+      "id": "js538",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(59 ** 2)",
+      "options": [
+        "3482",
+        "3480",
+        "3481",
+        "118"
+      ]
+    },
+    {
+      "id": "js539",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(60 ** 2)"
+    },
+    {
+      "id": "js540",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(61 ** 2)",
+      "options": [
+        "3720",
+        "3721",
+        "122",
+        "3722"
+      ]
+    },
+    {
+      "id": "js541",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(62 ** 2)"
+    },
+    {
+      "id": "js542",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(63 ** 2)",
+      "options": [
+        "126",
+        "3970",
+        "3969",
+        "3968"
+      ]
+    },
+    {
+      "id": "js543",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(64 ** 2)"
+    },
+    {
+      "id": "js544",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(65 ** 2)",
+      "options": [
+        "4224",
+        "4225",
+        "4226",
+        "130"
+      ]
+    },
+    {
+      "id": "js545",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(66 ** 2)"
+    },
+    {
+      "id": "js546",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(67 ** 2)",
+      "options": [
+        "4488",
+        "4489",
+        "4490",
+        "134"
+      ]
+    },
+    {
+      "id": "js547",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(68 ** 2)"
+    },
+    {
+      "id": "js548",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(69 ** 2)",
+      "options": [
+        "4760",
+        "4761",
+        "138",
+        "4762"
+      ]
+    },
+    {
+      "id": "js549",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(70 ** 2)"
+    },
+    {
+      "id": "js550",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(71 ** 2)",
+      "options": [
+        "142",
+        "5041",
+        "5040",
+        "5042"
+      ]
+    },
+    {
+      "id": "js551",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(72 ** 2)"
+    },
+    {
+      "id": "js552",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(73 ** 2)",
+      "options": [
+        "5330",
+        "5329",
+        "5328",
+        "146"
+      ]
+    },
+    {
+      "id": "js553",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(74 ** 2)"
+    },
+    {
+      "id": "js554",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([22, 10].join(\"-\"))"
+    },
+    {
+      "id": "js555",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([23, 2].join(\"-\"))",
+      "options": [
+        "2-23",
+        "[23,2]",
+        "23-2",
+        "25"
+      ]
+    },
+    {
+      "id": "js556",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([24, 5].join(\"-\"))"
+    },
+    {
+      "id": "js557",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([25, 8].join(\"-\"))",
+      "options": [
+        "25-8",
+        "33",
+        "[25,8]",
+        "8-25"
+      ]
+    },
+    {
+      "id": "js558",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([26, 11].join(\"-\"))"
+    },
+    {
+      "id": "js559",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([27, 3].join(\"-\"))",
+      "options": [
+        "30",
+        "3-27",
+        "[27,3]",
+        "27-3"
+      ]
+    },
+    {
+      "id": "js560",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([28, 6].join(\"-\"))"
+    },
+    {
+      "id": "js561",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([29, 9].join(\"-\"))",
+      "options": [
+        "38",
+        "29-9",
+        "[29,9]",
+        "9-29"
+      ]
+    },
+    {
+      "id": "js562",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([30, 12].join(\"-\"))"
+    },
+    {
+      "id": "js563",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([31, 4].join(\"-\"))",
+      "options": [
+        "35",
+        "4-31",
+        "31-4",
+        "[31,4]"
+      ]
+    },
+    {
+      "id": "js564",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([32, 7].join(\"-\"))"
+    },
+    {
+      "id": "js565",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([33, 10].join(\"-\"))",
+      "options": [
+        "43",
+        "33-10",
+        "[33,10]",
+        "10-33"
+      ]
+    },
+    {
+      "id": "js566",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([34, 2].join(\"-\"))"
+    },
+    {
+      "id": "js567",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([35, 5].join(\"-\"))",
+      "options": [
+        "5-35",
+        "[35,5]",
+        "40",
+        "35-5"
+      ]
+    },
+    {
+      "id": "js568",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([36, 8].join(\"-\"))"
+    },
+    {
+      "id": "js569",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([37, 11].join(\"-\"))",
+      "options": [
+        "37-11",
+        "48",
+        "[37,11]",
+        "11-37"
+      ]
+    },
+    {
+      "id": "js570",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([38, 3].join(\"-\"))"
+    },
+    {
+      "id": "js571",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([39, 6].join(\"-\"))",
+      "options": [
+        "39-6",
+        "45",
+        "6-39",
+        "[39,6]"
+      ]
+    },
+    {
+      "id": "js572",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([40, 9].join(\"-\"))"
+    },
+    {
+      "id": "js573",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([41, 12].join(\"-\"))",
+      "options": [
+        "12-41",
+        "41-12",
+        "[41,12]",
+        "53"
+      ]
+    },
+    {
+      "id": "js574",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([42, 4].join(\"-\"))"
+    },
+    {
+      "id": "js575",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([43, 7].join(\"-\"))",
+      "options": [
+        "50",
+        "7-43",
+        "[43,7]",
+        "43-7"
+      ]
+    },
+    {
+      "id": "js576",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([44, 10].join(\"-\"))"
+    },
+    {
+      "id": "js577",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([45, 2].join(\"-\"))",
+      "options": [
+        "2-45",
+        "45-2",
+        "47",
+        "[45,2]"
+      ]
+    },
+    {
+      "id": "js578",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([46, 5].join(\"-\"))"
+    },
+    {
+      "id": "js579",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([47, 8].join(\"-\"))",
+      "options": [
+        "55",
+        "47-8",
+        "8-47",
+        "[47,8]"
+      ]
+    },
+    {
+      "id": "js580",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([48, 11].join(\"-\"))"
+    },
+    {
+      "id": "js581",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([49, 3].join(\"-\"))",
+      "options": [
+        "3-49",
+        "52",
+        "[49,3]",
+        "49-3"
+      ]
+    },
+    {
+      "id": "js582",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([50, 6].join(\"-\"))"
+    },
+    {
+      "id": "js583",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([51, 9].join(\"-\"))",
+      "options": [
+        "51-9",
+        "9-51",
+        "60",
+        "[51,9]"
+      ]
+    },
+    {
+      "id": "js584",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([52, 12].join(\"-\"))"
+    },
+    {
+      "id": "js585",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([53, 4].join(\"-\"))",
+      "options": [
+        "53-4",
+        "4-53",
+        "[53,4]",
+        "57"
+      ]
+    },
+    {
+      "id": "js586",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([54, 7].join(\"-\"))"
+    },
+    {
+      "id": "js587",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([55, 10].join(\"-\"))",
+      "options": [
+        "[55,10]",
+        "10-55",
+        "55-10",
+        "65"
+      ]
+    },
+    {
+      "id": "js588",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([56, 2].join(\"-\"))"
+    },
+    {
+      "id": "js589",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([57, 5].join(\"-\"))",
+      "options": [
+        "62",
+        "5-57",
+        "57-5",
+        "[57,5]"
+      ]
+    },
+    {
+      "id": "js590",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([58, 8].join(\"-\"))"
+    },
+    {
+      "id": "js591",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([59, 11].join(\"-\"))",
+      "options": [
+        "11-59",
+        "[59,11]",
+        "70",
+        "59-11"
+      ]
+    },
+    {
+      "id": "js592",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([60, 3].join(\"-\"))"
+    },
+    {
+      "id": "js593",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([61, 6].join(\"-\"))",
+      "options": [
+        "67",
+        "[61,6]",
+        "61-6",
+        "6-61"
+      ]
+    },
+    {
+      "id": "js594",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([62, 9].join(\"-\"))"
+    },
+    {
+      "id": "js595",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([63, 12].join(\"-\"))",
+      "options": [
+        "[63,12]",
+        "63-12",
+        "12-63",
+        "75"
+      ]
+    },
+    {
+      "id": "js596",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([64, 4].join(\"-\"))"
+    },
+    {
+      "id": "js597",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([65, 7].join(\"-\"))",
+      "options": [
+        "72",
+        "[65,7]",
+        "65-7",
+        "7-65"
+      ]
+    },
+    {
+      "id": "js598",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([66, 10].join(\"-\"))"
+    },
+    {
+      "id": "js599",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([67, 2].join(\"-\"))",
+      "options": [
+        "[67,2]",
+        "69",
+        "2-67",
+        "67-2"
+      ]
+    },
+    {
+      "id": "js600",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([68, 5].join(\"-\"))"
+    },
+    {
+      "id": "js601",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([69, 8].join(\"-\"))",
+      "options": [
+        "8-69",
+        "69-8",
+        "77",
+        "[69,8]"
+      ]
+    },
+    {
+      "id": "js602",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([70, 11].join(\"-\"))"
+    },
+    {
+      "id": "js603",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([71, 3].join(\"-\"))",
+      "options": [
+        "74",
+        "[71,3]",
+        "71-3",
+        "3-71"
+      ]
+    },
+    {
+      "id": "js604",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([72, 6].join(\"-\"))"
+    },
+    {
+      "id": "js605",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([73, 9].join(\"-\"))",
+      "options": [
+        "82",
+        "[73,9]",
+        "9-73",
+        "73-9"
+      ]
+    },
+    {
+      "id": "js606",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([74, 12].join(\"-\"))"
+    },
+    {
+      "id": "js607",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([75, 4].join(\"-\"))",
+      "options": [
+        "[75,4]",
+        "79",
+        "75-4",
+        "4-75"
+      ]
+    },
+    {
+      "id": "js608",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([76, 7].join(\"-\"))"
+    },
+    {
+      "id": "js609",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(24))"
+    },
+    {
+      "id": "js610",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(25))",
+      "options": [
+        "0",
+        "1",
+        "true",
+        "false"
+      ]
+    },
+    {
+      "id": "js611",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(26))"
+    },
+    {
+      "id": "js612",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(27))",
+      "options": [
+        "0",
+        "true",
+        "1",
+        "false"
+      ]
+    },
+    {
+      "id": "js613",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(28))"
+    },
+    {
+      "id": "js614",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(29))",
+      "options": [
+        "0",
+        "1",
+        "true",
+        "false"
+      ]
+    },
+    {
+      "id": "js615",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(30))"
+    },
+    {
+      "id": "js616",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(31))",
+      "options": [
+        "1",
+        "false",
+        "0",
+        "true"
+      ]
+    },
+    {
+      "id": "js617",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(32))"
+    },
+    {
+      "id": "js618",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(33))",
+      "options": [
+        "1",
+        "true",
+        "0",
+        "false"
+      ]
+    },
+    {
+      "id": "js619",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(34))"
+    },
+    {
+      "id": "js620",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(35))",
+      "options": [
+        "false",
+        "true",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "js621",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(36))"
+    },
+    {
+      "id": "js622",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(37))",
+      "options": [
+        "0",
+        "true",
+        "1",
+        "false"
+      ]
+    },
+    {
+      "id": "js623",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(38))"
+    },
+    {
+      "id": "js624",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(39))",
+      "options": [
+        "false",
+        "0",
+        "1",
+        "true"
+      ]
+    },
+    {
+      "id": "js625",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(40))"
+    },
+    {
+      "id": "js626",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(44))"
+    },
+    {
+      "id": "js627",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(45))",
+      "options": [
+        "true",
+        "false",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "js628",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(46))"
+    },
+    {
+      "id": "js629",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(47))",
+      "options": [
+        "false",
+        "0",
+        "true",
+        "1"
+      ]
+    },
+    {
+      "id": "js630",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(48))"
+    },
+    {
+      "id": "js631",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(49))",
+      "options": [
+        "true",
+        "false",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "js632",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(50))"
+    },
+    {
+      "id": "js633",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(51))",
+      "options": [
+        "false",
+        "1",
+        "true",
+        "0"
+      ]
+    },
+    {
+      "id": "js634",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(52))"
+    },
+    {
+      "id": "js635",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(53))",
+      "options": [
+        "0",
+        "1",
+        "true",
+        "false"
+      ]
+    },
+    {
+      "id": "js636",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(54))"
+    },
+    {
+      "id": "js637",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(55))",
+      "options": [
+        "0",
+        "false",
+        "true",
+        "1"
+      ]
+    },
+    {
+      "id": "js638",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(56))"
+    },
+    {
+      "id": "js639",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(57))",
+      "options": [
+        "true",
+        "1",
+        "0",
+        "false"
+      ]
+    },
+    {
+      "id": "js640",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(58))"
+    },
+    {
+      "id": "js641",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(59))",
+      "options": [
+        "0",
+        "true",
+        "1",
+        "false"
+      ]
+    },
+    {
+      "id": "js642",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(60))"
+    },
+    {
+      "id": "js643",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(61))",
+      "options": [
+        "false",
+        "true",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "js644",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(62))"
+    },
+    {
+      "id": "js645",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(63))",
+      "options": [
+        "true",
+        "0",
+        "1",
+        "false"
+      ]
+    },
+    {
+      "id": "js646",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(64))"
+    },
+    {
+      "id": "js647",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(65))",
+      "options": [
+        "0",
+        "1",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "id": "js648",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(66))"
+    },
+    {
+      "id": "js649",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(67))",
+      "options": [
+        "1",
+        "true",
+        "false",
+        "0"
+      ]
+    },
+    {
+      "id": "js650",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(68))"
+    },
+    {
+      "id": "js651",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(69))",
+      "options": [
+        "true",
+        "1",
+        "false",
+        "0"
+      ]
+    },
+    {
+      "id": "js652",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(70))"
+    },
+    {
+      "id": "js653",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(71))",
+      "options": [
+        "1",
+        "true",
+        "0",
+        "false"
+      ]
+    },
+    {
+      "id": "js654",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(72))"
+    },
+    {
+      "id": "js655",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(73))",
+      "options": [
+        "false",
+        "true",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "js656",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(74))"
+    },
+    {
+      "id": "js657",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(75))",
+      "options": [
+        "0",
+        "false",
+        "1",
+        "true"
+      ]
+    },
+    {
+      "id": "js658",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(76))"
+    },
+    {
+      "id": "js659",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Boolean(77))",
+      "options": [
+        "0",
+        "1",
+        "true",
+        "false"
+      ]
+    },
+    {
+      "id": "js660",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Boolean(78))"
+    },
+    {
+      "id": "js661",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(26 > 12)"
+    },
+    {
+      "id": "js662",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(27 > 4)",
+      "options": [
+        "false",
+        "0",
+        "1",
+        "true"
+      ]
+    },
+    {
+      "id": "js663",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(28 > 7)"
+    },
+    {
+      "id": "js664",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(29 > 10)",
+      "options": [
+        "1",
+        "true",
+        "false",
+        "0"
+      ]
+    },
+    {
+      "id": "js665",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(30 > 2)"
+    },
+    {
+      "id": "js666",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(31 > 5)",
+      "options": [
+        "true",
+        "1",
+        "0",
+        "false"
+      ]
+    },
+    {
+      "id": "js667",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(32 > 8)"
+    },
+    {
+      "id": "js668",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(33 > 11)",
+      "options": [
+        "1",
+        "false",
+        "true",
+        "0"
+      ]
+    },
+    {
+      "id": "js669",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(34 > 3)"
+    },
+    {
+      "id": "js670",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(35 > 6)",
+      "options": [
+        "1",
+        "true",
+        "false",
+        "0"
+      ]
+    },
+    {
+      "id": "js671",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(36 > 9)"
+    },
+    {
+      "id": "js672",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(37 > 12)",
+      "options": [
+        "false",
+        "1",
+        "0",
+        "true"
+      ]
+    },
+    {
+      "id": "js673",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(38 > 4)"
+    },
+    {
+      "id": "js674",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(39 > 7)",
+      "options": [
+        "1",
+        "true",
+        "false",
+        "0"
+      ]
+    },
+    {
+      "id": "js675",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(40 > 10)"
+    },
+    {
+      "id": "js676",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(41 > 2)",
+      "options": [
+        "0",
+        "false",
+        "1",
+        "true"
+      ]
+    },
+    {
+      "id": "js677",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(42 > 5)"
+    },
+    {
+      "id": "js678",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(43 > 8)",
+      "options": [
+        "true",
+        "false",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "js679",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(44 > 11)"
+    },
+    {
+      "id": "js680",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(45 > 3)",
+      "options": [
+        "0",
+        "false",
+        "true",
+        "1"
+      ]
+    },
+    {
+      "id": "js681",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(46 > 6)"
+    },
+    {
+      "id": "js682",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(47 > 9)",
+      "options": [
+        "1",
+        "true",
+        "false",
+        "0"
+      ]
+    },
+    {
+      "id": "js683",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(48 > 12)"
+    },
+    {
+      "id": "js684",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(49 > 4)",
+      "options": [
+        "0",
+        "1",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "id": "js685",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(50 > 7)"
+    },
+    {
+      "id": "js686",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(51 > 10)",
+      "options": [
+        "true",
+        "1",
+        "false",
+        "0"
+      ]
+    },
+    {
+      "id": "js687",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(52 > 2)"
+    },
+    {
+      "id": "js688",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(53 > 5)",
+      "options": [
+        "true",
+        "false",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "js689",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(54 > 8)"
+    },
+    {
+      "id": "js690",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(55 > 11)",
+      "options": [
+        "true",
+        "0",
+        "1",
+        "false"
+      ]
+    },
+    {
+      "id": "js691",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(56 > 3)"
+    },
+    {
+      "id": "js692",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(57 > 6)",
+      "options": [
+        "0",
+        "true",
+        "false",
+        "1"
+      ]
+    },
+    {
+      "id": "js693",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(58 > 9)"
+    },
+    {
+      "id": "js694",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(59 > 12)",
+      "options": [
+        "false",
+        "1",
+        "true",
+        "0"
+      ]
+    },
+    {
+      "id": "js695",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(60 > 4)"
+    },
+    {
+      "id": "js696",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(61 > 7)",
+      "options": [
+        "true",
+        "false",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "js697",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(62 > 10)"
+    },
+    {
+      "id": "js698",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(63 > 2)",
+      "options": [
+        "0",
+        "true",
+        "false",
+        "1"
+      ]
+    },
+    {
+      "id": "js699",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(64 > 5)"
+    },
+    {
+      "id": "js700",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(65 > 8)",
+      "options": [
+        "false",
+        "1",
+        "true",
+        "0"
+      ]
+    },
+    {
+      "id": "js701",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(66 > 11)"
+    },
+    {
+      "id": "js702",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(67 > 3)",
+      "options": [
+        "0",
+        "true",
+        "1",
+        "false"
+      ]
+    },
+    {
+      "id": "js703",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(68 > 6)"
+    },
+    {
+      "id": "js704",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(69 > 9)",
+      "options": [
+        "1",
+        "false",
+        "true",
+        "0"
+      ]
+    },
+    {
+      "id": "js705",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(70 > 12)"
+    },
+    {
+      "id": "js706",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(71 > 4)",
+      "options": [
+        "1",
+        "0",
+        "false",
+        "true"
+      ]
+    },
+    {
+      "id": "js707",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(72 > 7)"
+    },
+    {
+      "id": "js708",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(73 > 10)",
+      "options": [
+        "true",
+        "false",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "js709",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(74 > 2)"
+    },
+    {
+      "id": "js710",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(75 > 5)",
+      "options": [
+        "1",
+        "true",
+        "false",
+        "0"
+      ]
+    },
+    {
+      "id": "js711",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(76 > 8)"
+    },
+    {
+      "id": "js712",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(77 > 11)",
+      "options": [
+        "0",
+        "false",
+        "true",
+        "1"
+      ]
+    },
+    {
+      "id": "js713",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(78 > 3)"
+    },
+    {
+      "id": "js714",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(79 > 6)",
+      "options": [
+        "true",
+        "0",
+        "1",
+        "false"
+      ]
+    },
+    {
+      "id": "js715",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(80 > 9)"
+    },
+    {
+      "id": "js716",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((28 + 2) * 2)"
+    },
+    {
+      "id": "js717",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((29 + 5) * 2)",
+      "options": [
+        "69",
+        "备选3",
+        "34",
+        "68"
+      ]
+    },
+    {
+      "id": "js718",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((30 + 8) * 2)"
+    },
+    {
+      "id": "js719",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((31 + 11) * 2)",
+      "options": [
+        "84",
+        "42",
+        "备选3",
+        "85"
+      ]
+    },
+    {
+      "id": "js720",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((32 + 3) * 2)"
+    },
+    {
+      "id": "js721",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((33 + 6) * 2)",
+      "options": [
+        "备选3",
+        "79",
+        "78",
+        "39"
+      ]
+    },
+    {
+      "id": "js722",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((34 + 9) * 2)"
+    },
+    {
+      "id": "js723",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((35 + 12) * 2)",
+      "options": [
+        "94",
+        "备选3",
+        "47",
+        "95"
+      ]
+    },
+    {
+      "id": "js724",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((36 + 4) * 2)"
+    },
+    {
+      "id": "js725",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((37 + 7) * 2)",
+      "options": [
+        "89",
+        "88",
+        "44",
+        "备选3"
+      ]
+    },
+    {
+      "id": "js726",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((38 + 10) * 2)"
+    },
+    {
+      "id": "js727",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((39 + 2) * 2)",
+      "options": [
+        "备选3",
+        "41",
+        "83",
+        "82"
+      ]
+    },
+    {
+      "id": "js728",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((40 + 5) * 2)"
+    },
+    {
+      "id": "js729",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((41 + 8) * 2)",
+      "options": [
+        "备选3",
+        "98",
+        "99",
+        "49"
+      ]
+    },
+    {
+      "id": "js730",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((42 + 11) * 2)"
+    },
+    {
+      "id": "js731",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((43 + 3) * 2)",
+      "options": [
+        "92",
+        "93",
+        "46",
+        "备选3"
+      ]
+    },
+    {
+      "id": "js732",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((44 + 6) * 2)"
+    },
+    {
+      "id": "js733",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((45 + 9) * 2)",
+      "options": [
+        "108",
+        "109",
+        "备选3",
+        "54"
+      ]
+    },
+    {
+      "id": "js734",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((46 + 12) * 2)"
+    },
+    {
+      "id": "js735",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((47 + 4) * 2)",
+      "options": [
+        "备选3",
+        "102",
+        "103",
+        "51"
+      ]
+    },
+    {
+      "id": "js736",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((48 + 7) * 2)"
+    },
+    {
+      "id": "js737",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((49 + 10) * 2)",
+      "options": [
+        "119",
+        "59",
+        "备选3",
+        "118"
+      ]
+    },
+    {
+      "id": "js738",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((50 + 2) * 2)"
+    },
+    {
+      "id": "js739",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((51 + 5) * 2)",
+      "options": [
+        "113",
+        "备选3",
+        "112",
+        "56"
+      ]
+    },
+    {
+      "id": "js740",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((52 + 8) * 2)"
+    },
+    {
+      "id": "js741",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((53 + 11) * 2)",
+      "options": [
+        "128",
+        "64",
+        "备选3",
+        "129"
+      ]
+    },
+    {
+      "id": "js742",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((54 + 3) * 2)"
+    },
+    {
+      "id": "js743",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((55 + 6) * 2)",
+      "options": [
+        "123",
+        "备选3",
+        "122",
+        "61"
+      ]
+    },
+    {
+      "id": "js744",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((56 + 9) * 2)"
+    },
+    {
+      "id": "js745",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((57 + 12) * 2)",
+      "options": [
+        "139",
+        "138",
+        "69",
+        "备选3"
+      ]
+    },
+    {
+      "id": "js746",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((58 + 4) * 2)"
+    },
+    {
+      "id": "js747",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((59 + 7) * 2)",
+      "options": [
+        "133",
+        "66",
+        "备选3",
+        "132"
+      ]
+    },
+    {
+      "id": "js748",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((60 + 10) * 2)"
+    },
+    {
+      "id": "js749",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((61 + 2) * 2)",
+      "options": [
+        "126",
+        "备选3",
+        "63",
+        "127"
+      ]
+    },
+    {
+      "id": "js750",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((62 + 5) * 2)"
+    },
+    {
+      "id": "js751",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((63 + 8) * 2)",
+      "options": [
+        "71",
+        "备选3",
+        "143",
+        "142"
+      ]
+    },
+    {
+      "id": "js752",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((64 + 11) * 2)"
+    },
+    {
+      "id": "js753",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((65 + 3) * 2)",
+      "options": [
+        "136",
+        "备选3",
+        "137",
+        "68"
+      ]
+    },
+    {
+      "id": "js754",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((66 + 6) * 2)"
+    },
+    {
+      "id": "js755",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((67 + 9) * 2)",
+      "options": [
+        "153",
+        "76",
+        "备选3",
+        "152"
+      ]
+    },
+    {
+      "id": "js756",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((68 + 12) * 2)"
+    },
+    {
+      "id": "js757",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((69 + 4) * 2)",
+      "options": [
+        "147",
+        "备选3",
+        "146",
+        "73"
+      ]
+    },
+    {
+      "id": "js758",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((70 + 7) * 2)"
+    },
+    {
+      "id": "js759",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((71 + 10) * 2)",
+      "options": [
+        "162",
+        "81",
+        "备选3",
+        "163"
+      ]
+    },
+    {
+      "id": "js760",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((72 + 2) * 2)"
+    },
+    {
+      "id": "js761",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((73 + 5) * 2)",
+      "options": [
+        "156",
+        "78",
+        "157",
+        "备选3"
+      ]
+    },
+    {
+      "id": "js762",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((74 + 8) * 2)"
+    },
+    {
+      "id": "js763",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((75 + 11) * 2)",
+      "options": [
+        "173",
+        "172",
+        "86",
+        "备选3"
+      ]
+    },
+    {
+      "id": "js764",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((76 + 3) * 2)"
+    },
+    {
+      "id": "js765",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((77 + 6) * 2)",
+      "options": [
+        "166",
+        "167",
+        "备选3",
+        "83"
+      ]
+    },
+    {
+      "id": "js766",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((78 + 9) * 2)"
+    },
+    {
+      "id": "js767",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((79 + 12) * 2)",
+      "options": [
+        "182",
+        "183",
+        "备选3",
+        "91"
+      ]
+    },
+    {
+      "id": "js768",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((80 + 4) * 2)"
+    },
+    {
+      "id": "js769",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log((81 + 7) * 2)",
+      "options": [
+        "176",
+        "88",
+        "备选3",
+        "177"
+      ]
+    },
+    {
+      "id": "js770",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log((82 + 10) * 2)"
+    },
+    {
+      "id": "js771",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(30 - 3))"
+    },
+    {
+      "id": "js772",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(31 - 6))",
+      "options": [
+        "26",
+        "-25",
+        "25",
+        "备选3"
+      ]
+    },
+    {
+      "id": "js773",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(32 - 9))"
+    },
+    {
+      "id": "js774",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(33 - 12))",
+      "options": [
+        "21",
+        "-21",
+        "备选3",
+        "22"
+      ]
+    },
+    {
+      "id": "js775",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(34 - 4))"
+    },
+    {
+      "id": "js776",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(35 - 7))",
+      "options": [
+        "备选3",
+        "28",
+        "29",
+        "-28"
+      ]
+    },
+    {
+      "id": "js777",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(36 - 10))"
+    },
+    {
+      "id": "js778",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(37 - 2))",
+      "options": [
+        "36",
+        "备选3",
+        "-35",
+        "35"
+      ]
+    },
+    {
+      "id": "js779",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(38 - 5))"
+    },
+    {
+      "id": "js780",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(39 - 8))",
+      "options": [
+        "-31",
+        "31",
+        "32",
+        "备选3"
+      ]
+    },
+    {
+      "id": "js781",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(40 - 11))"
+    },
+    {
+      "id": "js782",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(41 - 3))",
+      "options": [
+        "-38",
+        "39",
+        "38",
+        "备选3"
+      ]
+    },
+    {
+      "id": "js783",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(42 - 6))"
+    },
+    {
+      "id": "js784",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(43 - 9))",
+      "options": [
+        "-34",
+        "35",
+        "34",
+        "备选3"
+      ]
+    },
+    {
+      "id": "js785",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(44 - 12))"
+    },
+    {
+      "id": "js786",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(45 - 4))",
+      "options": [
+        "42",
+        "-41",
+        "41",
+        "备选3"
+      ]
+    },
+    {
+      "id": "js787",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(46 - 7))"
+    },
+    {
+      "id": "js788",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(47 - 10))",
+      "options": [
+        "备选3",
+        "38",
+        "37",
+        "-37"
+      ]
+    },
+    {
+      "id": "js789",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(48 - 2))"
+    },
+    {
+      "id": "js790",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(49 - 5))",
+      "options": [
+        "-44",
+        "备选3",
+        "44",
+        "45"
+      ]
+    },
+    {
+      "id": "js791",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(50 - 8))"
+    },
+    {
+      "id": "js792",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(51 - 11))",
+      "options": [
+        "备选3",
+        "41",
+        "40",
+        "-40"
+      ]
+    },
+    {
+      "id": "js793",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(52 - 3))"
+    },
+    {
+      "id": "js794",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(53 - 6))",
+      "options": [
+        "备选3",
+        "48",
+        "-47",
+        "47"
+      ]
+    },
+    {
+      "id": "js795",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(54 - 9))"
+    },
+    {
+      "id": "js796",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(55 - 12))",
+      "options": [
+        "44",
+        "-43",
+        "备选3",
+        "43"
+      ]
+    },
+    {
+      "id": "js797",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(56 - 4))"
+    },
+    {
+      "id": "js798",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(57 - 7))",
+      "options": [
+        "-50",
+        "51",
+        "50",
+        "备选3"
+      ]
+    },
+    {
+      "id": "js799",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(58 - 10))"
+    },
+    {
+      "id": "js800",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(59 - 2))",
+      "options": [
+        "-57",
+        "备选3",
+        "58",
+        "57"
+      ]
+    },
+    {
+      "id": "js801",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(60 - 5))"
+    },
+    {
+      "id": "js802",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(61 - 8))",
+      "options": [
+        "-53",
+        "备选3",
+        "54",
+        "53"
+      ]
+    },
+    {
+      "id": "js803",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(62 - 11))"
+    },
+    {
+      "id": "js804",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(63 - 3))",
+      "options": [
+        "-60",
+        "60",
+        "61",
+        "备选3"
+      ]
+    },
+    {
+      "id": "js805",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(64 - 6))"
+    },
+    {
+      "id": "js806",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(65 - 9))",
+      "options": [
+        "备选3",
+        "57",
+        "-56",
+        "56"
+      ]
+    },
+    {
+      "id": "js807",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(66 - 12))"
+    },
+    {
+      "id": "js808",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(67 - 4))",
+      "options": [
+        "64",
+        "-63",
+        "备选3",
+        "63"
+      ]
+    },
+    {
+      "id": "js809",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(68 - 7))"
+    },
+    {
+      "id": "js810",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(69 - 10))",
+      "options": [
+        "59",
+        "-59",
+        "60",
+        "备选3"
+      ]
+    },
+    {
+      "id": "js811",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(70 - 2))"
+    },
+    {
+      "id": "js812",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(71 - 5))",
+      "options": [
+        "67",
+        "备选3",
+        "66",
+        "-66"
+      ]
+    },
+    {
+      "id": "js813",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(72 - 8))"
+    },
+    {
+      "id": "js814",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(73 - 11))",
+      "options": [
+        "63",
+        "备选3",
+        "-62",
+        "62"
+      ]
+    },
+    {
+      "id": "js815",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(74 - 3))"
+    },
+    {
+      "id": "js816",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(75 - 6))",
+      "options": [
+        "70",
+        "69",
+        "备选3",
+        "-69"
+      ]
+    },
+    {
+      "id": "js817",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(76 - 9))"
+    },
+    {
+      "id": "js818",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(77 - 12))",
+      "options": [
+        "备选3",
+        "66",
+        "65",
+        "-65"
+      ]
+    },
+    {
+      "id": "js819",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(78 - 4))"
+    },
+    {
+      "id": "js820",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(79 - 7))",
+      "options": [
+        "-72",
+        "72",
+        "备选3",
+        "73"
+      ]
+    },
+    {
+      "id": "js821",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(80 - 10))"
+    },
+    {
+      "id": "js822",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(81 - 2))",
+      "options": [
+        "-79",
+        "备选3",
+        "80",
+        "79"
+      ]
+    },
+    {
+      "id": "js823",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(82 - 5))"
+    },
+    {
+      "id": "js824",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.abs(83 - 8))",
+      "options": [
+        "-75",
+        "76",
+        "备选3",
+        "75"
+      ]
+    },
+    {
+      "id": "js825",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.abs(84 - 11))"
+    },
+    {
+      "id": "js826",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(32 - 4)"
+    },
+    {
+      "id": "js827",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(33 - 7)",
+      "options": [
+        "27",
+        "-26",
+        "40",
+        "26"
+      ]
+    },
+    {
+      "id": "js828",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(34 - 10)"
+    },
+    {
+      "id": "js829",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(35 - 2)",
+      "options": [
+        "37",
+        "33",
+        "-33",
+        "34"
+      ]
+    },
+    {
+      "id": "js830",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(36 - 5)"
+    },
+    {
+      "id": "js831",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(37 - 8)",
+      "options": [
+        "45",
+        "29",
+        "30",
+        "-29"
+      ]
+    },
+    {
+      "id": "js832",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(38 - 11)"
+    },
+    {
+      "id": "js833",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(39 - 3)",
+      "options": [
+        "-36",
+        "42",
+        "36",
+        "37"
+      ]
+    },
+    {
+      "id": "js834",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(40 - 6)"
+    },
+    {
+      "id": "js835",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(41 - 9)",
+      "options": [
+        "50",
+        "-32",
+        "33",
+        "32"
+      ]
+    },
+    {
+      "id": "js836",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(42 - 12)"
+    },
+    {
+      "id": "js837",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(43 - 4)",
+      "options": [
+        "-39",
+        "47",
+        "40",
+        "39"
+      ]
+    },
+    {
+      "id": "js838",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(44 - 7)"
+    },
+    {
+      "id": "js839",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(45 - 10)",
+      "options": [
+        "55",
+        "36",
+        "-35",
+        "35"
+      ]
+    },
+    {
+      "id": "js840",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(46 - 2)"
+    },
+    {
+      "id": "js841",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(47 - 5)",
+      "options": [
+        "-42",
+        "52",
+        "43",
+        "42"
+      ]
+    },
+    {
+      "id": "js842",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(48 - 8)"
+    },
+    {
+      "id": "js843",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(49 - 11)",
+      "options": [
+        "38",
+        "60",
+        "-38",
+        "39"
+      ]
+    },
+    {
+      "id": "js844",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(50 - 3)"
+    },
+    {
+      "id": "js845",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(51 - 6)",
+      "options": [
+        "45",
+        "-45",
+        "57",
+        "46"
+      ]
+    },
+    {
+      "id": "js846",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(52 - 9)"
+    },
+    {
+      "id": "js847",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(53 - 12)",
+      "options": [
+        "41",
+        "-41",
+        "65",
+        "42"
+      ]
+    },
+    {
+      "id": "js848",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(54 - 4)"
+    },
+    {
+      "id": "js849",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(55 - 7)",
+      "options": [
+        "48",
+        "-48",
+        "49",
+        "62"
+      ]
+    },
+    {
+      "id": "js850",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(56 - 10)"
+    },
+    {
+      "id": "js851",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(57 - 2)",
+      "options": [
+        "-55",
+        "55",
+        "56",
+        "59"
+      ]
+    },
+    {
+      "id": "js852",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(58 - 5)"
+    },
+    {
+      "id": "js853",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(59 - 8)",
+      "options": [
+        "52",
+        "-51",
+        "67",
+        "51"
+      ]
+    },
+    {
+      "id": "js854",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(60 - 11)"
+    },
+    {
+      "id": "js855",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(61 - 3)",
+      "options": [
+        "-58",
+        "58",
+        "59",
+        "64"
+      ]
+    },
+    {
+      "id": "js856",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(62 - 6)"
+    },
+    {
+      "id": "js857",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(63 - 9)",
+      "options": [
+        "72",
+        "-54",
+        "55",
+        "54"
+      ]
+    },
+    {
+      "id": "js858",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(64 - 12)"
+    },
+    {
+      "id": "js859",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(65 - 4)",
+      "options": [
+        "61",
+        "69",
+        "-61",
+        "62"
+      ]
+    },
+    {
+      "id": "js860",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(66 - 7)"
+    },
+    {
+      "id": "js861",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(67 - 10)",
+      "options": [
+        "77",
+        "-57",
+        "57",
+        "58"
+      ]
+    },
+    {
+      "id": "js862",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(68 - 2)"
+    },
+    {
+      "id": "js863",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(69 - 5)",
+      "options": [
+        "74",
+        "65",
+        "64",
+        "-64"
+      ]
+    },
+    {
+      "id": "js864",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(70 - 8)"
+    },
+    {
+      "id": "js865",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(71 - 11)",
+      "options": [
+        "60",
+        "82",
+        "-60",
+        "61"
+      ]
+    },
+    {
+      "id": "js866",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(72 - 3)"
+    },
+    {
+      "id": "js867",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(73 - 6)",
+      "options": [
+        "79",
+        "-67",
+        "68",
+        "67"
+      ]
+    },
+    {
+      "id": "js868",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(74 - 9)"
+    },
+    {
+      "id": "js869",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(75 - 12)",
+      "options": [
+        "-63",
+        "87",
+        "64",
+        "63"
+      ]
+    },
+    {
+      "id": "js870",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(76 - 4)"
+    },
+    {
+      "id": "js871",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(77 - 7)",
+      "options": [
+        "70",
+        "-70",
+        "84",
+        "71"
+      ]
+    },
+    {
+      "id": "js872",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(78 - 10)"
+    },
+    {
+      "id": "js873",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(79 - 2)",
+      "options": [
+        "81",
+        "78",
+        "-77",
+        "77"
+      ]
+    },
+    {
+      "id": "js874",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(80 - 5)"
+    },
+    {
+      "id": "js875",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(81 - 8)",
+      "options": [
+        "74",
+        "73",
+        "89",
+        "-73"
+      ]
+    },
+    {
+      "id": "js876",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(82 - 11)"
+    },
+    {
+      "id": "js877",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(83 - 3)",
+      "options": [
+        "-80",
+        "80",
+        "81",
+        "86"
+      ]
+    },
+    {
+      "id": "js878",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(84 - 6)"
+    },
+    {
+      "id": "js879",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(85 - 9)",
+      "options": [
+        "94",
+        "-76",
+        "77",
+        "76"
+      ]
+    },
+    {
+      "id": "js880",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(86 - 12)"
+    },
+    {
+      "id": "js881",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(34 + 5 * 2)"
+    },
+    {
+      "id": "js882",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(35 + 8 * 2)",
+      "options": [
+        "43",
+        "86",
+        "51",
+        "52"
+      ]
+    },
+    {
+      "id": "js883",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(36 + 11 * 2)"
+    },
+    {
+      "id": "js884",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(37 + 3 * 2)",
+      "options": [
+        "43",
+        "40",
+        "44",
+        "80"
+      ]
+    },
+    {
+      "id": "js885",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(38 + 6 * 2)"
+    },
+    {
+      "id": "js886",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(39 + 9 * 2)",
+      "options": [
+        "96",
+        "48",
+        "57",
+        "58"
+      ]
+    },
+    {
+      "id": "js887",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(40 + 12 * 2)"
+    },
+    {
+      "id": "js888",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(41 + 4 * 2)",
+      "options": [
+        "49",
+        "50",
+        "45",
+        "90"
+      ]
+    },
+    {
+      "id": "js889",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(42 + 7 * 2)"
+    },
+    {
+      "id": "js890",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(43 + 10 * 2)",
+      "options": [
+        "106",
+        "63",
+        "64",
+        "53"
+      ]
+    },
+    {
+      "id": "js891",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(44 + 2 * 2)"
+    },
+    {
+      "id": "js892",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(45 + 5 * 2)",
+      "options": [
+        "55",
+        "56",
+        "50",
+        "100"
+      ]
+    },
+    {
+      "id": "js893",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(46 + 8 * 2)"
+    },
+    {
+      "id": "js894",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(47 + 11 * 2)",
+      "options": [
+        "69",
+        "116",
+        "58",
+        "70"
+      ]
+    },
+    {
+      "id": "js895",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(48 + 3 * 2)"
+    },
+    {
+      "id": "js896",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(49 + 6 * 2)",
+      "options": [
+        "61",
+        "110",
+        "55",
+        "62"
+      ]
+    },
+    {
+      "id": "js897",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(50 + 9 * 2)"
+    },
+    {
+      "id": "js898",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(51 + 12 * 2)",
+      "options": [
+        "75",
+        "76",
+        "126",
+        "63"
+      ]
+    },
+    {
+      "id": "js899",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(52 + 4 * 2)"
+    },
+    {
+      "id": "js900",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(53 + 7 * 2)",
+      "options": [
+        "68",
+        "120",
+        "67",
+        "60"
+      ]
+    },
+    {
+      "id": "js901",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(54 + 10 * 2)"
+    },
+    {
+      "id": "js902",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(55 + 2 * 2)",
+      "options": [
+        "57",
+        "60",
+        "59",
+        "114"
+      ]
+    },
+    {
+      "id": "js903",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(56 + 5 * 2)"
+    },
+    {
+      "id": "js904",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(57 + 8 * 2)",
+      "options": [
+        "130",
+        "73",
+        "74",
+        "65"
+      ]
+    },
+    {
+      "id": "js905",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(58 + 11 * 2)"
+    },
+    {
+      "id": "js906",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(59 + 3 * 2)",
+      "options": [
+        "62",
+        "65",
+        "66",
+        "124"
+      ]
+    },
+    {
+      "id": "js907",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(60 + 6 * 2)"
+    },
+    {
+      "id": "js908",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(61 + 9 * 2)",
+      "options": [
+        "80",
+        "70",
+        "140",
+        "79"
+      ]
+    },
+    {
+      "id": "js909",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(62 + 12 * 2)"
+    },
+    {
+      "id": "js910",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(63 + 4 * 2)",
+      "options": [
+        "72",
+        "67",
+        "71",
+        "134"
+      ]
+    },
+    {
+      "id": "js911",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(64 + 7 * 2)"
+    },
+    {
+      "id": "js912",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(65 + 10 * 2)",
+      "options": [
+        "150",
+        "86",
+        "75",
+        "85"
+      ]
+    },
+    {
+      "id": "js913",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(66 + 2 * 2)"
+    },
+    {
+      "id": "js914",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(67 + 5 * 2)",
+      "options": [
+        "144",
+        "72",
+        "77",
+        "78"
+      ]
+    },
+    {
+      "id": "js915",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(68 + 8 * 2)"
+    },
+    {
+      "id": "js916",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(69 + 11 * 2)",
+      "options": [
+        "92",
+        "91",
+        "80",
+        "160"
+      ]
+    },
+    {
+      "id": "js917",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(70 + 3 * 2)"
+    },
+    {
+      "id": "js918",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(71 + 6 * 2)",
+      "options": [
+        "154",
+        "77",
+        "83",
+        "84"
+      ]
+    },
+    {
+      "id": "js919",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(72 + 9 * 2)"
+    },
+    {
+      "id": "js920",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(73 + 12 * 2)",
+      "options": [
+        "85",
+        "97",
+        "170",
+        "98"
+      ]
+    },
+    {
+      "id": "js921",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(74 + 4 * 2)"
+    },
+    {
+      "id": "js922",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(75 + 7 * 2)",
+      "options": [
+        "90",
+        "89",
+        "82",
+        "164"
+      ]
+    },
+    {
+      "id": "js923",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(76 + 10 * 2)"
+    },
+    {
+      "id": "js924",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(77 + 2 * 2)",
+      "options": [
+        "79",
+        "82",
+        "81",
+        "158"
+      ]
+    },
+    {
+      "id": "js925",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(78 + 5 * 2)"
+    },
+    {
+      "id": "js926",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(79 + 8 * 2)",
+      "options": [
+        "174",
+        "96",
+        "87",
+        "95"
+      ]
+    },
+    {
+      "id": "js927",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(80 + 11 * 2)"
+    },
+    {
+      "id": "js928",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(81 + 3 * 2)",
+      "options": [
+        "88",
+        "84",
+        "87",
+        "168"
+      ]
+    },
+    {
+      "id": "js929",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(82 + 6 * 2)"
+    },
+    {
+      "id": "js930",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(83 + 9 * 2)",
+      "options": [
+        "102",
+        "92",
+        "101",
+        "184"
+      ]
+    },
+    {
+      "id": "js931",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(84 + 12 * 2)"
+    },
+    {
+      "id": "js932",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(85 + 4 * 2)",
+      "options": [
+        "89",
+        "93",
+        "178",
+        "94"
+      ]
+    },
+    {
+      "id": "js933",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(86 + 7 * 2)"
+    },
+    {
+      "id": "js934",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(87 + 10 * 2)",
+      "options": [
+        "107",
+        "194",
+        "108",
+        "97"
+      ]
+    },
+    {
+      "id": "js935",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(88 + 2 * 2)"
+    },
+    {
+      "id": "js936",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(36 * 2 + 6)"
+    },
+    {
+      "id": "js937",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(37 * 2 + 9)",
+      "options": [
+        "83",
+        "65",
+        "84",
+        "55"
+      ]
+    },
+    {
+      "id": "js938",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(38 * 2 + 12)"
+    },
+    {
+      "id": "js939",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(39 * 2 + 4)",
+      "options": [
+        "47",
+        "82",
+        "83",
+        "74"
+      ]
+    },
+    {
+      "id": "js940",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(40 * 2 + 7)"
+    },
+    {
+      "id": "js941",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(41 * 2 + 10)",
+      "options": [
+        "72",
+        "92",
+        "93",
+        "61"
+      ]
+    },
+    {
+      "id": "js942",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(42 * 2 + 2)"
+    },
+    {
+      "id": "js943",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(43 * 2 + 5)",
+      "options": [
+        "81",
+        "92",
+        "53",
+        "91"
+      ]
+    },
+    {
+      "id": "js944",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(44 * 2 + 8)"
+    },
+    {
+      "id": "js945",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(45 * 2 + 11)",
+      "options": [
+        "79",
+        "67",
+        "102",
+        "101"
+      ]
+    },
+    {
+      "id": "js946",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(46 * 2 + 3)"
+    },
+    {
+      "id": "js947",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(47 * 2 + 6)",
+      "options": [
+        "88",
+        "100",
+        "59",
+        "101"
+      ]
+    },
+    {
+      "id": "js948",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(48 * 2 + 9)"
+    },
+    {
+      "id": "js949",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(49 * 2 + 12)",
+      "options": [
+        "110",
+        "86",
+        "73",
+        "111"
+      ]
+    },
+    {
+      "id": "js950",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(50 * 2 + 4)"
+    },
+    {
+      "id": "js951",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(51 * 2 + 7)",
+      "options": [
+        "95",
+        "109",
+        "65",
+        "110"
+      ]
+    },
+    {
+      "id": "js952",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(52 * 2 + 10)"
+    },
+    {
+      "id": "js953",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(53 * 2 + 2)",
+      "options": [
+        "57",
+        "109",
+        "108",
+        "104"
+      ]
+    },
+    {
+      "id": "js954",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(54 * 2 + 5)"
+    },
+    {
+      "id": "js955",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(55 * 2 + 8)",
+      "options": [
+        "119",
+        "71",
+        "118",
+        "102"
+      ]
+    },
+    {
+      "id": "js956",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(56 * 2 + 11)"
+    },
+    {
+      "id": "js957",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(57 * 2 + 3)",
+      "options": [
+        "63",
+        "111",
+        "117",
+        "118"
+      ]
+    },
+    {
+      "id": "js958",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(58 * 2 + 6)"
+    },
+    {
+      "id": "js959",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(59 * 2 + 9)",
+      "options": [
+        "127",
+        "77",
+        "109",
+        "128"
+      ]
+    },
+    {
+      "id": "js960",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(60 * 2 + 12)"
+    },
+    {
+      "id": "js961",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(61 * 2 + 4)",
+      "options": [
+        "126",
+        "69",
+        "127",
+        "118"
+      ]
+    },
+    {
+      "id": "js962",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(62 * 2 + 7)"
+    },
+    {
+      "id": "js963",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(63 * 2 + 10)",
+      "options": [
+        "116",
+        "83",
+        "136",
+        "137"
+      ]
+    },
+    {
+      "id": "js964",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(64 * 2 + 2)"
+    },
+    {
+      "id": "js965",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(65 * 2 + 5)",
+      "options": [
+        "75",
+        "135",
+        "125",
+        "136"
+      ]
+    },
+    {
+      "id": "js966",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(66 * 2 + 8)"
+    },
+    {
+      "id": "js967",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(67 * 2 + 11)",
+      "options": [
+        "89",
+        "123",
+        "145",
+        "146"
+      ]
+    },
+    {
+      "id": "js968",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(68 * 2 + 3)"
+    },
+    {
+      "id": "js969",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(69 * 2 + 6)",
+      "options": [
+        "81",
+        "144",
+        "145",
+        "132"
+      ]
+    },
+    {
+      "id": "js970",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(70 * 2 + 9)"
+    },
+    {
+      "id": "js971",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(71 * 2 + 12)",
+      "options": [
+        "130",
+        "154",
+        "95",
+        "155"
+      ]
+    },
+    {
+      "id": "js972",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(72 * 2 + 4)"
+    },
+    {
+      "id": "js973",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(73 * 2 + 7)",
+      "options": [
+        "153",
+        "139",
+        "87",
+        "154"
+      ]
+    },
+    {
+      "id": "js974",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(74 * 2 + 10)"
+    },
+    {
+      "id": "js975",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(75 * 2 + 2)",
+      "options": [
+        "79",
+        "148",
+        "152",
+        "153"
+      ]
+    },
+    {
+      "id": "js976",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(76 * 2 + 5)"
+    },
+    {
+      "id": "js977",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(77 * 2 + 8)",
+      "options": [
+        "163",
+        "146",
+        "162",
+        "93"
+      ]
+    },
+    {
+      "id": "js978",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(78 * 2 + 11)"
+    },
+    {
+      "id": "js979",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(79 * 2 + 3)",
+      "options": [
+        "85",
+        "161",
+        "155",
+        "162"
+      ]
+    },
+    {
+      "id": "js980",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(80 * 2 + 6)"
+    },
+    {
+      "id": "js981",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(81 * 2 + 9)",
+      "options": [
+        "99",
+        "172",
+        "153",
+        "171"
+      ]
+    },
+    {
+      "id": "js982",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(82 * 2 + 12)"
+    },
+    {
+      "id": "js983",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(83 * 2 + 4)",
+      "options": [
+        "91",
+        "162",
+        "170",
+        "171"
+      ]
+    },
+    {
+      "id": "js984",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(84 * 2 + 7)"
+    },
+    {
+      "id": "js985",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(85 * 2 + 10)",
+      "options": [
+        "180",
+        "181",
+        "105",
+        "160"
+      ]
+    },
+    {
+      "id": "js986",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(86 * 2 + 2)"
+    },
+    {
+      "id": "js987",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(87 * 2 + 5)",
+      "options": [
+        "169",
+        "97",
+        "179",
+        "180"
+      ]
+    },
+    {
+      "id": "js988",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(88 * 2 + 8)"
+    },
+    {
+      "id": "js989",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(89 * 2 + 11)",
+      "options": [
+        "167",
+        "190",
+        "111",
+        "189"
+      ]
+    },
+    {
+      "id": "js990",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(90 * 2 + 3)"
+    },
+    {
+      "id": "js991",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((38 + 7) / 2))"
+    },
+    {
+      "id": "js992",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((39 + 10) / 2))",
+      "options": [
+        "23",
+        "25",
+        "24.5",
+        "24"
+      ]
+    },
+    {
+      "id": "js993",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((40 + 2) / 2))"
+    },
+    {
+      "id": "js994",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((41 + 5) / 2))",
+      "options": [
+        "24",
+        "23",
+        "22",
+        "23.0"
+      ]
+    },
+    {
+      "id": "js995",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((42 + 8) / 2))"
+    },
+    {
+      "id": "js996",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((43 + 11) / 2))",
+      "options": [
+        "26",
+        "27.0",
+        "28",
+        "27"
+      ]
+    },
+    {
+      "id": "js997",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((44 + 3) / 2))"
+    },
+    {
+      "id": "js998",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((45 + 6) / 2))",
+      "options": [
+        "25.5",
+        "25",
+        "26",
+        "24"
+      ]
+    },
+    {
+      "id": "js999",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((46 + 9) / 2))"
+    },
+    {
+      "id": "js1000",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((47 + 12) / 2))",
+      "options": [
+        "30",
+        "29",
+        "28",
+        "29.5"
+      ]
+    },
+    {
+      "id": "js1001",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((48 + 4) / 2))"
+    },
+    {
+      "id": "js1002",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((49 + 7) / 2))",
+      "options": [
+        "29",
+        "28",
+        "28.0",
+        "27"
+      ]
+    },
+    {
+      "id": "js1003",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((50 + 10) / 2))"
+    },
+    {
+      "id": "js1004",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((51 + 2) / 2))",
+      "options": [
+        "27",
+        "26",
+        "26.5",
+        "25"
+      ]
+    },
+    {
+      "id": "js1005",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((52 + 5) / 2))"
+    },
+    {
+      "id": "js1006",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((53 + 8) / 2))",
+      "options": [
+        "30.5",
+        "31",
+        "29",
+        "30"
+      ]
+    },
+    {
+      "id": "js1007",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((54 + 11) / 2))"
+    },
+    {
+      "id": "js1008",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((55 + 3) / 2))",
+      "options": [
+        "29.0",
+        "28",
+        "30",
+        "29"
+      ]
+    },
+    {
+      "id": "js1009",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((56 + 6) / 2))"
+    },
+    {
+      "id": "js1010",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((57 + 9) / 2))",
+      "options": [
+        "33",
+        "32",
+        "34",
+        "33.0"
+      ]
+    },
+    {
+      "id": "js1011",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((58 + 12) / 2))"
+    },
+    {
+      "id": "js1012",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((59 + 4) / 2))",
+      "options": [
+        "32",
+        "31.5",
+        "30",
+        "31"
+      ]
+    },
+    {
+      "id": "js1013",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((60 + 7) / 2))"
+    },
+    {
+      "id": "js1014",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((61 + 10) / 2))",
+      "options": [
+        "36",
+        "34",
+        "35.5",
+        "35"
+      ]
+    },
+    {
+      "id": "js1015",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((62 + 2) / 2))"
+    },
+    {
+      "id": "js1016",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((63 + 5) / 2))",
+      "options": [
+        "35",
+        "34",
+        "34.0",
+        "33"
+      ]
+    },
+    {
+      "id": "js1017",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((64 + 8) / 2))"
+    },
+    {
+      "id": "js1018",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((65 + 11) / 2))",
+      "options": [
+        "38",
+        "39",
+        "38.0",
+        "37"
+      ]
+    },
+    {
+      "id": "js1019",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((66 + 3) / 2))"
+    },
+    {
+      "id": "js1020",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((67 + 6) / 2))",
+      "options": [
+        "36.5",
+        "36",
+        "37",
+        "35"
+      ]
+    },
+    {
+      "id": "js1021",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((68 + 9) / 2))"
+    },
+    {
+      "id": "js1022",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((69 + 12) / 2))",
+      "options": [
+        "39",
+        "41",
+        "40",
+        "40.5"
+      ]
+    },
+    {
+      "id": "js1023",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((70 + 4) / 2))"
+    },
+    {
+      "id": "js1024",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((71 + 7) / 2))",
+      "options": [
+        "39.0",
+        "38",
+        "39",
+        "40"
+      ]
+    },
+    {
+      "id": "js1025",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((72 + 10) / 2))"
+    },
+    {
+      "id": "js1026",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((73 + 2) / 2))",
+      "options": [
+        "37.5",
+        "37",
+        "38",
+        "36"
+      ]
+    },
+    {
+      "id": "js1027",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((74 + 5) / 2))"
+    },
+    {
+      "id": "js1028",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((75 + 8) / 2))",
+      "options": [
+        "40",
+        "42",
+        "41.5",
+        "41"
+      ]
+    },
+    {
+      "id": "js1029",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((76 + 11) / 2))"
+    },
+    {
+      "id": "js1030",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((77 + 3) / 2))",
+      "options": [
+        "40",
+        "40.0",
+        "39",
+        "41"
+      ]
+    },
+    {
+      "id": "js1031",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((78 + 6) / 2))"
+    },
+    {
+      "id": "js1032",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((79 + 9) / 2))",
+      "options": [
+        "43",
+        "44",
+        "45",
+        "44.0"
+      ]
+    },
+    {
+      "id": "js1033",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((80 + 12) / 2))"
+    },
+    {
+      "id": "js1034",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((81 + 4) / 2))",
+      "options": [
+        "43",
+        "41",
+        "42",
+        "42.5"
+      ]
+    },
+    {
+      "id": "js1035",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((82 + 7) / 2))"
+    },
+    {
+      "id": "js1036",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((83 + 10) / 2))",
+      "options": [
+        "45",
+        "47",
+        "46",
+        "46.5"
+      ]
+    },
+    {
+      "id": "js1037",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((84 + 2) / 2))"
+    },
+    {
+      "id": "js1038",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((85 + 5) / 2))",
+      "options": [
+        "46",
+        "44",
+        "45",
+        "45.0"
+      ]
+    },
+    {
+      "id": "js1039",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((86 + 8) / 2))"
+    },
+    {
+      "id": "js1040",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((87 + 11) / 2))",
+      "options": [
+        "49.0",
+        "49",
+        "50",
+        "48"
+      ]
+    },
+    {
+      "id": "js1041",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((88 + 3) / 2))"
+    },
+    {
+      "id": "js1042",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((89 + 6) / 2))",
+      "options": [
+        "47.5",
+        "48",
+        "47",
+        "46"
+      ]
+    },
+    {
+      "id": "js1043",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((90 + 9) / 2))"
+    },
+    {
+      "id": "js1044",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(Math.floor((91 + 12) / 2))",
+      "options": [
+        "51",
+        "50",
+        "52",
+        "51.5"
+      ]
+    },
+    {
+      "id": "js1045",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(Math.floor((92 + 4) / 2))"
+    },
+    {
+      "id": "js1046",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([40, 8, 40].length)"
+    },
+    {
+      "id": "js1047",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([41, 11, 41].length)",
+      "options": [
+        "4",
+        "3",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "js1048",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([42, 3, 42].length)"
+    },
+    {
+      "id": "js1049",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([43, 6, 43].length)",
+      "options": [
+        "4",
+        "0",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "js1050",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([44, 9, 44].length)"
+    },
+    {
+      "id": "js1051",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([45, 12, 45].length)",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "4"
+      ]
+    },
+    {
+      "id": "js1052",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([46, 4, 46].length)"
+    },
+    {
+      "id": "js1053",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([47, 7, 47].length)",
+      "options": [
+        "2",
+        "4",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "js1054",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([48, 10, 48].length)"
+    },
+    {
+      "id": "js1055",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([49, 2, 49].length)",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "js1056",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([50, 5, 50].length)"
+    },
+    {
+      "id": "js1057",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([51, 8, 51].length)",
+      "options": [
+        "0",
+        "4",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "id": "js1058",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([52, 11, 52].length)"
+    },
+    {
+      "id": "js1059",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([53, 3, 53].length)",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "4"
+      ]
+    },
+    {
+      "id": "js1060",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([54, 6, 54].length)"
+    },
+    {
+      "id": "js1061",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([55, 9, 55].length)",
+      "options": [
+        "2",
+        "4",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "js1062",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([56, 12, 56].length)"
+    },
+    {
+      "id": "js1063",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([57, 4, 57].length)",
+      "options": [
+        "2",
+        "0",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "id": "js1064",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([58, 7, 58].length)"
+    },
+    {
+      "id": "js1065",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([59, 10, 59].length)",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "js1066",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([60, 2, 60].length)"
+    },
+    {
+      "id": "js1067",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([61, 5, 61].length)",
+      "options": [
+        "0",
+        "3",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "id": "js1068",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([62, 8, 62].length)"
+    },
+    {
+      "id": "js1069",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([63, 11, 63].length)",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "id": "js1070",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([64, 3, 64].length)"
+    },
+    {
+      "id": "js1071",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([65, 6, 65].length)",
+      "options": [
+        "2",
+        "4",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "js1072",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([66, 9, 66].length)"
+    },
+    {
+      "id": "js1073",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([67, 12, 67].length)",
+      "options": [
+        "4",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "js1074",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([68, 4, 68].length)"
+    },
+    {
+      "id": "js1075",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([69, 7, 69].length)",
+      "options": [
+        "4",
+        "2",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "id": "js1076",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([70, 10, 70].length)"
+    },
+    {
+      "id": "js1077",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([71, 2, 71].length)",
+      "options": [
+        "0",
+        "3",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "id": "js1078",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([72, 5, 72].length)"
+    },
+    {
+      "id": "js1079",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([73, 8, 73].length)",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "4"
+      ]
+    },
+    {
+      "id": "js1080",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([74, 11, 74].length)"
+    },
+    {
+      "id": "js1081",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([75, 3, 75].length)",
+      "options": [
+        "0",
+        "2",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "id": "js1082",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([76, 6, 76].length)"
+    },
+    {
+      "id": "js1083",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([77, 9, 77].length)",
+      "options": [
+        "0",
+        "3",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "id": "js1084",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([78, 12, 78].length)"
+    },
+    {
+      "id": "js1085",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([79, 4, 79].length)",
+      "options": [
+        "3",
+        "4",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "js1086",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([80, 7, 80].length)"
+    },
+    {
+      "id": "js1087",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([81, 10, 81].length)",
+      "options": [
+        "4",
+        "3",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "id": "js1088",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([82, 2, 82].length)"
+    },
+    {
+      "id": "js1089",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([83, 5, 83].length)",
+      "options": [
+        "3",
+        "0",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "id": "js1090",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([84, 8, 84].length)"
+    },
+    {
+      "id": "js1091",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([85, 11, 85].length)",
+      "options": [
+        "0",
+        "3",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "id": "js1092",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([86, 3, 86].length)"
+    },
+    {
+      "id": "js1093",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([87, 6, 87].length)",
+      "options": [
+        "2",
+        "0",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "id": "js1094",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([88, 9, 88].length)"
+    },
+    {
+      "id": "js1095",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([89, 12, 89].length)",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "0"
+      ]
+    },
+    {
+      "id": "js1096",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([90, 4, 90].length)"
+    },
+    {
+      "id": "js1097",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([91, 7, 91].length)",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "0"
+      ]
+    },
+    {
+      "id": "js1098",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([92, 10, 92].length)"
+    },
+    {
+      "id": "js1099",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log([93, 2, 93].length)",
+      "options": [
+        "4",
+        "0",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "js1100",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log([94, 5, 94].length)"
+    },
+    {
+      "id": "js1101",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(42 * 42)"
+    },
+    {
+      "id": "js1102",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(43 * 43)",
+      "options": [
+        "1849",
+        "1848",
+        "1850",
+        "86"
+      ]
+    },
+    {
+      "id": "js1103",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(44 * 44)"
+    },
+    {
+      "id": "js1104",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(45 * 45)",
+      "options": [
+        "90",
+        "2025",
+        "2026",
+        "2024"
+      ]
+    },
+    {
+      "id": "js1105",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(46 * 46)"
+    },
+    {
+      "id": "js1106",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(47 * 47)",
+      "options": [
+        "2210",
+        "2208",
+        "94",
+        "2209"
+      ]
+    },
+    {
+      "id": "js1107",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(48 * 48)"
+    },
+    {
+      "id": "js1108",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(49 * 49)",
+      "options": [
+        "98",
+        "2400",
+        "2401",
+        "2402"
+      ]
+    },
+    {
+      "id": "js1109",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(50 * 50)"
+    },
+    {
+      "id": "js1110",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(51 * 51)",
+      "options": [
+        "2600",
+        "2602",
+        "2601",
+        "102"
+      ]
+    },
+    {
+      "id": "js1111",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(52 * 52)"
+    },
+    {
+      "id": "js1112",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(53 * 53)",
+      "options": [
+        "106",
+        "2810",
+        "2809",
+        "2808"
+      ]
+    },
+    {
+      "id": "js1113",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(54 * 54)"
+    },
+    {
+      "id": "js1114",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(55 * 55)",
+      "options": [
+        "3026",
+        "3025",
+        "110",
+        "3024"
+      ]
+    },
+    {
+      "id": "js1115",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(56 * 56)"
+    },
+    {
+      "id": "js1116",
+      "type": "choice",
+      "q": "执行以下代码，输出是：\nconsole.log(57 * 57)",
+      "options": [
+        "3248",
+        "3249",
+        "3250",
+        "114"
+      ]
+    },
+    {
+      "id": "js1117",
+      "type": "fill",
+      "q": "执行以下代码，输出是 ____。\nconsole.log(58 * 58)"
     }
   ]
 };
@@ -4227,6 +35840,3226 @@
         "System.out"
       ],
       "hint": "字符转整数。"
+    },
+    {
+      "id": "jc23",
+      "title": "统计元音 · 3",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"programming\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jc24",
+      "title": "斐波那契前 N 项 · 4",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 8 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jc28",
+      "title": "单词计数 · 8",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"hello world arena\" 中的单词数量。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jc34",
+      "title": "阶乘 · 14",
+      "difficulty": "基础",
+      "prompt": "输出 4 的阶乘。",
+      "target": "24",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jc37",
+      "title": "平方和 · 17",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 5 的所有整数平方和。",
+      "target": "55",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jc38",
+      "title": "偶数个数 · 18",
+      "difficulty": "基础",
+      "prompt": "统计数组 [1, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jc39",
+      "title": "反转单词 · 19",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"hello world\" 按单词反转后输出。",
+      "target": "world hello",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jc40",
+      "title": "大写字母计数 · 20",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Hello World\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jc41",
+      "title": "平均值 · 21",
+      "difficulty": "基础",
+      "prompt": "输出数组 [2, 4, 6, 8] 的平均值（整数）。",
+      "target": "5",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jc42",
+      "title": "第二大的数 · 22",
+      "difficulty": "基础",
+      "prompt": "输出数组 [1, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jc43",
+      "title": "倍数计数 · 23",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 20 中能被 2 整除的整数个数。",
+      "target": "10",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jc44",
+      "title": "1 到 N 求和 · 24",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 12 所有整数的和。",
+      "target": "78",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc45",
+      "title": "1 到 N 偶数 · 25",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 12 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jc46",
+      "title": "统计元音 · 26",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"javascript\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jc47",
+      "title": "斐波那契前 N 项 · 27",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 9 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jc48",
+      "title": "数组排序 · 28",
+      "difficulty": "基础",
+      "prompt": "把数组 [6, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 6 8 9",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jc49",
+      "title": "最大值和最小值 · 29",
+      "difficulty": "基础",
+      "prompt": "输出数组 [4, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jc50",
+      "title": "N 以内质数 · 30",
+      "difficulty": "进阶",
+      "prompt": "输出 22 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jc51",
+      "title": "单词计数 · 31",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"java code lab\" 中的单词数量。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jc52",
+      "title": "各位数字之和 · 32",
+      "difficulty": "基础",
+      "prompt": "输出整数 12456 的各位数字之和。",
+      "target": "18",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jc53",
+      "title": "十进制转二进制 · 33",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 12 的二进制表示。",
+      "target": "1100",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jc54",
+      "title": "回文判断 · 34",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"radar\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jc55",
+      "title": "闰年判断 · 35",
+      "difficulty": "基础",
+      "prompt": "判断 2023 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jc56",
+      "title": "最大公约数 · 36",
+      "difficulty": "进阶",
+      "prompt": "输出 50 和 19 的最大公约数。",
+      "target": "1",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jc58",
+      "title": "倒计时 · 38",
+      "difficulty": "基础",
+      "prompt": "输出 6 到 1，用空格分隔。",
+      "target": "6 5 4 3 2 1",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jc59",
+      "title": "ASCII 码 · 39",
+      "difficulty": "基础",
+      "prompt": "输出字符 B、C、D 的 ASCII 码，用空格分隔。",
+      "target": "66 67 68",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jc60",
+      "title": "平方和 · 40",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 6 的所有整数平方和。",
+      "target": "91",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jc61",
+      "title": "偶数个数 · 41",
+      "difficulty": "基础",
+      "prompt": "统计数组 [2, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jc62",
+      "title": "反转单词 · 42",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"java arena\" 按单词反转后输出。",
+      "target": "arena java",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jc63",
+      "title": "大写字母计数 · 43",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"JAVA Arena\" 中大写字母的数量。",
+      "target": "5",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jc64",
+      "title": "平均值 · 44",
+      "difficulty": "基础",
+      "prompt": "输出数组 [3, 5, 7, 9] 的平均值（整数）。",
+      "target": "6",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jc65",
+      "title": "第二大的数 · 45",
+      "difficulty": "基础",
+      "prompt": "输出数组 [3, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jc66",
+      "title": "倍数计数 · 46",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 21 中能被 3 整除的整数个数。",
+      "target": "7",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jc67",
+      "title": "1 到 N 求和 · 47",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 14 所有整数的和。",
+      "target": "105",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc68",
+      "title": "1 到 N 偶数 · 48",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 14 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jc69",
+      "title": "统计元音 · 49",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"python\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "1",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jc71",
+      "title": "数组排序 · 51",
+      "difficulty": "基础",
+      "prompt": "把数组 [7, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 7 8 9",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jc72",
+      "title": "最大值和最小值 · 52",
+      "difficulty": "基础",
+      "prompt": "输出数组 [5, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jc73",
+      "title": "N 以内质数 · 53",
+      "difficulty": "进阶",
+      "prompt": "输出 24 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jc74",
+      "title": "单词计数 · 54",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"one two three four\" 中的单词数量。",
+      "target": "4",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jc75",
+      "title": "各位数字之和 · 55",
+      "difficulty": "基础",
+      "prompt": "输出整数 12567 的各位数字之和。",
+      "target": "21",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jc76",
+      "title": "十进制转二进制 · 56",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 14 的二进制表示。",
+      "target": "1110",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jc77",
+      "title": "回文判断 · 57",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"arena\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jc78",
+      "title": "闰年判断 · 58",
+      "difficulty": "基础",
+      "prompt": "判断 1900 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jc79",
+      "title": "最大公约数 · 59",
+      "difficulty": "进阶",
+      "prompt": "输出 52 和 20 的最大公约数。",
+      "target": "4",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jc80",
+      "title": "阶乘 · 60",
+      "difficulty": "基础",
+      "prompt": "输出 6 的阶乘。",
+      "target": "720",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jc81",
+      "title": "倒计时 · 61",
+      "difficulty": "基础",
+      "prompt": "输出 7 到 1，用空格分隔。",
+      "target": "7 6 5 4 3 2 1",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jc82",
+      "title": "ASCII 码 · 62",
+      "difficulty": "基础",
+      "prompt": "输出字符 C、D、E 的 ASCII 码，用空格分隔。",
+      "target": "67 68 69",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jc83",
+      "title": "平方和 · 63",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 7 的所有整数平方和。",
+      "target": "140",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jc84",
+      "title": "偶数个数 · 64",
+      "difficulty": "基础",
+      "prompt": "统计数组 [3, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jc85",
+      "title": "反转单词 · 65",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"python code\" 按单词反转后输出。",
+      "target": "code python",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jc86",
+      "title": "大写字母计数 · 66",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Python Code\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jc87",
+      "title": "平均值 · 67",
+      "difficulty": "基础",
+      "prompt": "输出数组 [4, 6, 8, 10] 的平均值（整数）。",
+      "target": "7",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jc88",
+      "title": "第二大的数 · 68",
+      "difficulty": "基础",
+      "prompt": "输出数组 [4, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jc89",
+      "title": "倍数计数 · 69",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 22 中能被 4 整除的整数个数。",
+      "target": "5",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jc90",
+      "title": "1 到 N 求和 · 70",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 16 所有整数的和。",
+      "target": "136",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc91",
+      "title": "1 到 N 偶数 · 71",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 16 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jc92",
+      "title": "统计元音 · 72",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"arena\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jc93",
+      "title": "斐波那契前 N 项 · 73",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 11 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jc94",
+      "title": "数组排序 · 74",
+      "difficulty": "基础",
+      "prompt": "把数组 [8, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 8 9",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jc95",
+      "title": "最大值和最小值 · 75",
+      "difficulty": "基础",
+      "prompt": "输出数组 [6, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jc96",
+      "title": "N 以内质数 · 76",
+      "difficulty": "进阶",
+      "prompt": "输出 26 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jc97",
+      "title": "单词计数 · 77",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"alpha beta gamma\" 中的单词数量。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jc98",
+      "title": "各位数字之和 · 78",
+      "difficulty": "基础",
+      "prompt": "输出整数 12678 的各位数字之和。",
+      "target": "24",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jc99",
+      "title": "十进制转二进制 · 79",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 16 的二进制表示。",
+      "target": "10000",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jc100",
+      "title": "回文判断 · 80",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"noon\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jc101",
+      "title": "闰年判断 · 81",
+      "difficulty": "基础",
+      "prompt": "判断 2000 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jc102",
+      "title": "最大公约数 · 82",
+      "difficulty": "进阶",
+      "prompt": "输出 54 和 21 的最大公约数。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jc103",
+      "title": "阶乘 · 83",
+      "difficulty": "基础",
+      "prompt": "输出 7 的阶乘。",
+      "target": "5040",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jc104",
+      "title": "倒计时 · 84",
+      "difficulty": "基础",
+      "prompt": "输出 8 到 1，用空格分隔。",
+      "target": "8 7 6 5 4 3 2 1",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jc105",
+      "title": "ASCII 码 · 85",
+      "difficulty": "基础",
+      "prompt": "输出字符 D、E、F 的 ASCII 码，用空格分隔。",
+      "target": "68 69 70",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jc106",
+      "title": "平方和 · 86",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 8 的所有整数平方和。",
+      "target": "204",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jc107",
+      "title": "偶数个数 · 87",
+      "difficulty": "基础",
+      "prompt": "统计数组 [4, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jc108",
+      "title": "反转单词 · 88",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"cloud native\" 按单词反转后输出。",
+      "target": "native cloud",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jc109",
+      "title": "大写字母计数 · 89",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"C++ Lab\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jc110",
+      "title": "平均值 · 90",
+      "difficulty": "基础",
+      "prompt": "输出数组 [5, 7, 9, 11] 的平均值（整数）。",
+      "target": "8",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jc111",
+      "title": "第二大的数 · 91",
+      "difficulty": "基础",
+      "prompt": "输出数组 [6, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jc112",
+      "title": "倍数计数 · 92",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 23 中能被 5 整除的整数个数。",
+      "target": "4",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jc113",
+      "title": "1 到 N 求和 · 93",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 18 所有整数的和。",
+      "target": "171",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc114",
+      "title": "1 到 N 偶数 · 94",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 18 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jc115",
+      "title": "统计元音 · 95",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"developer\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "4",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jc116",
+      "title": "斐波那契前 N 项 · 96",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 12 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jc117",
+      "title": "数组排序 · 97",
+      "difficulty": "基础",
+      "prompt": "把数组 [9, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 9",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jc118",
+      "title": "最大值和最小值 · 98",
+      "difficulty": "基础",
+      "prompt": "输出数组 [7, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jc119",
+      "title": "N 以内质数 · 99",
+      "difficulty": "进阶",
+      "prompt": "输出 28 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jc120",
+      "title": "单词计数 · 100",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"data structure arena\" 中的单词数量。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jc121",
+      "title": "各位数字之和 · 101",
+      "difficulty": "基础",
+      "prompt": "输出整数 12789 的各位数字之和。",
+      "target": "27",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jc122",
+      "title": "十进制转二进制 · 102",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 18 的二进制表示。",
+      "target": "10010",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jc123",
+      "title": "回文判断 · 103",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"hello\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jc124",
+      "title": "闰年判断 · 104",
+      "difficulty": "基础",
+      "prompt": "判断 2100 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jc125",
+      "title": "最大公约数 · 105",
+      "difficulty": "进阶",
+      "prompt": "输出 56 和 22 的最大公约数。",
+      "target": "2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jc126",
+      "title": "阶乘 · 106",
+      "difficulty": "基础",
+      "prompt": "输出 8 的阶乘。",
+      "target": "40320",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jc127",
+      "title": "倒计时 · 107",
+      "difficulty": "基础",
+      "prompt": "输出 9 到 1，用空格分隔。",
+      "target": "9 8 7 6 5 4 3 2 1",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jc128",
+      "title": "ASCII 码 · 108",
+      "difficulty": "基础",
+      "prompt": "输出字符 E、F、G 的 ASCII 码，用空格分隔。",
+      "target": "69 70 71",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jc129",
+      "title": "平方和 · 109",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 9 的所有整数平方和。",
+      "target": "285",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jc130",
+      "title": "偶数个数 · 110",
+      "difficulty": "基础",
+      "prompt": "统计数组 [5, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jc131",
+      "title": "反转单词 · 111",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"team match\" 按单词反转后输出。",
+      "target": "match team",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jc132",
+      "title": "大写字母计数 · 112",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"JavaScript\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jc133",
+      "title": "平均值 · 113",
+      "difficulty": "基础",
+      "prompt": "输出数组 [6, 8, 10, 12] 的平均值（整数）。",
+      "target": "9",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jc134",
+      "title": "第二大的数 · 114",
+      "difficulty": "基础",
+      "prompt": "输出数组 [8, 5, 9, 2, 7] 中第二大的数。",
+      "target": "8",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jc135",
+      "title": "倍数计数 · 115",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 24 中能被 6 整除的整数个数。",
+      "target": "4",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jc136",
+      "title": "1 到 N 求和 · 116",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 20 所有整数的和。",
+      "target": "210",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc137",
+      "title": "1 到 N 偶数 · 117",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 20 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jc138",
+      "title": "统计元音 · 118",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"algorithm\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jc139",
+      "title": "斐波那契前 N 项 · 119",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 13 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jc140",
+      "title": "数组排序 · 120",
+      "difficulty": "基础",
+      "prompt": "把数组 [10, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 10",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jc141",
+      "title": "最大值和最小值 · 121",
+      "difficulty": "基础",
+      "prompt": "输出数组 [8, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jc142",
+      "title": "N 以内质数 · 122",
+      "difficulty": "进阶",
+      "prompt": "输出 30 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jc143",
+      "title": "单词计数 · 123",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"open source code\" 中的单词数量。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jc144",
+      "title": "各位数字之和 · 124",
+      "difficulty": "基础",
+      "prompt": "输出整数 12900 的各位数字之和。",
+      "target": "12",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jc145",
+      "title": "十进制转二进制 · 125",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 20 的二进制表示。",
+      "target": "10100",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jc146",
+      "title": "回文判断 · 126",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"madam\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jc147",
+      "title": "闰年判断 · 127",
+      "difficulty": "基础",
+      "prompt": "判断 2020 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jc148",
+      "title": "最大公约数 · 128",
+      "difficulty": "进阶",
+      "prompt": "输出 58 和 23 的最大公约数。",
+      "target": "1",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jc149",
+      "title": "阶乘 · 129",
+      "difficulty": "基础",
+      "prompt": "输出 9 的阶乘。",
+      "target": "362880",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jc150",
+      "title": "倒计时 · 130",
+      "difficulty": "基础",
+      "prompt": "输出 10 到 1，用空格分隔。",
+      "target": "10 9 8 7 6 5 4 3 2 1",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jc151",
+      "title": "ASCII 码 · 131",
+      "difficulty": "基础",
+      "prompt": "输出字符 F、G、H 的 ASCII 码，用空格分隔。",
+      "target": "70 71 72",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jc152",
+      "title": "平方和 · 132",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 10 的所有整数平方和。",
+      "target": "385",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jc153",
+      "title": "偶数个数 · 133",
+      "difficulty": "基础",
+      "prompt": "统计数组 [6, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jc154",
+      "title": "反转单词 · 134",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"open source\" 按单词反转后输出。",
+      "target": "source open",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jc155",
+      "title": "大写字母计数 · 135",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Cloud Native\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jc156",
+      "title": "平均值 · 136",
+      "difficulty": "基础",
+      "prompt": "输出数组 [7, 9, 11, 13] 的平均值（整数）。",
+      "target": "10",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jc157",
+      "title": "第二大的数 · 137",
+      "difficulty": "基础",
+      "prompt": "输出数组 [10, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jc158",
+      "title": "倍数计数 · 138",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 25 中能被 2 整除的整数个数。",
+      "target": "12",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jc159",
+      "title": "1 到 N 求和 · 139",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 22 所有整数的和。",
+      "target": "253",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc160",
+      "title": "1 到 N 偶数 · 140",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 22 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jc161",
+      "title": "统计元音 · 141",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"computer\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jc162",
+      "title": "斐波那契前 N 项 · 142",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 14 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jc163",
+      "title": "数组排序 · 143",
+      "difficulty": "基础",
+      "prompt": "把数组 [11, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 11",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jc164",
+      "title": "最大值和最小值 · 144",
+      "difficulty": "基础",
+      "prompt": "输出数组 [9, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jc165",
+      "title": "N 以内质数 · 145",
+      "difficulty": "进阶",
+      "prompt": "输出 32 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jc166",
+      "title": "单词计数 · 146",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"team match arena\" 中的单词数量。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jc167",
+      "title": "各位数字之和 · 147",
+      "difficulty": "基础",
+      "prompt": "输出整数 13011 的各位数字之和。",
+      "target": "6",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jc168",
+      "title": "十进制转二进制 · 148",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 22 的二进制表示。",
+      "target": "10110",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jc169",
+      "title": "回文判断 · 149",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"python\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jc170",
+      "title": "闰年判断 · 150",
+      "difficulty": "基础",
+      "prompt": "判断 2019 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jc171",
+      "title": "最大公约数 · 151",
+      "difficulty": "进阶",
+      "prompt": "输出 60 和 24 的最大公约数。",
+      "target": "12",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jc172",
+      "title": "阶乘 · 152",
+      "difficulty": "基础",
+      "prompt": "输出 10 的阶乘。",
+      "target": "3628800",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jc173",
+      "title": "倒计时 · 153",
+      "difficulty": "基础",
+      "prompt": "输出 11 到 1，用空格分隔。",
+      "target": "11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jc174",
+      "title": "ASCII 码 · 154",
+      "difficulty": "基础",
+      "prompt": "输出字符 G、H、I 的 ASCII 码，用空格分隔。",
+      "target": "71 72 73",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jc175",
+      "title": "平方和 · 155",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 11 的所有整数平方和。",
+      "target": "506",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jc176",
+      "title": "偶数个数 · 156",
+      "difficulty": "基础",
+      "prompt": "统计数组 [7, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jc177",
+      "title": "反转单词 · 157",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"binary tree\" 按单词反转后输出。",
+      "target": "tree binary",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jc178",
+      "title": "大写字母计数 · 158",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Team Match\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jc179",
+      "title": "平均值 · 159",
+      "difficulty": "基础",
+      "prompt": "输出数组 [8, 10, 12, 14] 的平均值（整数）。",
+      "target": "11",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jc180",
+      "title": "第二大的数 · 160",
+      "difficulty": "基础",
+      "prompt": "输出数组 [11, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jc181",
+      "title": "倍数计数 · 161",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 26 中能被 3 整除的整数个数。",
+      "target": "8",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jc182",
+      "title": "1 到 N 求和 · 162",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 24 所有整数的和。",
+      "target": "300",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc183",
+      "title": "1 到 N 偶数 · 163",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 24 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22 24",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jc184",
+      "title": "统计元音 · 164",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"language\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "4",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jc185",
+      "title": "斐波那契前 N 项 · 165",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 15 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jc186",
+      "title": "数组排序 · 166",
+      "difficulty": "基础",
+      "prompt": "把数组 [12, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 12",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jc187",
+      "title": "最大值和最小值 · 167",
+      "difficulty": "基础",
+      "prompt": "输出数组 [10, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "10 2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jc188",
+      "title": "N 以内质数 · 168",
+      "difficulty": "进阶",
+      "prompt": "输出 34 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jc189",
+      "title": "单词计数 · 169",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"quick brown fox\" 中的单词数量。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jc190",
+      "title": "各位数字之和 · 170",
+      "difficulty": "基础",
+      "prompt": "输出整数 13122 的各位数字之和。",
+      "target": "9",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jc191",
+      "title": "十进制转二进制 · 171",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 24 的二进制表示。",
+      "target": "11000",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jc192",
+      "title": "回文判断 · 172",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"refer\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jc193",
+      "title": "闰年判断 · 173",
+      "difficulty": "基础",
+      "prompt": "判断 2400 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jc194",
+      "title": "最大公约数 · 174",
+      "difficulty": "进阶",
+      "prompt": "输出 62 和 25 的最大公约数。",
+      "target": "1",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jc195",
+      "title": "阶乘 · 175",
+      "difficulty": "基础",
+      "prompt": "输出 11 的阶乘。",
+      "target": "39916800",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jc196",
+      "title": "倒计时 · 176",
+      "difficulty": "基础",
+      "prompt": "输出 12 到 1，用空格分隔。",
+      "target": "12 11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jc197",
+      "title": "ASCII 码 · 177",
+      "difficulty": "基础",
+      "prompt": "输出字符 H、I、J 的 ASCII 码，用空格分隔。",
+      "target": "72 73 74",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jc198",
+      "title": "平方和 · 178",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 12 的所有整数平方和。",
+      "target": "650",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jc199",
+      "title": "偶数个数 · 179",
+      "difficulty": "基础",
+      "prompt": "统计数组 [8, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jc200",
+      "title": "反转单词 · 180",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"data structure\" 按单词反转后输出。",
+      "target": "structure data",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jc201",
+      "title": "大写字母计数 · 181",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Open Source\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jc202",
+      "title": "平均值 · 182",
+      "difficulty": "基础",
+      "prompt": "输出数组 [9, 11, 13, 15] 的平均值（整数）。",
+      "target": "12",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jc203",
+      "title": "第二大的数 · 183",
+      "difficulty": "基础",
+      "prompt": "输出数组 [12, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jc204",
+      "title": "倍数计数 · 184",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 27 中能被 4 整除的整数个数。",
+      "target": "6",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jc205",
+      "title": "1 到 N 求和 · 185",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 26 所有整数的和。",
+      "target": "351",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc206",
+      "title": "1 到 N 偶数 · 186",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 26 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22 24 26",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jc207",
+      "title": "统计元音 · 187",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"function\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jc208",
+      "title": "斐波那契前 N 项 · 188",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 16 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jc209",
+      "title": "数组排序 · 189",
+      "difficulty": "基础",
+      "prompt": "把数组 [13, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 13",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jc210",
+      "title": "最大值和最小值 · 190",
+      "difficulty": "基础",
+      "prompt": "输出数组 [11, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "11 2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jc211",
+      "title": "N 以内质数 · 191",
+      "difficulty": "进阶",
+      "prompt": "输出 36 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jc212",
+      "title": "单词计数 · 192",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"binary search tree\" 中的单词数量。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jc213",
+      "title": "各位数字之和 · 193",
+      "difficulty": "基础",
+      "prompt": "输出整数 13233 的各位数字之和。",
+      "target": "12",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jc214",
+      "title": "十进制转二进制 · 194",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 26 的二进制表示。",
+      "target": "11010",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jc215",
+      "title": "回文判断 · 195",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"world\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jc216",
+      "title": "闰年判断 · 196",
+      "difficulty": "基础",
+      "prompt": "判断 1800 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jc217",
+      "title": "最大公约数 · 197",
+      "difficulty": "进阶",
+      "prompt": "输出 64 和 26 的最大公约数。",
+      "target": "2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jc218",
+      "title": "阶乘 · 198",
+      "difficulty": "基础",
+      "prompt": "输出 12 的阶乘。",
+      "target": "479001600",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jc219",
+      "title": "倒计时 · 199",
+      "difficulty": "基础",
+      "prompt": "输出 13 到 1，用空格分隔。",
+      "target": "13 12 11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jc220",
+      "title": "ASCII 码 · 200",
+      "difficulty": "基础",
+      "prompt": "输出字符 I、J、K 的 ASCII 码，用空格分隔。",
+      "target": "73 74 75",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jc221",
+      "title": "平方和 · 201",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 13 的所有整数平方和。",
+      "target": "819",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jc222",
+      "title": "偶数个数 · 202",
+      "difficulty": "基础",
+      "prompt": "统计数组 [9, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jc223",
+      "title": "反转单词 · 203",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"quick brown\" 按单词反转后输出。",
+      "target": "brown quick",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jc224",
+      "title": "大写字母计数 · 204",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Data Structure\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jc225",
+      "title": "平均值 · 205",
+      "difficulty": "基础",
+      "prompt": "输出数组 [10, 12, 14, 16] 的平均值（整数）。",
+      "target": "13",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jc226",
+      "title": "第二大的数 · 206",
+      "difficulty": "基础",
+      "prompt": "输出数组 [13, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jc227",
+      "title": "倍数计数 · 207",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 28 中能被 5 整除的整数个数。",
+      "target": "5",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jc228",
+      "title": "1 到 N 求和 · 208",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 28 所有整数的和。",
+      "target": "406",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc229",
+      "title": "1 到 N 偶数 · 209",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 28 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22 24 26 28",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jc230",
+      "title": "统计元音 · 210",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"variable\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "4",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jc231",
+      "title": "斐波那契前 N 项 · 211",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 17 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jc232",
+      "title": "数组排序 · 212",
+      "difficulty": "基础",
+      "prompt": "把数组 [14, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 14",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jc233",
+      "title": "最大值和最小值 · 213",
+      "difficulty": "基础",
+      "prompt": "输出数组 [12, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "12 2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jc234",
+      "title": "N 以内质数 · 214",
+      "difficulty": "进阶",
+      "prompt": "输出 38 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31 37",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jc235",
+      "title": "单词计数 · 215",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"cloud native app\" 中的单词数量。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jc236",
+      "title": "各位数字之和 · 216",
+      "difficulty": "基础",
+      "prompt": "输出整数 13344 的各位数字之和。",
+      "target": "15",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jc237",
+      "title": "十进制转二进制 · 217",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 28 的二进制表示。",
+      "target": "11100",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jc238",
+      "title": "回文判断 · 218",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"civic\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jc239",
+      "title": "闰年判断 · 219",
+      "difficulty": "基础",
+      "prompt": "判断 2028 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jc240",
+      "title": "最大公约数 · 220",
+      "difficulty": "进阶",
+      "prompt": "输出 66 和 27 的最大公约数。",
+      "target": "3",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jc241",
+      "title": "阶乘 · 221",
+      "difficulty": "基础",
+      "prompt": "输出 13 的阶乘。",
+      "target": "6227020800",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jc242",
+      "title": "倒计时 · 222",
+      "difficulty": "基础",
+      "prompt": "输出 14 到 1，用空格分隔。",
+      "target": "14 13 12 11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jc243",
+      "title": "ASCII 码 · 223",
+      "difficulty": "基础",
+      "prompt": "输出字符 J、K、L 的 ASCII 码，用空格分隔。",
+      "target": "74 75 76",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jc244",
+      "title": "平方和 · 224",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 14 的所有整数平方和。",
+      "target": "1015",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jc245",
+      "title": "偶数个数 · 225",
+      "difficulty": "基础",
+      "prompt": "统计数组 [10, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jc246",
+      "title": "反转单词 · 226",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"alpha beta\" 按单词反转后输出。",
+      "target": "beta alpha",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jc247",
+      "title": "大写字母计数 · 227",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Binary Tree\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jc248",
+      "title": "平均值 · 228",
+      "difficulty": "基础",
+      "prompt": "输出数组 [11, 13, 15, 17] 的平均值（整数）。",
+      "target": "14",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jc249",
+      "title": "第二大的数 · 229",
+      "difficulty": "基础",
+      "prompt": "输出数组 [14, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jc250",
+      "title": "倍数计数 · 230",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 29 中能被 6 整除的整数个数。",
+      "target": "4",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jc251",
+      "title": "1 到 N 求和 · 扩展1",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 30 所有整数的和。",
+      "target": "465",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc252",
+      "title": "1 到 N 求和 · 扩展2",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 32 所有整数的和。",
+      "target": "528",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc253",
+      "title": "1 到 N 求和 · 扩展3",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 34 所有整数的和。",
+      "target": "595",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc254",
+      "title": "1 到 N 求和 · 扩展4",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 36 所有整数的和。",
+      "target": "666",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc255",
+      "title": "1 到 N 求和 · 扩展5",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 38 所有整数的和。",
+      "target": "741",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc256",
+      "title": "1 到 N 求和 · 扩展6",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 40 所有整数的和。",
+      "target": "820",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc257",
+      "title": "1 到 N 求和 · 扩展7",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 42 所有整数的和。",
+      "target": "903",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc258",
+      "title": "1 到 N 求和 · 扩展8",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 44 所有整数的和。",
+      "target": "990",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc259",
+      "title": "1 到 N 求和 · 扩展9",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 46 所有整数的和。",
+      "target": "1081",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc260",
+      "title": "1 到 N 求和 · 扩展10",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 48 所有整数的和。",
+      "target": "1176",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc261",
+      "title": "1 到 N 求和 · 扩展11",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 50 所有整数的和。",
+      "target": "1275",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc262",
+      "title": "1 到 N 求和 · 扩展12",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 52 所有整数的和。",
+      "target": "1378",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc263",
+      "title": "1 到 N 求和 · 扩展13",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 54 所有整数的和。",
+      "target": "1485",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jc264",
+      "title": "1 到 N 求和 · 扩展14",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 56 所有整数的和。",
+      "target": "1596",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "keywords": [
+        "for",
+        "if",
+        "System.out"
+      ],
+      "hint": "循环 1..N 累加。"
     }
   ],
   "python": [
@@ -4509,6 +39342,3226 @@
         "System.out"
       ],
       "hint": "字符转整数。"
+    },
+    {
+      "id": "pc23",
+      "title": "统计元音 · 3",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"programming\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "pc24",
+      "title": "斐波那契前 N 项 · 4",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 8 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "pc28",
+      "title": "单词计数 · 8",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"hello world arena\" 中的单词数量。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "pc34",
+      "title": "阶乘 · 14",
+      "difficulty": "基础",
+      "prompt": "输出 4 的阶乘。",
+      "target": "24",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "pc37",
+      "title": "平方和 · 17",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 5 的所有整数平方和。",
+      "target": "55",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "pc38",
+      "title": "偶数个数 · 18",
+      "difficulty": "基础",
+      "prompt": "统计数组 [1, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "pc39",
+      "title": "反转单词 · 19",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"hello world\" 按单词反转后输出。",
+      "target": "world hello",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "pc40",
+      "title": "大写字母计数 · 20",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Hello World\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "pc41",
+      "title": "平均值 · 21",
+      "difficulty": "基础",
+      "prompt": "输出数组 [2, 4, 6, 8] 的平均值（整数）。",
+      "target": "5",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "pc42",
+      "title": "第二大的数 · 22",
+      "difficulty": "基础",
+      "prompt": "输出数组 [1, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "pc43",
+      "title": "倍数计数 · 23",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 20 中能被 2 整除的整数个数。",
+      "target": "10",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "pc44",
+      "title": "1 到 N 求和 · 24",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 12 所有整数的和。",
+      "target": "78",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc45",
+      "title": "1 到 N 偶数 · 25",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 12 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "pc46",
+      "title": "统计元音 · 26",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"javascript\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "pc47",
+      "title": "斐波那契前 N 项 · 27",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 9 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "pc48",
+      "title": "数组排序 · 28",
+      "difficulty": "基础",
+      "prompt": "把数组 [6, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 6 8 9",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "pc49",
+      "title": "最大值和最小值 · 29",
+      "difficulty": "基础",
+      "prompt": "输出数组 [4, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "pc50",
+      "title": "N 以内质数 · 30",
+      "difficulty": "进阶",
+      "prompt": "输出 22 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "pc51",
+      "title": "单词计数 · 31",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"java code lab\" 中的单词数量。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "pc52",
+      "title": "各位数字之和 · 32",
+      "difficulty": "基础",
+      "prompt": "输出整数 12456 的各位数字之和。",
+      "target": "18",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "pc53",
+      "title": "十进制转二进制 · 33",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 12 的二进制表示。",
+      "target": "1100",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "pc54",
+      "title": "回文判断 · 34",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"radar\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "pc55",
+      "title": "闰年判断 · 35",
+      "difficulty": "基础",
+      "prompt": "判断 2023 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "pc56",
+      "title": "最大公约数 · 36",
+      "difficulty": "进阶",
+      "prompt": "输出 50 和 19 的最大公约数。",
+      "target": "1",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "pc58",
+      "title": "倒计时 · 38",
+      "difficulty": "基础",
+      "prompt": "输出 6 到 1，用空格分隔。",
+      "target": "6 5 4 3 2 1",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "pc59",
+      "title": "ASCII 码 · 39",
+      "difficulty": "基础",
+      "prompt": "输出字符 B、C、D 的 ASCII 码，用空格分隔。",
+      "target": "66 67 68",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "pc60",
+      "title": "平方和 · 40",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 6 的所有整数平方和。",
+      "target": "91",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "pc61",
+      "title": "偶数个数 · 41",
+      "difficulty": "基础",
+      "prompt": "统计数组 [2, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "pc62",
+      "title": "反转单词 · 42",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"java arena\" 按单词反转后输出。",
+      "target": "arena java",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "pc63",
+      "title": "大写字母计数 · 43",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"JAVA Arena\" 中大写字母的数量。",
+      "target": "5",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "pc64",
+      "title": "平均值 · 44",
+      "difficulty": "基础",
+      "prompt": "输出数组 [3, 5, 7, 9] 的平均值（整数）。",
+      "target": "6",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "pc65",
+      "title": "第二大的数 · 45",
+      "difficulty": "基础",
+      "prompt": "输出数组 [3, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "pc66",
+      "title": "倍数计数 · 46",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 21 中能被 3 整除的整数个数。",
+      "target": "7",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "pc67",
+      "title": "1 到 N 求和 · 47",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 14 所有整数的和。",
+      "target": "105",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc68",
+      "title": "1 到 N 偶数 · 48",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 14 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "pc69",
+      "title": "统计元音 · 49",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"python\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "1",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "pc71",
+      "title": "数组排序 · 51",
+      "difficulty": "基础",
+      "prompt": "把数组 [7, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 7 8 9",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "pc72",
+      "title": "最大值和最小值 · 52",
+      "difficulty": "基础",
+      "prompt": "输出数组 [5, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "pc73",
+      "title": "N 以内质数 · 53",
+      "difficulty": "进阶",
+      "prompt": "输出 24 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "pc74",
+      "title": "单词计数 · 54",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"one two three four\" 中的单词数量。",
+      "target": "4",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "pc75",
+      "title": "各位数字之和 · 55",
+      "difficulty": "基础",
+      "prompt": "输出整数 12567 的各位数字之和。",
+      "target": "21",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "pc76",
+      "title": "十进制转二进制 · 56",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 14 的二进制表示。",
+      "target": "1110",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "pc77",
+      "title": "回文判断 · 57",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"arena\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "pc78",
+      "title": "闰年判断 · 58",
+      "difficulty": "基础",
+      "prompt": "判断 1900 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "pc79",
+      "title": "最大公约数 · 59",
+      "difficulty": "进阶",
+      "prompt": "输出 52 和 20 的最大公约数。",
+      "target": "4",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "pc80",
+      "title": "阶乘 · 60",
+      "difficulty": "基础",
+      "prompt": "输出 6 的阶乘。",
+      "target": "720",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "pc81",
+      "title": "倒计时 · 61",
+      "difficulty": "基础",
+      "prompt": "输出 7 到 1，用空格分隔。",
+      "target": "7 6 5 4 3 2 1",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "pc82",
+      "title": "ASCII 码 · 62",
+      "difficulty": "基础",
+      "prompt": "输出字符 C、D、E 的 ASCII 码，用空格分隔。",
+      "target": "67 68 69",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "pc83",
+      "title": "平方和 · 63",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 7 的所有整数平方和。",
+      "target": "140",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "pc84",
+      "title": "偶数个数 · 64",
+      "difficulty": "基础",
+      "prompt": "统计数组 [3, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "pc85",
+      "title": "反转单词 · 65",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"python code\" 按单词反转后输出。",
+      "target": "code python",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "pc86",
+      "title": "大写字母计数 · 66",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Python Code\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "pc87",
+      "title": "平均值 · 67",
+      "difficulty": "基础",
+      "prompt": "输出数组 [4, 6, 8, 10] 的平均值（整数）。",
+      "target": "7",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "pc88",
+      "title": "第二大的数 · 68",
+      "difficulty": "基础",
+      "prompt": "输出数组 [4, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "pc89",
+      "title": "倍数计数 · 69",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 22 中能被 4 整除的整数个数。",
+      "target": "5",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "pc90",
+      "title": "1 到 N 求和 · 70",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 16 所有整数的和。",
+      "target": "136",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc91",
+      "title": "1 到 N 偶数 · 71",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 16 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "pc92",
+      "title": "统计元音 · 72",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"arena\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "pc93",
+      "title": "斐波那契前 N 项 · 73",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 11 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "pc94",
+      "title": "数组排序 · 74",
+      "difficulty": "基础",
+      "prompt": "把数组 [8, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 8 9",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "pc95",
+      "title": "最大值和最小值 · 75",
+      "difficulty": "基础",
+      "prompt": "输出数组 [6, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "pc96",
+      "title": "N 以内质数 · 76",
+      "difficulty": "进阶",
+      "prompt": "输出 26 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "pc97",
+      "title": "单词计数 · 77",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"alpha beta gamma\" 中的单词数量。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "pc98",
+      "title": "各位数字之和 · 78",
+      "difficulty": "基础",
+      "prompt": "输出整数 12678 的各位数字之和。",
+      "target": "24",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "pc99",
+      "title": "十进制转二进制 · 79",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 16 的二进制表示。",
+      "target": "10000",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "pc100",
+      "title": "回文判断 · 80",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"noon\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "pc101",
+      "title": "闰年判断 · 81",
+      "difficulty": "基础",
+      "prompt": "判断 2000 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "pc102",
+      "title": "最大公约数 · 82",
+      "difficulty": "进阶",
+      "prompt": "输出 54 和 21 的最大公约数。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "pc103",
+      "title": "阶乘 · 83",
+      "difficulty": "基础",
+      "prompt": "输出 7 的阶乘。",
+      "target": "5040",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "pc104",
+      "title": "倒计时 · 84",
+      "difficulty": "基础",
+      "prompt": "输出 8 到 1，用空格分隔。",
+      "target": "8 7 6 5 4 3 2 1",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "pc105",
+      "title": "ASCII 码 · 85",
+      "difficulty": "基础",
+      "prompt": "输出字符 D、E、F 的 ASCII 码，用空格分隔。",
+      "target": "68 69 70",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "pc106",
+      "title": "平方和 · 86",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 8 的所有整数平方和。",
+      "target": "204",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "pc107",
+      "title": "偶数个数 · 87",
+      "difficulty": "基础",
+      "prompt": "统计数组 [4, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "pc108",
+      "title": "反转单词 · 88",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"cloud native\" 按单词反转后输出。",
+      "target": "native cloud",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "pc109",
+      "title": "大写字母计数 · 89",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"C++ Lab\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "pc110",
+      "title": "平均值 · 90",
+      "difficulty": "基础",
+      "prompt": "输出数组 [5, 7, 9, 11] 的平均值（整数）。",
+      "target": "8",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "pc111",
+      "title": "第二大的数 · 91",
+      "difficulty": "基础",
+      "prompt": "输出数组 [6, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "pc112",
+      "title": "倍数计数 · 92",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 23 中能被 5 整除的整数个数。",
+      "target": "4",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "pc113",
+      "title": "1 到 N 求和 · 93",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 18 所有整数的和。",
+      "target": "171",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc114",
+      "title": "1 到 N 偶数 · 94",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 18 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "pc115",
+      "title": "统计元音 · 95",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"developer\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "4",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "pc116",
+      "title": "斐波那契前 N 项 · 96",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 12 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "pc117",
+      "title": "数组排序 · 97",
+      "difficulty": "基础",
+      "prompt": "把数组 [9, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 9",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "pc118",
+      "title": "最大值和最小值 · 98",
+      "difficulty": "基础",
+      "prompt": "输出数组 [7, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "pc119",
+      "title": "N 以内质数 · 99",
+      "difficulty": "进阶",
+      "prompt": "输出 28 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "pc120",
+      "title": "单词计数 · 100",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"data structure arena\" 中的单词数量。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "pc121",
+      "title": "各位数字之和 · 101",
+      "difficulty": "基础",
+      "prompt": "输出整数 12789 的各位数字之和。",
+      "target": "27",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "pc122",
+      "title": "十进制转二进制 · 102",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 18 的二进制表示。",
+      "target": "10010",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "pc123",
+      "title": "回文判断 · 103",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"hello\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "pc124",
+      "title": "闰年判断 · 104",
+      "difficulty": "基础",
+      "prompt": "判断 2100 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "pc125",
+      "title": "最大公约数 · 105",
+      "difficulty": "进阶",
+      "prompt": "输出 56 和 22 的最大公约数。",
+      "target": "2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "pc126",
+      "title": "阶乘 · 106",
+      "difficulty": "基础",
+      "prompt": "输出 8 的阶乘。",
+      "target": "40320",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "pc127",
+      "title": "倒计时 · 107",
+      "difficulty": "基础",
+      "prompt": "输出 9 到 1，用空格分隔。",
+      "target": "9 8 7 6 5 4 3 2 1",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "pc128",
+      "title": "ASCII 码 · 108",
+      "difficulty": "基础",
+      "prompt": "输出字符 E、F、G 的 ASCII 码，用空格分隔。",
+      "target": "69 70 71",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "pc129",
+      "title": "平方和 · 109",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 9 的所有整数平方和。",
+      "target": "285",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "pc130",
+      "title": "偶数个数 · 110",
+      "difficulty": "基础",
+      "prompt": "统计数组 [5, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "pc131",
+      "title": "反转单词 · 111",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"team match\" 按单词反转后输出。",
+      "target": "match team",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "pc132",
+      "title": "大写字母计数 · 112",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"JavaScript\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "pc133",
+      "title": "平均值 · 113",
+      "difficulty": "基础",
+      "prompt": "输出数组 [6, 8, 10, 12] 的平均值（整数）。",
+      "target": "9",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "pc134",
+      "title": "第二大的数 · 114",
+      "difficulty": "基础",
+      "prompt": "输出数组 [8, 5, 9, 2, 7] 中第二大的数。",
+      "target": "8",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "pc135",
+      "title": "倍数计数 · 115",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 24 中能被 6 整除的整数个数。",
+      "target": "4",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "pc136",
+      "title": "1 到 N 求和 · 116",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 20 所有整数的和。",
+      "target": "210",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc137",
+      "title": "1 到 N 偶数 · 117",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 20 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "pc138",
+      "title": "统计元音 · 118",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"algorithm\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "pc139",
+      "title": "斐波那契前 N 项 · 119",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 13 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "pc140",
+      "title": "数组排序 · 120",
+      "difficulty": "基础",
+      "prompt": "把数组 [10, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 10",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "pc141",
+      "title": "最大值和最小值 · 121",
+      "difficulty": "基础",
+      "prompt": "输出数组 [8, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "pc142",
+      "title": "N 以内质数 · 122",
+      "difficulty": "进阶",
+      "prompt": "输出 30 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "pc143",
+      "title": "单词计数 · 123",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"open source code\" 中的单词数量。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "pc144",
+      "title": "各位数字之和 · 124",
+      "difficulty": "基础",
+      "prompt": "输出整数 12900 的各位数字之和。",
+      "target": "12",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "pc145",
+      "title": "十进制转二进制 · 125",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 20 的二进制表示。",
+      "target": "10100",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "pc146",
+      "title": "回文判断 · 126",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"madam\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "pc147",
+      "title": "闰年判断 · 127",
+      "difficulty": "基础",
+      "prompt": "判断 2020 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "pc148",
+      "title": "最大公约数 · 128",
+      "difficulty": "进阶",
+      "prompt": "输出 58 和 23 的最大公约数。",
+      "target": "1",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "pc149",
+      "title": "阶乘 · 129",
+      "difficulty": "基础",
+      "prompt": "输出 9 的阶乘。",
+      "target": "362880",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "pc150",
+      "title": "倒计时 · 130",
+      "difficulty": "基础",
+      "prompt": "输出 10 到 1，用空格分隔。",
+      "target": "10 9 8 7 6 5 4 3 2 1",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "pc151",
+      "title": "ASCII 码 · 131",
+      "difficulty": "基础",
+      "prompt": "输出字符 F、G、H 的 ASCII 码，用空格分隔。",
+      "target": "70 71 72",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "pc152",
+      "title": "平方和 · 132",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 10 的所有整数平方和。",
+      "target": "385",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "pc153",
+      "title": "偶数个数 · 133",
+      "difficulty": "基础",
+      "prompt": "统计数组 [6, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "pc154",
+      "title": "反转单词 · 134",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"open source\" 按单词反转后输出。",
+      "target": "source open",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "pc155",
+      "title": "大写字母计数 · 135",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Cloud Native\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "pc156",
+      "title": "平均值 · 136",
+      "difficulty": "基础",
+      "prompt": "输出数组 [7, 9, 11, 13] 的平均值（整数）。",
+      "target": "10",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "pc157",
+      "title": "第二大的数 · 137",
+      "difficulty": "基础",
+      "prompt": "输出数组 [10, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "pc158",
+      "title": "倍数计数 · 138",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 25 中能被 2 整除的整数个数。",
+      "target": "12",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "pc159",
+      "title": "1 到 N 求和 · 139",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 22 所有整数的和。",
+      "target": "253",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc160",
+      "title": "1 到 N 偶数 · 140",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 22 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "pc161",
+      "title": "统计元音 · 141",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"computer\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "pc162",
+      "title": "斐波那契前 N 项 · 142",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 14 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "pc163",
+      "title": "数组排序 · 143",
+      "difficulty": "基础",
+      "prompt": "把数组 [11, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 11",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "pc164",
+      "title": "最大值和最小值 · 144",
+      "difficulty": "基础",
+      "prompt": "输出数组 [9, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "pc165",
+      "title": "N 以内质数 · 145",
+      "difficulty": "进阶",
+      "prompt": "输出 32 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "pc166",
+      "title": "单词计数 · 146",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"team match arena\" 中的单词数量。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "pc167",
+      "title": "各位数字之和 · 147",
+      "difficulty": "基础",
+      "prompt": "输出整数 13011 的各位数字之和。",
+      "target": "6",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "pc168",
+      "title": "十进制转二进制 · 148",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 22 的二进制表示。",
+      "target": "10110",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "pc169",
+      "title": "回文判断 · 149",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"python\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "pc170",
+      "title": "闰年判断 · 150",
+      "difficulty": "基础",
+      "prompt": "判断 2019 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "pc171",
+      "title": "最大公约数 · 151",
+      "difficulty": "进阶",
+      "prompt": "输出 60 和 24 的最大公约数。",
+      "target": "12",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "pc172",
+      "title": "阶乘 · 152",
+      "difficulty": "基础",
+      "prompt": "输出 10 的阶乘。",
+      "target": "3628800",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "pc173",
+      "title": "倒计时 · 153",
+      "difficulty": "基础",
+      "prompt": "输出 11 到 1，用空格分隔。",
+      "target": "11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "pc174",
+      "title": "ASCII 码 · 154",
+      "difficulty": "基础",
+      "prompt": "输出字符 G、H、I 的 ASCII 码，用空格分隔。",
+      "target": "71 72 73",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "pc175",
+      "title": "平方和 · 155",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 11 的所有整数平方和。",
+      "target": "506",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "pc176",
+      "title": "偶数个数 · 156",
+      "difficulty": "基础",
+      "prompt": "统计数组 [7, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "pc177",
+      "title": "反转单词 · 157",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"binary tree\" 按单词反转后输出。",
+      "target": "tree binary",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "pc178",
+      "title": "大写字母计数 · 158",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Team Match\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "pc179",
+      "title": "平均值 · 159",
+      "difficulty": "基础",
+      "prompt": "输出数组 [8, 10, 12, 14] 的平均值（整数）。",
+      "target": "11",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "pc180",
+      "title": "第二大的数 · 160",
+      "difficulty": "基础",
+      "prompt": "输出数组 [11, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "pc181",
+      "title": "倍数计数 · 161",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 26 中能被 3 整除的整数个数。",
+      "target": "8",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "pc182",
+      "title": "1 到 N 求和 · 162",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 24 所有整数的和。",
+      "target": "300",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc183",
+      "title": "1 到 N 偶数 · 163",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 24 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22 24",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "pc184",
+      "title": "统计元音 · 164",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"language\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "4",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "pc185",
+      "title": "斐波那契前 N 项 · 165",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 15 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "pc186",
+      "title": "数组排序 · 166",
+      "difficulty": "基础",
+      "prompt": "把数组 [12, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 12",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "pc187",
+      "title": "最大值和最小值 · 167",
+      "difficulty": "基础",
+      "prompt": "输出数组 [10, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "10 2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "pc188",
+      "title": "N 以内质数 · 168",
+      "difficulty": "进阶",
+      "prompt": "输出 34 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "pc189",
+      "title": "单词计数 · 169",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"quick brown fox\" 中的单词数量。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "pc190",
+      "title": "各位数字之和 · 170",
+      "difficulty": "基础",
+      "prompt": "输出整数 13122 的各位数字之和。",
+      "target": "9",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "pc191",
+      "title": "十进制转二进制 · 171",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 24 的二进制表示。",
+      "target": "11000",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "pc192",
+      "title": "回文判断 · 172",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"refer\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "pc193",
+      "title": "闰年判断 · 173",
+      "difficulty": "基础",
+      "prompt": "判断 2400 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "pc194",
+      "title": "最大公约数 · 174",
+      "difficulty": "进阶",
+      "prompt": "输出 62 和 25 的最大公约数。",
+      "target": "1",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "pc195",
+      "title": "阶乘 · 175",
+      "difficulty": "基础",
+      "prompt": "输出 11 的阶乘。",
+      "target": "39916800",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "pc196",
+      "title": "倒计时 · 176",
+      "difficulty": "基础",
+      "prompt": "输出 12 到 1，用空格分隔。",
+      "target": "12 11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "pc197",
+      "title": "ASCII 码 · 177",
+      "difficulty": "基础",
+      "prompt": "输出字符 H、I、J 的 ASCII 码，用空格分隔。",
+      "target": "72 73 74",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "pc198",
+      "title": "平方和 · 178",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 12 的所有整数平方和。",
+      "target": "650",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "pc199",
+      "title": "偶数个数 · 179",
+      "difficulty": "基础",
+      "prompt": "统计数组 [8, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "pc200",
+      "title": "反转单词 · 180",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"data structure\" 按单词反转后输出。",
+      "target": "structure data",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "pc201",
+      "title": "大写字母计数 · 181",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Open Source\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "pc202",
+      "title": "平均值 · 182",
+      "difficulty": "基础",
+      "prompt": "输出数组 [9, 11, 13, 15] 的平均值（整数）。",
+      "target": "12",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "pc203",
+      "title": "第二大的数 · 183",
+      "difficulty": "基础",
+      "prompt": "输出数组 [12, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "pc204",
+      "title": "倍数计数 · 184",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 27 中能被 4 整除的整数个数。",
+      "target": "6",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "pc205",
+      "title": "1 到 N 求和 · 185",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 26 所有整数的和。",
+      "target": "351",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc206",
+      "title": "1 到 N 偶数 · 186",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 26 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22 24 26",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "pc207",
+      "title": "统计元音 · 187",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"function\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "pc208",
+      "title": "斐波那契前 N 项 · 188",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 16 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "pc209",
+      "title": "数组排序 · 189",
+      "difficulty": "基础",
+      "prompt": "把数组 [13, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 13",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "pc210",
+      "title": "最大值和最小值 · 190",
+      "difficulty": "基础",
+      "prompt": "输出数组 [11, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "11 2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "pc211",
+      "title": "N 以内质数 · 191",
+      "difficulty": "进阶",
+      "prompt": "输出 36 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "pc212",
+      "title": "单词计数 · 192",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"binary search tree\" 中的单词数量。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "pc213",
+      "title": "各位数字之和 · 193",
+      "difficulty": "基础",
+      "prompt": "输出整数 13233 的各位数字之和。",
+      "target": "12",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "pc214",
+      "title": "十进制转二进制 · 194",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 26 的二进制表示。",
+      "target": "11010",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "pc215",
+      "title": "回文判断 · 195",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"world\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "pc216",
+      "title": "闰年判断 · 196",
+      "difficulty": "基础",
+      "prompt": "判断 1800 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "pc217",
+      "title": "最大公约数 · 197",
+      "difficulty": "进阶",
+      "prompt": "输出 64 和 26 的最大公约数。",
+      "target": "2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "pc218",
+      "title": "阶乘 · 198",
+      "difficulty": "基础",
+      "prompt": "输出 12 的阶乘。",
+      "target": "479001600",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "pc219",
+      "title": "倒计时 · 199",
+      "difficulty": "基础",
+      "prompt": "输出 13 到 1，用空格分隔。",
+      "target": "13 12 11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "pc220",
+      "title": "ASCII 码 · 200",
+      "difficulty": "基础",
+      "prompt": "输出字符 I、J、K 的 ASCII 码，用空格分隔。",
+      "target": "73 74 75",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "pc221",
+      "title": "平方和 · 201",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 13 的所有整数平方和。",
+      "target": "819",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "pc222",
+      "title": "偶数个数 · 202",
+      "difficulty": "基础",
+      "prompt": "统计数组 [9, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "pc223",
+      "title": "反转单词 · 203",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"quick brown\" 按单词反转后输出。",
+      "target": "brown quick",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "pc224",
+      "title": "大写字母计数 · 204",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Data Structure\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "pc225",
+      "title": "平均值 · 205",
+      "difficulty": "基础",
+      "prompt": "输出数组 [10, 12, 14, 16] 的平均值（整数）。",
+      "target": "13",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "pc226",
+      "title": "第二大的数 · 206",
+      "difficulty": "基础",
+      "prompt": "输出数组 [13, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "pc227",
+      "title": "倍数计数 · 207",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 28 中能被 5 整除的整数个数。",
+      "target": "5",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "pc228",
+      "title": "1 到 N 求和 · 208",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 28 所有整数的和。",
+      "target": "406",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc229",
+      "title": "1 到 N 偶数 · 209",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 28 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22 24 26 28",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "pc230",
+      "title": "统计元音 · 210",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"variable\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "4",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "pc231",
+      "title": "斐波那契前 N 项 · 211",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 17 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "pc232",
+      "title": "数组排序 · 212",
+      "difficulty": "基础",
+      "prompt": "把数组 [14, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 14",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "pc233",
+      "title": "最大值和最小值 · 213",
+      "difficulty": "基础",
+      "prompt": "输出数组 [12, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "12 2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "pc234",
+      "title": "N 以内质数 · 214",
+      "difficulty": "进阶",
+      "prompt": "输出 38 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31 37",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "pc235",
+      "title": "单词计数 · 215",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"cloud native app\" 中的单词数量。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "pc236",
+      "title": "各位数字之和 · 216",
+      "difficulty": "基础",
+      "prompt": "输出整数 13344 的各位数字之和。",
+      "target": "15",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "pc237",
+      "title": "十进制转二进制 · 217",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 28 的二进制表示。",
+      "target": "11100",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "pc238",
+      "title": "回文判断 · 218",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"civic\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "pc239",
+      "title": "闰年判断 · 219",
+      "difficulty": "基础",
+      "prompt": "判断 2028 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "pc240",
+      "title": "最大公约数 · 220",
+      "difficulty": "进阶",
+      "prompt": "输出 66 和 27 的最大公约数。",
+      "target": "3",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "pc241",
+      "title": "阶乘 · 221",
+      "difficulty": "基础",
+      "prompt": "输出 13 的阶乘。",
+      "target": "6227020800",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "pc242",
+      "title": "倒计时 · 222",
+      "difficulty": "基础",
+      "prompt": "输出 14 到 1，用空格分隔。",
+      "target": "14 13 12 11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "pc243",
+      "title": "ASCII 码 · 223",
+      "difficulty": "基础",
+      "prompt": "输出字符 J、K、L 的 ASCII 码，用空格分隔。",
+      "target": "74 75 76",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "pc244",
+      "title": "平方和 · 224",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 14 的所有整数平方和。",
+      "target": "1015",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "pc245",
+      "title": "偶数个数 · 225",
+      "difficulty": "基础",
+      "prompt": "统计数组 [10, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "pc246",
+      "title": "反转单词 · 226",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"alpha beta\" 按单词反转后输出。",
+      "target": "beta alpha",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "pc247",
+      "title": "大写字母计数 · 227",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Binary Tree\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "pc248",
+      "title": "平均值 · 228",
+      "difficulty": "基础",
+      "prompt": "输出数组 [11, 13, 15, 17] 的平均值（整数）。",
+      "target": "14",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "pc249",
+      "title": "第二大的数 · 229",
+      "difficulty": "基础",
+      "prompt": "输出数组 [14, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "pc250",
+      "title": "倍数计数 · 230",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 29 中能被 6 整除的整数个数。",
+      "target": "4",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "pc251",
+      "title": "1 到 N 求和 · 扩展1",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 30 所有整数的和。",
+      "target": "465",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc252",
+      "title": "1 到 N 求和 · 扩展2",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 32 所有整数的和。",
+      "target": "528",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc253",
+      "title": "1 到 N 求和 · 扩展3",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 34 所有整数的和。",
+      "target": "595",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc254",
+      "title": "1 到 N 求和 · 扩展4",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 36 所有整数的和。",
+      "target": "666",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc255",
+      "title": "1 到 N 求和 · 扩展5",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 38 所有整数的和。",
+      "target": "741",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc256",
+      "title": "1 到 N 求和 · 扩展6",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 40 所有整数的和。",
+      "target": "820",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc257",
+      "title": "1 到 N 求和 · 扩展7",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 42 所有整数的和。",
+      "target": "903",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc258",
+      "title": "1 到 N 求和 · 扩展8",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 44 所有整数的和。",
+      "target": "990",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc259",
+      "title": "1 到 N 求和 · 扩展9",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 46 所有整数的和。",
+      "target": "1081",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc260",
+      "title": "1 到 N 求和 · 扩展10",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 48 所有整数的和。",
+      "target": "1176",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc261",
+      "title": "1 到 N 求和 · 扩展11",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 50 所有整数的和。",
+      "target": "1275",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc262",
+      "title": "1 到 N 求和 · 扩展12",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 52 所有整数的和。",
+      "target": "1378",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc263",
+      "title": "1 到 N 求和 · 扩展13",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 54 所有整数的和。",
+      "target": "1485",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "pc264",
+      "title": "1 到 N 求和 · 扩展14",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 56 所有整数的和。",
+      "target": "1596",
+      "starter": "# 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "print"
+      ],
+      "hint": "循环 1..N 累加。"
     }
   ],
   "cpp": [
@@ -4791,6 +42844,3226 @@
         "System.out"
       ],
       "hint": "字符转整数。"
+    },
+    {
+      "id": "cc23",
+      "title": "统计元音 · 3",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"programming\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "cc24",
+      "title": "斐波那契前 N 项 · 4",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 8 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "cc28",
+      "title": "单词计数 · 8",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"hello world arena\" 中的单词数量。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "cc34",
+      "title": "阶乘 · 14",
+      "difficulty": "基础",
+      "prompt": "输出 4 的阶乘。",
+      "target": "24",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "cc37",
+      "title": "平方和 · 17",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 5 的所有整数平方和。",
+      "target": "55",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "cc38",
+      "title": "偶数个数 · 18",
+      "difficulty": "基础",
+      "prompt": "统计数组 [1, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "cc39",
+      "title": "反转单词 · 19",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"hello world\" 按单词反转后输出。",
+      "target": "world hello",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "cc40",
+      "title": "大写字母计数 · 20",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Hello World\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "cc41",
+      "title": "平均值 · 21",
+      "difficulty": "基础",
+      "prompt": "输出数组 [2, 4, 6, 8] 的平均值（整数）。",
+      "target": "5",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "cc42",
+      "title": "第二大的数 · 22",
+      "difficulty": "基础",
+      "prompt": "输出数组 [1, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "cc43",
+      "title": "倍数计数 · 23",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 20 中能被 2 整除的整数个数。",
+      "target": "10",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "cc44",
+      "title": "1 到 N 求和 · 24",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 12 所有整数的和。",
+      "target": "78",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc45",
+      "title": "1 到 N 偶数 · 25",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 12 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "cc46",
+      "title": "统计元音 · 26",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"javascript\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "cc47",
+      "title": "斐波那契前 N 项 · 27",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 9 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "cc48",
+      "title": "数组排序 · 28",
+      "difficulty": "基础",
+      "prompt": "把数组 [6, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 6 8 9",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "cc49",
+      "title": "最大值和最小值 · 29",
+      "difficulty": "基础",
+      "prompt": "输出数组 [4, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "cc50",
+      "title": "N 以内质数 · 30",
+      "difficulty": "进阶",
+      "prompt": "输出 22 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "cc51",
+      "title": "单词计数 · 31",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"java code lab\" 中的单词数量。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "cc52",
+      "title": "各位数字之和 · 32",
+      "difficulty": "基础",
+      "prompt": "输出整数 12456 的各位数字之和。",
+      "target": "18",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "cc53",
+      "title": "十进制转二进制 · 33",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 12 的二进制表示。",
+      "target": "1100",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "cc54",
+      "title": "回文判断 · 34",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"radar\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "cc55",
+      "title": "闰年判断 · 35",
+      "difficulty": "基础",
+      "prompt": "判断 2023 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "cc56",
+      "title": "最大公约数 · 36",
+      "difficulty": "进阶",
+      "prompt": "输出 50 和 19 的最大公约数。",
+      "target": "1",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "cc58",
+      "title": "倒计时 · 38",
+      "difficulty": "基础",
+      "prompt": "输出 6 到 1，用空格分隔。",
+      "target": "6 5 4 3 2 1",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "cc59",
+      "title": "ASCII 码 · 39",
+      "difficulty": "基础",
+      "prompt": "输出字符 B、C、D 的 ASCII 码，用空格分隔。",
+      "target": "66 67 68",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "cc60",
+      "title": "平方和 · 40",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 6 的所有整数平方和。",
+      "target": "91",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "cc61",
+      "title": "偶数个数 · 41",
+      "difficulty": "基础",
+      "prompt": "统计数组 [2, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "cc62",
+      "title": "反转单词 · 42",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"java arena\" 按单词反转后输出。",
+      "target": "arena java",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "cc63",
+      "title": "大写字母计数 · 43",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"JAVA Arena\" 中大写字母的数量。",
+      "target": "5",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "cc64",
+      "title": "平均值 · 44",
+      "difficulty": "基础",
+      "prompt": "输出数组 [3, 5, 7, 9] 的平均值（整数）。",
+      "target": "6",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "cc65",
+      "title": "第二大的数 · 45",
+      "difficulty": "基础",
+      "prompt": "输出数组 [3, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "cc66",
+      "title": "倍数计数 · 46",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 21 中能被 3 整除的整数个数。",
+      "target": "7",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "cc67",
+      "title": "1 到 N 求和 · 47",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 14 所有整数的和。",
+      "target": "105",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc68",
+      "title": "1 到 N 偶数 · 48",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 14 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "cc69",
+      "title": "统计元音 · 49",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"python\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "1",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "cc71",
+      "title": "数组排序 · 51",
+      "difficulty": "基础",
+      "prompt": "把数组 [7, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 7 8 9",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "cc72",
+      "title": "最大值和最小值 · 52",
+      "difficulty": "基础",
+      "prompt": "输出数组 [5, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "cc73",
+      "title": "N 以内质数 · 53",
+      "difficulty": "进阶",
+      "prompt": "输出 24 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "cc74",
+      "title": "单词计数 · 54",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"one two three four\" 中的单词数量。",
+      "target": "4",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "cc75",
+      "title": "各位数字之和 · 55",
+      "difficulty": "基础",
+      "prompt": "输出整数 12567 的各位数字之和。",
+      "target": "21",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "cc76",
+      "title": "十进制转二进制 · 56",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 14 的二进制表示。",
+      "target": "1110",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "cc77",
+      "title": "回文判断 · 57",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"arena\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "cc78",
+      "title": "闰年判断 · 58",
+      "difficulty": "基础",
+      "prompt": "判断 1900 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "cc79",
+      "title": "最大公约数 · 59",
+      "difficulty": "进阶",
+      "prompt": "输出 52 和 20 的最大公约数。",
+      "target": "4",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "cc80",
+      "title": "阶乘 · 60",
+      "difficulty": "基础",
+      "prompt": "输出 6 的阶乘。",
+      "target": "720",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "cc81",
+      "title": "倒计时 · 61",
+      "difficulty": "基础",
+      "prompt": "输出 7 到 1，用空格分隔。",
+      "target": "7 6 5 4 3 2 1",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "cc82",
+      "title": "ASCII 码 · 62",
+      "difficulty": "基础",
+      "prompt": "输出字符 C、D、E 的 ASCII 码，用空格分隔。",
+      "target": "67 68 69",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "cc83",
+      "title": "平方和 · 63",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 7 的所有整数平方和。",
+      "target": "140",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "cc84",
+      "title": "偶数个数 · 64",
+      "difficulty": "基础",
+      "prompt": "统计数组 [3, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "cc85",
+      "title": "反转单词 · 65",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"python code\" 按单词反转后输出。",
+      "target": "code python",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "cc86",
+      "title": "大写字母计数 · 66",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Python Code\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "cc87",
+      "title": "平均值 · 67",
+      "difficulty": "基础",
+      "prompt": "输出数组 [4, 6, 8, 10] 的平均值（整数）。",
+      "target": "7",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "cc88",
+      "title": "第二大的数 · 68",
+      "difficulty": "基础",
+      "prompt": "输出数组 [4, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "cc89",
+      "title": "倍数计数 · 69",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 22 中能被 4 整除的整数个数。",
+      "target": "5",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "cc90",
+      "title": "1 到 N 求和 · 70",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 16 所有整数的和。",
+      "target": "136",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc91",
+      "title": "1 到 N 偶数 · 71",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 16 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "cc92",
+      "title": "统计元音 · 72",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"arena\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "cc93",
+      "title": "斐波那契前 N 项 · 73",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 11 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "cc94",
+      "title": "数组排序 · 74",
+      "difficulty": "基础",
+      "prompt": "把数组 [8, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 8 9",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "cc95",
+      "title": "最大值和最小值 · 75",
+      "difficulty": "基础",
+      "prompt": "输出数组 [6, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "cc96",
+      "title": "N 以内质数 · 76",
+      "difficulty": "进阶",
+      "prompt": "输出 26 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "cc97",
+      "title": "单词计数 · 77",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"alpha beta gamma\" 中的单词数量。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "cc98",
+      "title": "各位数字之和 · 78",
+      "difficulty": "基础",
+      "prompt": "输出整数 12678 的各位数字之和。",
+      "target": "24",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "cc99",
+      "title": "十进制转二进制 · 79",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 16 的二进制表示。",
+      "target": "10000",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "cc100",
+      "title": "回文判断 · 80",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"noon\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "cc101",
+      "title": "闰年判断 · 81",
+      "difficulty": "基础",
+      "prompt": "判断 2000 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "cc102",
+      "title": "最大公约数 · 82",
+      "difficulty": "进阶",
+      "prompt": "输出 54 和 21 的最大公约数。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "cc103",
+      "title": "阶乘 · 83",
+      "difficulty": "基础",
+      "prompt": "输出 7 的阶乘。",
+      "target": "5040",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "cc104",
+      "title": "倒计时 · 84",
+      "difficulty": "基础",
+      "prompt": "输出 8 到 1，用空格分隔。",
+      "target": "8 7 6 5 4 3 2 1",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "cc105",
+      "title": "ASCII 码 · 85",
+      "difficulty": "基础",
+      "prompt": "输出字符 D、E、F 的 ASCII 码，用空格分隔。",
+      "target": "68 69 70",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "cc106",
+      "title": "平方和 · 86",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 8 的所有整数平方和。",
+      "target": "204",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "cc107",
+      "title": "偶数个数 · 87",
+      "difficulty": "基础",
+      "prompt": "统计数组 [4, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "cc108",
+      "title": "反转单词 · 88",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"cloud native\" 按单词反转后输出。",
+      "target": "native cloud",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "cc109",
+      "title": "大写字母计数 · 89",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"C++ Lab\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "cc110",
+      "title": "平均值 · 90",
+      "difficulty": "基础",
+      "prompt": "输出数组 [5, 7, 9, 11] 的平均值（整数）。",
+      "target": "8",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "cc111",
+      "title": "第二大的数 · 91",
+      "difficulty": "基础",
+      "prompt": "输出数组 [6, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "cc112",
+      "title": "倍数计数 · 92",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 23 中能被 5 整除的整数个数。",
+      "target": "4",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "cc113",
+      "title": "1 到 N 求和 · 93",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 18 所有整数的和。",
+      "target": "171",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc114",
+      "title": "1 到 N 偶数 · 94",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 18 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "cc115",
+      "title": "统计元音 · 95",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"developer\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "4",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "cc116",
+      "title": "斐波那契前 N 项 · 96",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 12 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "cc117",
+      "title": "数组排序 · 97",
+      "difficulty": "基础",
+      "prompt": "把数组 [9, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 9",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "cc118",
+      "title": "最大值和最小值 · 98",
+      "difficulty": "基础",
+      "prompt": "输出数组 [7, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "cc119",
+      "title": "N 以内质数 · 99",
+      "difficulty": "进阶",
+      "prompt": "输出 28 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "cc120",
+      "title": "单词计数 · 100",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"data structure arena\" 中的单词数量。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "cc121",
+      "title": "各位数字之和 · 101",
+      "difficulty": "基础",
+      "prompt": "输出整数 12789 的各位数字之和。",
+      "target": "27",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "cc122",
+      "title": "十进制转二进制 · 102",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 18 的二进制表示。",
+      "target": "10010",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "cc123",
+      "title": "回文判断 · 103",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"hello\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "cc124",
+      "title": "闰年判断 · 104",
+      "difficulty": "基础",
+      "prompt": "判断 2100 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "cc125",
+      "title": "最大公约数 · 105",
+      "difficulty": "进阶",
+      "prompt": "输出 56 和 22 的最大公约数。",
+      "target": "2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "cc126",
+      "title": "阶乘 · 106",
+      "difficulty": "基础",
+      "prompt": "输出 8 的阶乘。",
+      "target": "40320",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "cc127",
+      "title": "倒计时 · 107",
+      "difficulty": "基础",
+      "prompt": "输出 9 到 1，用空格分隔。",
+      "target": "9 8 7 6 5 4 3 2 1",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "cc128",
+      "title": "ASCII 码 · 108",
+      "difficulty": "基础",
+      "prompt": "输出字符 E、F、G 的 ASCII 码，用空格分隔。",
+      "target": "69 70 71",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "cc129",
+      "title": "平方和 · 109",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 9 的所有整数平方和。",
+      "target": "285",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "cc130",
+      "title": "偶数个数 · 110",
+      "difficulty": "基础",
+      "prompt": "统计数组 [5, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "cc131",
+      "title": "反转单词 · 111",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"team match\" 按单词反转后输出。",
+      "target": "match team",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "cc132",
+      "title": "大写字母计数 · 112",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"JavaScript\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "cc133",
+      "title": "平均值 · 113",
+      "difficulty": "基础",
+      "prompt": "输出数组 [6, 8, 10, 12] 的平均值（整数）。",
+      "target": "9",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "cc134",
+      "title": "第二大的数 · 114",
+      "difficulty": "基础",
+      "prompt": "输出数组 [8, 5, 9, 2, 7] 中第二大的数。",
+      "target": "8",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "cc135",
+      "title": "倍数计数 · 115",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 24 中能被 6 整除的整数个数。",
+      "target": "4",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "cc136",
+      "title": "1 到 N 求和 · 116",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 20 所有整数的和。",
+      "target": "210",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc137",
+      "title": "1 到 N 偶数 · 117",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 20 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "cc138",
+      "title": "统计元音 · 118",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"algorithm\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "cc139",
+      "title": "斐波那契前 N 项 · 119",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 13 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "cc140",
+      "title": "数组排序 · 120",
+      "difficulty": "基础",
+      "prompt": "把数组 [10, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 10",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "cc141",
+      "title": "最大值和最小值 · 121",
+      "difficulty": "基础",
+      "prompt": "输出数组 [8, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "cc142",
+      "title": "N 以内质数 · 122",
+      "difficulty": "进阶",
+      "prompt": "输出 30 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "cc143",
+      "title": "单词计数 · 123",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"open source code\" 中的单词数量。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "cc144",
+      "title": "各位数字之和 · 124",
+      "difficulty": "基础",
+      "prompt": "输出整数 12900 的各位数字之和。",
+      "target": "12",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "cc145",
+      "title": "十进制转二进制 · 125",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 20 的二进制表示。",
+      "target": "10100",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "cc146",
+      "title": "回文判断 · 126",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"madam\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "cc147",
+      "title": "闰年判断 · 127",
+      "difficulty": "基础",
+      "prompt": "判断 2020 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "cc148",
+      "title": "最大公约数 · 128",
+      "difficulty": "进阶",
+      "prompt": "输出 58 和 23 的最大公约数。",
+      "target": "1",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "cc149",
+      "title": "阶乘 · 129",
+      "difficulty": "基础",
+      "prompt": "输出 9 的阶乘。",
+      "target": "362880",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "cc150",
+      "title": "倒计时 · 130",
+      "difficulty": "基础",
+      "prompt": "输出 10 到 1，用空格分隔。",
+      "target": "10 9 8 7 6 5 4 3 2 1",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "cc151",
+      "title": "ASCII 码 · 131",
+      "difficulty": "基础",
+      "prompt": "输出字符 F、G、H 的 ASCII 码，用空格分隔。",
+      "target": "70 71 72",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "cc152",
+      "title": "平方和 · 132",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 10 的所有整数平方和。",
+      "target": "385",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "cc153",
+      "title": "偶数个数 · 133",
+      "difficulty": "基础",
+      "prompt": "统计数组 [6, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "cc154",
+      "title": "反转单词 · 134",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"open source\" 按单词反转后输出。",
+      "target": "source open",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "cc155",
+      "title": "大写字母计数 · 135",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Cloud Native\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "cc156",
+      "title": "平均值 · 136",
+      "difficulty": "基础",
+      "prompt": "输出数组 [7, 9, 11, 13] 的平均值（整数）。",
+      "target": "10",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "cc157",
+      "title": "第二大的数 · 137",
+      "difficulty": "基础",
+      "prompt": "输出数组 [10, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "cc158",
+      "title": "倍数计数 · 138",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 25 中能被 2 整除的整数个数。",
+      "target": "12",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "cc159",
+      "title": "1 到 N 求和 · 139",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 22 所有整数的和。",
+      "target": "253",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc160",
+      "title": "1 到 N 偶数 · 140",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 22 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "cc161",
+      "title": "统计元音 · 141",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"computer\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "cc162",
+      "title": "斐波那契前 N 项 · 142",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 14 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "cc163",
+      "title": "数组排序 · 143",
+      "difficulty": "基础",
+      "prompt": "把数组 [11, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 11",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "cc164",
+      "title": "最大值和最小值 · 144",
+      "difficulty": "基础",
+      "prompt": "输出数组 [9, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "cc165",
+      "title": "N 以内质数 · 145",
+      "difficulty": "进阶",
+      "prompt": "输出 32 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "cc166",
+      "title": "单词计数 · 146",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"team match arena\" 中的单词数量。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "cc167",
+      "title": "各位数字之和 · 147",
+      "difficulty": "基础",
+      "prompt": "输出整数 13011 的各位数字之和。",
+      "target": "6",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "cc168",
+      "title": "十进制转二进制 · 148",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 22 的二进制表示。",
+      "target": "10110",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "cc169",
+      "title": "回文判断 · 149",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"python\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "cc170",
+      "title": "闰年判断 · 150",
+      "difficulty": "基础",
+      "prompt": "判断 2019 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "cc171",
+      "title": "最大公约数 · 151",
+      "difficulty": "进阶",
+      "prompt": "输出 60 和 24 的最大公约数。",
+      "target": "12",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "cc172",
+      "title": "阶乘 · 152",
+      "difficulty": "基础",
+      "prompt": "输出 10 的阶乘。",
+      "target": "3628800",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "cc173",
+      "title": "倒计时 · 153",
+      "difficulty": "基础",
+      "prompt": "输出 11 到 1，用空格分隔。",
+      "target": "11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "cc174",
+      "title": "ASCII 码 · 154",
+      "difficulty": "基础",
+      "prompt": "输出字符 G、H、I 的 ASCII 码，用空格分隔。",
+      "target": "71 72 73",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "cc175",
+      "title": "平方和 · 155",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 11 的所有整数平方和。",
+      "target": "506",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "cc176",
+      "title": "偶数个数 · 156",
+      "difficulty": "基础",
+      "prompt": "统计数组 [7, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "cc177",
+      "title": "反转单词 · 157",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"binary tree\" 按单词反转后输出。",
+      "target": "tree binary",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "cc178",
+      "title": "大写字母计数 · 158",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Team Match\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "cc179",
+      "title": "平均值 · 159",
+      "difficulty": "基础",
+      "prompt": "输出数组 [8, 10, 12, 14] 的平均值（整数）。",
+      "target": "11",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "cc180",
+      "title": "第二大的数 · 160",
+      "difficulty": "基础",
+      "prompt": "输出数组 [11, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "cc181",
+      "title": "倍数计数 · 161",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 26 中能被 3 整除的整数个数。",
+      "target": "8",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "cc182",
+      "title": "1 到 N 求和 · 162",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 24 所有整数的和。",
+      "target": "300",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc183",
+      "title": "1 到 N 偶数 · 163",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 24 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22 24",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "cc184",
+      "title": "统计元音 · 164",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"language\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "4",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "cc185",
+      "title": "斐波那契前 N 项 · 165",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 15 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "cc186",
+      "title": "数组排序 · 166",
+      "difficulty": "基础",
+      "prompt": "把数组 [12, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 12",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "cc187",
+      "title": "最大值和最小值 · 167",
+      "difficulty": "基础",
+      "prompt": "输出数组 [10, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "10 2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "cc188",
+      "title": "N 以内质数 · 168",
+      "difficulty": "进阶",
+      "prompt": "输出 34 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "cc189",
+      "title": "单词计数 · 169",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"quick brown fox\" 中的单词数量。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "cc190",
+      "title": "各位数字之和 · 170",
+      "difficulty": "基础",
+      "prompt": "输出整数 13122 的各位数字之和。",
+      "target": "9",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "cc191",
+      "title": "十进制转二进制 · 171",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 24 的二进制表示。",
+      "target": "11000",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "cc192",
+      "title": "回文判断 · 172",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"refer\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "cc193",
+      "title": "闰年判断 · 173",
+      "difficulty": "基础",
+      "prompt": "判断 2400 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "cc194",
+      "title": "最大公约数 · 174",
+      "difficulty": "进阶",
+      "prompt": "输出 62 和 25 的最大公约数。",
+      "target": "1",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "cc195",
+      "title": "阶乘 · 175",
+      "difficulty": "基础",
+      "prompt": "输出 11 的阶乘。",
+      "target": "39916800",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "cc196",
+      "title": "倒计时 · 176",
+      "difficulty": "基础",
+      "prompt": "输出 12 到 1，用空格分隔。",
+      "target": "12 11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "cc197",
+      "title": "ASCII 码 · 177",
+      "difficulty": "基础",
+      "prompt": "输出字符 H、I、J 的 ASCII 码，用空格分隔。",
+      "target": "72 73 74",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "cc198",
+      "title": "平方和 · 178",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 12 的所有整数平方和。",
+      "target": "650",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "cc199",
+      "title": "偶数个数 · 179",
+      "difficulty": "基础",
+      "prompt": "统计数组 [8, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "cc200",
+      "title": "反转单词 · 180",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"data structure\" 按单词反转后输出。",
+      "target": "structure data",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "cc201",
+      "title": "大写字母计数 · 181",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Open Source\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "cc202",
+      "title": "平均值 · 182",
+      "difficulty": "基础",
+      "prompt": "输出数组 [9, 11, 13, 15] 的平均值（整数）。",
+      "target": "12",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "cc203",
+      "title": "第二大的数 · 183",
+      "difficulty": "基础",
+      "prompt": "输出数组 [12, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "cc204",
+      "title": "倍数计数 · 184",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 27 中能被 4 整除的整数个数。",
+      "target": "6",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "cc205",
+      "title": "1 到 N 求和 · 185",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 26 所有整数的和。",
+      "target": "351",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc206",
+      "title": "1 到 N 偶数 · 186",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 26 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22 24 26",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "cc207",
+      "title": "统计元音 · 187",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"function\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "cc208",
+      "title": "斐波那契前 N 项 · 188",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 16 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "cc209",
+      "title": "数组排序 · 189",
+      "difficulty": "基础",
+      "prompt": "把数组 [13, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 13",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "cc210",
+      "title": "最大值和最小值 · 190",
+      "difficulty": "基础",
+      "prompt": "输出数组 [11, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "11 2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "cc211",
+      "title": "N 以内质数 · 191",
+      "difficulty": "进阶",
+      "prompt": "输出 36 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "cc212",
+      "title": "单词计数 · 192",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"binary search tree\" 中的单词数量。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "cc213",
+      "title": "各位数字之和 · 193",
+      "difficulty": "基础",
+      "prompt": "输出整数 13233 的各位数字之和。",
+      "target": "12",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "cc214",
+      "title": "十进制转二进制 · 194",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 26 的二进制表示。",
+      "target": "11010",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "cc215",
+      "title": "回文判断 · 195",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"world\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "cc216",
+      "title": "闰年判断 · 196",
+      "difficulty": "基础",
+      "prompt": "判断 1800 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "cc217",
+      "title": "最大公约数 · 197",
+      "difficulty": "进阶",
+      "prompt": "输出 64 和 26 的最大公约数。",
+      "target": "2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "cc218",
+      "title": "阶乘 · 198",
+      "difficulty": "基础",
+      "prompt": "输出 12 的阶乘。",
+      "target": "479001600",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "cc219",
+      "title": "倒计时 · 199",
+      "difficulty": "基础",
+      "prompt": "输出 13 到 1，用空格分隔。",
+      "target": "13 12 11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "cc220",
+      "title": "ASCII 码 · 200",
+      "difficulty": "基础",
+      "prompt": "输出字符 I、J、K 的 ASCII 码，用空格分隔。",
+      "target": "73 74 75",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "cc221",
+      "title": "平方和 · 201",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 13 的所有整数平方和。",
+      "target": "819",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "cc222",
+      "title": "偶数个数 · 202",
+      "difficulty": "基础",
+      "prompt": "统计数组 [9, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "cc223",
+      "title": "反转单词 · 203",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"quick brown\" 按单词反转后输出。",
+      "target": "brown quick",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "cc224",
+      "title": "大写字母计数 · 204",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Data Structure\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "cc225",
+      "title": "平均值 · 205",
+      "difficulty": "基础",
+      "prompt": "输出数组 [10, 12, 14, 16] 的平均值（整数）。",
+      "target": "13",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "cc226",
+      "title": "第二大的数 · 206",
+      "difficulty": "基础",
+      "prompt": "输出数组 [13, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "cc227",
+      "title": "倍数计数 · 207",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 28 中能被 5 整除的整数个数。",
+      "target": "5",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "cc228",
+      "title": "1 到 N 求和 · 208",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 28 所有整数的和。",
+      "target": "406",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc229",
+      "title": "1 到 N 偶数 · 209",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 28 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22 24 26 28",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "cc230",
+      "title": "统计元音 · 210",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"variable\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "4",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "cc231",
+      "title": "斐波那契前 N 项 · 211",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 17 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "cc232",
+      "title": "数组排序 · 212",
+      "difficulty": "基础",
+      "prompt": "把数组 [14, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 14",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "cc233",
+      "title": "最大值和最小值 · 213",
+      "difficulty": "基础",
+      "prompt": "输出数组 [12, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "12 2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "cc234",
+      "title": "N 以内质数 · 214",
+      "difficulty": "进阶",
+      "prompt": "输出 38 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31 37",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "cc235",
+      "title": "单词计数 · 215",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"cloud native app\" 中的单词数量。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "cc236",
+      "title": "各位数字之和 · 216",
+      "difficulty": "基础",
+      "prompt": "输出整数 13344 的各位数字之和。",
+      "target": "15",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "cc237",
+      "title": "十进制转二进制 · 217",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 28 的二进制表示。",
+      "target": "11100",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "cc238",
+      "title": "回文判断 · 218",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"civic\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "cc239",
+      "title": "闰年判断 · 219",
+      "difficulty": "基础",
+      "prompt": "判断 2028 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "cc240",
+      "title": "最大公约数 · 220",
+      "difficulty": "进阶",
+      "prompt": "输出 66 和 27 的最大公约数。",
+      "target": "3",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "cc241",
+      "title": "阶乘 · 221",
+      "difficulty": "基础",
+      "prompt": "输出 13 的阶乘。",
+      "target": "6227020800",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "cc242",
+      "title": "倒计时 · 222",
+      "difficulty": "基础",
+      "prompt": "输出 14 到 1，用空格分隔。",
+      "target": "14 13 12 11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "cc243",
+      "title": "ASCII 码 · 223",
+      "difficulty": "基础",
+      "prompt": "输出字符 J、K、L 的 ASCII 码，用空格分隔。",
+      "target": "74 75 76",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "cc244",
+      "title": "平方和 · 224",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 14 的所有整数平方和。",
+      "target": "1015",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "cc245",
+      "title": "偶数个数 · 225",
+      "difficulty": "基础",
+      "prompt": "统计数组 [10, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "cc246",
+      "title": "反转单词 · 226",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"alpha beta\" 按单词反转后输出。",
+      "target": "beta alpha",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "cc247",
+      "title": "大写字母计数 · 227",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Binary Tree\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "cc248",
+      "title": "平均值 · 228",
+      "difficulty": "基础",
+      "prompt": "输出数组 [11, 13, 15, 17] 的平均值（整数）。",
+      "target": "14",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "cc249",
+      "title": "第二大的数 · 229",
+      "difficulty": "基础",
+      "prompt": "输出数组 [14, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "cc250",
+      "title": "倍数计数 · 230",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 29 中能被 6 整除的整数个数。",
+      "target": "4",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "cc251",
+      "title": "1 到 N 求和 · 扩展1",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 30 所有整数的和。",
+      "target": "465",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc252",
+      "title": "1 到 N 求和 · 扩展2",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 32 所有整数的和。",
+      "target": "528",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc253",
+      "title": "1 到 N 求和 · 扩展3",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 34 所有整数的和。",
+      "target": "595",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc254",
+      "title": "1 到 N 求和 · 扩展4",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 36 所有整数的和。",
+      "target": "666",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc255",
+      "title": "1 到 N 求和 · 扩展5",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 38 所有整数的和。",
+      "target": "741",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc256",
+      "title": "1 到 N 求和 · 扩展6",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 40 所有整数的和。",
+      "target": "820",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc257",
+      "title": "1 到 N 求和 · 扩展7",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 42 所有整数的和。",
+      "target": "903",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc258",
+      "title": "1 到 N 求和 · 扩展8",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 44 所有整数的和。",
+      "target": "990",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc259",
+      "title": "1 到 N 求和 · 扩展9",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 46 所有整数的和。",
+      "target": "1081",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc260",
+      "title": "1 到 N 求和 · 扩展10",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 48 所有整数的和。",
+      "target": "1176",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc261",
+      "title": "1 到 N 求和 · 扩展11",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 50 所有整数的和。",
+      "target": "1275",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc262",
+      "title": "1 到 N 求和 · 扩展12",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 52 所有整数的和。",
+      "target": "1378",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc263",
+      "title": "1 到 N 求和 · 扩展13",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 54 所有整数的和。",
+      "target": "1485",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "cc264",
+      "title": "1 到 N 求和 · 扩展14",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 56 所有整数的和。",
+      "target": "1596",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "keywords": [
+        "for",
+        "if",
+        "cout"
+      ],
+      "hint": "循环 1..N 累加。"
     }
   ],
   "javascript": [
@@ -5073,6 +46346,3226 @@
         "System.out"
       ],
       "hint": "字符转整数。"
+    },
+    {
+      "id": "jsc23",
+      "title": "统计元音 · 3",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"programming\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jsc24",
+      "title": "斐波那契前 N 项 · 4",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 8 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jsc28",
+      "title": "单词计数 · 8",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"hello world arena\" 中的单词数量。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jsc34",
+      "title": "阶乘 · 14",
+      "difficulty": "基础",
+      "prompt": "输出 4 的阶乘。",
+      "target": "24",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jsc37",
+      "title": "平方和 · 17",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 5 的所有整数平方和。",
+      "target": "55",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jsc38",
+      "title": "偶数个数 · 18",
+      "difficulty": "基础",
+      "prompt": "统计数组 [1, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jsc39",
+      "title": "反转单词 · 19",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"hello world\" 按单词反转后输出。",
+      "target": "world hello",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jsc40",
+      "title": "大写字母计数 · 20",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Hello World\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jsc41",
+      "title": "平均值 · 21",
+      "difficulty": "基础",
+      "prompt": "输出数组 [2, 4, 6, 8] 的平均值（整数）。",
+      "target": "5",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jsc42",
+      "title": "第二大的数 · 22",
+      "difficulty": "基础",
+      "prompt": "输出数组 [1, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jsc43",
+      "title": "倍数计数 · 23",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 20 中能被 2 整除的整数个数。",
+      "target": "10",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jsc44",
+      "title": "1 到 N 求和 · 24",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 12 所有整数的和。",
+      "target": "78",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc45",
+      "title": "1 到 N 偶数 · 25",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 12 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jsc46",
+      "title": "统计元音 · 26",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"javascript\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jsc47",
+      "title": "斐波那契前 N 项 · 27",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 9 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jsc48",
+      "title": "数组排序 · 28",
+      "difficulty": "基础",
+      "prompt": "把数组 [6, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 6 8 9",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jsc49",
+      "title": "最大值和最小值 · 29",
+      "difficulty": "基础",
+      "prompt": "输出数组 [4, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jsc50",
+      "title": "N 以内质数 · 30",
+      "difficulty": "进阶",
+      "prompt": "输出 22 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jsc51",
+      "title": "单词计数 · 31",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"java code lab\" 中的单词数量。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jsc52",
+      "title": "各位数字之和 · 32",
+      "difficulty": "基础",
+      "prompt": "输出整数 12456 的各位数字之和。",
+      "target": "18",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jsc53",
+      "title": "十进制转二进制 · 33",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 12 的二进制表示。",
+      "target": "1100",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jsc54",
+      "title": "回文判断 · 34",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"radar\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jsc55",
+      "title": "闰年判断 · 35",
+      "difficulty": "基础",
+      "prompt": "判断 2023 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jsc56",
+      "title": "最大公约数 · 36",
+      "difficulty": "进阶",
+      "prompt": "输出 50 和 19 的最大公约数。",
+      "target": "1",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jsc58",
+      "title": "倒计时 · 38",
+      "difficulty": "基础",
+      "prompt": "输出 6 到 1，用空格分隔。",
+      "target": "6 5 4 3 2 1",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jsc59",
+      "title": "ASCII 码 · 39",
+      "difficulty": "基础",
+      "prompt": "输出字符 B、C、D 的 ASCII 码，用空格分隔。",
+      "target": "66 67 68",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jsc60",
+      "title": "平方和 · 40",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 6 的所有整数平方和。",
+      "target": "91",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jsc61",
+      "title": "偶数个数 · 41",
+      "difficulty": "基础",
+      "prompt": "统计数组 [2, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jsc62",
+      "title": "反转单词 · 42",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"java arena\" 按单词反转后输出。",
+      "target": "arena java",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jsc63",
+      "title": "大写字母计数 · 43",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"JAVA Arena\" 中大写字母的数量。",
+      "target": "5",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jsc64",
+      "title": "平均值 · 44",
+      "difficulty": "基础",
+      "prompt": "输出数组 [3, 5, 7, 9] 的平均值（整数）。",
+      "target": "6",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jsc65",
+      "title": "第二大的数 · 45",
+      "difficulty": "基础",
+      "prompt": "输出数组 [3, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jsc66",
+      "title": "倍数计数 · 46",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 21 中能被 3 整除的整数个数。",
+      "target": "7",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jsc67",
+      "title": "1 到 N 求和 · 47",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 14 所有整数的和。",
+      "target": "105",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc68",
+      "title": "1 到 N 偶数 · 48",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 14 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jsc69",
+      "title": "统计元音 · 49",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"python\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "1",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jsc71",
+      "title": "数组排序 · 51",
+      "difficulty": "基础",
+      "prompt": "把数组 [7, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 7 8 9",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jsc72",
+      "title": "最大值和最小值 · 52",
+      "difficulty": "基础",
+      "prompt": "输出数组 [5, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jsc73",
+      "title": "N 以内质数 · 53",
+      "difficulty": "进阶",
+      "prompt": "输出 24 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jsc74",
+      "title": "单词计数 · 54",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"one two three four\" 中的单词数量。",
+      "target": "4",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jsc75",
+      "title": "各位数字之和 · 55",
+      "difficulty": "基础",
+      "prompt": "输出整数 12567 的各位数字之和。",
+      "target": "21",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jsc76",
+      "title": "十进制转二进制 · 56",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 14 的二进制表示。",
+      "target": "1110",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jsc77",
+      "title": "回文判断 · 57",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"arena\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jsc78",
+      "title": "闰年判断 · 58",
+      "difficulty": "基础",
+      "prompt": "判断 1900 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jsc79",
+      "title": "最大公约数 · 59",
+      "difficulty": "进阶",
+      "prompt": "输出 52 和 20 的最大公约数。",
+      "target": "4",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jsc80",
+      "title": "阶乘 · 60",
+      "difficulty": "基础",
+      "prompt": "输出 6 的阶乘。",
+      "target": "720",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jsc81",
+      "title": "倒计时 · 61",
+      "difficulty": "基础",
+      "prompt": "输出 7 到 1，用空格分隔。",
+      "target": "7 6 5 4 3 2 1",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jsc82",
+      "title": "ASCII 码 · 62",
+      "difficulty": "基础",
+      "prompt": "输出字符 C、D、E 的 ASCII 码，用空格分隔。",
+      "target": "67 68 69",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jsc83",
+      "title": "平方和 · 63",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 7 的所有整数平方和。",
+      "target": "140",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jsc84",
+      "title": "偶数个数 · 64",
+      "difficulty": "基础",
+      "prompt": "统计数组 [3, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jsc85",
+      "title": "反转单词 · 65",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"python code\" 按单词反转后输出。",
+      "target": "code python",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jsc86",
+      "title": "大写字母计数 · 66",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Python Code\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jsc87",
+      "title": "平均值 · 67",
+      "difficulty": "基础",
+      "prompt": "输出数组 [4, 6, 8, 10] 的平均值（整数）。",
+      "target": "7",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jsc88",
+      "title": "第二大的数 · 68",
+      "difficulty": "基础",
+      "prompt": "输出数组 [4, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jsc89",
+      "title": "倍数计数 · 69",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 22 中能被 4 整除的整数个数。",
+      "target": "5",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jsc90",
+      "title": "1 到 N 求和 · 70",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 16 所有整数的和。",
+      "target": "136",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc91",
+      "title": "1 到 N 偶数 · 71",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 16 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jsc92",
+      "title": "统计元音 · 72",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"arena\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jsc93",
+      "title": "斐波那契前 N 项 · 73",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 11 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jsc94",
+      "title": "数组排序 · 74",
+      "difficulty": "基础",
+      "prompt": "把数组 [8, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 8 9",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jsc95",
+      "title": "最大值和最小值 · 75",
+      "difficulty": "基础",
+      "prompt": "输出数组 [6, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jsc96",
+      "title": "N 以内质数 · 76",
+      "difficulty": "进阶",
+      "prompt": "输出 26 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jsc97",
+      "title": "单词计数 · 77",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"alpha beta gamma\" 中的单词数量。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jsc98",
+      "title": "各位数字之和 · 78",
+      "difficulty": "基础",
+      "prompt": "输出整数 12678 的各位数字之和。",
+      "target": "24",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jsc99",
+      "title": "十进制转二进制 · 79",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 16 的二进制表示。",
+      "target": "10000",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jsc100",
+      "title": "回文判断 · 80",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"noon\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jsc101",
+      "title": "闰年判断 · 81",
+      "difficulty": "基础",
+      "prompt": "判断 2000 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jsc102",
+      "title": "最大公约数 · 82",
+      "difficulty": "进阶",
+      "prompt": "输出 54 和 21 的最大公约数。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jsc103",
+      "title": "阶乘 · 83",
+      "difficulty": "基础",
+      "prompt": "输出 7 的阶乘。",
+      "target": "5040",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jsc104",
+      "title": "倒计时 · 84",
+      "difficulty": "基础",
+      "prompt": "输出 8 到 1，用空格分隔。",
+      "target": "8 7 6 5 4 3 2 1",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jsc105",
+      "title": "ASCII 码 · 85",
+      "difficulty": "基础",
+      "prompt": "输出字符 D、E、F 的 ASCII 码，用空格分隔。",
+      "target": "68 69 70",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jsc106",
+      "title": "平方和 · 86",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 8 的所有整数平方和。",
+      "target": "204",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jsc107",
+      "title": "偶数个数 · 87",
+      "difficulty": "基础",
+      "prompt": "统计数组 [4, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jsc108",
+      "title": "反转单词 · 88",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"cloud native\" 按单词反转后输出。",
+      "target": "native cloud",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jsc109",
+      "title": "大写字母计数 · 89",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"C++ Lab\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jsc110",
+      "title": "平均值 · 90",
+      "difficulty": "基础",
+      "prompt": "输出数组 [5, 7, 9, 11] 的平均值（整数）。",
+      "target": "8",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jsc111",
+      "title": "第二大的数 · 91",
+      "difficulty": "基础",
+      "prompt": "输出数组 [6, 5, 9, 2, 7] 中第二大的数。",
+      "target": "7",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jsc112",
+      "title": "倍数计数 · 92",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 23 中能被 5 整除的整数个数。",
+      "target": "4",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jsc113",
+      "title": "1 到 N 求和 · 93",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 18 所有整数的和。",
+      "target": "171",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc114",
+      "title": "1 到 N 偶数 · 94",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 18 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jsc115",
+      "title": "统计元音 · 95",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"developer\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "4",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jsc116",
+      "title": "斐波那契前 N 项 · 96",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 12 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jsc117",
+      "title": "数组排序 · 97",
+      "difficulty": "基础",
+      "prompt": "把数组 [9, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 9",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jsc118",
+      "title": "最大值和最小值 · 98",
+      "difficulty": "基础",
+      "prompt": "输出数组 [7, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jsc119",
+      "title": "N 以内质数 · 99",
+      "difficulty": "进阶",
+      "prompt": "输出 28 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jsc120",
+      "title": "单词计数 · 100",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"data structure arena\" 中的单词数量。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jsc121",
+      "title": "各位数字之和 · 101",
+      "difficulty": "基础",
+      "prompt": "输出整数 12789 的各位数字之和。",
+      "target": "27",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jsc122",
+      "title": "十进制转二进制 · 102",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 18 的二进制表示。",
+      "target": "10010",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jsc123",
+      "title": "回文判断 · 103",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"hello\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jsc124",
+      "title": "闰年判断 · 104",
+      "difficulty": "基础",
+      "prompt": "判断 2100 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jsc125",
+      "title": "最大公约数 · 105",
+      "difficulty": "进阶",
+      "prompt": "输出 56 和 22 的最大公约数。",
+      "target": "2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jsc126",
+      "title": "阶乘 · 106",
+      "difficulty": "基础",
+      "prompt": "输出 8 的阶乘。",
+      "target": "40320",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jsc127",
+      "title": "倒计时 · 107",
+      "difficulty": "基础",
+      "prompt": "输出 9 到 1，用空格分隔。",
+      "target": "9 8 7 6 5 4 3 2 1",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jsc128",
+      "title": "ASCII 码 · 108",
+      "difficulty": "基础",
+      "prompt": "输出字符 E、F、G 的 ASCII 码，用空格分隔。",
+      "target": "69 70 71",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jsc129",
+      "title": "平方和 · 109",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 9 的所有整数平方和。",
+      "target": "285",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jsc130",
+      "title": "偶数个数 · 110",
+      "difficulty": "基础",
+      "prompt": "统计数组 [5, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jsc131",
+      "title": "反转单词 · 111",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"team match\" 按单词反转后输出。",
+      "target": "match team",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jsc132",
+      "title": "大写字母计数 · 112",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"JavaScript\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jsc133",
+      "title": "平均值 · 113",
+      "difficulty": "基础",
+      "prompt": "输出数组 [6, 8, 10, 12] 的平均值（整数）。",
+      "target": "9",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jsc134",
+      "title": "第二大的数 · 114",
+      "difficulty": "基础",
+      "prompt": "输出数组 [8, 5, 9, 2, 7] 中第二大的数。",
+      "target": "8",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jsc135",
+      "title": "倍数计数 · 115",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 24 中能被 6 整除的整数个数。",
+      "target": "4",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jsc136",
+      "title": "1 到 N 求和 · 116",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 20 所有整数的和。",
+      "target": "210",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc137",
+      "title": "1 到 N 偶数 · 117",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 20 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jsc138",
+      "title": "统计元音 · 118",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"algorithm\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jsc139",
+      "title": "斐波那契前 N 项 · 119",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 13 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jsc140",
+      "title": "数组排序 · 120",
+      "difficulty": "基础",
+      "prompt": "把数组 [10, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 10",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jsc141",
+      "title": "最大值和最小值 · 121",
+      "difficulty": "基础",
+      "prompt": "输出数组 [8, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jsc142",
+      "title": "N 以内质数 · 122",
+      "difficulty": "进阶",
+      "prompt": "输出 30 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jsc143",
+      "title": "单词计数 · 123",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"open source code\" 中的单词数量。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jsc144",
+      "title": "各位数字之和 · 124",
+      "difficulty": "基础",
+      "prompt": "输出整数 12900 的各位数字之和。",
+      "target": "12",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jsc145",
+      "title": "十进制转二进制 · 125",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 20 的二进制表示。",
+      "target": "10100",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jsc146",
+      "title": "回文判断 · 126",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"madam\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jsc147",
+      "title": "闰年判断 · 127",
+      "difficulty": "基础",
+      "prompt": "判断 2020 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jsc148",
+      "title": "最大公约数 · 128",
+      "difficulty": "进阶",
+      "prompt": "输出 58 和 23 的最大公约数。",
+      "target": "1",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jsc149",
+      "title": "阶乘 · 129",
+      "difficulty": "基础",
+      "prompt": "输出 9 的阶乘。",
+      "target": "362880",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jsc150",
+      "title": "倒计时 · 130",
+      "difficulty": "基础",
+      "prompt": "输出 10 到 1，用空格分隔。",
+      "target": "10 9 8 7 6 5 4 3 2 1",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jsc151",
+      "title": "ASCII 码 · 131",
+      "difficulty": "基础",
+      "prompt": "输出字符 F、G、H 的 ASCII 码，用空格分隔。",
+      "target": "70 71 72",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jsc152",
+      "title": "平方和 · 132",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 10 的所有整数平方和。",
+      "target": "385",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jsc153",
+      "title": "偶数个数 · 133",
+      "difficulty": "基础",
+      "prompt": "统计数组 [6, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jsc154",
+      "title": "反转单词 · 134",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"open source\" 按单词反转后输出。",
+      "target": "source open",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jsc155",
+      "title": "大写字母计数 · 135",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Cloud Native\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jsc156",
+      "title": "平均值 · 136",
+      "difficulty": "基础",
+      "prompt": "输出数组 [7, 9, 11, 13] 的平均值（整数）。",
+      "target": "10",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jsc157",
+      "title": "第二大的数 · 137",
+      "difficulty": "基础",
+      "prompt": "输出数组 [10, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jsc158",
+      "title": "倍数计数 · 138",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 25 中能被 2 整除的整数个数。",
+      "target": "12",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jsc159",
+      "title": "1 到 N 求和 · 139",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 22 所有整数的和。",
+      "target": "253",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc160",
+      "title": "1 到 N 偶数 · 140",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 22 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jsc161",
+      "title": "统计元音 · 141",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"computer\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jsc162",
+      "title": "斐波那契前 N 项 · 142",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 14 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jsc163",
+      "title": "数组排序 · 143",
+      "difficulty": "基础",
+      "prompt": "把数组 [11, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 11",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jsc164",
+      "title": "最大值和最小值 · 144",
+      "difficulty": "基础",
+      "prompt": "输出数组 [9, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "9 2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jsc165",
+      "title": "N 以内质数 · 145",
+      "difficulty": "进阶",
+      "prompt": "输出 32 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jsc166",
+      "title": "单词计数 · 146",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"team match arena\" 中的单词数量。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jsc167",
+      "title": "各位数字之和 · 147",
+      "difficulty": "基础",
+      "prompt": "输出整数 13011 的各位数字之和。",
+      "target": "6",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jsc168",
+      "title": "十进制转二进制 · 148",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 22 的二进制表示。",
+      "target": "10110",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jsc169",
+      "title": "回文判断 · 149",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"python\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jsc170",
+      "title": "闰年判断 · 150",
+      "difficulty": "基础",
+      "prompt": "判断 2019 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jsc171",
+      "title": "最大公约数 · 151",
+      "difficulty": "进阶",
+      "prompt": "输出 60 和 24 的最大公约数。",
+      "target": "12",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jsc172",
+      "title": "阶乘 · 152",
+      "difficulty": "基础",
+      "prompt": "输出 10 的阶乘。",
+      "target": "3628800",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jsc173",
+      "title": "倒计时 · 153",
+      "difficulty": "基础",
+      "prompt": "输出 11 到 1，用空格分隔。",
+      "target": "11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jsc174",
+      "title": "ASCII 码 · 154",
+      "difficulty": "基础",
+      "prompt": "输出字符 G、H、I 的 ASCII 码，用空格分隔。",
+      "target": "71 72 73",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jsc175",
+      "title": "平方和 · 155",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 11 的所有整数平方和。",
+      "target": "506",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jsc176",
+      "title": "偶数个数 · 156",
+      "difficulty": "基础",
+      "prompt": "统计数组 [7, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jsc177",
+      "title": "反转单词 · 157",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"binary tree\" 按单词反转后输出。",
+      "target": "tree binary",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jsc178",
+      "title": "大写字母计数 · 158",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Team Match\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jsc179",
+      "title": "平均值 · 159",
+      "difficulty": "基础",
+      "prompt": "输出数组 [8, 10, 12, 14] 的平均值（整数）。",
+      "target": "11",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jsc180",
+      "title": "第二大的数 · 160",
+      "difficulty": "基础",
+      "prompt": "输出数组 [11, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jsc181",
+      "title": "倍数计数 · 161",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 26 中能被 3 整除的整数个数。",
+      "target": "8",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jsc182",
+      "title": "1 到 N 求和 · 162",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 24 所有整数的和。",
+      "target": "300",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc183",
+      "title": "1 到 N 偶数 · 163",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 24 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22 24",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jsc184",
+      "title": "统计元音 · 164",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"language\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "4",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jsc185",
+      "title": "斐波那契前 N 项 · 165",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 15 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jsc186",
+      "title": "数组排序 · 166",
+      "difficulty": "基础",
+      "prompt": "把数组 [12, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 12",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jsc187",
+      "title": "最大值和最小值 · 167",
+      "difficulty": "基础",
+      "prompt": "输出数组 [10, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "10 2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jsc188",
+      "title": "N 以内质数 · 168",
+      "difficulty": "进阶",
+      "prompt": "输出 34 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jsc189",
+      "title": "单词计数 · 169",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"quick brown fox\" 中的单词数量。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jsc190",
+      "title": "各位数字之和 · 170",
+      "difficulty": "基础",
+      "prompt": "输出整数 13122 的各位数字之和。",
+      "target": "9",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jsc191",
+      "title": "十进制转二进制 · 171",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 24 的二进制表示。",
+      "target": "11000",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jsc192",
+      "title": "回文判断 · 172",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"refer\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jsc193",
+      "title": "闰年判断 · 173",
+      "difficulty": "基础",
+      "prompt": "判断 2400 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jsc194",
+      "title": "最大公约数 · 174",
+      "difficulty": "进阶",
+      "prompt": "输出 62 和 25 的最大公约数。",
+      "target": "1",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jsc195",
+      "title": "阶乘 · 175",
+      "difficulty": "基础",
+      "prompt": "输出 11 的阶乘。",
+      "target": "39916800",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jsc196",
+      "title": "倒计时 · 176",
+      "difficulty": "基础",
+      "prompt": "输出 12 到 1，用空格分隔。",
+      "target": "12 11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jsc197",
+      "title": "ASCII 码 · 177",
+      "difficulty": "基础",
+      "prompt": "输出字符 H、I、J 的 ASCII 码，用空格分隔。",
+      "target": "72 73 74",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jsc198",
+      "title": "平方和 · 178",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 12 的所有整数平方和。",
+      "target": "650",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jsc199",
+      "title": "偶数个数 · 179",
+      "difficulty": "基础",
+      "prompt": "统计数组 [8, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jsc200",
+      "title": "反转单词 · 180",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"data structure\" 按单词反转后输出。",
+      "target": "structure data",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jsc201",
+      "title": "大写字母计数 · 181",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Open Source\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jsc202",
+      "title": "平均值 · 182",
+      "difficulty": "基础",
+      "prompt": "输出数组 [9, 11, 13, 15] 的平均值（整数）。",
+      "target": "12",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jsc203",
+      "title": "第二大的数 · 183",
+      "difficulty": "基础",
+      "prompt": "输出数组 [12, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jsc204",
+      "title": "倍数计数 · 184",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 27 中能被 4 整除的整数个数。",
+      "target": "6",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jsc205",
+      "title": "1 到 N 求和 · 185",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 26 所有整数的和。",
+      "target": "351",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc206",
+      "title": "1 到 N 偶数 · 186",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 26 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22 24 26",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jsc207",
+      "title": "统计元音 · 187",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"function\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jsc208",
+      "title": "斐波那契前 N 项 · 188",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 16 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jsc209",
+      "title": "数组排序 · 189",
+      "difficulty": "基础",
+      "prompt": "把数组 [13, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 13",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jsc210",
+      "title": "最大值和最小值 · 190",
+      "difficulty": "基础",
+      "prompt": "输出数组 [11, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "11 2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jsc211",
+      "title": "N 以内质数 · 191",
+      "difficulty": "进阶",
+      "prompt": "输出 36 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jsc212",
+      "title": "单词计数 · 192",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"binary search tree\" 中的单词数量。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jsc213",
+      "title": "各位数字之和 · 193",
+      "difficulty": "基础",
+      "prompt": "输出整数 13233 的各位数字之和。",
+      "target": "12",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jsc214",
+      "title": "十进制转二进制 · 194",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 26 的二进制表示。",
+      "target": "11010",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jsc215",
+      "title": "回文判断 · 195",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"world\" 是否为回文，输出 true 或 false。",
+      "target": "false",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jsc216",
+      "title": "闰年判断 · 196",
+      "difficulty": "基础",
+      "prompt": "判断 1800 是否为闰年，输出 true 或 false。",
+      "target": "false",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jsc217",
+      "title": "最大公约数 · 197",
+      "difficulty": "进阶",
+      "prompt": "输出 64 和 26 的最大公约数。",
+      "target": "2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jsc218",
+      "title": "阶乘 · 198",
+      "difficulty": "基础",
+      "prompt": "输出 12 的阶乘。",
+      "target": "479001600",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jsc219",
+      "title": "倒计时 · 199",
+      "difficulty": "基础",
+      "prompt": "输出 13 到 1，用空格分隔。",
+      "target": "13 12 11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jsc220",
+      "title": "ASCII 码 · 200",
+      "difficulty": "基础",
+      "prompt": "输出字符 I、J、K 的 ASCII 码，用空格分隔。",
+      "target": "73 74 75",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jsc221",
+      "title": "平方和 · 201",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 13 的所有整数平方和。",
+      "target": "819",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jsc222",
+      "title": "偶数个数 · 202",
+      "difficulty": "基础",
+      "prompt": "统计数组 [9, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "4",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jsc223",
+      "title": "反转单词 · 203",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"quick brown\" 按单词反转后输出。",
+      "target": "brown quick",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jsc224",
+      "title": "大写字母计数 · 204",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Data Structure\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jsc225",
+      "title": "平均值 · 205",
+      "difficulty": "基础",
+      "prompt": "输出数组 [10, 12, 14, 16] 的平均值（整数）。",
+      "target": "13",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jsc226",
+      "title": "第二大的数 · 206",
+      "difficulty": "基础",
+      "prompt": "输出数组 [13, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jsc227",
+      "title": "倍数计数 · 207",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 28 中能被 5 整除的整数个数。",
+      "target": "5",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jsc228",
+      "title": "1 到 N 求和 · 208",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 28 所有整数的和。",
+      "target": "406",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc229",
+      "title": "1 到 N 偶数 · 209",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 28 中的偶数，用空格分隔。",
+      "target": "2 4 6 8 10 12 14 16 18 20 22 24 26 28",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "步长 2 输出偶数。"
+    },
+    {
+      "id": "jsc230",
+      "title": "统计元音 · 210",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"variable\" 中元音字母 a/e/i/o/u 的数量。",
+      "target": "4",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "遍历字符判断元音。"
+    },
+    {
+      "id": "jsc231",
+      "title": "斐波那契前 N 项 · 211",
+      "difficulty": "进阶",
+      "prompt": "输出斐波那契数列前 17 项（从 0 开始），用空格分隔。",
+      "target": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "用两个变量迭代。"
+    },
+    {
+      "id": "jsc232",
+      "title": "数组排序 · 212",
+      "difficulty": "基础",
+      "prompt": "把数组 [14, 2, 8, 1, 9] 升序排序后输出，用空格分隔。",
+      "target": "1 2 8 9 14",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用排序函数或自己排序。"
+    },
+    {
+      "id": "jsc233",
+      "title": "最大值和最小值 · 213",
+      "difficulty": "基础",
+      "prompt": "输出数组 [12, 9, 2, 7] 的最大值和最小值，用空格分隔。",
+      "target": "12 2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "先求最大值，再求最小值。"
+    },
+    {
+      "id": "jsc234",
+      "title": "N 以内质数 · 214",
+      "difficulty": "进阶",
+      "prompt": "输出 38 以内所有质数，用空格分隔。",
+      "target": "2 3 5 7 11 13 17 19 23 29 31 37",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "试除到平方根。"
+    },
+    {
+      "id": "jsc235",
+      "title": "单词计数 · 215",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"cloud native app\" 中的单词数量。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空白分割后计数。"
+    },
+    {
+      "id": "jsc236",
+      "title": "各位数字之和 · 216",
+      "difficulty": "基础",
+      "prompt": "输出整数 13344 的各位数字之和。",
+      "target": "15",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环取最后一位。"
+    },
+    {
+      "id": "jsc237",
+      "title": "十进制转二进制 · 217",
+      "difficulty": "基础",
+      "prompt": "输出十进制数 28 的二进制表示。",
+      "target": "11100",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "使用内置转换或循环取余。"
+    },
+    {
+      "id": "jsc238",
+      "title": "回文判断 · 218",
+      "difficulty": "基础",
+      "prompt": "判断字符串 \"civic\" 是否为回文，输出 true 或 false。",
+      "target": "true",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "比较反转后的字符串。"
+    },
+    {
+      "id": "jsc239",
+      "title": "闰年判断 · 219",
+      "difficulty": "基础",
+      "prompt": "判断 2028 是否为闰年，输出 true 或 false。",
+      "target": "true",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "能被 4 整除且不能被 100 整除，或能被 400 整除。"
+    },
+    {
+      "id": "jsc240",
+      "title": "最大公约数 · 220",
+      "difficulty": "进阶",
+      "prompt": "输出 66 和 27 的最大公约数。",
+      "target": "3",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "欧几里得算法。"
+    },
+    {
+      "id": "jsc241",
+      "title": "阶乘 · 221",
+      "difficulty": "基础",
+      "prompt": "输出 13 的阶乘。",
+      "target": "6227020800",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "累乘 1..N。"
+    },
+    {
+      "id": "jsc242",
+      "title": "倒计时 · 222",
+      "difficulty": "基础",
+      "prompt": "输出 14 到 1，用空格分隔。",
+      "target": "14 13 12 11 10 9 8 7 6 5 4 3 2 1",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "从 N 递减到 1。"
+    },
+    {
+      "id": "jsc243",
+      "title": "ASCII 码 · 223",
+      "difficulty": "基础",
+      "prompt": "输出字符 J、K、L 的 ASCII 码，用空格分隔。",
+      "target": "74 75 76",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "字符转整数。"
+    },
+    {
+      "id": "jsc244",
+      "title": "平方和 · 224",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 14 的所有整数平方和。",
+      "target": "1015",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐项累加平方。"
+    },
+    {
+      "id": "jsc245",
+      "title": "偶数个数 · 225",
+      "difficulty": "基础",
+      "prompt": "统计数组 [10, 2, 3, 4, 5, 6, 7, 8] 中偶数的个数。",
+      "target": "5",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个元素。"
+    },
+    {
+      "id": "jsc246",
+      "title": "反转单词 · 226",
+      "difficulty": "基础",
+      "prompt": "把字符串 \"alpha beta\" 按单词反转后输出。",
+      "target": "beta alpha",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "按空格分割后倒序。"
+    },
+    {
+      "id": "jsc247",
+      "title": "大写字母计数 · 227",
+      "difficulty": "基础",
+      "prompt": "统计字符串 \"Binary Tree\" 中大写字母的数量。",
+      "target": "2",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "判断每个字符。"
+    },
+    {
+      "id": "jsc248",
+      "title": "平均值 · 228",
+      "difficulty": "基础",
+      "prompt": "输出数组 [11, 13, 15, 17] 的平均值（整数）。",
+      "target": "14",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "求和后除以长度。"
+    },
+    {
+      "id": "jsc249",
+      "title": "第二大的数 · 229",
+      "difficulty": "基础",
+      "prompt": "输出数组 [14, 5, 9, 2, 7] 中第二大的数。",
+      "target": "9",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "排序后取倒数第二，或维护前两大。"
+    },
+    {
+      "id": "jsc250",
+      "title": "倍数计数 · 230",
+      "difficulty": "基础",
+      "prompt": "统计 1 到 29 中能被 6 整除的整数个数。",
+      "target": "4",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "逐个判断整除。"
+    },
+    {
+      "id": "jsc251",
+      "title": "1 到 N 求和 · 扩展1",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 30 所有整数的和。",
+      "target": "465",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc252",
+      "title": "1 到 N 求和 · 扩展2",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 32 所有整数的和。",
+      "target": "528",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc253",
+      "title": "1 到 N 求和 · 扩展3",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 34 所有整数的和。",
+      "target": "595",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc254",
+      "title": "1 到 N 求和 · 扩展4",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 36 所有整数的和。",
+      "target": "666",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc255",
+      "title": "1 到 N 求和 · 扩展5",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 38 所有整数的和。",
+      "target": "741",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc256",
+      "title": "1 到 N 求和 · 扩展6",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 40 所有整数的和。",
+      "target": "820",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc257",
+      "title": "1 到 N 求和 · 扩展7",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 42 所有整数的和。",
+      "target": "903",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc258",
+      "title": "1 到 N 求和 · 扩展8",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 44 所有整数的和。",
+      "target": "990",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc259",
+      "title": "1 到 N 求和 · 扩展9",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 46 所有整数的和。",
+      "target": "1081",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc260",
+      "title": "1 到 N 求和 · 扩展10",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 48 所有整数的和。",
+      "target": "1176",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc261",
+      "title": "1 到 N 求和 · 扩展11",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 50 所有整数的和。",
+      "target": "1275",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc262",
+      "title": "1 到 N 求和 · 扩展12",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 52 所有整数的和。",
+      "target": "1378",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc263",
+      "title": "1 到 N 求和 · 扩展13",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 54 所有整数的和。",
+      "target": "1485",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
+    },
+    {
+      "id": "jsc264",
+      "title": "1 到 N 求和 · 扩展14",
+      "difficulty": "基础",
+      "prompt": "输出 1 到 56 所有整数的和。",
+      "target": "1596",
+      "starter": "// 在这里写代码\n",
+      "keywords": [
+        "for",
+        "if",
+        "console.log"
+      ],
+      "hint": "循环 1..N 累加。"
     }
   ]
 };
