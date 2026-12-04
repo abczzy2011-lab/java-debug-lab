@@ -10939,7 +10939,7 @@
       "difficulty": "入门",
       "prompt": "统计数组 [-2, 5, -7, 0, 3] 中负数的个数，输出一个整数。",
       "target": "2",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -10952,7 +10952,7 @@
       "difficulty": "入门",
       "prompt": "统计数组 [4, -1, -3, 8, -6, 0] 中负数的个数，输出一个整数。",
       "target": "3",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -10965,7 +10965,7 @@
       "difficulty": "入门",
       "prompt": "统计数组 [-5, -4, -3, 2] 中负数的个数，输出一个整数。",
       "target": "3",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -10978,7 +10978,7 @@
       "difficulty": "入门",
       "prompt": "统计数组 [0, 1, 2, 3] 中负数的个数，输出一个整数。",
       "target": "0",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -10991,7 +10991,7 @@
       "difficulty": "入门",
       "prompt": "统计数组 [9, -2, 7, -8, -1, 4] 中负数的个数，输出一个整数。",
       "target": "3",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11004,7 +11004,7 @@
       "difficulty": "入门",
       "prompt": "计算数组 [1, 2, 3, 4, 5, 6] 中所有偶数的和，输出一个整数。",
       "target": "12",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11017,7 +11017,7 @@
       "difficulty": "入门",
       "prompt": "计算数组 [2, 4, 7, 8, 10] 中所有偶数的和，输出一个整数。",
       "target": "24",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11030,7 +11030,7 @@
       "difficulty": "入门",
       "prompt": "计算数组 [3, 5, 9] 中所有偶数的和，输出一个整数。",
       "target": "0",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11043,7 +11043,7 @@
       "difficulty": "入门",
       "prompt": "计算数组 [11, 12, 13, 14, 15] 中所有偶数的和，输出一个整数。",
       "target": "26",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11056,7 +11056,7 @@
       "difficulty": "入门",
       "prompt": "计算数组 [6, 8, 10, 12] 中所有偶数的和，输出一个整数。",
       "target": "36",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11069,7 +11069,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [3, 9, 2, 7] 中最大值的下标（从 0 开始）。",
       "target": "1",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11082,7 +11082,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [5, 1, 8, 8, 4] 中最大值第一次出现的下标（从 0 开始）。",
       "target": "2",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11095,7 +11095,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [-3, -1, -7] 中最大值的下标（从 0 开始）。",
       "target": "1",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11108,7 +11108,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [10, 10, 3] 中最大值第一次出现的下标（从 0 开始）。",
       "target": "0",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11121,7 +11121,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [2, 4, 6, 1, 9] 中最大值的下标（从 0 开始）。",
       "target": "4",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11134,7 +11134,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [8, 3, 5, 1] 中最小值的下标（从 0 开始）。",
       "target": "3",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11147,7 +11147,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [4, 4, 2, 9] 中最小值第一次出现的下标（从 0 开始）。",
       "target": "2",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11160,7 +11160,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [7, 6, 5] 中最小值的下标（从 0 开始）。",
       "target": "2",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11173,7 +11173,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [-2, 5, -9, 1] 中最小值的下标（从 0 开始）。",
       "target": "2",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11186,7 +11186,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [11, 8, 8, 3] 中最小值第一次出现的下标（从 0 开始）。",
       "target": "3",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11199,7 +11199,7 @@
       "difficulty": "入门",
       "prompt": "统计字符串 \"java arena\" 中空格的数量，输出一个整数。",
       "target": "1",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11212,7 +11212,7 @@
       "difficulty": "入门",
       "prompt": "统计字符串 \"a b c d\" 中空格的数量，输出一个整数。",
       "target": "3",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11225,7 +11225,7 @@
       "difficulty": "入门",
       "prompt": "统计字符串 \"hello\" 中空格的数量，输出一个整数。",
       "target": "0",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11238,7 +11238,7 @@
       "difficulty": "入门",
       "prompt": "统计字符串 \"  two  spaces  \" 中空格的数量，输出一个整数。",
       "target": "6",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11251,7 +11251,7 @@
       "difficulty": "入门",
       "prompt": "统计字符串 \"one two three\" 中空格的数量，输出一个整数。",
       "target": "2",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11264,7 +11264,7 @@
       "difficulty": "基础",
       "prompt": "统计字符串 \"Hello World\" 中小写字母的数量，输出一个整数。",
       "target": "8",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11277,7 +11277,7 @@
       "difficulty": "基础",
       "prompt": "统计字符串 \"JAVA\" 中小写字母的数量，输出一个整数。",
       "target": "0",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11290,7 +11290,7 @@
       "difficulty": "基础",
       "prompt": "统计字符串 \"abcDEF\" 中小写字母的数量，输出一个整数。",
       "target": "3",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11303,7 +11303,7 @@
       "difficulty": "基础",
       "prompt": "统计字符串 \"Python3\" 中小写字母的数量，输出一个整数。",
       "target": "5",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11316,7 +11316,7 @@
       "difficulty": "基础",
       "prompt": "统计字符串 \"MiXeD\" 中小写字母的数量，输出一个整数。",
       "target": "2",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "if"
@@ -11329,7 +11329,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [1, 2, 3, 4, 5] 反转后输出，数字之间用空格分隔。",
       "target": "5 4 3 2 1",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -11342,7 +11342,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [10, 20, 30] 反转后输出，数字之间用空格分隔。",
       "target": "30 20 10",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -11355,7 +11355,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [7] 反转后输出。",
       "target": "7",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array"
       ],
@@ -11367,7 +11367,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [2, 4, 6, 8] 反转后输出，数字之间用空格分隔。",
       "target": "8 6 4 2",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -11380,7 +11380,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [9, 1, 8, 2] 反转后输出，数字之间用空格分隔。",
       "target": "2 8 1 9",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -11393,7 +11393,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [1, 2, 3, 4, 5] 左移一位后输出，数字之间用空格分隔。",
       "target": "2 3 4 5 1",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "for"
@@ -11406,7 +11406,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [10, 20, 30, 40] 左移一位后输出，数字之间用空格分隔。",
       "target": "20 30 40 10",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "for"
@@ -11419,7 +11419,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [7, 8, 9] 左移一位后输出，数字之间用空格分隔。",
       "target": "8 9 7",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "for"
@@ -11432,7 +11432,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [5, 5, 1] 左移一位后输出，数字之间用空格分隔。",
       "target": "5 1 5",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "for"
@@ -11445,7 +11445,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [2, 4, 6, 8, 10] 左移一位后输出，数字之间用空格分隔。",
       "target": "4 6 8 10 2",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "for"
@@ -11458,7 +11458,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [1, 2, 3, 4, 5] 右移一位后输出，数字之间用空格分隔。",
       "target": "5 1 2 3 4",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "for"
@@ -11471,7 +11471,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [10, 20, 30, 40] 右移一位后输出，数字之间用空格分隔。",
       "target": "40 10 20 30",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "for"
@@ -11484,7 +11484,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [7, 8, 9] 右移一位后输出，数字之间用空格分隔。",
       "target": "9 7 8",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "for"
@@ -11497,7 +11497,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [5, 5, 1] 右移一位后输出，数字之间用空格分隔。",
       "target": "1 5 5",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "for"
@@ -11510,7 +11510,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [2, 4, 6, 8, 10] 右移一位后输出，数字之间用空格分隔。",
       "target": "10 2 4 6 8",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "for"
@@ -11523,7 +11523,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [1, 2, 3, 4] 和 [3, 4, 5] 的交集（去重、升序），数字之间用空格分隔。",
       "target": "3 4",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "set"
@@ -11536,7 +11536,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [9, 1, 8] 和 [1, 9, 2] 的交集（去重、升序），数字之间用空格分隔。",
       "target": "1 9",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "set"
@@ -11549,7 +11549,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [2, 4, 6] 和 [4, 6, 8] 的交集（去重、升序），数字之间用空格分隔。",
       "target": "4 6",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "set"
@@ -11562,7 +11562,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [1, 1, 2] 和 [1, 2, 2] 的交集（去重、升序），数字之间用空格分隔。",
       "target": "1 2",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "set"
@@ -11575,7 +11575,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [5, 7, 9] 和 [7, 9, 11] 的交集（去重、升序），数字之间用空格分隔。",
       "target": "7 9",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "set"
@@ -11588,7 +11588,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [1, 2, 3] 和 [3, 4, 5] 的并集（去重、升序），数字之间用空格分隔。",
       "target": "1 2 3 4 5",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "set"
@@ -11601,7 +11601,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [9, 1] 和 [1, 8, 9] 的并集（去重、升序），数字之间用空格分隔。",
       "target": "1 8 9",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "set"
@@ -11614,7 +11614,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [2, 4] 和 [6, 8] 的并集（去重、升序），数字之间用空格分隔。",
       "target": "2 4 6 8",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "set"
@@ -11627,7 +11627,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [1, 1] 和 [1, 2] 的并集（去重、升序），数字之间用空格分隔。",
       "target": "1 2",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "set"
@@ -11640,7 +11640,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [5, 3] 和 [3, 7] 的并集（去重、升序），数字之间用空格分隔。",
       "target": "3 5 7",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "set"
@@ -11653,7 +11653,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [1, 3, 5, 7, 9] 的中位数（整数）。",
       "target": "5",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "sort"
@@ -11666,7 +11666,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [2, 4, 6, 8, 10] 的中位数（整数）。",
       "target": "6",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "sort"
@@ -11679,7 +11679,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [9, 1, 5] 的中位数（整数）。",
       "target": "5",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "sort"
@@ -11692,7 +11692,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [7, 3, 1, 5, 9] 的中位数（整数）。",
       "target": "5",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "sort"
@@ -11705,7 +11705,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [4, 4, 4] 的中位数（整数）。",
       "target": "4",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "sort"
@@ -11718,7 +11718,7 @@
       "difficulty": "基础",
       "prompt": "数组 [1, 2, 3, 4, 5]，求下标 1 到 3（含）的元素和。",
       "target": "9",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -11731,7 +11731,7 @@
       "difficulty": "基础",
       "prompt": "数组 [10, 20, 30, 40, 50]，求下标 0 到 2（含）的元素和。",
       "target": "60",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -11744,7 +11744,7 @@
       "difficulty": "基础",
       "prompt": "数组 [2, 4, 6, 8]，求下标 2 到 3（含）的元素和。",
       "target": "14",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -11757,7 +11757,7 @@
       "difficulty": "基础",
       "prompt": "数组 [5, 1, 9, 3]，求下标 0 到 3（含）的元素和。",
       "target": "18",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -11770,7 +11770,7 @@
       "difficulty": "基础",
       "prompt": "数组 [7, 7, 7, 7]，求下标 1 到 2（含）的元素和。",
       "target": "14",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -11783,7 +11783,7 @@
       "difficulty": "入门",
       "prompt": "输出 3 的乘法表前 5 行，每行格式为 \"3 * i = 结果\"，i 从 1 到 5。",
       "target": "3 * 1 = 3\n3 * 2 = 6\n3 * 3 = 9\n3 * 4 = 12\n3 * 5 = 15",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "format"
@@ -11796,7 +11796,7 @@
       "difficulty": "入门",
       "prompt": "输出 4 的乘法表前 4 行，每行格式为 \"4 * i = 结果\"，i 从 1 到 4。",
       "target": "4 * 1 = 4\n4 * 2 = 8\n4 * 3 = 12\n4 * 4 = 16",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "format"
@@ -11809,7 +11809,7 @@
       "difficulty": "入门",
       "prompt": "输出 5 的乘法表前 3 行，每行格式为 \"5 * i = 结果\"，i 从 1 到 3。",
       "target": "5 * 1 = 5\n5 * 2 = 10\n5 * 3 = 15",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "format"
@@ -11822,7 +11822,7 @@
       "difficulty": "入门",
       "prompt": "输出 6 的乘法表前 5 行，每行格式为 \"6 * i = 结果\"，i 从 1 到 5。",
       "target": "6 * 1 = 6\n6 * 2 = 12\n6 * 3 = 18\n6 * 4 = 24\n6 * 5 = 30",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "format"
@@ -11835,7 +11835,7 @@
       "difficulty": "入门",
       "prompt": "输出 7 的乘法表前 2 行，每行格式为 \"7 * i = 结果\"，i 从 1 到 2。",
       "target": "7 * 1 = 7\n7 * 2 = 14",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "format"
@@ -11848,7 +11848,7 @@
       "difficulty": "基础",
       "prompt": "判断 49 是否为完全平方数，输出 true 或 false。",
       "target": "true",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "if",
         "math"
@@ -11861,7 +11861,7 @@
       "difficulty": "基础",
       "prompt": "判断 50 是否为完全平方数，输出 true 或 false。",
       "target": "false",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "if",
         "math"
@@ -11874,7 +11874,7 @@
       "difficulty": "基础",
       "prompt": "判断 81 是否为完全平方数，输出 true 或 false。",
       "target": "true",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "if",
         "math"
@@ -11887,7 +11887,7 @@
       "difficulty": "基础",
       "prompt": "判断 10 是否为完全平方数，输出 true 或 false。",
       "target": "false",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "if",
         "math"
@@ -11900,7 +11900,7 @@
       "difficulty": "基础",
       "prompt": "判断 144 是否为完全平方数，输出 true 或 false。",
       "target": "true",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "if",
         "math"
@@ -11913,7 +11913,7 @@
       "difficulty": "基础",
       "prompt": "输出整数 1234 的各位数字乘积。",
       "target": "24",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "while",
         "digit"
@@ -11926,7 +11926,7 @@
       "difficulty": "基础",
       "prompt": "输出整数 505 的各位数字乘积。",
       "target": "0",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "while",
         "digit"
@@ -11939,7 +11939,7 @@
       "difficulty": "基础",
       "prompt": "输出整数 72 的各位数字乘积。",
       "target": "14",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "while",
         "digit"
@@ -11952,7 +11952,7 @@
       "difficulty": "基础",
       "prompt": "输出整数 999 的各位数字乘积。",
       "target": "729",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "while",
         "digit"
@@ -11965,7 +11965,7 @@
       "difficulty": "基础",
       "prompt": "输出整数 306 的各位数字乘积。",
       "target": "0",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "while",
         "digit"
@@ -11978,7 +11978,7 @@
       "difficulty": "基础",
       "prompt": "输出字符串 \"java code arena\" 中最长的单词。",
       "target": "arena",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "split",
         "string"
@@ -11991,7 +11991,7 @@
       "difficulty": "基础",
       "prompt": "输出字符串 \"hello world\" 中最长的单词。",
       "target": "hello",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "split",
         "string"
@@ -12004,7 +12004,7 @@
       "difficulty": "基础",
       "prompt": "输出字符串 \"a bb ccc\" 中最长的单词。",
       "target": "ccc",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "split",
         "string"
@@ -12017,7 +12017,7 @@
       "difficulty": "基础",
       "prompt": "输出字符串 \"one two three\" 中最长的单词。",
       "target": "three",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "split",
         "string"
@@ -12030,7 +12030,7 @@
       "difficulty": "基础",
       "prompt": "输出字符串 \"same size\" 中最长的单词（长度相同取第一个）。",
       "target": "same",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "split",
         "string"
@@ -12043,7 +12043,7 @@
       "difficulty": "基础",
       "prompt": "把字符串 \"hello world\" 中每个单词首字母大写后输出。",
       "target": "Hello World",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "split",
         "string"
@@ -12056,7 +12056,7 @@
       "difficulty": "基础",
       "prompt": "把字符串 \"java arena\" 中每个单词首字母大写后输出。",
       "target": "Java Arena",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "split",
         "string"
@@ -12069,7 +12069,7 @@
       "difficulty": "基础",
       "prompt": "把字符串 \"one two three\" 中每个单词首字母大写后输出。",
       "target": "One Two Three",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "split",
         "string"
@@ -12082,7 +12082,7 @@
       "difficulty": "基础",
       "prompt": "把字符串 \"a b c\" 中每个单词首字母大写后输出。",
       "target": "A B C",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "split",
         "string"
@@ -12095,7 +12095,7 @@
       "difficulty": "基础",
       "prompt": "把字符串 \"already Title\" 中每个单词首字母大写后输出。",
       "target": "Already Title",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "split",
         "string"
@@ -12108,7 +12108,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [3, 1, 4, 1, 5] 中第二小的数（去重后）。",
       "target": "3",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "sort"
@@ -12121,7 +12121,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [9, 2, 7, 2] 中第二小的数（去重后）。",
       "target": "7",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "sort"
@@ -12134,7 +12134,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [5, 4, 3, 2] 中第二小的数（去重后）。",
       "target": "3",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "sort"
@@ -12147,7 +12147,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [1, 2, 3, 4] 中第二小的数（去重后）。",
       "target": "2",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "sort"
@@ -12160,7 +12160,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [8, 8, 2, 9] 中第二小的数（去重后）。",
       "target": "8",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array",
         "sort"
@@ -12173,7 +12173,7 @@
       "difficulty": "基础",
       "prompt": "判断数组 [1, 2, 3, 4] 是否严格升序，输出 true 或 false。",
       "target": "true",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -12186,7 +12186,7 @@
       "difficulty": "基础",
       "prompt": "判断数组 [1, 3, 2, 4] 是否严格升序，输出 true 或 false。",
       "target": "false",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -12199,7 +12199,7 @@
       "difficulty": "基础",
       "prompt": "判断数组 [5, 5, 6] 是否严格升序，输出 true 或 false。",
       "target": "false",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -12212,7 +12212,7 @@
       "difficulty": "基础",
       "prompt": "判断数组 [9, 10, 11] 是否严格升序，输出 true 或 false。",
       "target": "true",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -12225,7 +12225,7 @@
       "difficulty": "基础",
       "prompt": "判断数组 [2, 1] 是否严格升序，输出 true 或 false。",
       "target": "false",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -12238,7 +12238,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [1, 2, 3, 4] 的每个元素平方后输出，数字之间用空格分隔。",
       "target": "1 4 9 16",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -12251,7 +12251,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [2, 3, 4] 的每个元素平方后输出，数字之间用空格分隔。",
       "target": "4 9 16",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -12264,7 +12264,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [5] 的每个元素平方后输出。",
       "target": "25",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "array"
       ],
@@ -12276,7 +12276,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [0, 1, 2] 的每个元素平方后输出，数字之间用空格分隔。",
       "target": "0 1 4",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -12289,7 +12289,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [3, 6, 9] 的每个元素平方后输出，数字之间用空格分隔。",
       "target": "9 36 81",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -12302,7 +12302,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [1, 2, 3, 4, 5, 6] 中的偶数和奇数分别输出，格式为 \"偶数: ...  奇数: ...\"。",
       "target": "偶数: 2 4 6  奇数: 1 3 5",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -12315,7 +12315,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [2, 4, 6] 中的偶数和奇数分别输出，格式为 \"偶数: ...  奇数: ...\"。",
       "target": "偶数: 2 4 6  奇数:",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -12328,7 +12328,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [1, 3, 5] 中的偶数和奇数分别输出，格式为 \"偶数: ...  奇数: ...\"。",
       "target": "偶数:  奇数: 1 3 5",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -12341,7 +12341,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [7, 8, 10, 11] 中的偶数和奇数分别输出，格式为 \"偶数: ...  奇数: ...\"。",
       "target": "偶数: 8 10  奇数: 7 11",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -12354,7 +12354,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [0, 1, 2, 3] 中的偶数和奇数分别输出，格式为 \"偶数: ...  奇数: ...\"。",
       "target": "偶数: 0 2  奇数: 1 3",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "for",
         "array"
@@ -12367,7 +12367,7 @@
       "difficulty": "基础",
       "prompt": "统计数组 [1, 2, 2, 3, 3, 3] 中不同元素的个数，输出一个整数。",
       "target": "3",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "set",
         "array"
@@ -12380,7 +12380,7 @@
       "difficulty": "基础",
       "prompt": "统计数组 [1, 1, 1] 中不同元素的个数，输出一个整数。",
       "target": "1",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "set",
         "array"
@@ -12393,7 +12393,7 @@
       "difficulty": "基础",
       "prompt": "统计数组 [5, 4, 3, 2, 1] 中不同元素的个数，输出一个整数。",
       "target": "5",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "set",
         "array"
@@ -12406,7 +12406,7 @@
       "difficulty": "基础",
       "prompt": "统计数组 [2, 2, 4, 4, 6] 中不同元素的个数，输出一个整数。",
       "target": "3",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "set",
         "array"
@@ -12419,7 +12419,7 @@
       "difficulty": "基础",
       "prompt": "统计数组 [0, 0, 1, 1, 2] 中不同元素的个数，输出一个整数。",
       "target": "3",
-      "starter": "public class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // 在这里写代码\n        \n    }\n}",
       "keywords": [
         "set",
         "array"
@@ -17709,7 +17709,7 @@
       "difficulty": "入门",
       "prompt": "统计数组 [-2, 5, -7, 0, 3] 中负数的个数，输出一个整数。",
       "target": "2",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17722,7 +17722,7 @@
       "difficulty": "入门",
       "prompt": "统计数组 [4, -1, -3, 8, -6, 0] 中负数的个数，输出一个整数。",
       "target": "3",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17735,7 +17735,7 @@
       "difficulty": "入门",
       "prompt": "统计数组 [-5, -4, -3, 2] 中负数的个数，输出一个整数。",
       "target": "3",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17748,7 +17748,7 @@
       "difficulty": "入门",
       "prompt": "统计数组 [0, 1, 2, 3] 中负数的个数，输出一个整数。",
       "target": "0",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17761,7 +17761,7 @@
       "difficulty": "入门",
       "prompt": "统计数组 [9, -2, 7, -8, -1, 4] 中负数的个数，输出一个整数。",
       "target": "3",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17774,7 +17774,7 @@
       "difficulty": "入门",
       "prompt": "计算数组 [1, 2, 3, 4, 5, 6] 中所有偶数的和，输出一个整数。",
       "target": "12",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17787,7 +17787,7 @@
       "difficulty": "入门",
       "prompt": "计算数组 [2, 4, 7, 8, 10] 中所有偶数的和，输出一个整数。",
       "target": "24",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17800,7 +17800,7 @@
       "difficulty": "入门",
       "prompt": "计算数组 [3, 5, 9] 中所有偶数的和，输出一个整数。",
       "target": "0",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17813,7 +17813,7 @@
       "difficulty": "入门",
       "prompt": "计算数组 [11, 12, 13, 14, 15] 中所有偶数的和，输出一个整数。",
       "target": "26",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17826,7 +17826,7 @@
       "difficulty": "入门",
       "prompt": "计算数组 [6, 8, 10, 12] 中所有偶数的和，输出一个整数。",
       "target": "36",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17839,7 +17839,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [3, 9, 2, 7] 中最大值的下标（从 0 开始）。",
       "target": "1",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17852,7 +17852,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [5, 1, 8, 8, 4] 中最大值第一次出现的下标（从 0 开始）。",
       "target": "2",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17865,7 +17865,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [-3, -1, -7] 中最大值的下标（从 0 开始）。",
       "target": "1",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17878,7 +17878,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [10, 10, 3] 中最大值第一次出现的下标（从 0 开始）。",
       "target": "0",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17891,7 +17891,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [2, 4, 6, 1, 9] 中最大值的下标（从 0 开始）。",
       "target": "4",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17904,7 +17904,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [8, 3, 5, 1] 中最小值的下标（从 0 开始）。",
       "target": "3",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17917,7 +17917,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [4, 4, 2, 9] 中最小值第一次出现的下标（从 0 开始）。",
       "target": "2",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17930,7 +17930,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [7, 6, 5] 中最小值的下标（从 0 开始）。",
       "target": "2",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17943,7 +17943,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [-2, 5, -9, 1] 中最小值的下标（从 0 开始）。",
       "target": "2",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17956,7 +17956,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [11, 8, 8, 3] 中最小值第一次出现的下标（从 0 开始）。",
       "target": "3",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17969,7 +17969,7 @@
       "difficulty": "入门",
       "prompt": "统计字符串 \"java arena\" 中空格的数量，输出一个整数。",
       "target": "1",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17982,7 +17982,7 @@
       "difficulty": "入门",
       "prompt": "统计字符串 \"a b c d\" 中空格的数量，输出一个整数。",
       "target": "3",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -17995,7 +17995,7 @@
       "difficulty": "入门",
       "prompt": "统计字符串 \"hello\" 中空格的数量，输出一个整数。",
       "target": "0",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -18008,7 +18008,7 @@
       "difficulty": "入门",
       "prompt": "统计字符串 \"  two  spaces  \" 中空格的数量，输出一个整数。",
       "target": "6",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -18021,7 +18021,7 @@
       "difficulty": "入门",
       "prompt": "统计字符串 \"one two three\" 中空格的数量，输出一个整数。",
       "target": "2",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -18034,7 +18034,7 @@
       "difficulty": "基础",
       "prompt": "统计字符串 \"Hello World\" 中小写字母的数量，输出一个整数。",
       "target": "8",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -18047,7 +18047,7 @@
       "difficulty": "基础",
       "prompt": "统计字符串 \"JAVA\" 中小写字母的数量，输出一个整数。",
       "target": "0",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -18060,7 +18060,7 @@
       "difficulty": "基础",
       "prompt": "统计字符串 \"abcDEF\" 中小写字母的数量，输出一个整数。",
       "target": "3",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -18073,7 +18073,7 @@
       "difficulty": "基础",
       "prompt": "统计字符串 \"Python3\" 中小写字母的数量，输出一个整数。",
       "target": "5",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -18086,7 +18086,7 @@
       "difficulty": "基础",
       "prompt": "统计字符串 \"MiXeD\" 中小写字母的数量，输出一个整数。",
       "target": "2",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "if"
@@ -18099,7 +18099,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [1, 2, 3, 4, 5] 反转后输出，数字之间用空格分隔。",
       "target": "5 4 3 2 1",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -18112,7 +18112,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [10, 20, 30] 反转后输出，数字之间用空格分隔。",
       "target": "30 20 10",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -18125,7 +18125,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [7] 反转后输出。",
       "target": "7",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array"
       ],
@@ -18137,7 +18137,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [2, 4, 6, 8] 反转后输出，数字之间用空格分隔。",
       "target": "8 6 4 2",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -18150,7 +18150,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [9, 1, 8, 2] 反转后输出，数字之间用空格分隔。",
       "target": "2 8 1 9",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -18163,7 +18163,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [1, 2, 3, 4, 5] 左移一位后输出，数字之间用空格分隔。",
       "target": "2 3 4 5 1",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "for"
@@ -18176,7 +18176,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [10, 20, 30, 40] 左移一位后输出，数字之间用空格分隔。",
       "target": "20 30 40 10",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "for"
@@ -18189,7 +18189,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [7, 8, 9] 左移一位后输出，数字之间用空格分隔。",
       "target": "8 9 7",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "for"
@@ -18202,7 +18202,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [5, 5, 1] 左移一位后输出，数字之间用空格分隔。",
       "target": "5 1 5",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "for"
@@ -18215,7 +18215,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [2, 4, 6, 8, 10] 左移一位后输出，数字之间用空格分隔。",
       "target": "4 6 8 10 2",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "for"
@@ -18228,7 +18228,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [1, 2, 3, 4, 5] 右移一位后输出，数字之间用空格分隔。",
       "target": "5 1 2 3 4",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "for"
@@ -18241,7 +18241,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [10, 20, 30, 40] 右移一位后输出，数字之间用空格分隔。",
       "target": "40 10 20 30",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "for"
@@ -18254,7 +18254,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [7, 8, 9] 右移一位后输出，数字之间用空格分隔。",
       "target": "9 7 8",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "for"
@@ -18267,7 +18267,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [5, 5, 1] 右移一位后输出，数字之间用空格分隔。",
       "target": "1 5 5",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "for"
@@ -18280,7 +18280,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [2, 4, 6, 8, 10] 右移一位后输出，数字之间用空格分隔。",
       "target": "10 2 4 6 8",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "for"
@@ -18293,7 +18293,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [1, 2, 3, 4] 和 [3, 4, 5] 的交集（去重、升序），数字之间用空格分隔。",
       "target": "3 4",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "set"
@@ -18306,7 +18306,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [9, 1, 8] 和 [1, 9, 2] 的交集（去重、升序），数字之间用空格分隔。",
       "target": "1 9",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "set"
@@ -18319,7 +18319,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [2, 4, 6] 和 [4, 6, 8] 的交集（去重、升序），数字之间用空格分隔。",
       "target": "4 6",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "set"
@@ -18332,7 +18332,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [1, 1, 2] 和 [1, 2, 2] 的交集（去重、升序），数字之间用空格分隔。",
       "target": "1 2",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "set"
@@ -18345,7 +18345,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [5, 7, 9] 和 [7, 9, 11] 的交集（去重、升序），数字之间用空格分隔。",
       "target": "7 9",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "set"
@@ -18358,7 +18358,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [1, 2, 3] 和 [3, 4, 5] 的并集（去重、升序），数字之间用空格分隔。",
       "target": "1 2 3 4 5",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "set"
@@ -18371,7 +18371,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [9, 1] 和 [1, 8, 9] 的并集（去重、升序），数字之间用空格分隔。",
       "target": "1 8 9",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "set"
@@ -18384,7 +18384,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [2, 4] 和 [6, 8] 的并集（去重、升序），数字之间用空格分隔。",
       "target": "2 4 6 8",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "set"
@@ -18397,7 +18397,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [1, 1] 和 [1, 2] 的并集（去重、升序），数字之间用空格分隔。",
       "target": "1 2",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "set"
@@ -18410,7 +18410,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [5, 3] 和 [3, 7] 的并集（去重、升序），数字之间用空格分隔。",
       "target": "3 5 7",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "set"
@@ -18423,7 +18423,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [1, 3, 5, 7, 9] 的中位数（整数）。",
       "target": "5",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "sort"
@@ -18436,7 +18436,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [2, 4, 6, 8, 10] 的中位数（整数）。",
       "target": "6",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "sort"
@@ -18449,7 +18449,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [9, 1, 5] 的中位数（整数）。",
       "target": "5",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "sort"
@@ -18462,7 +18462,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [7, 3, 1, 5, 9] 的中位数（整数）。",
       "target": "5",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "sort"
@@ -18475,7 +18475,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [4, 4, 4] 的中位数（整数）。",
       "target": "4",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "sort"
@@ -18488,7 +18488,7 @@
       "difficulty": "基础",
       "prompt": "数组 [1, 2, 3, 4, 5]，求下标 1 到 3（含）的元素和。",
       "target": "9",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -18501,7 +18501,7 @@
       "difficulty": "基础",
       "prompt": "数组 [10, 20, 30, 40, 50]，求下标 0 到 2（含）的元素和。",
       "target": "60",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -18514,7 +18514,7 @@
       "difficulty": "基础",
       "prompt": "数组 [2, 4, 6, 8]，求下标 2 到 3（含）的元素和。",
       "target": "14",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -18527,7 +18527,7 @@
       "difficulty": "基础",
       "prompt": "数组 [5, 1, 9, 3]，求下标 0 到 3（含）的元素和。",
       "target": "18",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -18540,7 +18540,7 @@
       "difficulty": "基础",
       "prompt": "数组 [7, 7, 7, 7]，求下标 1 到 2（含）的元素和。",
       "target": "14",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -18553,7 +18553,7 @@
       "difficulty": "入门",
       "prompt": "输出 3 的乘法表前 5 行，每行格式为 \"3 * i = 结果\"，i 从 1 到 5。",
       "target": "3 * 1 = 3\n3 * 2 = 6\n3 * 3 = 9\n3 * 4 = 12\n3 * 5 = 15",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "format"
@@ -18566,7 +18566,7 @@
       "difficulty": "入门",
       "prompt": "输出 4 的乘法表前 4 行，每行格式为 \"4 * i = 结果\"，i 从 1 到 4。",
       "target": "4 * 1 = 4\n4 * 2 = 8\n4 * 3 = 12\n4 * 4 = 16",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "format"
@@ -18579,7 +18579,7 @@
       "difficulty": "入门",
       "prompt": "输出 5 的乘法表前 3 行，每行格式为 \"5 * i = 结果\"，i 从 1 到 3。",
       "target": "5 * 1 = 5\n5 * 2 = 10\n5 * 3 = 15",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "format"
@@ -18592,7 +18592,7 @@
       "difficulty": "入门",
       "prompt": "输出 6 的乘法表前 5 行，每行格式为 \"6 * i = 结果\"，i 从 1 到 5。",
       "target": "6 * 1 = 6\n6 * 2 = 12\n6 * 3 = 18\n6 * 4 = 24\n6 * 5 = 30",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "format"
@@ -18605,7 +18605,7 @@
       "difficulty": "入门",
       "prompt": "输出 7 的乘法表前 2 行，每行格式为 \"7 * i = 结果\"，i 从 1 到 2。",
       "target": "7 * 1 = 7\n7 * 2 = 14",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "format"
@@ -18618,12 +18618,12 @@
       "difficulty": "基础",
       "prompt": "判断 49 是否为完全平方数，输出 true 或 false。",
       "target": "true",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "if",
         "math"
       ],
-      "hint": "检查是否存在整数平方等于 n。",
+      "hint": "检查是否存在整数平方等于 n。；C++ 用 cout << boolalpha 输出 true/false。",
       "id": "cc206"
     },
     {
@@ -18631,12 +18631,12 @@
       "difficulty": "基础",
       "prompt": "判断 50 是否为完全平方数，输出 true 或 false。",
       "target": "false",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "if",
         "math"
       ],
-      "hint": "检查是否存在整数平方等于 n。",
+      "hint": "检查是否存在整数平方等于 n。；C++ 用 cout << boolalpha 输出 true/false。",
       "id": "cc207"
     },
     {
@@ -18644,12 +18644,12 @@
       "difficulty": "基础",
       "prompt": "判断 81 是否为完全平方数，输出 true 或 false。",
       "target": "true",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "if",
         "math"
       ],
-      "hint": "检查是否存在整数平方等于 n。",
+      "hint": "检查是否存在整数平方等于 n。；C++ 用 cout << boolalpha 输出 true/false。",
       "id": "cc208"
     },
     {
@@ -18657,12 +18657,12 @@
       "difficulty": "基础",
       "prompt": "判断 10 是否为完全平方数，输出 true 或 false。",
       "target": "false",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "if",
         "math"
       ],
-      "hint": "检查是否存在整数平方等于 n。",
+      "hint": "检查是否存在整数平方等于 n。；C++ 用 cout << boolalpha 输出 true/false。",
       "id": "cc209"
     },
     {
@@ -18670,12 +18670,12 @@
       "difficulty": "基础",
       "prompt": "判断 144 是否为完全平方数，输出 true 或 false。",
       "target": "true",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "if",
         "math"
       ],
-      "hint": "检查是否存在整数平方等于 n。",
+      "hint": "检查是否存在整数平方等于 n。；C++ 用 cout << boolalpha 输出 true/false。",
       "id": "cc210"
     },
     {
@@ -18683,7 +18683,7 @@
       "difficulty": "基础",
       "prompt": "输出整数 1234 的各位数字乘积。",
       "target": "24",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "while",
         "digit"
@@ -18696,7 +18696,7 @@
       "difficulty": "基础",
       "prompt": "输出整数 505 的各位数字乘积。",
       "target": "0",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "while",
         "digit"
@@ -18709,7 +18709,7 @@
       "difficulty": "基础",
       "prompt": "输出整数 72 的各位数字乘积。",
       "target": "14",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "while",
         "digit"
@@ -18722,7 +18722,7 @@
       "difficulty": "基础",
       "prompt": "输出整数 999 的各位数字乘积。",
       "target": "729",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "while",
         "digit"
@@ -18735,7 +18735,7 @@
       "difficulty": "基础",
       "prompt": "输出整数 306 的各位数字乘积。",
       "target": "0",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "while",
         "digit"
@@ -18748,7 +18748,7 @@
       "difficulty": "基础",
       "prompt": "输出字符串 \"java code arena\" 中最长的单词。",
       "target": "arena",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "split",
         "string"
@@ -18761,7 +18761,7 @@
       "difficulty": "基础",
       "prompt": "输出字符串 \"hello world\" 中最长的单词。",
       "target": "hello",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "split",
         "string"
@@ -18774,7 +18774,7 @@
       "difficulty": "基础",
       "prompt": "输出字符串 \"a bb ccc\" 中最长的单词。",
       "target": "ccc",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "split",
         "string"
@@ -18787,7 +18787,7 @@
       "difficulty": "基础",
       "prompt": "输出字符串 \"one two three\" 中最长的单词。",
       "target": "three",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "split",
         "string"
@@ -18800,7 +18800,7 @@
       "difficulty": "基础",
       "prompt": "输出字符串 \"same size\" 中最长的单词（长度相同取第一个）。",
       "target": "same",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "split",
         "string"
@@ -18813,7 +18813,7 @@
       "difficulty": "基础",
       "prompt": "把字符串 \"hello world\" 中每个单词首字母大写后输出。",
       "target": "Hello World",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "split",
         "string"
@@ -18826,7 +18826,7 @@
       "difficulty": "基础",
       "prompt": "把字符串 \"java arena\" 中每个单词首字母大写后输出。",
       "target": "Java Arena",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "split",
         "string"
@@ -18839,7 +18839,7 @@
       "difficulty": "基础",
       "prompt": "把字符串 \"one two three\" 中每个单词首字母大写后输出。",
       "target": "One Two Three",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "split",
         "string"
@@ -18852,7 +18852,7 @@
       "difficulty": "基础",
       "prompt": "把字符串 \"a b c\" 中每个单词首字母大写后输出。",
       "target": "A B C",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "split",
         "string"
@@ -18865,7 +18865,7 @@
       "difficulty": "基础",
       "prompt": "把字符串 \"already Title\" 中每个单词首字母大写后输出。",
       "target": "Already Title",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "split",
         "string"
@@ -18878,7 +18878,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [3, 1, 4, 1, 5] 中第二小的数（去重后）。",
       "target": "3",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "sort"
@@ -18891,7 +18891,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [9, 2, 7, 2] 中第二小的数（去重后）。",
       "target": "7",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "sort"
@@ -18904,7 +18904,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [5, 4, 3, 2] 中第二小的数（去重后）。",
       "target": "3",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "sort"
@@ -18917,7 +18917,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [1, 2, 3, 4] 中第二小的数（去重后）。",
       "target": "2",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "sort"
@@ -18930,7 +18930,7 @@
       "difficulty": "基础",
       "prompt": "输出数组 [8, 8, 2, 9] 中第二小的数（去重后）。",
       "target": "8",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array",
         "sort"
@@ -18943,12 +18943,12 @@
       "difficulty": "基础",
       "prompt": "判断数组 [1, 2, 3, 4] 是否严格升序，输出 true 或 false。",
       "target": "true",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
       ],
-      "hint": "相邻元素逐个比较。",
+      "hint": "相邻元素逐个比较。；C++ 用 cout << boolalpha 输出 true/false。",
       "id": "cc231"
     },
     {
@@ -18956,12 +18956,12 @@
       "difficulty": "基础",
       "prompt": "判断数组 [1, 3, 2, 4] 是否严格升序，输出 true 或 false。",
       "target": "false",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
       ],
-      "hint": "相邻元素逐个比较。",
+      "hint": "相邻元素逐个比较。；C++ 用 cout << boolalpha 输出 true/false。",
       "id": "cc232"
     },
     {
@@ -18969,12 +18969,12 @@
       "difficulty": "基础",
       "prompt": "判断数组 [5, 5, 6] 是否严格升序，输出 true 或 false。",
       "target": "false",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
       ],
-      "hint": "严格升序不允许相等。",
+      "hint": "严格升序不允许相等。；C++ 用 cout << boolalpha 输出 true/false。",
       "id": "cc233"
     },
     {
@@ -18982,12 +18982,12 @@
       "difficulty": "基础",
       "prompt": "判断数组 [9, 10, 11] 是否严格升序，输出 true 或 false。",
       "target": "true",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
       ],
-      "hint": "相邻元素逐个比较。",
+      "hint": "相邻元素逐个比较。；C++ 用 cout << boolalpha 输出 true/false。",
       "id": "cc234"
     },
     {
@@ -18995,12 +18995,12 @@
       "difficulty": "基础",
       "prompt": "判断数组 [2, 1] 是否严格升序，输出 true 或 false。",
       "target": "false",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
       ],
-      "hint": "相邻元素逐个比较。",
+      "hint": "相邻元素逐个比较。；C++ 用 cout << boolalpha 输出 true/false。",
       "id": "cc235"
     },
     {
@@ -19008,7 +19008,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [1, 2, 3, 4] 的每个元素平方后输出，数字之间用空格分隔。",
       "target": "1 4 9 16",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -19021,7 +19021,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [2, 3, 4] 的每个元素平方后输出，数字之间用空格分隔。",
       "target": "4 9 16",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -19034,7 +19034,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [5] 的每个元素平方后输出。",
       "target": "25",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "array"
       ],
@@ -19046,7 +19046,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [0, 1, 2] 的每个元素平方后输出，数字之间用空格分隔。",
       "target": "0 1 4",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -19059,7 +19059,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [3, 6, 9] 的每个元素平方后输出，数字之间用空格分隔。",
       "target": "9 36 81",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -19072,7 +19072,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [1, 2, 3, 4, 5, 6] 中的偶数和奇数分别输出，格式为 \"偶数: ...  奇数: ...\"。",
       "target": "偶数: 2 4 6  奇数: 1 3 5",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -19085,7 +19085,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [2, 4, 6] 中的偶数和奇数分别输出，格式为 \"偶数: ...  奇数: ...\"。",
       "target": "偶数: 2 4 6  奇数:",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -19098,7 +19098,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [1, 3, 5] 中的偶数和奇数分别输出，格式为 \"偶数: ...  奇数: ...\"。",
       "target": "偶数:  奇数: 1 3 5",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -19111,7 +19111,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [7, 8, 10, 11] 中的偶数和奇数分别输出，格式为 \"偶数: ...  奇数: ...\"。",
       "target": "偶数: 8 10  奇数: 7 11",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -19124,7 +19124,7 @@
       "difficulty": "基础",
       "prompt": "把数组 [0, 1, 2, 3] 中的偶数和奇数分别输出，格式为 \"偶数: ...  奇数: ...\"。",
       "target": "偶数: 0 2  奇数: 1 3",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "for",
         "array"
@@ -19137,7 +19137,7 @@
       "difficulty": "基础",
       "prompt": "统计数组 [1, 2, 2, 3, 3, 3] 中不同元素的个数，输出一个整数。",
       "target": "3",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "set",
         "array"
@@ -19150,7 +19150,7 @@
       "difficulty": "基础",
       "prompt": "统计数组 [1, 1, 1] 中不同元素的个数，输出一个整数。",
       "target": "1",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "set",
         "array"
@@ -19163,7 +19163,7 @@
       "difficulty": "基础",
       "prompt": "统计数组 [5, 4, 3, 2, 1] 中不同元素的个数，输出一个整数。",
       "target": "5",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "set",
         "array"
@@ -19176,7 +19176,7 @@
       "difficulty": "基础",
       "prompt": "统计数组 [2, 2, 4, 4, 6] 中不同元素的个数，输出一个整数。",
       "target": "3",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "set",
         "array"
@@ -19189,7 +19189,7 @@
       "difficulty": "基础",
       "prompt": "统计数组 [0, 0, 1, 1, 2] 中不同元素的个数，输出一个整数。",
       "target": "3",
-      "starter": "#include <iostream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
+      "starter": "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    // 在这里写代码\n    \n    return 0;\n}",
       "keywords": [
         "set",
         "array"
