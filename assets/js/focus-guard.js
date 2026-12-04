@@ -262,6 +262,7 @@
       + '<p id="fgCornerText">监考运行中。切屏、切标签或打开其他网页都会被记录。</p>'
       + '<div class="fg-corner-foot"><span class="fg-corner-strikes" id="fgCornerStrikes" aria-label="违规次数"><i></i><i></i><i></i></span>'
       + '<span class="fg-corner-count">STRIKE <b id="fgCornerStrikeNum">0</b> / 3</span>'
+      + '<span class="fg-corner-risk" id="fgCornerRisk" hidden>RISK <b>0</b></span>'
       + '<small id="fgCornerHint">退出本局不计</small></div>';
 
     const overlay = document.createElement('div');
@@ -300,6 +301,8 @@
     els.cornerHint = corner.querySelector('#fgCornerHint');
     els.cornerState = corner.querySelector('#fgCornerState');
     els.cornerStrikeNum = corner.querySelector('#fgCornerStrikeNum');
+    els.cornerRisk = corner.querySelector('#fgCornerRisk');
+    els.cornerRiskNum = corner.querySelector('#fgCornerRisk b');
     els.cornerStrikes = Array.from(corner.querySelectorAll('#fgCornerStrikes i'));
 
     els.noticeClose.addEventListener('click', () => { notice.hidden = true; });
@@ -338,6 +341,15 @@
     els.cornerHint.textContent = '退出本局不计';
     if (els.cornerState) els.cornerState.textContent = strike ? 'ALERT' : 'MONITORING';
     if (els.cornerStrikeNum) els.cornerStrikeNum.textContent = String(strike);
+    const riskScore = Math.max(0, Math.min(99, Number(active.riskScore) || 0));
+    if (els.cornerRisk) {
+      els.cornerRisk.hidden = riskScore <= 0;
+      els.cornerRisk.classList.toggle('hot', riskScore >= 8);
+      els.cornerRisk.title = active.riskFlags && active.riskFlags.length
+        ? '风控标记：' + active.riskFlags.join(' / ') + ' · 不会直接判负'
+        : '本局风险分';
+      if (els.cornerRiskNum) els.cornerRiskNum.textContent = String(riskScore);
+    }
     if (els.cornerStrikes) {
       els.cornerStrikes.forEach((dot, i) => {
         dot.classList.toggle('on', i < strike);
@@ -345,6 +357,7 @@
       });
     }
     els.corner.classList.toggle('warn', strike > 0);
+    els.corner.classList.toggle('risk', riskScore > 0);
     els.corner.setAttribute('aria-label', strike
       ? '反作弊监考运行中，已记录 ' + strike + ' 次离开'
       : '反作弊监考运行中');
@@ -475,6 +488,15 @@
     } : null;
   }
 
+  function applyRisk(res) {
+    if (!active || !res) return;
+    const score = Number(res.riskScore);
+    if (Number.isFinite(score)) active.riskScore = Math.max(0, Math.min(99, score));
+    if (Array.isArray(res.riskFlags)) active.riskFlags = res.riskFlags.slice(0, 8);
+    if (res.riskLevel) active.riskLevel = String(res.riskLevel);
+    updateCorner();
+  }
+
   function reportStrike(kind) {
     if (!active || typeof active.opts.report !== 'function') return Promise.resolve(null);
     const payload = {
@@ -503,6 +525,7 @@
       }
       if (!active || active.finalized) return res;
       if (!res) return res;
+      applyRisk(res);
       const serverStrikes = Number(res.strikes);
       if (Number.isFinite(serverStrikes) && serverStrikes > active.strikes) {
         active.strikes = Math.min(MAX_STRIKES, serverStrikes);
@@ -649,7 +672,9 @@
     };
     try {
       const pending = active.opts.report(payload);
-      if (pending && typeof pending.catch === 'function') pending.catch(() => {});
+      if (pending && typeof pending.then === 'function') {
+        pending.then(res => applyRisk(res)).catch(() => {});
+      }
     } catch (err) {}
     debugEvent('paste-risk', 'bytes=' + text.length);
   }
@@ -833,6 +858,7 @@
     Promise.resolve(pending).then(res => {
       if (a.metrics) a.metrics.serverBeatErrors = Math.max(0, a.metrics.serverBeatErrors);
       if (!res) return;
+      applyRisk(res);
       const strikes = Number(res.strikes);
       if (Number.isFinite(strikes) && strikes > Number(a.strikes || 0)) {
         a.strikes = Math.min(MAX_STRIKES, strikes);
@@ -950,6 +976,9 @@
         matchId: String(opts.matchId),
         opts: Object.assign({ mode: 'match', maxStrikes: MAX_STRIKES }, opts),
         strikes: stored.strikes,
+        riskScore: 0,
+        riskFlags: [],
+        riskLevel: 'clean',
         armedAt: now() + ARM_MS,
         lastEventAt: 0,
         mode: 'idle',

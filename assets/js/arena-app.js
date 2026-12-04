@@ -1778,6 +1778,26 @@
     g.nextTimer = setTimeout(next, correct ? 950 : 1450);
   }
 
+  function submitErrorCopy(error, fallback) {
+    const code = String((error && (error.code || (error.data && error.data.code))) || '');
+    if (code === 'MULTI_CLIENT_ACTIVE') {
+      return {
+        title: '检测到多端冲突。',
+        hint: '同一账号在另一个答题窗口活跃；请关闭另一个窗口后再提交。本题未计分。'
+      };
+    }
+    if (code === 'MONITOR_OFFLINE' || code === 'MONITOR_STALE') {
+      return {
+        title: '监考链路未就绪。',
+        hint: '请保持答题页在前台，等待监考 HUD 重新连接后再提交；本题未计分。'
+      };
+    }
+    return {
+      title: '提交失败。',
+      hint: '本题未计分，请检查监考心跳后重试。'
+    };
+  }
+
   async function submitQuizAnswer(g, choice, text, timeout) {
     if (!g || g.locked) return;
     g.locked = true;
@@ -1818,8 +1838,9 @@
     g.locked = false;
     const fb = $('#answerFeedback');
     if (fb) {
+      const failure = submitErrorCopy(lastError, g.issueError);
       fb.className = 'answer-feedback show bad';
-      fb.innerHTML = '<b>提交失败。</b> 本题未计分，请检查监考心跳后重试。<br><span style="color:var(--a-muted)">'
+      fb.innerHTML = '<b>' + esc(failure.title) + '</b> ' + esc(failure.hint) + '<br><span style="color:var(--a-muted)">'
         + esc((lastError && lastError.message) || g.issueError || '网络或监考服务不可用') + '</span>';
     }
     $$('.option', $('#gameBody')).forEach(el => el.classList.remove('disabled', 'selected'));
@@ -1932,8 +1953,9 @@
       g.locked = false;
       if (btn) { btn.disabled = false; btn.textContent = '提交本题'; }
       if (out) {
+        const failure = submitErrorCopy(error, null);
         out.className = 'run-output show bad';
-        out.innerHTML = '<b>提交失败。</b> 本题未计分，请检查监考心跳后重试。<br><span style="color:var(--a-muted)">'
+        out.innerHTML = '<b>' + esc(failure.title) + '</b> ' + esc(failure.hint) + '<br><span style="color:var(--a-muted)">'
           + esc((error && error.message) || '网络或监考服务不可用') + '</span>';
       }
       g.timer = setInterval(() => timerTick(g, null, () => {

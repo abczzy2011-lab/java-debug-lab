@@ -259,6 +259,16 @@ html[data-theme="light"] .fg-debug-log span{color:#0b6d79}
 .fg-corner-strikes i.danger{background:#ff8154;border-color:rgba(255,165,110,.65)}
 .fg-corner-count{font-family:var(--a-mono,"SF Mono",Menlo,monospace);font-size:8px;letter-spacing:.08em;color:#8fa8b0;white-space:nowrap}
 .fg-corner-count b{color:#ffb0b8;font-weight:600}
+.fg-corner-risk{
+  display:inline-flex;align-items:center;gap:3px;padding:1px 4px;border-radius:4px;
+  border:1px solid rgba(233,201,139,.26);background:rgba(233,201,139,.07);
+  font-family:var(--a-mono,"SF Mono",Menlo,monospace);font-size:7.5px;letter-spacing:.08em;
+  color:#e9c98b;white-space:nowrap;
+}
+.fg-corner-risk b{color:#ffe2ab;font-weight:600}
+.fg-corner-risk[hidden]{display:none!important}
+.fg-corner-risk.hot{border-color:rgba(255,145,81,.42);background:rgba(255,145,81,.1);color:#ffb07a;box-shadow:0 0 10px rgba(255,128,74,.08)}
+.fg-corner.risk:not(.warn){border-color:rgba(233,201,139,.24)}
 .fg-corner-foot small{margin-left:auto;font-size:8.5px;line-height:1.3;color:#8ea6ad;white-space:nowrap}
 .fg-corner.warn .fg-corner-head b,.fg-corner.warn .fg-corner p{color:#ffd8bd}
 html[data-theme="light"] .fg-corner{
@@ -282,6 +292,9 @@ html[data-theme="light"] .fg-corner-strikes i{background:rgba(164,41,56,.12);bor
 html[data-theme="light"] .fg-corner-strikes i.on{background:#c63148;border-color:rgba(164,41,56,.56)}
 html[data-theme="light"] .fg-corner-count{color:#6f807c}
 html[data-theme="light"] .fg-corner-count b{color:#a12d3e}
+html[data-theme="light"] .fg-corner-risk{color:#7a5a1e;border-color:rgba(151,112,31,.24);background:rgba(151,112,31,.06)}
+html[data-theme="light"] .fg-corner-risk b{color:#6b4d14}
+html[data-theme="light"] .fg-corner-risk.hot{color:#7a3c17;border-color:rgba(176,89,40,.35);background:rgba(176,89,40,.075)}
 html[data-theme="light"] .fg-corner.warn .fg-corner-head b,html[data-theme="light"] .fg-corner.warn .fg-corner p{color:#7a3c17}
 @keyframes fgRecPulse{
   0%,100%{opacity:.38;transform:scale(.76);box-shadow:0 0 0 0 rgba(255,65,87,0)}

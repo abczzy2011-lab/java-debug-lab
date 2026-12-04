@@ -254,7 +254,7 @@
     if (!slot) return;
     if (state.user) {
       const name = state.user.nickname || state.user.username || 'PLAYER';
-      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261204z207" title="打开 1V1 个人主页">'
+      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261204z209" title="打开 1V1 个人主页">'
         + '<img src="' + esc(avatar(state.user)) + '" alt="">'
         + '<div><b>' + esc(name) + '</b><small>' + esc(rankOf(state.user.rating).current.name) + ' · READY</small></div></a>'
         + '<button class="btn btn-ghost btn-sm" id="teamLogoutBtn" type="button">退出</button>';
@@ -1743,6 +1743,10 @@
     const multiClient = Boolean((c.data && c.data.multiClient) || (c.data && c.data.me && c.data.me.multiClient));
     if (multiClient) errors.push('CLIENT');
     const riskScore = Number(c.data && c.data.riskScore || 0);
+    const riskFlags = (c.data && Array.isArray(c.data.riskFlags)) ? c.data.riskFlags : [];
+    const riskBadge = riskScore > 0
+      ? '<span class="conn-risk ' + (riskScore >= 8 ? 'hot' : '') + '" title="' + esc('风控标记：' + (riskFlags.join(' / ') || 'risk') + ' · 不会直接判负') + '">RISK ' + riskScore + '</span>'
+      : '';
     const syncLabel = multiClient ? 'CLIENT LOCK' : (errors.length ? errors.join(' / ') + ' RETRY' : (state.draft.dirty ? 'DRAFT DIRTY' : 'SYNC OK'));
     const syncClass = errors.length ? 'bad' : (multiClient ? 'bad' : (state.draft.dirty ? 'warn' : ''));
     const lost = Number(c.failures || 0) >= 2 || Number(c.matchFailures || 0) >= 2;
@@ -1759,7 +1763,7 @@
       const typing = !isBot && p.draftActiveMsAgo != null && Number(p.draftActiveMsAgo) < 8000;
       const onlineNow = isMe ? true : Boolean(p.online);
       const dot = isBot ? 'ai' : typing ? 'typing' : onlineNow ? 'online' : 'offline';
-      let meta = isBot ? 'AI 旁观' : typing ? '输入中' : onlineNow ? '在线' : (p.lastSeenMsAgo != null ? '离线 ' + agoLabel(p.lastSeenMsAgo) : '未连接');
+      let meta = isBot ? 'AI 作答中' : typing ? '输入中' : onlineNow ? '在线' : (p.lastSeenMsAgo != null ? '离线 ' + agoLabel(p.lastSeenMsAgo) : '未连接');
       if (isMe) meta = '你 · ' + (typing ? '输入中' : '在线');
       const nick = (p.profile && (p.profile.nickname || p.profile.username)) || (isMe ? '你' : '队友');
       return '<span class="conn-chip ' + (isMe ? 'is-me ' : '') + (isBot ? 'is-bot ' : '') + (!onlineNow && !isBot ? 'is-offline ' : '') + (typing ? 'is-typing' : '') + '" title="' + esc(nick + ' · ' + meta) + '">'
@@ -1770,7 +1774,7 @@
     const countText = humans.length > 1 ? ('在线 ' + online.length + '/' + humans.length) : (humans.length ? '当前仅你一人' : 'AI 补位');
     box.innerHTML = '<div class="conn-link ' + cls + '"><span class="conn-dot"></span><div><b>LINK</b><span>' + esc(linkText) + '</span></div></div>'
       + '<div class="conn-mates">' + (chips || '<span class="conn-placeholder">等待队友状态</span>') + '<span class="conn-placeholder">' + esc(countText) + '</span></div>'
-      + '<div class="conn-tools"><span class="conn-state ' + syncClass + '" title="风险信号 ' + riskScore + '">' + esc(syncLabel) + '</span>'
+      + '<div class="conn-tools">' + riskBadge + '<span class="conn-state ' + syncClass + '" title="风险信号 ' + riskScore + '">' + esc(syncLabel) + '</span>'
       + '<button type="button" class="conn-reconnect" data-conn-action="retry" title="立即重新查询队友在线与同步状态">重连</button></div>';
     renderChatBadge();
   }
@@ -1841,14 +1845,14 @@
       const pts = Number(p.score || 0);
       const mateHot = Date.now() - Number(state.draft.remoteAt || 0) < 9000;
       const coopStatus = p.isBot
-        ? 'AI 旁观 · 不输出'
+        ? (p.done ? 'AI 已完成 · ' + pts + ' pts' : 'AI 作答中 · ' + pts + ' pts')
         : (team.done ? '团队完成' : (isMe
           ? (state.draft.saving ? '保存中…' : state.draft.dirty ? '编辑中 · 待同步' : '草稿已同步')
           : (mateHot ? '编辑中 · 刚刚' : '共享草稿')));
       const status = match.mode === 'coop'
         ? coopStatus
-        : (p.isBot ? 'AI 旁观 · 不输出' : (p.done ? '已完成 · ' + pts + ' pts' : '作答中 · ' + pts + ' pts'));
-      const rowDone = p.isBot ? false : p.done;
+        : (p.isBot ? (p.done ? 'AI 已完成 · ' + pts + ' pts' : 'AI 作答中 · ' + pts + ' pts') : (p.done ? '已完成 · ' + pts + ' pts' : '作答中 · ' + pts + ' pts'));
+      const rowDone = Boolean(p.done);
       return '<div class="roster-line ' + (rowDone ? 'done ' : '') + (isMe ? 'me' : '') + '">'
         + '<span class="rl-dot"></span><b>' + esc((p.profile && (p.profile.nickname || p.profile.username)) || 'PLAYER') + '</b>'
         + '<span>' + esc(status) + '</span></div>';
@@ -1963,8 +1967,8 @@
       sub = esc(state.draft.error) + ' · 会自动重试';
       actions = action('pull', '重试');
     } else if (hasBot) {
-      title = 'AI 队友旁观';
-      sub = state.draft.dirty ? 'AI 不编辑草稿、不提交、不计分 · 你的修改待保存' : 'AI 不编辑草稿、不提交、不计分';
+      title = 'AI 队友作答中';
+      sub = 'AI 会独立写代码、提交并计入团队分 · 共享草稿由你与队友同步';
       actions = action('pull', '同步');
     } else if (state.draft.dirty) {
       title = '共享草稿 · 修改待保存';
@@ -2603,7 +2607,7 @@
       log.innerHTML = '<div class="chat-empty">'
         + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2H9.8L5.6 19v-3.3H4.5V5.5Z"/><path d="M8 9.2h8M8 12.4h5.6"/></svg>'
         + '<b>' + (teammates.length ? '还没有队友消息' : '当前队友是 AI') + '</b>'
-        + '<span>' + (teammates.length ? '说说你的思路，或者提醒队友先跑一遍样例。' : 'AI 队友不会回复；消息会保留在这局频道里。') + '</span>'
+        + '<span>' + (teammates.length ? '说说你的思路，或者提醒队友先跑一遍样例。' : 'AI 队友会独立作答并计分，但不会回复聊天；消息会保留在这局频道里。') + '</span>'
         + '</div>';
     } else {
       log.innerHTML = messages.map(message => {
@@ -3404,8 +3408,8 @@
       ? '<div class="result-mvp"><span>本局 MVP</span><b>' + esc((mvp.profile && (mvp.profile.nickname || mvp.profile.username)) || 'PLAYER') + '</b><em>' + Number(mvp.score || 0) + ' pts</em></div>'
       : '';
     const note = m.mode === 'coop'
-      ? '合作结算：每题取团队提交分，AI 队友不参与输出或计分；个人 rating 按段位、对手强度、团队分差与表现结算，战队 rating 只在与真人战队对局时结算。'
-      : '各自输出：团队分为两名队员个人分相加；个人 rating 按段位、对手强度、团队分差与个人贡献结算，战队 rating 只在与真人战队对局时结算。';
+      ? '合作结算：每题取团队提交分，AI 队友会独立作答并计入团队分；个人 rating 按段位、对手强度、团队分差与表现结算，战队 rating 只在与真人战队对局时结算。'
+      : '各自输出：团队分为两名队员个人分相加，AI 队友也会写代码并计分；个人 rating 按段位、对手强度、团队分差与个人贡献结算，战队 rating 只在与真人战队对局时结算。';
     const box = $('#teamResultInner');
     if (!box) return;
     box.innerHTML = '<div class="result-kicker">2V2 · MATCH COMPLETE · ' + esc((AD.language(m.language) || {}).name || m.language).toUpperCase() + '</div>'
@@ -3432,7 +3436,7 @@
       }).join('') + '</div>'
       + '<div class="result-actions"><button class="btn btn-primary" id="teamRematchBtn" type="button">再来一局 2V2</button>'
       + '<button class="btn btn-ghost" id="teamBackBtn" type="button">返回配置</button>'
-      + '<a class="btn btn-ghost" href="./arena.html?v=20261204z207">回到 1V1</a></div>'
+      + '<a class="btn btn-ghost" href="./arena.html?v=20261204z209">回到 1V1</a></div>'
       + '<p class="result-note">' + note + '</p>';
     const again = $('#teamRematchBtn');
     if (again) again.addEventListener('click', () => {

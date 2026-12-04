@@ -951,6 +951,12 @@
 .conn-state{font-family:var(--a-mono);font-size:7px;letter-spacing:.07em;color:var(--a-muted);white-space:nowrap}
 .conn-state.warn{color:var(--a-gold)}
 .conn-state.bad{color:var(--a-red)}
+.conn-risk{
+  display:inline-flex;align-items:center;padding:2px 5px;border-radius:4px;
+  border:1px solid rgba(233,201,139,.28);background:rgba(233,201,139,.07);
+  font-family:var(--a-mono);font-size:7px;letter-spacing:.04em;color:var(--a-gold);white-space:nowrap
+}
+.conn-risk.hot{border-color:rgba(255,145,81,.4);background:rgba(255,145,81,.09);color:#ffb07a}
 .conn-reconnect{appearance:none;border:1px solid rgba(126,226,215,.22);border-radius:6px;background:rgba(110,247,223,.07);color:var(--a-cyan);font-family:var(--a-mono);font-size:7.5px;letter-spacing:.08em;padding:5px 8px;cursor:pointer;min-height:26px;transition:background .18s ease,border-color .18s ease}
 .conn-reconnect:hover{background:rgba(110,247,223,.14);border-color:rgba(110,247,223,.4)}
 @media (max-width:760px){
