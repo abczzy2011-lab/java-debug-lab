@@ -1,5 +1,5 @@
 /* Arena data — 题库、代码题、视觉常量
- * 版本：z204 · 2026-12-02
+ * 版本：z207 · 2026-12-04
  * 题库与代码题均在前端本地；对局双方用同一 seed 抽同一套题。
  */
 (function () {
@@ -2807,6 +2807,556 @@
         "第一次赋值后运行时",
         "运行时",
         "编译期"
+      ]
+    },
+    {
+      "id": "j301",
+      "type": "choice",
+      "q": "try-with-resources 最适合处理哪类资源？",
+      "options": [
+        "字符串拼接结果",
+        "基本类型变量",
+        "需要自动关闭的资源",
+        "只读的常量"
+      ]
+    },
+    {
+      "id": "j302",
+      "type": "choice",
+      "q": "finally 块在 try 中执行 return 之后还会执行吗？",
+      "options": [
+        "只有异常时执行",
+        "只有正常结束时执行",
+        "会执行",
+        "不会执行"
+      ]
+    },
+    {
+      "id": "j303",
+      "type": "choice",
+      "q": "多个 catch 块的排列顺序通常应该？",
+      "options": [
+        "按字母顺序",
+        "从具体异常到宽泛异常",
+        "从宽泛到具体",
+        "任意顺序都可以"
+      ]
+    },
+    {
+      "id": "j304",
+      "type": "choice",
+      "q": "checked exception 与 runtime exception 的关键区别是？",
+      "options": [
+        "是否有错误信息",
+        "是否能被 catch",
+        "是否继承 Exception",
+        "编译器是否强制要求处理"
+      ]
+    },
+    {
+      "id": "j305",
+      "type": "choice",
+      "q": "throw 与 throws 的区别是？",
+      "options": [
+        "两者完全等价",
+        "throw 只能抛 RuntimeException",
+        "throw 抛出异常对象，throws 声明方法可能抛出的异常",
+        "throws 用于捕获异常"
+      ]
+    },
+    {
+      "id": "j306",
+      "type": "choice",
+      "q": "Java 泛型在运行时通常会经历什么？",
+      "options": [
+        "自动装箱",
+        "动态类型检查",
+        "字节码重写为模板",
+        "类型擦除"
+      ]
+    },
+    {
+      "id": "j307",
+      "type": "choice",
+      "q": "List<? extends Number> 更适合用来？",
+      "options": [
+        "把 List 转成数组",
+        "删除所有元素",
+        "读取 Number 及其子类型",
+        "向列表写入任意 Number"
+      ]
+    },
+    {
+      "id": "j308",
+      "type": "choice",
+      "q": "List<? super Integer> 更适合用来？",
+      "options": [
+        "保证列表不可变",
+        "读取任意 Number",
+        "向列表写入 Integer",
+        "替代 ArrayList"
+      ]
+    },
+    {
+      "id": "j309",
+      "type": "choice",
+      "q": "new ArrayList<>() 中尖括号的作用是？",
+      "options": [
+        "创建匿名类",
+        "类型推断",
+        "强制类型转换",
+        "关闭泛型检查"
+      ]
+    },
+    {
+      "id": "j310",
+      "type": "choice",
+      "q": "泛型类型参数 T 不能直接是？",
+      "options": [
+        "数组类型",
+        "类类型",
+        "基本类型",
+        "接口类型"
+      ]
+    },
+    {
+      "id": "j311",
+      "type": "choice",
+      "q": "接口中的 default 方法作用是？",
+      "options": [
+        "禁止子类重写",
+        "为接口提供默认实现",
+        "只能由 static 调用",
+        "让方法变成抽象方法"
+      ]
+    },
+    {
+      "id": "j312",
+      "type": "choice",
+      "q": "抽象类和接口的一个关键区别是？",
+      "options": [
+        "接口不能有方法",
+        "抽象类可以有实例字段和构造器",
+        "抽象类不能被继承",
+        "接口不能有常量"
+      ]
+    },
+    {
+      "id": "j313",
+      "type": "choice",
+      "q": "接口中的 static 方法？",
+      "options": [
+        "属于接口本身，不被实现类继承",
+        "必须由子类重写",
+        "不能有方法体",
+        "会自动成为实例方法"
+      ]
+    },
+    {
+      "id": "j314",
+      "type": "choice",
+      "q": "final 方法的主要含义是？",
+      "options": [
+        "不能被调用",
+        "必须是 static",
+        "不能被子类重写",
+        "只能返回 void"
+      ]
+    },
+    {
+      "id": "j315",
+      "type": "choice",
+      "q": "Java 多态调用最终依赖什么？",
+      "options": [
+        "运行时对象的实际类型",
+        "变量声明类型",
+        "编译文件路径",
+        "方法参数名"
+      ]
+    },
+    {
+      "id": "j316",
+      "type": "choice",
+      "q": "HashMap 是否允许 null 键？",
+      "options": [
+        "只允许 null 值不允许 null 键",
+        "完全不允许",
+        "允许任意多个 null 键",
+        "允许一个 null 键"
+      ]
+    },
+    {
+      "id": "j317",
+      "type": "choice",
+      "q": "TreeMap 的键通常需要满足什么？",
+      "options": [
+        "必须是非空字符串",
+        "可比较或提供 Comparator",
+        "必须实现 Serializable",
+        "必须是基本类型"
+      ]
+    },
+    {
+      "id": "j318",
+      "type": "choice",
+      "q": "ArrayList 按下标随机访问的复杂度通常是？",
+      "options": [
+        "O(n log n)",
+        "O(n)",
+        "O(log n)",
+        "O(1)"
+      ]
+    },
+    {
+      "id": "j319",
+      "type": "choice",
+      "q": "LinkedList 在中间插入元素通常比 ArrayList？",
+      "options": [
+        "更快",
+        "不能插入",
+        "更慢",
+        "一样快"
+      ]
+    },
+    {
+      "id": "j320",
+      "type": "choice",
+      "q": "HashSet 判断元素重复主要依赖？",
+      "options": [
+        "length",
+        "compareTo",
+        "hashCode 与 equals",
+        "toString"
+      ]
+    },
+    {
+      "id": "j321",
+      "type": "choice",
+      "q": "Thread.start() 与 run() 的关键区别是？",
+      "options": [
+        "run 一定启动新线程",
+        "start 只能调用一次 run",
+        "start 启动新线程，run 只是普通方法调用",
+        "两者完全一样"
+      ]
+    },
+    {
+      "id": "j322",
+      "type": "choice",
+      "q": "synchronized 除了互斥还提供什么？",
+      "options": [
+        "异常吞掉",
+        "自动扩容",
+        "内存可见性",
+        "线程优先级"
+      ]
+    },
+    {
+      "id": "j323",
+      "type": "choice",
+      "q": "volatile 能保证什么？",
+      "options": [
+        "自动加锁",
+        "所有操作原子性",
+        "可见性和禁止部分重排序，但不保证复合操作原子性",
+        "线程安全"
+      ]
+    },
+    {
+      "id": "j324",
+      "type": "choice",
+      "q": "ExecutorService 的主要好处是？",
+      "options": [
+        "复用线程并管理任务生命周期",
+        "消除所有锁",
+        "让代码一定更快",
+        "自动持久化任务"
+      ]
+    },
+    {
+      "id": "j325",
+      "type": "choice",
+      "q": "Java 中多个线程读写共享可变状态且缺少同步时，最可能发生？",
+      "options": [
+        "自动装箱",
+        "垃圾回收暂停",
+        "竞态条件",
+        "类加载失败"
+      ]
+    },
+    {
+      "id": "j326",
+      "type": "choice",
+      "q": "LocalDate 表示什么？",
+      "options": [
+        "不带时区的日期",
+        "带时区的时间",
+        "时间戳",
+        "时间间隔"
+      ]
+    },
+    {
+      "id": "j327",
+      "type": "choice",
+      "q": "Duration 通常表示？",
+      "options": [
+        "日期格式",
+        "年月日间隔",
+        "基于时间的时间量",
+        "时区偏移"
+      ]
+    },
+    {
+      "id": "j328",
+      "type": "choice",
+      "q": "DateTimeFormatter 是否线程安全？",
+      "options": [
+        "否，必须每次新建",
+        "是，可以复用",
+        "只能用于解析",
+        "只在单线程安全"
+      ]
+    },
+    {
+      "id": "j329",
+      "type": "choice",
+      "q": "Instant 表示什么？",
+      "options": [
+        "时间线上的一个瞬间",
+        "年月日间隔",
+        "本地日期",
+        "时区规则"
+      ]
+    },
+    {
+      "id": "j330",
+      "type": "choice",
+      "q": "Period 通常表示？",
+      "options": [
+        "格式化模板",
+        "时区偏移",
+        "纳秒级时间量",
+        "年月日形式的日期量"
+      ]
+    },
+    {
+      "id": "j331",
+      "type": "choice",
+      "q": "BufferedReader 相比 FileReader 的主要优势是？",
+      "options": [
+        "只能读二进制",
+        "支持随机访问",
+        "自动关闭文件",
+        "带缓冲，读取文本更高效"
+      ]
+    },
+    {
+      "id": "j332",
+      "type": "choice",
+      "q": "InputStream 主要处理什么？",
+      "options": [
+        "字符",
+        "对象",
+        "字节",
+        "文本行"
+      ]
+    },
+    {
+      "id": "j333",
+      "type": "choice",
+      "q": "Reader 主要处理什么？",
+      "options": [
+        "文件句柄",
+        "字符",
+        "字节",
+        "网络端口"
+      ]
+    },
+    {
+      "id": "j334",
+      "type": "choice",
+      "q": "Files.readString 默认使用什么字符集？",
+      "options": [
+        "平台默认字符集",
+        "ISO-8859-1",
+        "UTF-16",
+        "UTF-8"
+      ]
+    },
+    {
+      "id": "j335",
+      "type": "choice",
+      "q": "try-with-resources 中多个资源通常按什么顺序关闭？",
+      "options": [
+        "随机顺序",
+        "与声明相同的顺序",
+        "与声明相反的顺序",
+        "只关闭第一个"
+      ]
+    },
+    {
+      "id": "j336",
+      "type": "choice",
+      "q": "String.matches 要求匹配整个字符串吗？",
+      "options": [
+        "不要求匹配",
+        "只匹配第一个字符",
+        "是，要求整串匹配",
+        "只匹配开头"
+      ]
+    },
+    {
+      "id": "j337",
+      "type": "choice",
+      "q": "Matcher.find 与 matches 的区别是？",
+      "options": [
+        "matches 不返回布尔值",
+        "find 只能匹配一次",
+        "两者完全一样",
+        "find 查找子串，matches 要求整串"
+      ]
+    },
+    {
+      "id": "j338",
+      "type": "choice",
+      "q": "String.replaceAll 的第一个参数是？",
+      "options": [
+        "替换结果",
+        "字符数组",
+        "普通字符串",
+        "正则表达式"
+      ]
+    },
+    {
+      "id": "j339",
+      "type": "choice",
+      "q": "String.split 的参数是？",
+      "options": [
+        "字符编码",
+        "替换模板",
+        "正则表达式",
+        "固定分隔符"
+      ]
+    },
+    {
+      "id": "j340",
+      "type": "choice",
+      "q": "Pattern.compile 的主要好处是？",
+      "options": [
+        "自动转义",
+        "只能匹配一次",
+        "预编译正则，便于复用",
+        "让正则变成普通字符串"
+      ]
+    },
+    {
+      "id": "j341",
+      "type": "choice",
+      "q": "JVM 栈主要存储什么？",
+      "options": [
+        "局部变量和调用帧",
+        "类字节码",
+        "静态常量池",
+        "所有对象实例"
+      ]
+    },
+    {
+      "id": "j342",
+      "type": "choice",
+      "q": "Java 堆主要存储什么？",
+      "options": [
+        "方法指令",
+        "线程状态",
+        "对象实例",
+        "局部变量"
+      ]
+    },
+    {
+      "id": "j343",
+      "type": "choice",
+      "q": "GC 主要回收哪类对象？",
+      "options": [
+        "所有新建对象",
+        "静态变量",
+        "正在使用的对象",
+        "不可达对象"
+      ]
+    },
+    {
+      "id": "j344",
+      "type": "choice",
+      "q": "OutOfMemoryError 可能来自？",
+      "options": [
+        "堆、元空间等内存区域不足",
+        "只有栈溢出",
+        "只有磁盘满",
+        "只有网络超时"
+      ]
+    },
+    {
+      "id": "j345",
+      "type": "choice",
+      "q": "类加载器的主要职责是？",
+      "options": [
+        "编译 Java 源码",
+        "加载类字节码并定义类",
+        "分配线程",
+        "执行垃圾回收"
+      ]
+    },
+    {
+      "id": "j346",
+      "type": "choice",
+      "q": "record 会自动生成哪些成员？",
+      "options": [
+        "无参构造器",
+        "setter 和 getter",
+        "构造器、访问器、equals/hashCode/toString",
+        "main 方法"
+      ]
+    },
+    {
+      "id": "j347",
+      "type": "choice",
+      "q": "sealed 类的主要作用是？",
+      "options": [
+        "禁止序列化",
+        "自动生成 getter",
+        "让类变成接口",
+        "限制允许的子类"
+      ]
+    },
+    {
+      "id": "j348",
+      "type": "choice",
+      "q": "instanceof 模式匹配的作用是？",
+      "options": [
+        "自动类型转换所有变量",
+        "替代泛型",
+        "判断类型并绑定变量",
+        "创建新对象"
+      ]
+    },
+    {
+      "id": "j349",
+      "type": "choice",
+      "q": "Java 文本块主要用于？",
+      "options": [
+        "定义数组",
+        "书写多行字符串",
+        "创建线程",
+        "声明泛型"
+      ]
+    },
+    {
+      "id": "j350",
+      "type": "choice",
+      "q": "var 的本质是？",
+      "options": [
+        "常量声明",
+        "局部变量类型推断，不是动态类型",
+        "全局变量",
+        "动态类型"
       ]
     }
   ],
@@ -5618,6 +6168,556 @@
         "自动异步",
         "阻塞事件循环"
       ]
+    },
+    {
+      "id": "p301",
+      "type": "choice",
+      "q": "__str__ 与 __repr__ 的主要区别是？",
+      "options": [
+        "__str__ 面向用户，__repr__ 面向调试和重建",
+        "__str__ 必须返回 bytes",
+        "__repr__ 只能返回数字",
+        "两者完全一样"
+      ]
+    },
+    {
+      "id": "p302",
+      "type": "choice",
+      "q": "定义了 __eq__ 后通常还应该定义什么？",
+      "options": [
+        "__hash__",
+        "__len__",
+        "__iter__",
+        "__call__"
+      ]
+    },
+    {
+      "id": "p303",
+      "type": "choice",
+      "q": "__len__ 让对象支持什么？",
+      "options": [
+        "len()",
+        "下标访问",
+        "for 循环",
+        "属性访问"
+      ]
+    },
+    {
+      "id": "p304",
+      "type": "choice",
+      "q": "__iter__ 方法应该返回什么？",
+      "options": [
+        "布尔值",
+        "迭代器",
+        "列表",
+        "整数"
+      ]
+    },
+    {
+      "id": "p305",
+      "type": "choice",
+      "q": "__getitem__ 让对象支持什么？",
+      "options": [
+        "加法",
+        "上下文管理",
+        "函数调用",
+        "下标访问"
+      ]
+    },
+    {
+      "id": "p306",
+      "type": "choice",
+      "q": "生成器函数必须包含哪个关键字？",
+      "options": [
+        "async",
+        "return",
+        "lambda",
+        "yield"
+      ]
+    },
+    {
+      "id": "p307",
+      "type": "choice",
+      "q": "迭代器协议需要实现哪两个方法？",
+      "options": [
+        "__len__ 和 __getitem__",
+        "__iter__ 和 __next__",
+        "__str__ 和 __repr__",
+        "__enter__ 和 __exit__"
+      ]
+    },
+    {
+      "id": "p308",
+      "type": "choice",
+      "q": "next() 在迭代器耗尽后会？",
+      "options": [
+        "抛出 StopIteration",
+        "返回 0",
+        "返回 None",
+        "自动重置"
+      ]
+    },
+    {
+      "id": "p309",
+      "type": "choice",
+      "q": "生成器表达式使用什么括号？",
+      "options": [
+        "尖括号",
+        "方括号",
+        "圆括号",
+        "花括号"
+      ]
+    },
+    {
+      "id": "p310",
+      "type": "choice",
+      "q": "yield from 的作用是？",
+      "options": [
+        "关闭生成器",
+        "把迭代委托给子迭代器",
+        "创建线程",
+        "复制生成器"
+      ]
+    },
+    {
+      "id": "p311",
+      "type": "choice",
+      "q": "collections.Counter 主要用于？",
+      "options": [
+        "排序",
+        "加锁",
+        "计数",
+        "缓存"
+      ]
+    },
+    {
+      "id": "p312",
+      "type": "choice",
+      "q": "defaultdict 的特点是？",
+      "options": [
+        "只允许字符串键",
+        "自动排序",
+        "访问缺失键时自动创建默认值",
+        "禁止缺失键"
+      ]
+    },
+    {
+      "id": "p313",
+      "type": "choice",
+      "q": "deque 在两端插入删除的复杂度通常是？",
+      "options": [
+        "O(log n)",
+        "O(1)",
+        "O(n log n)",
+        "O(n)"
+      ]
+    },
+    {
+      "id": "p314",
+      "type": "choice",
+      "q": "namedtuple 是什么？",
+      "options": [
+        "装饰器",
+        "带字段名的元组子类",
+        "抽象基类",
+        "可变字典"
+      ]
+    },
+    {
+      "id": "p315",
+      "type": "choice",
+      "q": "OrderedDict 相比普通 dict 现在的主要价值是？",
+      "options": [
+        "自动去重",
+        "提供 move_to_end 等额外有序操作",
+        "普通 dict 不保序",
+        "只能存数字"
+      ]
+    },
+    {
+      "id": "p316",
+      "type": "choice",
+      "q": "re.search 与 re.match 的区别是？",
+      "options": [
+        "search 只匹配一次",
+        "search 扫描任意位置，match 从开头匹配",
+        "match 扫描任意位置",
+        "两者完全一样"
+      ]
+    },
+    {
+      "id": "p317",
+      "type": "choice",
+      "q": "re.findall 返回什么？",
+      "options": [
+        "布尔值",
+        "第一个匹配对象",
+        "替换后的字符串",
+        "所有匹配组成的列表"
+      ]
+    },
+    {
+      "id": "p318",
+      "type": "choice",
+      "q": "re.sub 用于？",
+      "options": [
+        "转义字符",
+        "替换匹配内容",
+        "分割字符串",
+        "编译正则"
+      ]
+    },
+    {
+      "id": "p319",
+      "type": "choice",
+      "q": "正则捕获组使用什么符号？",
+      "options": [
+        "圆括号",
+        "花括号",
+        "尖括号",
+        "方括号"
+      ]
+    },
+    {
+      "id": "p320",
+      "type": "choice",
+      "q": "预编译正则通常使用？",
+      "options": [
+        "re.escape",
+        "re.fullmatch",
+        "re.search",
+        "re.compile"
+      ]
+    },
+    {
+      "id": "p321",
+      "type": "choice",
+      "q": "Path.mkdir(parents=True) 的作用是？",
+      "options": [
+        "删除目录",
+        "只创建文件",
+        "创建多级父目录",
+        "列出目录"
+      ]
+    },
+    {
+      "id": "p322",
+      "type": "choice",
+      "q": "Path.glob 返回什么？",
+      "options": [
+        "文件对象",
+        "布尔值",
+        "字符串列表",
+        "生成器"
+      ]
+    },
+    {
+      "id": "p323",
+      "type": "choice",
+      "q": "Path.exists() 用于？",
+      "options": [
+        "创建目录",
+        "删除文件",
+        "检查路径是否存在",
+        "读取文件"
+      ]
+    },
+    {
+      "id": "p324",
+      "type": "choice",
+      "q": "Path / 'x' 这种运算用于？",
+      "options": [
+        "除法计算",
+        "比较大小",
+        "正则匹配",
+        "拼接路径"
+      ]
+    },
+    {
+      "id": "p325",
+      "type": "choice",
+      "q": "Path.resolve() 的作用是？",
+      "options": [
+        "创建临时文件",
+        "只返回文件名",
+        "得到绝对路径并解析符号链接",
+        "删除路径"
+      ]
+    },
+    {
+      "id": "p326",
+      "type": "choice",
+      "q": "json.dumps 默认 ensure_ascii 的值是？",
+      "options": [
+        "False，保留原字符",
+        "None",
+        "取决于平台",
+        "True，非 ASCII 字符会被转义"
+      ]
+    },
+    {
+      "id": "p327",
+      "type": "choice",
+      "q": "json.loads 的输入通常是？",
+      "options": [
+        "文件对象",
+        "JSON 字符串",
+        "字典",
+        "字节流"
+      ]
+    },
+    {
+      "id": "p328",
+      "type": "choice",
+      "q": "json.dump 与 json.dumps 的区别是？",
+      "options": [
+        "dump 写入文件对象，dumps 返回字符串",
+        "dumps 只能读文件",
+        "两者完全一样",
+        "dump 只能写列表"
+      ]
+    },
+    {
+      "id": "p329",
+      "type": "choice",
+      "q": "标准 JSON 不支持以下哪项？",
+      "options": [
+        "注释",
+        "布尔值",
+        "数字",
+        "字符串"
+      ]
+    },
+    {
+      "id": "p330",
+      "type": "choice",
+      "q": "Python 3.7+ 解析 JSON 对象时键顺序通常？",
+      "options": [
+        "自动按字母排序",
+        "保持输入中的插入顺序",
+        "随机打乱",
+        "只保留第一个键"
+      ]
+    },
+    {
+      "id": "p331",
+      "type": "choice",
+      "q": "datetime.now() 返回什么？",
+      "options": [
+        "UTC 当前时间",
+        "时间戳",
+        "时间差",
+        "本地当前日期时间"
+      ]
+    },
+    {
+      "id": "p332",
+      "type": "choice",
+      "q": "strftime 用于？",
+      "options": [
+        "格式化日期时间",
+        "解析字符串",
+        "计算时间差",
+        "设置时区"
+      ]
+    },
+    {
+      "id": "p333",
+      "type": "choice",
+      "q": "timedelta 用于表示？",
+      "options": [
+        "日期格式",
+        "时间戳",
+        "时区",
+        "时间差"
+      ]
+    },
+    {
+      "id": "p334",
+      "type": "choice",
+      "q": "timezone.utc 表示？",
+      "options": [
+        "本地时区",
+        "UTC 时区",
+        "随机时区",
+        "夏令时"
+      ]
+    },
+    {
+      "id": "p335",
+      "type": "choice",
+      "q": "date 与 datetime 的主要区别是？",
+      "options": [
+        "date 只有日期，datetime 含时间",
+        "两者完全一样",
+        "date 含时区",
+        "datetime 只有日期"
+      ]
+    },
+    {
+      "id": "p336",
+      "type": "choice",
+      "q": "assertEqual 用于检查？",
+      "options": [
+        "文件存在",
+        "异常抛出",
+        "类型相同",
+        "两个值相等"
+      ]
+    },
+    {
+      "id": "p337",
+      "type": "choice",
+      "q": "pytest.raises 用于？",
+      "options": [
+        "断言代码抛出指定异常",
+        "生成报告",
+        "跳过测试",
+        "参数化"
+      ]
+    },
+    {
+      "id": "p338",
+      "type": "choice",
+      "q": "fixture 的主要作用是？",
+      "options": [
+        "生成随机数",
+        "替代断言",
+        "编译代码",
+        "准备和清理测试环境"
+      ]
+    },
+    {
+      "id": "p339",
+      "type": "choice",
+      "q": "parametrize 用于？",
+      "options": [
+        "模拟网络",
+        "跳过所有用例",
+        "只运行一次",
+        "用多组数据运行同一测试"
+      ]
+    },
+    {
+      "id": "p340",
+      "type": "choice",
+      "q": "pytest 默认发现哪种文件名？",
+      "options": [
+        "*.test.py",
+        "check_*.py",
+        "any.py",
+        "test_*.py"
+      ]
+    },
+    {
+      "id": "p341",
+      "type": "choice",
+      "q": "虚拟环境 venv 的主要作用是？",
+      "options": [
+        "替代包管理器",
+        "隔离项目依赖",
+        "自动写代码",
+        "提高解释器速度"
+      ]
+    },
+    {
+      "id": "p342",
+      "type": "choice",
+      "q": "requirements.txt 通常记录？",
+      "options": [
+        "源代码",
+        "测试结果",
+        "依赖包及版本",
+        "数据库表"
+      ]
+    },
+    {
+      "id": "p343",
+      "type": "choice",
+      "q": "pip install -e . 的作用是？",
+      "options": [
+        "卸载项目",
+        "以可编辑模式安装当前项目",
+        "创建虚拟环境",
+        "只下载不安装"
+      ]
+    },
+    {
+      "id": "p344",
+      "type": "choice",
+      "q": "if __name__ == '__main__': 的作用是？",
+      "options": [
+        "仅在直接运行脚本时执行代码",
+        "导入时也执行",
+        "捕获异常",
+        "定义全局变量"
+      ]
+    },
+    {
+      "id": "p345",
+      "type": "choice",
+      "q": "pyproject.toml 常用于？",
+      "options": [
+        "声明构建系统和项目元数据",
+        "替代 Python 源码",
+        "管理数据库",
+        "存储运行日志"
+      ]
+    },
+    {
+      "id": "p346",
+      "type": "choice",
+      "q": "async def 定义的是什么？",
+      "options": [
+        "线程",
+        "协程函数",
+        "生成器表达式",
+        "普通函数"
+      ]
+    },
+    {
+      "id": "p347",
+      "type": "choice",
+      "q": "await 只能用于什么之前？",
+      "options": [
+        "所有函数",
+        "普通整数",
+        "任意字符串",
+        "可等待对象"
+      ]
+    },
+    {
+      "id": "p348",
+      "type": "choice",
+      "q": "在 Python 中，asyncio.gather 的主要用途是？",
+      "options": [
+        "关闭事件循环",
+        "并发等待多个可等待对象",
+        "串行执行",
+        "创建线程池"
+      ]
+    },
+    {
+      "id": "p349",
+      "type": "choice",
+      "q": "asyncio.run 用于？",
+      "options": [
+        "安装依赖",
+        "启动事件循环并运行主协程",
+        "停止所有任务",
+        "创建子进程"
+      ]
+    },
+    {
+      "id": "p350",
+      "type": "choice",
+      "q": "asyncio.create_task 用于？",
+      "options": [
+        "创建进程",
+        "创建线程",
+        "把协程调度为任务",
+        "创建数据库"
+      ]
     }
   ],
   "cpp": [
@@ -8428,6 +9528,556 @@
         "栈上动态分配",
         "数据库中"
       ]
+    },
+    {
+      "id": "c301",
+      "type": "choice",
+      "q": "std::find 找不到元素时返回什么？",
+      "options": [
+        "nullptr",
+        "区间的 end 迭代器",
+        "第一个元素",
+        "0"
+      ]
+    },
+    {
+      "id": "c302",
+      "type": "choice",
+      "q": "std::sort 通常要求什么类型的迭代器？",
+      "options": [
+        "输出迭代器",
+        "随机访问迭代器",
+        "只读迭代器",
+        "输入迭代器"
+      ]
+    },
+    {
+      "id": "c303",
+      "type": "choice",
+      "q": "std::accumulate 通常需要哪两个参数？",
+      "options": [
+        "容器和迭代器",
+        "比较函数和投影",
+        "两个容器",
+        "初值和二元操作"
+      ]
+    },
+    {
+      "id": "c304",
+      "type": "choice",
+      "q": "std::remove_if 之后通常还需要？",
+      "options": [
+        "不需要任何操作",
+        "再调用 sort",
+        "再调用 find",
+        "erase 才能真正删除元素"
+      ]
+    },
+    {
+      "id": "c305",
+      "type": "choice",
+      "q": "std::transform 的作用是？",
+      "options": [
+        "对区间元素应用函数并写入目标区间",
+        "只删除",
+        "只排序",
+        "只查找"
+      ]
+    },
+    {
+      "id": "c306",
+      "type": "choice",
+      "q": "迭代器失效最常见的原因是什么？",
+      "options": [
+        "使用了 auto",
+        "迭代器被 const 修饰",
+        "循环次数太多",
+        "容器被修改"
+      ]
+    },
+    {
+      "id": "c307",
+      "type": "choice",
+      "q": "begin() 与 end() 表示什么区间？",
+      "options": [
+        "左闭右闭",
+        "只有 begin 有效",
+        "左闭右开的半开区间",
+        "左开右闭"
+      ]
+    },
+    {
+      "id": "c308",
+      "type": "choice",
+      "q": "const_iterator 的主要用途是？",
+      "options": [
+        "扩容容器",
+        "只读遍历容器",
+        "修改元素",
+        "删除元素"
+      ]
+    },
+    {
+      "id": "c309",
+      "type": "choice",
+      "q": "范围 for 循环本质依赖什么？",
+      "options": [
+        "begin/end 遍历协议",
+        "递归调用",
+        "动态类型",
+        "下标运算"
+      ]
+    },
+    {
+      "id": "c310",
+      "type": "choice",
+      "q": "反向遍历通常使用？",
+      "options": [
+        "cbegin() 和 cend()",
+        "front() 和 back()",
+        "begin() 和 end()",
+        "rbegin() 和 rend()"
+      ]
+    },
+    {
+      "id": "c311",
+      "type": "choice",
+      "q": "std::optional<T> 表示什么？",
+      "options": [
+        "只能包含指针",
+        "动态数组",
+        "一定包含 T",
+        "可能包含 T 值，也可能为空"
+      ]
+    },
+    {
+      "id": "c312",
+      "type": "choice",
+      "q": "value_or 的行为是？",
+      "options": [
+        "总是返回默认值",
+        "抛出异常",
+        "总是返回值",
+        "有值时返回该值，否则返回给定默认值"
+      ]
+    },
+    {
+      "id": "c313",
+      "type": "choice",
+      "q": "std::nullopt 表示？",
+      "options": [
+        "optional 没有值",
+        "零值",
+        "空指针",
+        "空字符串"
+      ]
+    },
+    {
+      "id": "c314",
+      "type": "choice",
+      "q": "访问 optional 的值前通常应？",
+      "options": [
+        "检查 has_value()",
+        "先 resize",
+        "直接调用 value()",
+        "先 delete"
+      ]
+    },
+    {
+      "id": "c315",
+      "type": "choice",
+      "q": "optional<T> 与 T* 的主要区别是？",
+      "options": [
+        "optional 一定分配堆内存",
+        "T* 不能为空",
+        "optional 是值语义，不表达所有权",
+        "optional 只能存指针"
+      ]
+    },
+    {
+      "id": "c316",
+      "type": "choice",
+      "q": "std::variant 表示什么？",
+      "options": [
+        "只读字符串",
+        "线程池",
+        "类型安全的联合体",
+        "动态数组"
+      ]
+    },
+    {
+      "id": "c317",
+      "type": "choice",
+      "q": "holds_alternative 用于？",
+      "options": [
+        "删除类型",
+        "转换类型",
+        "检查 variant 当前是否为某类型",
+        "排序类型"
+      ]
+    },
+    {
+      "id": "c318",
+      "type": "choice",
+      "q": "用错误的类型调用 std::get 会？",
+      "options": [
+        "返回 0",
+        "自动转换",
+        "编译警告后继续",
+        "抛出 bad_variant_access"
+      ]
+    },
+    {
+      "id": "c319",
+      "type": "choice",
+      "q": "std::visit 用于？",
+      "options": [
+        "复制容器",
+        "创建线程",
+        "对 variant 当前类型分派访问",
+        "抛出异常"
+      ]
+    },
+    {
+      "id": "c320",
+      "type": "choice",
+      "q": "std::monostate 常用于？",
+      "options": [
+        "表示数组",
+        "让 variant 具备可默认构造的空状态",
+        "替代所有类型",
+        "表示指针"
+      ]
+    },
+    {
+      "id": "c321",
+      "type": "choice",
+      "q": "std::filesystem::path 表示什么？",
+      "options": [
+        "文件系统路径",
+        "文件句柄",
+        "目录迭代器",
+        "文件内容"
+      ]
+    },
+    {
+      "id": "c322",
+      "type": "choice",
+      "q": "exists 用于？",
+      "options": [
+        "删除目录",
+        "读取文件",
+        "检查路径是否存在",
+        "创建文件"
+      ]
+    },
+    {
+      "id": "c323",
+      "type": "choice",
+      "q": "create_directories 与 create_directory 的区别是？",
+      "options": [
+        "两者完全一样",
+        "前者只能创建文件",
+        "后者会删除目录",
+        "前者会创建缺失的多级父目录"
+      ]
+    },
+    {
+      "id": "c324",
+      "type": "choice",
+      "q": "directory_iterator 用于？",
+      "options": [
+        "排序文件",
+        "遍历目录中的条目",
+        "创建线程",
+        "读取二进制"
+      ]
+    },
+    {
+      "id": "c325",
+      "type": "choice",
+      "q": "filesystem 操作失败时可能抛出？",
+      "options": [
+        "不会抛异常",
+        "bad_alloc",
+        "runtime_error 以外的异常",
+        "filesystem_error"
+      ]
+    },
+    {
+      "id": "c326",
+      "type": "choice",
+      "q": "std::thread 对象销毁前通常必须？",
+      "options": [
+        "直接 delete",
+        "join 或 detach",
+        "调用 run",
+        "调用 start"
+      ]
+    },
+    {
+      "id": "c327",
+      "type": "choice",
+      "q": "std::mutex 的主要作用是？",
+      "options": [
+        "排序容器",
+        "分配内存",
+        "创建线程",
+        "保护共享数据"
+      ]
+    },
+    {
+      "id": "c328",
+      "type": "choice",
+      "q": "std::lock_guard 的特点是？",
+      "options": [
+        "只能锁一次",
+        "不能用于 mutex",
+        "RAII 自动加锁和解锁",
+        "需要手动解锁"
+      ]
+    },
+    {
+      "id": "c329",
+      "type": "choice",
+      "q": "std::atomic 主要用于？",
+      "options": [
+        "替代所有锁",
+        "序列化对象",
+        "管理线程池",
+        "无锁的原子操作"
+      ]
+    },
+    {
+      "id": "c330",
+      "type": "choice",
+      "q": "数据竞争是指？",
+      "options": [
+        "多线程无同步地访问同一内存且至少一个写",
+        "线程创建失败",
+        "死锁",
+        "内存不足"
+      ]
+    },
+    {
+      "id": "c331",
+      "type": "choice",
+      "q": "std::string_view 拥有字符数据吗？",
+      "options": [
+        "总是复制字符串",
+        "不拥有，只引用一段字符",
+        "只能存数字",
+        "拥有并管理内存"
+      ]
+    },
+    {
+      "id": "c332",
+      "type": "choice",
+      "q": "string_view 的一个常见风险是？",
+      "options": [
+        "不能遍历",
+        "底层字符串销毁后视图悬空",
+        "不能比较",
+        "不能作为参数"
+      ]
+    },
+    {
+      "id": "c333",
+      "type": "choice",
+      "q": "string_view::substr 返回什么？",
+      "options": [
+        "迭代器",
+        "字符数组",
+        "新的 std::string",
+        "一个新的 string_view"
+      ]
+    },
+    {
+      "id": "c334",
+      "type": "choice",
+      "q": "string_view 可能不以什么结尾？",
+      "options": [
+        "空字符",
+        "字节",
+        "字符",
+        "换行"
+      ]
+    },
+    {
+      "id": "c335",
+      "type": "choice",
+      "q": "相比 const std::string&，string_view 的优势是？",
+      "options": [
+        "支持隐式编码转换",
+        "保证线程安全",
+        "避免不必要的字符串复制",
+        "自动管理内存"
+      ]
+    },
+    {
+      "id": "c336",
+      "type": "choice",
+      "q": "noexcept 表示什么？",
+      "options": [
+        "函数一定成功",
+        "函数只能抛异常",
+        "函数承诺不抛异常",
+        "函数不能返回"
+      ]
+    },
+    {
+      "id": "c337",
+      "type": "choice",
+      "q": "析构函数通常不应该？",
+      "options": [
+        "被声明为 virtual",
+        "抛出异常",
+        "释放资源",
+        "调用其他函数"
+      ]
+    },
+    {
+      "id": "c338",
+      "type": "choice",
+      "q": "捕获异常时更推荐的方式是？",
+      "options": [
+        "只捕获 int",
+        "按指针捕获栈对象",
+        "按 const 引用捕获",
+        "按值捕获所有异常"
+      ]
+    },
+    {
+      "id": "c339",
+      "type": "choice",
+      "q": "RAII 的核心思想是？",
+      "options": [
+        "手动 new/delete",
+        "构造获取资源，析构自动释放",
+        "全局变量管理",
+        "异常时忽略资源"
+      ]
+    },
+    {
+      "id": "c340",
+      "type": "choice",
+      "q": "异常安全的基本保证通常包括？",
+      "options": [
+        "自动回滚数据库",
+        "所有操作原子",
+        "不泄漏资源且对象保持有效",
+        "绝不抛异常"
+      ]
+    },
+    {
+      "id": "c341",
+      "type": "choice",
+      "q": "constexpr 函数的特点是可？",
+      "options": [
+        "自动分配堆内存",
+        "只能在运行时执行",
+        "不能有参数",
+        "在编译期求值"
+      ]
+    },
+    {
+      "id": "c342",
+      "type": "choice",
+      "q": "consteval 要求什么？",
+      "options": [
+        "可以运行时求值",
+        "只能返回 void",
+        "必须在编译期求值",
+        "不能抛异常"
+      ]
+    },
+    {
+      "id": "c343",
+      "type": "choice",
+      "q": "if constexpr 的作用是？",
+      "options": [
+        "编译期分支",
+        "动态类型转换",
+        "异常捕获",
+        "运行时循环"
+      ]
+    },
+    {
+      "id": "c344",
+      "type": "choice",
+      "q": "constexpr 变量通常表示？",
+      "options": [
+        "运行时只读变量",
+        "堆对象",
+        "线程局部变量",
+        "编译期常量"
+      ]
+    },
+    {
+      "id": "c345",
+      "type": "choice",
+      "q": "C++ 中 const 与 constexpr 的核心区别是？",
+      "options": [
+        "constexpr 只能修饰指针",
+        "const 只读，constexpr 强调编译期常量",
+        "const 只能用于类",
+        "两者完全一样"
+      ]
+    },
+    {
+      "id": "c346",
+      "type": "choice",
+      "q": "steady_clock 最适合？",
+      "options": [
+        "表示日历日期",
+        "设置时区",
+        "格式化字符串",
+        "测量时间间隔"
+      ]
+    },
+    {
+      "id": "c347",
+      "type": "choice",
+      "q": "std::chrono::duration 表示？",
+      "options": [
+        "日期",
+        "时间点",
+        "时间间隔",
+        "时区"
+      ]
+    },
+    {
+      "id": "c348",
+      "type": "choice",
+      "q": "time_point 表示？",
+      "options": [
+        "时区偏移",
+        "时间线上的一个点",
+        "时间间隔",
+        "时钟类型"
+      ]
+    },
+    {
+      "id": "c349",
+      "type": "choice",
+      "q": "sleep_for 的参数是？",
+      "options": [
+        "duration",
+        "time_point",
+        "字符串",
+        "整数毫秒"
+      ]
+    },
+    {
+      "id": "c350",
+      "type": "choice",
+      "q": "std::chrono::milliseconds 是？",
+      "options": [
+        "时钟类型",
+        "时间单位类型",
+        "时间点",
+        "格式化器"
+      ]
     }
   ],
   "javascript": [
@@ -11237,6 +12887,556 @@
         "返回 Promise",
         "自动异步",
         "阻塞线程"
+      ]
+    },
+    {
+      "id": "js301",
+      "type": "choice",
+      "q": "DOM 事件冒泡的方向是？",
+      "options": [
+        "随机方向",
+        "只在目标触发",
+        "从目标元素向上到祖先",
+        "从祖先向下到目标"
+      ]
+    },
+    {
+      "id": "js302",
+      "type": "choice",
+      "q": "preventDefault 的作用是？",
+      "options": [
+        "删除事件监听器",
+        "停止页面渲染",
+        "阻止事件传播",
+        "阻止事件的默认行为"
+      ]
+    },
+    {
+      "id": "js303",
+      "type": "choice",
+      "q": "stopPropagation 的作用是？",
+      "options": [
+        "取消 Promise",
+        "阻止事件继续传播",
+        "阻止默认行为",
+        "清空事件队列"
+      ]
+    },
+    {
+      "id": "js304",
+      "type": "choice",
+      "q": "addEventListener 的第三个参数可以是？",
+      "options": [
+        "选项对象，如 capture/once/passive",
+        "只能是字符串",
+        "只能是布尔值",
+        "只能是数字"
+      ]
+    },
+    {
+      "id": "js305",
+      "type": "choice",
+      "q": "事件委托通常利用什么机制？",
+      "options": [
+        "事件冒泡",
+        "垃圾回收",
+        "事件捕获",
+        "同步阻塞"
+      ]
+    },
+    {
+      "id": "js306",
+      "type": "choice",
+      "q": "fetch 返回什么？",
+      "options": [
+        "XMLHttpRequest",
+        "Promise<Response>",
+        "Promise<string>",
+        "Response 对象"
+      ]
+    },
+    {
+      "id": "js307",
+      "type": "choice",
+      "q": "Response.ok 表示什么？",
+      "options": [
+        "HTTP 状态码在 200-299",
+        "跨域成功",
+        "响应体为空",
+        "请求一定成功解析"
+      ]
+    },
+    {
+      "id": "js308",
+      "type": "choice",
+      "q": "AbortController 用于？",
+      "options": [
+        "缓存响应",
+        "取消 fetch 请求",
+        "解析 JSON",
+        "设置请求头"
+      ]
+    },
+    {
+      "id": "js309",
+      "type": "choice",
+      "q": "response.json() 返回什么？",
+      "options": [
+        "Response",
+        "Promise",
+        "普通对象",
+        "字符串"
+      ]
+    },
+    {
+      "id": "js310",
+      "type": "choice",
+      "q": "fetch 遇到 HTTP 404 时通常？",
+      "options": [
+        "自动 reject",
+        "返回 null",
+        "Promise 仍 resolve，需要检查 ok/status",
+        "抛出 JSON 错误"
+      ]
+    },
+    {
+      "id": "js311",
+      "type": "choice",
+      "q": "localStorage 存储的值类型是？",
+      "options": [
+        "数字",
+        "二进制",
+        "任意对象",
+        "字符串"
+      ]
+    },
+    {
+      "id": "js312",
+      "type": "choice",
+      "q": "把对象存入 localStorage 通常应？",
+      "options": [
+        "使用 Array.from",
+        "直接赋值对象",
+        "先 JSON.stringify",
+        "使用 parseInt"
+      ]
+    },
+    {
+      "id": "js313",
+      "type": "choice",
+      "q": "storage 事件何时触发？",
+      "options": [
+        "页面刷新时",
+        "其他同源窗口修改存储时",
+        "任何网络请求时",
+        "当前窗口写入时"
+      ]
+    },
+    {
+      "id": "js314",
+      "type": "choice",
+      "q": "sessionStorage 的生命周期通常是？",
+      "options": [
+        "当前标签页会话",
+        "浏览器所有标签共享",
+        "永久保存",
+        "只在服务器端"
+      ]
+    },
+    {
+      "id": "js315",
+      "type": "choice",
+      "q": "localStorage 超出配额时通常会？",
+      "options": [
+        "自动扩容",
+        "抛出 QuotaExceededError",
+        "删除旧数据",
+        "返回 false"
+      ]
+    },
+    {
+      "id": "js316",
+      "type": "choice",
+      "q": "一个模块最多可以有多少个 export default？",
+      "options": [
+        "一个",
+        "两个",
+        "只能零个",
+        "任意多个"
+      ]
+    },
+    {
+      "id": "js317",
+      "type": "choice",
+      "q": "ES module 的 import 绑定通常是？",
+      "options": [
+        "只读的 live binding",
+        "深拷贝",
+        "可重新赋值的副本",
+        "函数引用"
+      ]
+    },
+    {
+      "id": "js318",
+      "type": "choice",
+      "q": "动态 import() 返回什么？",
+      "options": [
+        "布尔值",
+        "字符串",
+        "Promise",
+        "模块对象"
+      ]
+    },
+    {
+      "id": "js319",
+      "type": "choice",
+      "q": "top-level await 允许在什么位置使用？",
+      "options": [
+        "模块顶层",
+        "只有事件回调",
+        "任何代码块内",
+        "普通函数内"
+      ]
+    },
+    {
+      "id": "js320",
+      "type": "choice",
+      "q": "ES module 的顶层作用域默认是？",
+      "options": [
+        "全局作用域",
+        "模块局部，不污染全局",
+        "函数作用域",
+        "块级作用域"
+      ]
+    },
+    {
+      "id": "js321",
+      "type": "choice",
+      "q": "extends 关键字用于？",
+      "options": [
+        "导出模块",
+        "定义常量",
+        "继承父类",
+        "创建接口"
+      ]
+    },
+    {
+      "id": "js322",
+      "type": "choice",
+      "q": "构造函数中的 super() 用于？",
+      "options": [
+        "绑定事件",
+        "创建私有字段",
+        "调用父类构造函数",
+        "删除属性"
+      ]
+    },
+    {
+      "id": "js323",
+      "type": "choice",
+      "q": "JavaScript 私有字段的语法是？",
+      "options": [
+        "name$",
+        "_name",
+        "#name",
+        "private name"
+      ]
+    },
+    {
+      "id": "js324",
+      "type": "choice",
+      "q": "static 方法属于？",
+      "options": [
+        "类本身",
+        "实例",
+        "全局对象",
+        "原型链上的实例"
+      ]
+    },
+    {
+      "id": "js325",
+      "type": "choice",
+      "q": "类方法中的 this 取决于？",
+      "options": [
+        "类名",
+        "变量类型",
+        "文件路径",
+        "调用方式和绑定"
+      ]
+    },
+    {
+      "id": "js326",
+      "type": "choice",
+      "q": "function* 定义的是什么？",
+      "options": [
+        "构造函数",
+        "普通函数",
+        "异步函数",
+        "生成器函数"
+      ]
+    },
+    {
+      "id": "js327",
+      "type": "choice",
+      "q": "yield 的作用是？",
+      "options": [
+        "创建 Promise",
+        "暂停函数并产出一个值",
+        "抛出异常",
+        "终止程序"
+      ]
+    },
+    {
+      "id": "js328",
+      "type": "choice",
+      "q": "generator.next() 返回什么？",
+      "options": [
+        "只返回值",
+        "Promise",
+        "包含 value 和 done 的对象",
+        "布尔值"
+      ]
+    },
+    {
+      "id": "js329",
+      "type": "choice",
+      "q": "for-of 可以遍历什么？",
+      "options": [
+        "只有字符串",
+        "只有数组",
+        "所有对象",
+        "可迭代对象"
+      ]
+    },
+    {
+      "id": "js330",
+      "type": "choice",
+      "q": "生成器函数调用后立即执行完吗？",
+      "options": [
+        "会立即执行完",
+        "会创建线程",
+        "会阻塞事件循环",
+        "不会，返回迭代器，逐步执行"
+      ]
+    },
+    {
+      "id": "js331",
+      "type": "choice",
+      "q": "Uint8Array 的每个元素范围是？",
+      "options": [
+        "-128 到 127",
+        "0 到 65535",
+        "0 到 255",
+        "任意浮点数"
+      ]
+    },
+    {
+      "id": "js332",
+      "type": "choice",
+      "q": "ArrayBuffer 表示什么？",
+      "options": [
+        "字符串",
+        "普通对象数组",
+        "原始二进制缓冲区",
+        "Promise"
+      ]
+    },
+    {
+      "id": "js333",
+      "type": "choice",
+      "q": "TypedArray 的 byteLength 表示？",
+      "options": [
+        "元素个数",
+        "字节长度",
+        "比特数",
+        "内存地址"
+      ]
+    },
+    {
+      "id": "js334",
+      "type": "choice",
+      "q": "DataView 的主要用途是？",
+      "options": [
+        "创建 DOM",
+        "按指定字节序读写缓冲区",
+        "自动排序",
+        "解析 JSON"
+      ]
+    },
+    {
+      "id": "js335",
+      "type": "choice",
+      "q": "TypedArray 与普通数组的关键区别是？",
+      "options": [
+        "定长且元素类型固定",
+        "只能存字符串",
+        "不能遍历",
+        "不能使用下标"
+      ]
+    },
+    {
+      "id": "js336",
+      "type": "choice",
+      "q": "Intl.NumberFormat 用于？",
+      "options": [
+        "创建定时器",
+        "本地化数字格式",
+        "解析 JSON",
+        "排序数组"
+      ]
+    },
+    {
+      "id": "js337",
+      "type": "choice",
+      "q": "Intl.DateTimeFormat 用于？",
+      "options": [
+        "设置系统时区",
+        "本地化日期时间格式",
+        "创建 Date",
+        "计算时间差"
+      ]
+    },
+    {
+      "id": "js338",
+      "type": "choice",
+      "q": "locale 参数通常是什么？",
+      "options": [
+        "语言地区标签，如 zh-CN",
+        "时区偏移",
+        "数字",
+        "文件路径"
+      ]
+    },
+    {
+      "id": "js339",
+      "type": "choice",
+      "q": "使用 currency 选项时通常还需要？",
+      "options": [
+        "timeZone",
+        "notation",
+        "unit",
+        "currency 货币代码"
+      ]
+    },
+    {
+      "id": "js340",
+      "type": "choice",
+      "q": "Intl.RelativeTimeFormat 用于？",
+      "options": [
+        "相对时间表达",
+        "绝对日期",
+        "数字排序",
+        "货币换算"
+      ]
+    },
+    {
+      "id": "js341",
+      "type": "choice",
+      "q": "try/catch 主要捕获什么？",
+      "options": [
+        "同步异常",
+        "网络断开",
+        "所有异步错误",
+        "语法错误"
+      ]
+    },
+    {
+      "id": "js342",
+      "type": "choice",
+      "q": "finally 块通常何时执行？",
+      "options": [
+        "只在成功时",
+        "只在失败时",
+        "无论是否抛出异常都会执行",
+        "从不执行"
+      ]
+    },
+    {
+      "id": "js343",
+      "type": "choice",
+      "q": "Error.cause 用于？",
+      "options": [
+        "阻止抛出",
+        "设置状态码",
+        "格式化堆栈",
+        "保留原始错误信息"
+      ]
+    },
+    {
+      "id": "js344",
+      "type": "choice",
+      "q": "async 函数中抛出的错误会变成？",
+      "options": [
+        "全局变量",
+        "警告",
+        "同步异常",
+        "被拒绝的 Promise"
+      ]
+    },
+    {
+      "id": "js345",
+      "type": "choice",
+      "q": "throw 可以抛出什么？",
+      "options": [
+        "任意值，通常使用 Error",
+        "只能是数字",
+        "只能是 Error 子类",
+        "只能是字符串"
+      ]
+    },
+    {
+      "id": "js346",
+      "type": "choice",
+      "q": "好的单元测试应该？",
+      "options": [
+        "隔离依赖且可重复",
+        "依赖生产数据库",
+        "每次随机结果",
+        "必须人工点击"
+      ]
+    },
+    {
+      "id": "js347",
+      "type": "choice",
+      "q": "mock 的主要用途是？",
+      "options": [
+        "提高代码覆盖率数字",
+        "替代外部依赖",
+        "替代所有函数",
+        "删除断言"
+      ]
+    },
+    {
+      "id": "js348",
+      "type": "choice",
+      "q": "异步测试通常应该？",
+      "options": [
+        "不写断言",
+        "使用 setTimeout 固定等待",
+        "忽略 Promise",
+        "返回或 await Promise"
+      ]
+    },
+    {
+      "id": "js349",
+      "type": "choice",
+      "q": "断言失败通常会导致？",
+      "options": [
+        "测试失败并抛出错误",
+        "程序退出",
+        "删除测试文件",
+        "测试自动通过"
+      ]
+    },
+    {
+      "id": "js350",
+      "type": "choice",
+      "q": "测试覆盖率衡量的是？",
+      "options": [
+        "代码质量的全部",
+        "内存占用",
+        "运行速度",
+        "代码被测试执行的比例"
       ]
     }
   ]
@@ -14626,6 +16826,751 @@
       ],
       "hint": "使用集合去重后计数。",
       "id": "jc250"
+    },
+    {
+      "title": "修复数组越界 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：数组为 [1, 2, 3, 4]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "10",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] nums = {1, 2, 3, 4};\n        int sum = 0;\n        for (int i = 0; i <= nums.length; i++) {\n            sum += nums[i];\n        }\n        System.out.println(sum);\n    }\n}",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "jc251",
+      "required": [
+        "i < nums.length"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：数组为 [5, 10, 15]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "30",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] nums = {5, 10, 15};\n        int sum = 0;\n        for (int i = 0; i <= nums.length; i++) {\n            sum += nums[i];\n        }\n        System.out.println(sum);\n    }\n}",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "jc252",
+      "required": [
+        "i < nums.length"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：数组为 [2, 4]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "6",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] nums = {2, 4};\n        int sum = 0;\n        for (int i = 0; i <= nums.length; i++) {\n            sum += nums[i];\n        }\n        System.out.println(sum);\n    }\n}",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "jc253",
+      "required": [
+        "i < nums.length"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：数组为 [7]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "7",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] nums = {7};\n        int sum = 0;\n        for (int i = 0; i <= nums.length; i++) {\n            sum += nums[i];\n        }\n        System.out.println(sum);\n    }\n}",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "jc254",
+      "required": [
+        "i < nums.length"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：数组为 []，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "0",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] nums = {};\n        int sum = 0;\n        for (int i = 0; i <= nums.length; i++) {\n            sum += nums[i];\n        }\n        System.out.println(sum);\n    }\n}",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "jc255",
+      "required": [
+        "i < nums.length"
+      ]
+    },
+    {
+      "title": "修复整数除法 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：输入 a=3、b=2，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "2.5",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        int a = 3;\n        int b = 2;\n        int avg = (a + b) / 2;\n        System.out.println(avg);\n    }\n}",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "jc256"
+    },
+    {
+      "title": "修复整数除法 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：输入 a=7、b=4，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "3.5",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        int a = 7;\n        int b = 4;\n        int avg = (a + b) / 2;\n        System.out.println(avg);\n    }\n}",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "jc257"
+    },
+    {
+      "title": "修复整数除法 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：输入 a=9、b=6，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "4.5",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        int a = 9;\n        int b = 6;\n        int avg = (a + b) / 2;\n        System.out.println(avg);\n    }\n}",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "jc258"
+    },
+    {
+      "title": "修复整数除法 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：输入 a=5、b=8，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "6.5",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        int a = 5;\n        int b = 8;\n        int avg = (a + b) / 2;\n        System.out.println(avg);\n    }\n}",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "jc259"
+    },
+    {
+      "title": "修复整数除法 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：输入 a=11、b=10，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "10.5",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        int a = 11;\n        int b = 10;\n        int avg = (a + b) / 2;\n        System.out.println(avg);\n    }\n}",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "jc260"
+    },
+    {
+      "title": "修复字符串比较 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：变量 s 的内容为 'yes'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "allowed",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        String s = new String(\"yes\");\n        if (s == \"yes\") {\n            System.out.println(\"allowed\");\n        } else {\n            System.out.println(\"denied\");\n        }\n    }\n}",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "jc261",
+      "required": [
+        "equals"
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：变量 s 的内容为 'no'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        String s = new String(\"no\");\n        if (s == \"yes\") {\n            System.out.println(\"allowed\");\n        } else {\n            System.out.println(\"denied\");\n        }\n    }\n}",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "jc262",
+      "required": [
+        "equals"
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：变量 s 的内容为 'YES'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        String s = new String(\"YES\");\n        if (s == \"yes\") {\n            System.out.println(\"allowed\");\n        } else {\n            System.out.println(\"denied\");\n        }\n    }\n}",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "jc263",
+      "required": [
+        "equals"
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：变量 s 的内容为 'yeah'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        String s = new String(\"yeah\");\n        if (s == \"yes\") {\n            System.out.println(\"allowed\");\n        } else {\n            System.out.println(\"denied\");\n        }\n    }\n}",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "jc264",
+      "required": [
+        "equals"
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：变量 s 的内容为 ''，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        String s = new String(\"\");\n        if (s == \"yes\") {\n            System.out.println(\"allowed\");\n        } else {\n            System.out.println(\"denied\");\n        }\n    }\n}",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "jc265",
+      "required": [
+        "equals"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：变量 name 的值为 None，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "guest",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        String name = null;\n        if (name.equalsIgnoreCase(\"ada\")) {\n            System.out.println(\"match\");\n        } else if (name.trim().isEmpty()) {\n            System.out.println(\"guest\");\n        } else {\n            System.out.println(\"other\");\n        }\n    }\n}",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "jc266",
+      "required": [
+        "name == null",
+        "name==null"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：变量 name 的值为 'Ada'，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "match",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Ada\";\n        if (name.equalsIgnoreCase(\"ada\")) {\n            System.out.println(\"match\");\n        } else if (name.trim().isEmpty()) {\n            System.out.println(\"guest\");\n        } else {\n            System.out.println(\"other\");\n        }\n    }\n}",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "jc267",
+      "required": [
+        "name == null",
+        "name==null"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：变量 name 的值为 'Grace'，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "other",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Grace\";\n        if (name.equalsIgnoreCase(\"ada\")) {\n            System.out.println(\"match\");\n        } else if (name.trim().isEmpty()) {\n            System.out.println(\"guest\");\n        } else {\n            System.out.println(\"other\");\n        }\n    }\n}",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "jc268",
+      "required": [
+        "name == null",
+        "name==null"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：变量 name 的值为 'ada'，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "match",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        String name = \"ada\";\n        if (name.equalsIgnoreCase(\"ada\")) {\n            System.out.println(\"match\");\n        } else if (name.trim().isEmpty()) {\n            System.out.println(\"guest\");\n        } else {\n            System.out.println(\"other\");\n        }\n    }\n}",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "jc269",
+      "required": [
+        "name == null",
+        "name==null"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：变量 name 的值为 ' '，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "other",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        String name = \" \";\n        if (name.equalsIgnoreCase(\"ada\")) {\n            System.out.println(\"match\");\n        } else if (name.trim().isEmpty()) {\n            System.out.println(\"guest\");\n        } else {\n            System.out.println(\"other\");\n        }\n    }\n}",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "jc270",
+      "required": [
+        "name == null",
+        "name==null"
+      ]
+    },
+    {
+      "title": "修复筛选条件 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：数组为 [1, 2, 3, 4]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "4",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] nums = {1, 2, 3, 4};\n        int sum = 0;\n        for (int n : nums) {\n            if (n % 2 != 0) continue;\n            sum += n;\n        }\n        System.out.println(sum);\n    }\n}",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "jc271"
+    },
+    {
+      "title": "修复筛选条件 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：数组为 [5, 6, 7]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "12",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] nums = {5, 6, 7};\n        int sum = 0;\n        for (int n : nums) {\n            if (n % 2 != 0) continue;\n            sum += n;\n        }\n        System.out.println(sum);\n    }\n}",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "jc272"
+    },
+    {
+      "title": "修复筛选条件 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：数组为 [2, 4]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "0",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] nums = {2, 4};\n        int sum = 0;\n        for (int n : nums) {\n            if (n % 2 != 0) continue;\n            sum += n;\n        }\n        System.out.println(sum);\n    }\n}",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "jc273"
+    },
+    {
+      "title": "修复筛选条件 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：数组为 [9]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "9",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] nums = {9};\n        int sum = 0;\n        for (int n : nums) {\n            if (n % 2 != 0) continue;\n            sum += n;\n        }\n        System.out.println(sum);\n    }\n}",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "jc274"
+    },
+    {
+      "title": "修复筛选条件 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：数组为 [1, 3, 5]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "9",
+      "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] nums = {1, 3, 5};\n        int sum = 0;\n        for (int n : nums) {\n            if (n % 2 != 0) continue;\n            sum += n;\n        }\n        System.out.println(sum);\n    }\n}",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "jc275"
+    },
+    {
+      "title": "修复累加器复用 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：分别对 [1, 2] 和 [10, 20] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "3\n30",
+      "starter": "public class Main {\n    static int total = 0;\n    static int sum(int[] nums) {\n        for (int n : nums) total += n;\n        return total;\n    }\n    public static void main(String[] args) {\n        System.out.println(sum(new int[]{1, 2}));\n        System.out.println(sum(new int[]{10, 20}));\n    }\n}",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "jc276"
+    },
+    {
+      "title": "修复累加器复用 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：分别对 [4, 5] 和 [2] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "9\n2",
+      "starter": "public class Main {\n    static int total = 0;\n    static int sum(int[] nums) {\n        for (int n : nums) total += n;\n        return total;\n    }\n    public static void main(String[] args) {\n        System.out.println(sum(new int[]{4, 5}));\n        System.out.println(sum(new int[]{2}));\n    }\n}",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "jc277"
+    },
+    {
+      "title": "修复累加器复用 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：分别对 [7] 和 [3, 3] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "7\n6",
+      "starter": "public class Main {\n    static int total = 0;\n    static int sum(int[] nums) {\n        for (int n : nums) total += n;\n        return total;\n    }\n    public static void main(String[] args) {\n        System.out.println(sum(new int[]{7}));\n        System.out.println(sum(new int[]{3, 3}));\n    }\n}",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "jc278"
+    },
+    {
+      "title": "修复累加器复用 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：分别对 [8, 1] 和 [4, 4] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "9\n8",
+      "starter": "public class Main {\n    static int total = 0;\n    static int sum(int[] nums) {\n        for (int n : nums) total += n;\n        return total;\n    }\n    public static void main(String[] args) {\n        System.out.println(sum(new int[]{8, 1}));\n        System.out.println(sum(new int[]{4, 4}));\n    }\n}",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "jc279"
+    },
+    {
+      "title": "修复累加器复用 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：分别对 [10, 10] 和 [5, 5] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "20\n10",
+      "starter": "public class Main {\n    static int total = 0;\n    static int sum(int[] nums) {\n        for (int n : nums) total += n;\n        return total;\n    }\n    public static void main(String[] args) {\n        System.out.println(sum(new int[]{10, 10}));\n        System.out.println(sum(new int[]{5, 5}));\n    }\n}",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "jc280"
+    },
+    {
+      "title": "修复递归终止条件 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：计算 3 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "6",
+      "starter": "public class Main {\n    static int fact(int n) {\n        if (n <= 0) return 0;\n        return n * fact(n - 1);\n    }\n    public static void main(String[] args) {\n        System.out.println(fact(3));\n    }\n}",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "jc281",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：计算 4 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "24",
+      "starter": "public class Main {\n    static int fact(int n) {\n        if (n <= 0) return 0;\n        return n * fact(n - 1);\n    }\n    public static void main(String[] args) {\n        System.out.println(fact(4));\n    }\n}",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "jc282",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：计算 5 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "120",
+      "starter": "public class Main {\n    static int fact(int n) {\n        if (n <= 0) return 0;\n        return n * fact(n - 1);\n    }\n    public static void main(String[] args) {\n        System.out.println(fact(5));\n    }\n}",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "jc283",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：计算 6 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "720",
+      "starter": "public class Main {\n    static int fact(int n) {\n        if (n <= 0) return 0;\n        return n * fact(n - 1);\n    }\n    public static void main(String[] args) {\n        System.out.println(fact(6));\n    }\n}",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "jc284",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：计算 7 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "5040",
+      "starter": "public class Main {\n    static int fact(int n) {\n        if (n <= 0) return 0;\n        return n * fact(n - 1);\n    }\n    public static void main(String[] args) {\n        System.out.println(fact(7));\n    }\n}",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "jc285",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：交换 a=8 与 b=3 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "3 8",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        int a = 8;\n        int b = 3;\n        a = b;\n        b = a;\n        System.out.println(a + \" \" + b);\n    }\n}",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "jc286",
+      "required": [
+        "temp"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：交换 a=2 与 b=9 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "9 2",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        int a = 2;\n        int b = 9;\n        a = b;\n        b = a;\n        System.out.println(a + \" \" + b);\n    }\n}",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "jc287",
+      "required": [
+        "temp"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：交换 a=7 与 b=7 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "7 7",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        int a = 7;\n        int b = 7;\n        a = b;\n        b = a;\n        System.out.println(a + \" \" + b);\n    }\n}",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "jc288",
+      "required": [
+        "temp"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：交换 a=10 与 b=1 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "1 10",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        int a = 10;\n        int b = 1;\n        a = b;\n        b = a;\n        System.out.println(a + \" \" + b);\n    }\n}",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "jc289",
+      "required": [
+        "temp"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：交换 a=4 与 b=6 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "6 4",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        int a = 4;\n        int b = 6;\n        a = b;\n        b = a;\n        System.out.println(a + \" \" + b);\n    }\n}",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "jc290",
+      "required": [
+        "temp"
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：判断 0.1 + 0.2 是否在误差范围内等于 0.3，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        double a = 0.1;\n        double b = 0.2;\n        double c = 0.3;\n        System.out.println((a + b == c) ? \"equal\" : \"not equal\");\n    }\n}",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "jc291",
+      "required": [
+        "Math.abs"
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：判断 0.2 + 0.4 是否在误差范围内等于 0.6，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        double a = 0.2;\n        double b = 0.4;\n        double c = 0.6;\n        System.out.println((a + b == c) ? \"equal\" : \"not equal\");\n    }\n}",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "jc292",
+      "required": [
+        "Math.abs"
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：判断 0.1 + 0.7 是否在误差范围内等于 0.8，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        double a = 0.1;\n        double b = 0.7;\n        double c = 0.8;\n        System.out.println((a + b == c) ? \"equal\" : \"not equal\");\n    }\n}",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "jc293",
+      "required": [
+        "Math.abs"
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：判断 0.3 + 0.6 是否在误差范围内等于 0.9，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        double a = 0.3;\n        double b = 0.6;\n        double c = 0.9;\n        System.out.println((a + b == c) ? \"equal\" : \"not equal\");\n    }\n}",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "jc294",
+      "required": [
+        "Math.abs"
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：判断 0.7 + 0.2 是否在误差范围内等于 0.9，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        double a = 0.7;\n        double b = 0.2;\n        double c = 0.9;\n        System.out.println((a + b == c) ? \"equal\" : \"not equal\");\n    }\n}",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "jc295",
+      "required": [
+        "Math.abs"
+      ]
+    },
+    {
+      "title": "修复拼接分隔符 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：把 red、green、blue 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "red,green,blue",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        String[] words = {\"red\", \"green\", \"blue\"};\n        String out = \"\";\n        for (String w : words) out += w + \",\";\n        System.out.println(out);\n    }\n}",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "jc296"
+    },
+    {
+      "title": "修复拼接分隔符 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：把 a、b 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "a,b",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        String[] words = {\"a\", \"b\"};\n        String out = \"\";\n        for (String w : words) out += w + \",\";\n        System.out.println(out);\n    }\n}",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "jc297"
+    },
+    {
+      "title": "修复拼接分隔符 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：把 x 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "x",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        String[] words = {\"x\"};\n        String out = \"\";\n        for (String w : words) out += w + \",\";\n        System.out.println(out);\n    }\n}",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "jc298"
+    },
+    {
+      "title": "修复拼接分隔符 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：把 one、two、three、four 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "one,two,three,four",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        String[] words = {\"one\", \"two\", \"three\", \"four\"};\n        String out = \"\";\n        for (String w : words) out += w + \",\";\n        System.out.println(out);\n    }\n}",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "jc299"
+    },
+    {
+      "title": "修复拼接分隔符 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Java 代码：把 你、我 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "你,我",
+      "starter": "public class Main {\n    public static void main(String[] args) {\n        String[] words = {\"你\", \"我\"};\n        String out = \"\";\n        for (String w : words) out += w + \",\";\n        System.out.println(out);\n    }\n}",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "jc300"
     }
   ],
   "python": [
@@ -18011,6 +20956,756 @@
       ],
       "hint": "使用集合去重后计数。",
       "id": "pc250"
+    },
+    {
+      "title": "修复数组越界 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：数组为 [1, 2, 3, 4]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "10",
+      "starter": "nums = [1, 2, 3, 4]\ntotal = 0\nfor i in range(len(nums) + 1):\n    total += nums[i]\nprint(total)",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "pc251",
+      "required": [
+        "range(len(nums))"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：数组为 [5, 10, 15]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "30",
+      "starter": "nums = [5, 10, 15]\ntotal = 0\nfor i in range(len(nums) + 1):\n    total += nums[i]\nprint(total)",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "pc252",
+      "required": [
+        "range(len(nums))"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：数组为 [2, 4]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "6",
+      "starter": "nums = [2, 4]\ntotal = 0\nfor i in range(len(nums) + 1):\n    total += nums[i]\nprint(total)",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "pc253",
+      "required": [
+        "range(len(nums))"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：数组为 [7]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "7",
+      "starter": "nums = [7]\ntotal = 0\nfor i in range(len(nums) + 1):\n    total += nums[i]\nprint(total)",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "pc254",
+      "required": [
+        "range(len(nums))"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：数组为 []，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "0",
+      "starter": "nums = []\ntotal = 0\nfor i in range(len(nums) + 1):\n    total += nums[i]\nprint(total)",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "pc255",
+      "required": [
+        "range(len(nums))"
+      ]
+    },
+    {
+      "title": "修复整数除法 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：输入 a=3、b=2，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "2.5",
+      "starter": "a = 3\nb = 2\navg = (a + b) // 2\nprint(avg)",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "pc256"
+    },
+    {
+      "title": "修复整数除法 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：输入 a=7、b=4，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "3.5",
+      "starter": "a = 7\nb = 4\navg = (a + b) // 2\nprint(avg)",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "pc257"
+    },
+    {
+      "title": "修复整数除法 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：输入 a=9、b=6，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "4.5",
+      "starter": "a = 9\nb = 6\navg = (a + b) // 2\nprint(avg)",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "pc258"
+    },
+    {
+      "title": "修复整数除法 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：输入 a=5、b=8，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "6.5",
+      "starter": "a = 5\nb = 8\navg = (a + b) // 2\nprint(avg)",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "pc259"
+    },
+    {
+      "title": "修复整数除法 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：输入 a=11、b=10，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "10.5",
+      "starter": "a = 11\nb = 10\navg = (a + b) // 2\nprint(avg)",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "pc260"
+    },
+    {
+      "title": "修复字符串比较 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：变量 s 的内容为 'yes'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "allowed",
+      "starter": "s = \"\".join([\"ye\", \"s\"])\nif s is \"yes\":\n    print(\"allowed\")\nelse:\n    print(\"denied\")",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "pc261",
+      "required": [
+        "=="
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：变量 s 的内容为 'no'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "s = \"\".join([\"ye\", \"s\"])\nif s is \"yes\":\n    print(\"allowed\")\nelse:\n    print(\"denied\")",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "pc262",
+      "required": [
+        "=="
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：变量 s 的内容为 'YES'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "s = \"\".join([\"ye\", \"s\"])\nif s is \"yes\":\n    print(\"allowed\")\nelse:\n    print(\"denied\")",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "pc263",
+      "required": [
+        "=="
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：变量 s 的内容为 'yeah'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "s = \"\".join([\"ye\", \"s\"])\nif s is \"yes\":\n    print(\"allowed\")\nelse:\n    print(\"denied\")",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "pc264",
+      "required": [
+        "=="
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：变量 s 的内容为 ''，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "s = \"\".join([\"ye\", \"s\"])\nif s is \"yes\":\n    print(\"allowed\")\nelse:\n    print(\"denied\")",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "pc265",
+      "required": [
+        "=="
+      ]
+    },
+    {
+      "title": "修复空值访问 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：变量 name 的值为 None，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "guest",
+      "starter": "name = None\nif name.lower() == \"ada\":\n    print(\"match\")\nelif not name.strip():\n    print(\"guest\")\nelse:\n    print(\"other\")",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "pc266",
+      "required": [
+        "name is None",
+        "name is not None"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：变量 name 的值为 'Ada'，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "match",
+      "starter": "name = \"Ada\"\nif name.lower() == \"ada\":\n    print(\"match\")\nelif not name.strip():\n    print(\"guest\")\nelse:\n    print(\"other\")",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "pc267",
+      "required": [
+        "name is None",
+        "name is not None"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：变量 name 的值为 'Grace'，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "other",
+      "starter": "name = \"Grace\"\nif name.lower() == \"ada\":\n    print(\"match\")\nelif not name.strip():\n    print(\"guest\")\nelse:\n    print(\"other\")",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "pc268",
+      "required": [
+        "name is None",
+        "name is not None"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：变量 name 的值为 'ada'，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "match",
+      "starter": "name = \"ada\"\nif name.lower() == \"ada\":\n    print(\"match\")\nelif not name.strip():\n    print(\"guest\")\nelse:\n    print(\"other\")",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "pc269",
+      "required": [
+        "name is None",
+        "name is not None"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：变量 name 的值为 ' '，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "other",
+      "starter": "name = \" \"\nif name.lower() == \"ada\":\n    print(\"match\")\nelif not name.strip():\n    print(\"guest\")\nelse:\n    print(\"other\")",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "pc270",
+      "required": [
+        "name is None",
+        "name is not None"
+      ]
+    },
+    {
+      "title": "修复筛选条件 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：数组为 [1, 2, 3, 4]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "4",
+      "starter": "nums = [1, 2, 3, 4]\ntotal = 0\nfor n in nums:\n    if n % 2 != 0:\n        continue\n    total += n\nprint(total)",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "pc271"
+    },
+    {
+      "title": "修复筛选条件 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：数组为 [5, 6, 7]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "12",
+      "starter": "nums = [5, 6, 7]\ntotal = 0\nfor n in nums:\n    if n % 2 != 0:\n        continue\n    total += n\nprint(total)",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "pc272"
+    },
+    {
+      "title": "修复筛选条件 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：数组为 [2, 4]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "0",
+      "starter": "nums = [2, 4]\ntotal = 0\nfor n in nums:\n    if n % 2 != 0:\n        continue\n    total += n\nprint(total)",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "pc273"
+    },
+    {
+      "title": "修复筛选条件 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：数组为 [9]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "9",
+      "starter": "nums = [9]\ntotal = 0\nfor n in nums:\n    if n % 2 != 0:\n        continue\n    total += n\nprint(total)",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "pc274"
+    },
+    {
+      "title": "修复筛选条件 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：数组为 [1, 3, 5]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "9",
+      "starter": "nums = [1, 3, 5]\ntotal = 0\nfor n in nums:\n    if n % 2 != 0:\n        continue\n    total += n\nprint(total)",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "pc275"
+    },
+    {
+      "title": "修复累加器复用 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：分别对 [1, 2] 和 [10, 20] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "3\n30",
+      "starter": "total = 0\n\ndef sum_arr(nums):\n    global total\n    for n in nums:\n        total += n\n    return total\n\nprint(sum_arr([1, 2]))\nprint(sum_arr([10, 20]))",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "pc276"
+    },
+    {
+      "title": "修复累加器复用 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：分别对 [4, 5] 和 [2] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "9\n2",
+      "starter": "total = 0\n\ndef sum_arr(nums):\n    global total\n    for n in nums:\n        total += n\n    return total\n\nprint(sum_arr([4, 5]))\nprint(sum_arr([2]))",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "pc277"
+    },
+    {
+      "title": "修复累加器复用 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：分别对 [7] 和 [3, 3] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "7\n6",
+      "starter": "total = 0\n\ndef sum_arr(nums):\n    global total\n    for n in nums:\n        total += n\n    return total\n\nprint(sum_arr([7]))\nprint(sum_arr([3, 3]))",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "pc278"
+    },
+    {
+      "title": "修复累加器复用 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：分别对 [8, 1] 和 [4, 4] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "9\n8",
+      "starter": "total = 0\n\ndef sum_arr(nums):\n    global total\n    for n in nums:\n        total += n\n    return total\n\nprint(sum_arr([8, 1]))\nprint(sum_arr([4, 4]))",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "pc279"
+    },
+    {
+      "title": "修复累加器复用 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：分别对 [10, 10] 和 [5, 5] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "20\n10",
+      "starter": "total = 0\n\ndef sum_arr(nums):\n    global total\n    for n in nums:\n        total += n\n    return total\n\nprint(sum_arr([10, 10]))\nprint(sum_arr([5, 5]))",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "pc280"
+    },
+    {
+      "title": "修复递归终止条件 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：计算 3 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "6",
+      "starter": "def fact(n):\n    if n <= 0:\n        return 0\n    return n * fact(n - 1)\n\nprint(fact(3))",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "pc281",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：计算 4 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "24",
+      "starter": "def fact(n):\n    if n <= 0:\n        return 0\n    return n * fact(n - 1)\n\nprint(fact(4))",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "pc282",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：计算 5 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "120",
+      "starter": "def fact(n):\n    if n <= 0:\n        return 0\n    return n * fact(n - 1)\n\nprint(fact(5))",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "pc283",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：计算 6 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "720",
+      "starter": "def fact(n):\n    if n <= 0:\n        return 0\n    return n * fact(n - 1)\n\nprint(fact(6))",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "pc284",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：计算 7 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "5040",
+      "starter": "def fact(n):\n    if n <= 0:\n        return 0\n    return n * fact(n - 1)\n\nprint(fact(7))",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "pc285",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：交换 a=8 与 b=3 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "3 8",
+      "starter": "a = 8\nb = 3\na = b\nb = a\nprint(a, b)",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "pc286",
+      "required": [
+        "b, a",
+        "b,a"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：交换 a=2 与 b=9 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "9 2",
+      "starter": "a = 2\nb = 9\na = b\nb = a\nprint(a, b)",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "pc287",
+      "required": [
+        "b, a",
+        "b,a"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：交换 a=7 与 b=7 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "7 7",
+      "starter": "a = 7\nb = 7\na = b\nb = a\nprint(a, b)",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "pc288",
+      "required": [
+        "b, a",
+        "b,a"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：交换 a=10 与 b=1 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "1 10",
+      "starter": "a = 10\nb = 1\na = b\nb = a\nprint(a, b)",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "pc289",
+      "required": [
+        "b, a",
+        "b,a"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：交换 a=4 与 b=6 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "6 4",
+      "starter": "a = 4\nb = 6\na = b\nb = a\nprint(a, b)",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "pc290",
+      "required": [
+        "b, a",
+        "b,a"
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：判断 0.1 + 0.2 是否在误差范围内等于 0.3，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "a = 0.1\nb = 0.2\nc = 0.3\nprint(\"equal\" if a + b == c else \"not equal\")",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "pc291",
+      "required": [
+        "abs("
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：判断 0.2 + 0.4 是否在误差范围内等于 0.6，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "a = 0.2\nb = 0.4\nc = 0.6\nprint(\"equal\" if a + b == c else \"not equal\")",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "pc292",
+      "required": [
+        "abs("
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：判断 0.1 + 0.7 是否在误差范围内等于 0.8，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "a = 0.1\nb = 0.7\nc = 0.8\nprint(\"equal\" if a + b == c else \"not equal\")",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "pc293",
+      "required": [
+        "abs("
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：判断 0.3 + 0.6 是否在误差范围内等于 0.9，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "a = 0.3\nb = 0.6\nc = 0.9\nprint(\"equal\" if a + b == c else \"not equal\")",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "pc294",
+      "required": [
+        "abs("
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：判断 0.7 + 0.2 是否在误差范围内等于 0.9，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "a = 0.7\nb = 0.2\nc = 0.9\nprint(\"equal\" if a + b == c else \"not equal\")",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "pc295",
+      "required": [
+        "abs("
+      ]
+    },
+    {
+      "title": "修复拼接分隔符 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：把 red、green、blue 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "red,green,blue",
+      "starter": "words = [red, green, blue]\nout = \"\"\nfor w in words:\n    out += w + \",\"\nprint(out)",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "pc296"
+    },
+    {
+      "title": "修复拼接分隔符 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：把 a、b 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "a,b",
+      "starter": "words = [a, b]\nout = \"\"\nfor w in words:\n    out += w + \",\"\nprint(out)",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "pc297"
+    },
+    {
+      "title": "修复拼接分隔符 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：把 x 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "x",
+      "starter": "words = [x]\nout = \"\"\nfor w in words:\n    out += w + \",\"\nprint(out)",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "pc298"
+    },
+    {
+      "title": "修复拼接分隔符 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：把 one、two、three、four 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "one,two,three,four",
+      "starter": "words = [one, two, three, four]\nout = \"\"\nfor w in words:\n    out += w + \",\"\nprint(out)",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "pc299"
+    },
+    {
+      "title": "修复拼接分隔符 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 Python 代码：把 你、我 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "你,我",
+      "starter": "words = [你, 我]\nout = \"\"\nfor w in words:\n    out += w + \",\"\nprint(out)",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "pc300"
     }
   ],
   "cpp": [
@@ -21396,6 +25091,771 @@
       ],
       "hint": "使用集合去重后计数。",
       "id": "cc250"
+    },
+    {
+      "title": "修复数组越界 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：数组为 [1, 2, 3, 4]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "10",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> nums = {1, 2, 3, 4};\n    int sum = 0;\n    for (int i = 0; i <= (int)nums.size(); i++) {\n        sum += nums.at(i);\n    }\n    cout << sum << endl;\n    return 0;\n}",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "cc251",
+      "required": [
+        "i < (int)nums.size()",
+        "i < nums.size()"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：数组为 [5, 10, 15]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "30",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> nums = {5, 10, 15};\n    int sum = 0;\n    for (int i = 0; i <= (int)nums.size(); i++) {\n        sum += nums.at(i);\n    }\n    cout << sum << endl;\n    return 0;\n}",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "cc252",
+      "required": [
+        "i < (int)nums.size()",
+        "i < nums.size()"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：数组为 [2, 4]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "6",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> nums = {2, 4};\n    int sum = 0;\n    for (int i = 0; i <= (int)nums.size(); i++) {\n        sum += nums.at(i);\n    }\n    cout << sum << endl;\n    return 0;\n}",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "cc253",
+      "required": [
+        "i < (int)nums.size()",
+        "i < nums.size()"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：数组为 [7]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "7",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> nums = {7};\n    int sum = 0;\n    for (int i = 0; i <= (int)nums.size(); i++) {\n        sum += nums.at(i);\n    }\n    cout << sum << endl;\n    return 0;\n}",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "cc254",
+      "required": [
+        "i < (int)nums.size()",
+        "i < nums.size()"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：数组为 []，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "0",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> nums = {};\n    int sum = 0;\n    for (int i = 0; i <= (int)nums.size(); i++) {\n        sum += nums.at(i);\n    }\n    cout << sum << endl;\n    return 0;\n}",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "cc255",
+      "required": [
+        "i < (int)nums.size()",
+        "i < nums.size()"
+      ]
+    },
+    {
+      "title": "修复整数除法 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：输入 a=3、b=2，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "2.5",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 3;\n    int b = 2;\n    int avg = (a + b) / 2;\n    cout << avg << endl;\n    return 0;\n}",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "cc256"
+    },
+    {
+      "title": "修复整数除法 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：输入 a=7、b=4，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "3.5",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 7;\n    int b = 4;\n    int avg = (a + b) / 2;\n    cout << avg << endl;\n    return 0;\n}",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "cc257"
+    },
+    {
+      "title": "修复整数除法 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：输入 a=9、b=6，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "4.5",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 9;\n    int b = 6;\n    int avg = (a + b) / 2;\n    cout << avg << endl;\n    return 0;\n}",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "cc258"
+    },
+    {
+      "title": "修复整数除法 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：输入 a=5、b=8，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "6.5",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 5;\n    int b = 8;\n    int avg = (a + b) / 2;\n    cout << avg << endl;\n    return 0;\n}",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "cc259"
+    },
+    {
+      "title": "修复整数除法 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：输入 a=11、b=10，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "10.5",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 11;\n    int b = 10;\n    int avg = (a + b) / 2;\n    cout << avg << endl;\n    return 0;\n}",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "cc260"
+    },
+    {
+      "title": "修复字符串比较 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：变量 s 的内容为 'yes'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "allowed",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    const char* s = \"yes\";\n    if (s = \"yes\") {\n        cout << \"allowed\" << endl;\n    } else {\n        cout << \"denied\" << endl;\n    }\n    return 0;\n}",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "cc261",
+      "required": [
+        "compare",
+        "strcmp"
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：变量 s 的内容为 'no'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    const char* s = \"no\";\n    if (s = \"yes\") {\n        cout << \"allowed\" << endl;\n    } else {\n        cout << \"denied\" << endl;\n    }\n    return 0;\n}",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "cc262",
+      "required": [
+        "compare",
+        "strcmp"
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：变量 s 的内容为 'YES'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    const char* s = \"YES\";\n    if (s = \"yes\") {\n        cout << \"allowed\" << endl;\n    } else {\n        cout << \"denied\" << endl;\n    }\n    return 0;\n}",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "cc263",
+      "required": [
+        "compare",
+        "strcmp"
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：变量 s 的内容为 'yeah'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    const char* s = \"yeah\";\n    if (s = \"yes\") {\n        cout << \"allowed\" << endl;\n    } else {\n        cout << \"denied\" << endl;\n    }\n    return 0;\n}",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "cc264",
+      "required": [
+        "compare",
+        "strcmp"
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：变量 s 的内容为 ''，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    const char* s = \"\";\n    if (s = \"yes\") {\n        cout << \"allowed\" << endl;\n    } else {\n        cout << \"denied\" << endl;\n    }\n    return 0;\n}",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "cc265",
+      "required": [
+        "compare",
+        "strcmp"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：变量 name 的值为 None，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "guest",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string* name = nullptr;\n    if (name->compare(\"Ada\") == 0) {\n        cout << \"match\" << endl;\n    } else if (name->empty() || (*name == \" \")) {\n        cout << \"guest\" << endl;\n    } else {\n        cout << \"other\" << endl;\n    }\n    return 0;\n}",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "cc266",
+      "required": [
+        "name == nullptr",
+        "name != nullptr"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：变量 name 的值为 'Ada'，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "match",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string* name = new string(\"Ada\");\n    if (name->compare(\"Ada\") == 0) {\n        cout << \"match\" << endl;\n    } else if (name->empty() || (*name == \" \")) {\n        cout << \"guest\" << endl;\n    } else {\n        cout << \"other\" << endl;\n    }\n    return 0;\n}",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "cc267",
+      "required": [
+        "name == nullptr",
+        "name != nullptr"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：变量 name 的值为 'Grace'，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "other",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string* name = new string(\"Grace\");\n    if (name->compare(\"Ada\") == 0) {\n        cout << \"match\" << endl;\n    } else if (name->empty() || (*name == \" \")) {\n        cout << \"guest\" << endl;\n    } else {\n        cout << \"other\" << endl;\n    }\n    return 0;\n}",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "cc268",
+      "required": [
+        "name == nullptr",
+        "name != nullptr"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：变量 name 的值为 'ada'，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "match",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string* name = new string(\"ada\");\n    if (name->compare(\"Ada\") == 0) {\n        cout << \"match\" << endl;\n    } else if (name->empty() || (*name == \" \")) {\n        cout << \"guest\" << endl;\n    } else {\n        cout << \"other\" << endl;\n    }\n    return 0;\n}",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "cc269",
+      "required": [
+        "name == nullptr",
+        "name != nullptr"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：变量 name 的值为 ' '，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "other",
+      "starter": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string* name = new string(\" \");\n    if (name->compare(\"Ada\") == 0) {\n        cout << \"match\" << endl;\n    } else if (name->empty() || (*name == \" \")) {\n        cout << \"guest\" << endl;\n    } else {\n        cout << \"other\" << endl;\n    }\n    return 0;\n}",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "cc270",
+      "required": [
+        "name == nullptr",
+        "name != nullptr"
+      ]
+    },
+    {
+      "title": "修复筛选条件 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：数组为 [1, 2, 3, 4]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "4",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> nums = {1, 2, 3, 4};\n    int sum = 0;\n    for (int n : nums) {\n        if (n % 2 != 0) continue;\n        sum += n;\n    }\n    cout << sum << endl;\n    return 0;\n}",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "cc271"
+    },
+    {
+      "title": "修复筛选条件 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：数组为 [5, 6, 7]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "12",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> nums = {5, 6, 7};\n    int sum = 0;\n    for (int n : nums) {\n        if (n % 2 != 0) continue;\n        sum += n;\n    }\n    cout << sum << endl;\n    return 0;\n}",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "cc272"
+    },
+    {
+      "title": "修复筛选条件 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：数组为 [2, 4]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "0",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> nums = {2, 4};\n    int sum = 0;\n    for (int n : nums) {\n        if (n % 2 != 0) continue;\n        sum += n;\n    }\n    cout << sum << endl;\n    return 0;\n}",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "cc273"
+    },
+    {
+      "title": "修复筛选条件 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：数组为 [9]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "9",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> nums = {9};\n    int sum = 0;\n    for (int n : nums) {\n        if (n % 2 != 0) continue;\n        sum += n;\n    }\n    cout << sum << endl;\n    return 0;\n}",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "cc274"
+    },
+    {
+      "title": "修复筛选条件 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：数组为 [1, 3, 5]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "9",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> nums = {1, 3, 5};\n    int sum = 0;\n    for (int n : nums) {\n        if (n % 2 != 0) continue;\n        sum += n;\n    }\n    cout << sum << endl;\n    return 0;\n}",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "cc275"
+    },
+    {
+      "title": "修复累加器复用 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：分别对 [1, 2] 和 [10, 20] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "3\n30",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nstatic int total = 0;\nint sum_arr(const vector<int>& nums) {\n    for (int n : nums) total += n;\n    return total;\n}\n\nint main() {\n    cout << sum_arr(vector<int>{1, 2}) << endl;\n    cout << sum_arr(vector<int>{10, 20}) << endl;\n    return 0;\n}",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "cc276"
+    },
+    {
+      "title": "修复累加器复用 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：分别对 [4, 5] 和 [2] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "9\n2",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nstatic int total = 0;\nint sum_arr(const vector<int>& nums) {\n    for (int n : nums) total += n;\n    return total;\n}\n\nint main() {\n    cout << sum_arr(vector<int>{4, 5}) << endl;\n    cout << sum_arr(vector<int>{2}) << endl;\n    return 0;\n}",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "cc277"
+    },
+    {
+      "title": "修复累加器复用 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：分别对 [7] 和 [3, 3] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "7\n6",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nstatic int total = 0;\nint sum_arr(const vector<int>& nums) {\n    for (int n : nums) total += n;\n    return total;\n}\n\nint main() {\n    cout << sum_arr(vector<int>{7}) << endl;\n    cout << sum_arr(vector<int>{3, 3}) << endl;\n    return 0;\n}",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "cc278"
+    },
+    {
+      "title": "修复累加器复用 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：分别对 [8, 1] 和 [4, 4] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "9\n8",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nstatic int total = 0;\nint sum_arr(const vector<int>& nums) {\n    for (int n : nums) total += n;\n    return total;\n}\n\nint main() {\n    cout << sum_arr(vector<int>{8, 1}) << endl;\n    cout << sum_arr(vector<int>{4, 4}) << endl;\n    return 0;\n}",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "cc279"
+    },
+    {
+      "title": "修复累加器复用 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：分别对 [10, 10] 和 [5, 5] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "20\n10",
+      "starter": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nstatic int total = 0;\nint sum_arr(const vector<int>& nums) {\n    for (int n : nums) total += n;\n    return total;\n}\n\nint main() {\n    cout << sum_arr(vector<int>{10, 10}) << endl;\n    cout << sum_arr(vector<int>{5, 5}) << endl;\n    return 0;\n}",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "cc280"
+    },
+    {
+      "title": "修复递归终止条件 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：计算 3 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "6",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint fact(int n) {\n    if (n <= 0) return 0;\n    return n * fact(n - 1);\n}\n\nint main() {\n    cout << fact(3) << endl;\n    return 0;\n}",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "cc281",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：计算 4 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "24",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint fact(int n) {\n    if (n <= 0) return 0;\n    return n * fact(n - 1);\n}\n\nint main() {\n    cout << fact(4) << endl;\n    return 0;\n}",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "cc282",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：计算 5 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "120",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint fact(int n) {\n    if (n <= 0) return 0;\n    return n * fact(n - 1);\n}\n\nint main() {\n    cout << fact(5) << endl;\n    return 0;\n}",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "cc283",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：计算 6 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "720",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint fact(int n) {\n    if (n <= 0) return 0;\n    return n * fact(n - 1);\n}\n\nint main() {\n    cout << fact(6) << endl;\n    return 0;\n}",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "cc284",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：计算 7 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "5040",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint fact(int n) {\n    if (n <= 0) return 0;\n    return n * fact(n - 1);\n}\n\nint main() {\n    cout << fact(7) << endl;\n    return 0;\n}",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "cc285",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：交换 a=8 与 b=3 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "3 8",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 8;\n    int b = 3;\n    a = b;\n    b = a;\n    cout << a << \" \" << b << endl;\n    return 0;\n}",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "cc286",
+      "required": [
+        "temp",
+        "swap("
+      ]
+    },
+    {
+      "title": "修复变量交换 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：交换 a=2 与 b=9 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "9 2",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 2;\n    int b = 9;\n    a = b;\n    b = a;\n    cout << a << \" \" << b << endl;\n    return 0;\n}",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "cc287",
+      "required": [
+        "temp",
+        "swap("
+      ]
+    },
+    {
+      "title": "修复变量交换 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：交换 a=7 与 b=7 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "7 7",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 7;\n    int b = 7;\n    a = b;\n    b = a;\n    cout << a << \" \" << b << endl;\n    return 0;\n}",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "cc288",
+      "required": [
+        "temp",
+        "swap("
+      ]
+    },
+    {
+      "title": "修复变量交换 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：交换 a=10 与 b=1 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "1 10",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 10;\n    int b = 1;\n    a = b;\n    b = a;\n    cout << a << \" \" << b << endl;\n    return 0;\n}",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "cc289",
+      "required": [
+        "temp",
+        "swap("
+      ]
+    },
+    {
+      "title": "修复变量交换 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：交换 a=4 与 b=6 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "6 4",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a = 4;\n    int b = 6;\n    a = b;\n    b = a;\n    cout << a << \" \" << b << endl;\n    return 0;\n}",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "cc290",
+      "required": [
+        "temp",
+        "swap("
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：判断 0.1 + 0.2 是否在误差范围内等于 0.3，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double a = 0.1;\n    double b = 0.2;\n    double c = 0.3;\n    cout << ((a + b == c) ? \"equal\" : \"not equal\") << endl;\n    return 0;\n}",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "cc291",
+      "required": [
+        "abs(",
+        "fabs("
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：判断 0.2 + 0.4 是否在误差范围内等于 0.6，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double a = 0.2;\n    double b = 0.4;\n    double c = 0.6;\n    cout << ((a + b == c) ? \"equal\" : \"not equal\") << endl;\n    return 0;\n}",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "cc292",
+      "required": [
+        "abs(",
+        "fabs("
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：判断 0.1 + 0.7 是否在误差范围内等于 0.8，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double a = 0.1;\n    double b = 0.7;\n    double c = 0.8;\n    cout << ((a + b == c) ? \"equal\" : \"not equal\") << endl;\n    return 0;\n}",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "cc293",
+      "required": [
+        "abs(",
+        "fabs("
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：判断 0.3 + 0.6 是否在误差范围内等于 0.9，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double a = 0.3;\n    double b = 0.6;\n    double c = 0.9;\n    cout << ((a + b == c) ? \"equal\" : \"not equal\") << endl;\n    return 0;\n}",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "cc294",
+      "required": [
+        "abs(",
+        "fabs("
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：判断 0.7 + 0.2 是否在误差范围内等于 0.9，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "#include <iostream>\nusing namespace std;\n\nint main() {\n    double a = 0.7;\n    double b = 0.2;\n    double c = 0.9;\n    cout << ((a + b == c) ? \"equal\" : \"not equal\") << endl;\n    return 0;\n}",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "cc295",
+      "required": [
+        "abs(",
+        "fabs("
+      ]
+    },
+    {
+      "title": "修复拼接分隔符 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：把 red、green、blue 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "red,green,blue",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<string> words = {\"red\", \"green\", \"blue\"};\n    string out = \"\";\n    for (const string& w : words) out += w + \",\";\n    cout << out << endl;\n    return 0;\n}",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "cc296"
+    },
+    {
+      "title": "修复拼接分隔符 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：把 a、b 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "a,b",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<string> words = {\"a\", \"b\"};\n    string out = \"\";\n    for (const string& w : words) out += w + \",\";\n    cout << out << endl;\n    return 0;\n}",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "cc297"
+    },
+    {
+      "title": "修复拼接分隔符 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：把 x 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "x",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<string> words = {\"x\"};\n    string out = \"\";\n    for (const string& w : words) out += w + \",\";\n    cout << out << endl;\n    return 0;\n}",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "cc298"
+    },
+    {
+      "title": "修复拼接分隔符 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：把 one、two、three、four 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "one,two,three,four",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<string> words = {\"one\", \"two\", \"three\", \"four\"};\n    string out = \"\";\n    for (const string& w : words) out += w + \",\";\n    cout << out << endl;\n    return 0;\n}",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "cc299"
+    },
+    {
+      "title": "修复拼接分隔符 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 C++ 代码：把 你、我 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "你,我",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<string> words = {\"你\", \"我\"};\n    string out = \"\";\n    for (const string& w : words) out += w + \",\";\n    cout << out << endl;\n    return 0;\n}",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "cc300"
     }
   ],
   "javascript": [
@@ -24781,6 +29241,766 @@
       ],
       "hint": "使用集合去重后计数。",
       "id": "jsc250"
+    },
+    {
+      "title": "修复数组越界 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：数组为 [1, 2, 3, 4]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "10",
+      "starter": "const nums = [1, 2, 3, 4];\nlet sum = 0;\nfor (let i = 0; i <= nums.length; i++) {\n    sum += nums[i];\n}\nconsole.log(sum);",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "jsc251",
+      "required": [
+        "i < nums.length"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：数组为 [5, 10, 15]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "30",
+      "starter": "const nums = [5, 10, 15];\nlet sum = 0;\nfor (let i = 0; i <= nums.length; i++) {\n    sum += nums[i];\n}\nconsole.log(sum);",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "jsc252",
+      "required": [
+        "i < nums.length"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：数组为 [2, 4]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "6",
+      "starter": "const nums = [2, 4];\nlet sum = 0;\nfor (let i = 0; i <= nums.length; i++) {\n    sum += nums[i];\n}\nconsole.log(sum);",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "jsc253",
+      "required": [
+        "i < nums.length"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：数组为 [7]，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "7",
+      "starter": "const nums = [7];\nlet sum = 0;\nfor (let i = 0; i <= nums.length; i++) {\n    sum += nums[i];\n}\nconsole.log(sum);",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "jsc254",
+      "required": [
+        "i < nums.length"
+      ]
+    },
+    {
+      "title": "修复数组越界 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：数组为 []，计算所有元素之和。 循环边界多走了一格，导致访问越界或结果错误。修复后输出数组元素之和。",
+      "target": "0",
+      "starter": "const nums = [];\nlet sum = 0;\nfor (let i = 0; i <= nums.length; i++) {\n    sum += nums[i];\n}\nconsole.log(sum);",
+      "keywords": [
+        "for",
+        "length"
+      ],
+      "hint": "循环条件应停在数组长度之前，不要把长度下标也访问了。",
+      "id": "jsc255",
+      "required": [
+        "i < nums.length"
+      ]
+    },
+    {
+      "title": "修复整数除法 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：输入 a=3、b=2，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "2.5",
+      "starter": "const a = 3;\nconst b = 2;\nconst avg = Math.floor((a + b) / 2);\nconsole.log(avg);",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "jsc256"
+    },
+    {
+      "title": "修复整数除法 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：输入 a=7、b=4，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "3.5",
+      "starter": "const a = 7;\nconst b = 4;\nconst avg = Math.floor((a + b) / 2);\nconsole.log(avg);",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "jsc257"
+    },
+    {
+      "title": "修复整数除法 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：输入 a=9、b=6，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "4.5",
+      "starter": "const a = 9;\nconst b = 6;\nconst avg = Math.floor((a + b) / 2);\nconsole.log(avg);",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "jsc258"
+    },
+    {
+      "title": "修复整数除法 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：输入 a=5、b=8，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "6.5",
+      "starter": "const a = 5;\nconst b = 8;\nconst avg = Math.floor((a + b) / 2);\nconsole.log(avg);",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "jsc259"
+    },
+    {
+      "title": "修复整数除法 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：输入 a=11、b=10，输出 (a+b)/2 的精确值。 两个整数相除后需要保留小数，但当前结果被截断。修复后输出正确平均数。",
+      "target": "10.5",
+      "starter": "const a = 11;\nconst b = 10;\nconst avg = Math.floor((a + b) / 2);\nconsole.log(avg);",
+      "keywords": [
+        "double",
+        "/"
+      ],
+      "hint": "改用浮点除法，或先把一个操作数转成浮点数。",
+      "id": "jsc260"
+    },
+    {
+      "title": "修复字符串比较 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：变量 s 的内容为 'yes'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "allowed",
+      "starter": "let s = \"yes\";\nif (s = \"yes\") {\n    console.log(\"allowed\");\n} else {\n    console.log(\"denied\");\n}",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "jsc261",
+      "required": [
+        "==="
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：变量 s 的内容为 'no'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "let s = \"no\";\nif (s = \"yes\") {\n    console.log(\"allowed\");\n} else {\n    console.log(\"denied\");\n}",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "jsc262",
+      "required": [
+        "==="
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：变量 s 的内容为 'YES'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "let s = \"YES\";\nif (s = \"yes\") {\n    console.log(\"allowed\");\n} else {\n    console.log(\"denied\");\n}",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "jsc263",
+      "required": [
+        "==="
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：变量 s 的内容为 'yeah'，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "let s = \"yeah\";\nif (s = \"yes\") {\n    console.log(\"allowed\");\n} else {\n    console.log(\"denied\");\n}",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "jsc264",
+      "required": [
+        "==="
+      ]
+    },
+    {
+      "title": "修复字符串比较 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：变量 s 的内容为 ''，判断它是否等于 \"yes\"，输出 allowed 或 denied。 字符串内容比较写成了引用/赋值比较，导致分支判断错误。修复后按内容判断。",
+      "target": "denied",
+      "starter": "let s = \"\";\nif (s = \"yes\") {\n    console.log(\"allowed\");\n} else {\n    console.log(\"denied\");\n}",
+      "keywords": [
+        "equals",
+        "==="
+      ],
+      "hint": "按语言选择内容比较：equals、==、compare 或 ===。",
+      "id": "jsc265",
+      "required": [
+        "==="
+      ]
+    },
+    {
+      "title": "修复空值访问 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：变量 name 的值为 None，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "guest",
+      "starter": "let name = null;\nif (name.toLowerCase() === \"ada\") {\n    console.log(\"match\");\n} else if (!name.trim()) {\n    console.log(\"guest\");\n} else {\n    console.log(\"other\");\n}",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "jsc266",
+      "required": [
+        "name == null",
+        "name === null",
+        "name != null"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：变量 name 的值为 'Ada'，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "match",
+      "starter": "let name = \"Ada\";\nif (name.toLowerCase() === \"ada\") {\n    console.log(\"match\");\n} else if (!name.trim()) {\n    console.log(\"guest\");\n} else {\n    console.log(\"other\");\n}",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "jsc267",
+      "required": [
+        "name == null",
+        "name === null",
+        "name != null"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：变量 name 的值为 'Grace'，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "other",
+      "starter": "let name = \"Grace\";\nif (name.toLowerCase() === \"ada\") {\n    console.log(\"match\");\n} else if (!name.trim()) {\n    console.log(\"guest\");\n} else {\n    console.log(\"other\");\n}",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "jsc268",
+      "required": [
+        "name == null",
+        "name === null",
+        "name != null"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：变量 name 的值为 'ada'，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "match",
+      "starter": "let name = \"ada\";\nif (name.toLowerCase() === \"ada\") {\n    console.log(\"match\");\n} else if (!name.trim()) {\n    console.log(\"guest\");\n} else {\n    console.log(\"other\");\n}",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "jsc269",
+      "required": [
+        "name == null",
+        "name === null",
+        "name != null"
+      ]
+    },
+    {
+      "title": "修复空值访问 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：变量 name 的值为 ' '，按大小写不敏感匹配 ada，输出 match；空值或空白输出 guest；其他输出 other。 没有先判断空值就访问成员，空输入时会崩溃。修复后按规则输出 guest/match/other。",
+      "target": "other",
+      "starter": "let name = \" \";\nif (name.toLowerCase() === \"ada\") {\n    console.log(\"match\");\n} else if (!name.trim()) {\n    console.log(\"guest\");\n} else {\n    console.log(\"other\");\n}",
+      "keywords": [
+        "null",
+        "if"
+      ],
+      "hint": "先判断空值，再访问字符串成员。",
+      "id": "jsc270",
+      "required": [
+        "name == null",
+        "name === null",
+        "name != null"
+      ]
+    },
+    {
+      "title": "修复筛选条件 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：数组为 [1, 2, 3, 4]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "4",
+      "starter": "const nums = [1, 2, 3, 4];\nlet sum = 0;\nfor (const n of nums) {\n    if (n % 2 !== 0) continue;\n    sum += n;\n}\nconsole.log(sum);",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "jsc271"
+    },
+    {
+      "title": "修复筛选条件 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：数组为 [5, 6, 7]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "12",
+      "starter": "const nums = [5, 6, 7];\nlet sum = 0;\nfor (const n of nums) {\n    if (n % 2 !== 0) continue;\n    sum += n;\n}\nconsole.log(sum);",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "jsc272"
+    },
+    {
+      "title": "修复筛选条件 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：数组为 [2, 4]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "0",
+      "starter": "const nums = [2, 4];\nlet sum = 0;\nfor (const n of nums) {\n    if (n % 2 !== 0) continue;\n    sum += n;\n}\nconsole.log(sum);",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "jsc273"
+    },
+    {
+      "title": "修复筛选条件 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：数组为 [9]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "9",
+      "starter": "const nums = [9];\nlet sum = 0;\nfor (const n of nums) {\n    if (n % 2 !== 0) continue;\n    sum += n;\n}\nconsole.log(sum);",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "jsc274"
+    },
+    {
+      "title": "修复筛选条件 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：数组为 [1, 3, 5]，统计其中奇数的和。 循环里的奇偶条件写反了，当前统计的是偶数。修复后统计奇数和。",
+      "target": "9",
+      "starter": "const nums = [1, 3, 5];\nlet sum = 0;\nfor (const n of nums) {\n    if (n % 2 !== 0) continue;\n    sum += n;\n}\nconsole.log(sum);",
+      "keywords": [
+        "if",
+        "%"
+      ],
+      "hint": "跳过偶数应判断 n % 2 == 0。",
+      "id": "jsc275"
+    },
+    {
+      "title": "修复累加器复用 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：分别对 [1, 2] 和 [10, 20] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "3\n30",
+      "starter": "let total = 0;\nfunction sumArr(nums) {\n    for (const n of nums) total += n;\n    return total;\n}\nconsole.log(sumArr([1, 2]));\nconsole.log(sumArr([10, 20]));",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "jsc276"
+    },
+    {
+      "title": "修复累加器复用 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：分别对 [4, 5] 和 [2] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "9\n2",
+      "starter": "let total = 0;\nfunction sumArr(nums) {\n    for (const n of nums) total += n;\n    return total;\n}\nconsole.log(sumArr([4, 5]));\nconsole.log(sumArr([2]));",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "jsc277"
+    },
+    {
+      "title": "修复累加器复用 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：分别对 [7] 和 [3, 3] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "7\n6",
+      "starter": "let total = 0;\nfunction sumArr(nums) {\n    for (const n of nums) total += n;\n    return total;\n}\nconsole.log(sumArr([7]));\nconsole.log(sumArr([3, 3]));",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "jsc278"
+    },
+    {
+      "title": "修复累加器复用 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：分别对 [8, 1] 和 [4, 4] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "9\n8",
+      "starter": "let total = 0;\nfunction sumArr(nums) {\n    for (const n of nums) total += n;\n    return total;\n}\nconsole.log(sumArr([8, 1]));\nconsole.log(sumArr([4, 4]));",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "jsc279"
+    },
+    {
+      "title": "修复累加器复用 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：分别对 [10, 10] 和 [5, 5] 调用求和函数，每次调用应独立计算。 累加变量在多次函数调用之间没有清空，第二次结果被污染。修复后每次调用独立计算。",
+      "target": "20\n10",
+      "starter": "let total = 0;\nfunction sumArr(nums) {\n    for (const n of nums) total += n;\n    return total;\n}\nconsole.log(sumArr([10, 10]));\nconsole.log(sumArr([5, 5]));",
+      "keywords": [
+        "static",
+        "local"
+      ],
+      "hint": "把累加变量放到函数内部，每次调用重新开始。",
+      "id": "jsc280"
+    },
+    {
+      "title": "修复递归终止条件 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：计算 3 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "6",
+      "starter": "function fact(n) {\n    if (n <= 0) return 0;\n    return n * fact(n - 1);\n}\nconsole.log(fact(3));",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "jsc281",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：计算 4 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "24",
+      "starter": "function fact(n) {\n    if (n <= 0) return 0;\n    return n * fact(n - 1);\n}\nconsole.log(fact(4));",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "jsc282",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：计算 5 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "120",
+      "starter": "function fact(n) {\n    if (n <= 0) return 0;\n    return n * fact(n - 1);\n}\nconsole.log(fact(5));",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "jsc283",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：计算 6 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "720",
+      "starter": "function fact(n) {\n    if (n <= 0) return 0;\n    return n * fact(n - 1);\n}\nconsole.log(fact(6));",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "jsc284",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复递归终止条件 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：计算 7 的阶乘。 递归的基准情况返回了错误值，所有阶乘都变成 0。修复后返回正确阶乘。",
+      "target": "5040",
+      "starter": "function fact(n) {\n    if (n <= 0) return 0;\n    return n * fact(n - 1);\n}\nconsole.log(fact(7));",
+      "keywords": [
+        "return",
+        "if"
+      ],
+      "hint": "0 的阶乘应为 1。",
+      "id": "jsc285",
+      "required": [
+        "return 1"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：交换 a=8 与 b=3 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "3 8",
+      "starter": "let a = 8;\nlet b = 3;\na = b;\nb = a;\nconsole.log(a + \" \" + b);",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "jsc286",
+      "required": [
+        "temp",
+        "[b, a]",
+        "[b,a]"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：交换 a=2 与 b=9 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "9 2",
+      "starter": "let a = 2;\nlet b = 9;\na = b;\nb = a;\nconsole.log(a + \" \" + b);",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "jsc287",
+      "required": [
+        "temp",
+        "[b, a]",
+        "[b,a]"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：交换 a=7 与 b=7 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "7 7",
+      "starter": "let a = 7;\nlet b = 7;\na = b;\nb = a;\nconsole.log(a + \" \" + b);",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "jsc288",
+      "required": [
+        "temp",
+        "[b, a]",
+        "[b,a]"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：交换 a=10 与 b=1 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "1 10",
+      "starter": "let a = 10;\nlet b = 1;\na = b;\nb = a;\nconsole.log(a + \" \" + b);",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "jsc289",
+      "required": [
+        "temp",
+        "[b, a]",
+        "[b,a]"
+      ]
+    },
+    {
+      "title": "修复变量交换 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：交换 a=4 与 b=6 的值。 交换两个变量时覆盖了原值，结果两个变量相同。修复后输出交换后的值。",
+      "target": "6 4",
+      "starter": "let a = 4;\nlet b = 6;\na = b;\nb = a;\nconsole.log(a + \" \" + b);",
+      "keywords": [
+        "temp",
+        "swap"
+      ],
+      "hint": "先保存其中一个变量，或用临时变量。",
+      "id": "jsc290",
+      "required": [
+        "temp",
+        "[b, a]",
+        "[b,a]"
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：判断 0.1 + 0.2 是否在误差范围内等于 0.3，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "const a = 0.1;\nconst b = 0.2;\nconst c = 0.3;\nconsole.log(a + b === c ? \"equal\" : \"not equal\");",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "jsc291",
+      "required": [
+        "Math.abs"
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：判断 0.2 + 0.4 是否在误差范围内等于 0.6，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "const a = 0.2;\nconst b = 0.4;\nconst c = 0.6;\nconsole.log(a + b === c ? \"equal\" : \"not equal\");",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "jsc292",
+      "required": [
+        "Math.abs"
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：判断 0.1 + 0.7 是否在误差范围内等于 0.8，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "const a = 0.1;\nconst b = 0.7;\nconst c = 0.8;\nconsole.log(a + b === c ? \"equal\" : \"not equal\");",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "jsc293",
+      "required": [
+        "Math.abs"
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：判断 0.3 + 0.6 是否在误差范围内等于 0.9，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "const a = 0.3;\nconst b = 0.6;\nconst c = 0.9;\nconsole.log(a + b === c ? \"equal\" : \"not equal\");",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "jsc294",
+      "required": [
+        "Math.abs"
+      ]
+    },
+    {
+      "title": "修复浮点比较 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：判断 0.7 + 0.2 是否在误差范围内等于 0.9，输出 equal 或 not equal。 直接用 == 比较浮点数，因二进制误差走进了错误分支。修复后按误差范围判断。",
+      "target": "equal",
+      "starter": "const a = 0.7;\nconst b = 0.2;\nconst c = 0.9;\nconsole.log(a + b === c ? \"equal\" : \"not equal\");",
+      "keywords": [
+        "Math.abs",
+        "epsilon"
+      ],
+      "hint": "用 abs(a+b-c) < 1e-9 判断。",
+      "id": "jsc295",
+      "required": [
+        "Math.abs"
+      ]
+    },
+    {
+      "title": "修复拼接分隔符 · 1",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：把 red、green、blue 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "red,green,blue",
+      "starter": "const words = [red, green, blue];\nlet out = \"\";\nfor (const w of words) out += w + \",\";\nconsole.log(out);",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "jsc296"
+    },
+    {
+      "title": "修复拼接分隔符 · 2",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：把 a、b 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "a,b",
+      "starter": "const words = [a, b];\nlet out = \"\";\nfor (const w of words) out += w + \",\";\nconsole.log(out);",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "jsc297"
+    },
+    {
+      "title": "修复拼接分隔符 · 3",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：把 x 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "x",
+      "starter": "const words = [x];\nlet out = \"\";\nfor (const w of words) out += w + \",\";\nconsole.log(out);",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "jsc298"
+    },
+    {
+      "title": "修复拼接分隔符 · 4",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：把 one、two、three、four 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "one,two,three,four",
+      "starter": "const words = [one, two, three, four];\nlet out = \"\";\nfor (const w of words) out += w + \",\";\nconsole.log(out);",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "jsc299"
+    },
+    {
+      "title": "修复拼接分隔符 · 5",
+      "difficulty": "基础",
+      "prompt": "修复下面的 JavaScript 代码：把 你、我 用英文逗号连接，末尾不能多出逗号。 循环拼接字符串时多留了一个尾随逗号。修复后输出无尾逗号的连接结果。",
+      "target": "你,我",
+      "starter": "const words = [你, 我];\nlet out = \"\";\nfor (const w of words) out += w + \",\";\nconsole.log(out);",
+      "keywords": [
+        "join",
+        "if"
+      ],
+      "hint": "只在元素之间加分隔符，最后一个不加。",
+      "id": "jsc300"
     }
   ]
 };

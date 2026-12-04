@@ -1788,6 +1788,7 @@
     else if (typeof choice === 'number') body.choice = choice;
     else body.answer = String(text == null ? '' : text);
 
+    let lastError = null;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         if (!g.issuePromise) prepareQuestion(g);
@@ -1798,6 +1799,7 @@
         applyAnswerResult(g, q, data);
         return;
       } catch (err) {
+        lastError = err;
         const code = (err && err.data && err.data.code) || (err && err.code);
         const retryMs = Number(err && err.data && err.data.retryAfterMs);
         if (code === 'ANSWER_TOO_FAST' && attempt === 0) {
@@ -1818,7 +1820,7 @@
     if (fb) {
       fb.className = 'answer-feedback show bad';
       fb.innerHTML = '<b>提交失败。</b> 本题未计分，请检查监考心跳后重试。<br><span style="color:var(--a-muted)">'
-        + esc((g.issueError || '网络或监考服务不可用')) + '</span>';
+        + esc((lastError && lastError.message) || g.issueError || '网络或监考服务不可用') + '</span>';
     }
     $$('.option', $('#gameBody')).forEach(el => el.classList.remove('disabled', 'selected'));
     const input = $('#fillInput');

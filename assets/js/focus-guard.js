@@ -13,6 +13,7 @@
   const ARM_MS = 600;
   const STORE_TTL = 6 * 60 * 60 * 1000;
   const TAB_CHANNEL_PREFIX = 'arena_focus_guard_tab_v1:';
+  const CLIENT_STORE_KEY = 'arena_focus_client_v1';
   const HEARTBEAT_MS = 750;
   const SERVER_BEAT_MS = 3000;
   const DEBUG_LOG_LIMIT = 12;
@@ -27,9 +28,23 @@
   let debugRaf = 0;
   let tabChannel = null;
   let tabId = '';
+  let clientSessionId = '';
+  let beatSeq = 0;
 
   function now() { return Date.now(); }
   function storageKey(key) { return STORE_PREFIX + key; }
+
+  function ensureClientId() {
+    if (clientSessionId) return clientSessionId;
+    try {
+      clientSessionId = String(sessionStorage.getItem(CLIENT_STORE_KEY) || '');
+    } catch (err) {}
+    if (!clientSessionId) {
+      clientSessionId = String((crypto && crypto.randomUUID && crypto.randomUUID()) || (now() + '-' + Math.random().toString(36).slice(2)));
+      try { sessionStorage.setItem(CLIENT_STORE_KEY, clientSessionId); } catch (err) {}
+    }
+    return clientSessionId;
+  }
 
   function loadStrikes(key) {
     try {
@@ -466,7 +481,9 @@
       matchId: active.matchId,
       mode: active.opts.mode,
       event: kind,
-      at: now()
+      at: now(),
+      clientId: ensureClientId(),
+      seq: ++beatSeq
     };
     const started = perfNow();
     let pending;
@@ -502,6 +519,10 @@
         if (active.mode === 'warn' && active.strikes > 0 && !document.hidden) renderWarning();
       }
       if (res.penalty && active.strikes >= MAX_STRIKES) finalize('server-penalty');
+      if (res.multiClient && !active.multiClient) {
+        active.multiClient = true;
+        showNotice('检测到同一账号在另一个客户端活跃：关闭另一个答题窗口后才能继续提交。', 'warn');
+      }
       return res;
     }).catch(() => {
       if (active && active.metrics) active.metrics.reportErrors += 1;
@@ -599,6 +620,44 @@
     if (!active || active.finalized || active.suspended) return;
     active.away = true;
     addStrike('blur');
+  }
+
+  /*
+   * 只记录“向代码编辑器粘贴了多长文本”，不读取也不上传剪贴板内容。
+   * 代码题里大量外部粘贴是高风险信号，但不会直接判负，由服务端累计风险。
+   */
+  function onPaste(event) {
+    if (!active || active.finalized || active.suspended) return;
+    const target = event && event.target;
+    if (!target || (target.id !== 'codeEditor' && target.id !== 'teamCodeEditor')) return;
+    let text = '';
+    try {
+      text = event.clipboardData ? String(event.clipboardData.getData('text') || '') : '';
+    } catch (err) { text = ''; }
+    if (text.length < 40) return;
+    if (active.lastPasteAt && now() - Number(active.lastPasteAt) < 1200) return;
+    active.lastPasteAt = now();
+    if (typeof active.opts.report !== 'function') return;
+    const payload = {
+      matchId: active.matchId,
+      mode: active.opts.mode,
+      event: 'paste',
+      bytes: text.length,
+      clientId: ensureClientId(),
+      seq: ++beatSeq,
+      at: now()
+    };
+    try {
+      const pending = active.opts.report(payload);
+      if (pending && typeof pending.catch === 'function') pending.catch(() => {});
+    } catch (err) {}
+    debugEvent('paste-risk', 'bytes=' + text.length);
+  }
+
+  function onOnline() {
+    if (!active || active.finalized || active.suspended) return;
+    serverBeat(true);
+    debugEvent('online', 'resume');
   }
 
   function onFocus() {
@@ -759,7 +818,9 @@
       mode: a.opts.mode,
       visibility: document.visibilityState || (document.hidden ? 'hidden' : 'visible'),
       focus: document.hasFocus(),
-      at: t
+      at: t,
+      clientId: ensureClientId(),
+      seq: ++beatSeq
     };
     let pending;
     try { pending = a.opts.beat(payload); } catch (err) {
@@ -782,6 +843,11 @@
         }
       }
       if (res.penalty && Number(res.strikes) >= MAX_STRIKES) finalize('server-penalty');
+      if (res.multiClient && !a.multiClient) {
+        a.multiClient = true;
+        showNotice('检测到同一账号在另一个客户端活跃：关闭另一个答题窗口后才能继续提交。', 'warn');
+        debugEvent('multi-client', 'risk');
+      }
     }).catch(() => {
       if (a.metrics) a.metrics.serverBeatErrors += 1;
       debugEvent('server-beat-error', 'async');
@@ -852,6 +918,8 @@
     window.addEventListener('blur', onBlur);
     window.addEventListener('focus', onFocus);
     document.addEventListener('keydown', onKeyTrap, true);
+    document.addEventListener('paste', onPaste, true);
+    window.addEventListener('online', onOnline);
     window.addEventListener('pagehide', onPageHide);
     window.addEventListener('pageshow', onPageShow);
     window.addEventListener('beforeunload', onBeforeUnload);
@@ -970,8 +1038,10 @@
         listenersBound = false;
         document.removeEventListener('visibilitychange', onVisibility, true);
         document.removeEventListener('keydown', onKeyTrap, true);
+        document.removeEventListener('paste', onPaste, true);
         window.removeEventListener('blur', onBlur);
         window.removeEventListener('focus', onFocus);
+        window.removeEventListener('online', onOnline);
         window.removeEventListener('pagehide', onPageHide);
         window.removeEventListener('pageshow', onPageShow);
         window.removeEventListener('beforeunload', onBeforeUnload);
