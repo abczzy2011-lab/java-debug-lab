@@ -2258,6 +2258,556 @@
         "部署脚本",
         "用户界面颜色"
       ]
+    },
+    {
+      "id": "j251",
+      "type": "choice",
+      "q": "Java 中需要频繁修改字符串内容时，通常优先使用？",
+      "options": [
+        "Scanner",
+        "StringBuilder",
+        "String",
+        "Integer"
+      ]
+    },
+    {
+      "id": "j252",
+      "type": "choice",
+      "q": "StringBuilder 的 append 方法返回什么？",
+      "options": [
+        "int",
+        "void",
+        "StringBuilder 自身",
+        "String"
+      ]
+    },
+    {
+      "id": "j253",
+      "type": "choice",
+      "q": "StringBuilder 与 StringBuffer 的主要区别是？",
+      "options": [
+        "StringBuilder 线程安全",
+        "两者完全相同",
+        "StringBuffer 不可变",
+        "StringBuffer 的方法带同步"
+      ]
+    },
+    {
+      "id": "j254",
+      "type": "choice",
+      "q": "调用 StringBuilder 的 setLength(0) 会？",
+      "options": [
+        "把长度设为 1",
+        "清空内容但保留对象",
+        "抛出异常",
+        "创建新对象"
+      ]
+    },
+    {
+      "id": "j255",
+      "type": "choice",
+      "q": "在循环中直接用 String 做 += 拼接，主要问题是？",
+      "options": [
+        "只能拼接数字",
+        "无法编译",
+        "每次可能创建新字符串对象",
+        "会自动加锁"
+      ]
+    },
+    {
+      "id": "j256",
+      "type": "choice",
+      "q": "ArrayList 随机访问某个下标的时间复杂度通常是？",
+      "options": [
+        "O(n log n)",
+        "O(1)",
+        "O(n)",
+        "O(log n)"
+      ]
+    },
+    {
+      "id": "j257",
+      "type": "choice",
+      "q": "在 ArrayList 中间插入元素通常需要？",
+      "options": [
+        "移动后续元素",
+        "重新编译",
+        "只改一个指针",
+        "自动排序"
+      ]
+    },
+    {
+      "id": "j258",
+      "type": "choice",
+      "q": "LinkedList 按索引 get(i) 的时间复杂度通常是？",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(log n)",
+        "O(1)"
+      ]
+    },
+    {
+      "id": "j259",
+      "type": "choice",
+      "q": "ArrayList 扩容时通常会？",
+      "options": [
+        "自动变成链表",
+        "删除旧元素",
+        "申请更大数组并复制元素",
+        "原地无限增长"
+      ]
+    },
+    {
+      "id": "j260",
+      "type": "choice",
+      "q": "LinkedList 相比 ArrayList 的主要额外开销是？",
+      "options": [
+        "不能存对象",
+        "不能删除",
+        "不能遍历",
+        "每个节点都要存指针"
+      ]
+    },
+    {
+      "id": "j261",
+      "type": "choice",
+      "q": "HashMap 的遍历顺序通常？",
+      "options": [
+        "不保证顺序",
+        "按 key 升序",
+        "按 value 升序",
+        "按插入顺序"
+      ]
+    },
+    {
+      "id": "j262",
+      "type": "choice",
+      "q": "TreeMap 的 key 通常按什么排序？",
+      "options": [
+        "哈希值",
+        "随机顺序",
+        "自然顺序或 Comparator",
+        "插入时间"
+      ]
+    },
+    {
+      "id": "j263",
+      "type": "choice",
+      "q": "HashMap 中 get 的平均时间复杂度通常是？",
+      "options": [
+        "O(log n)",
+        "O(n^2)",
+        "O(n)",
+        "O(1)"
+      ]
+    },
+    {
+      "id": "j264",
+      "type": "choice",
+      "q": "需要保持插入顺序的 Map，常用哪个实现？",
+      "options": [
+        "TreeMap",
+        "Hashtable",
+        "HashMap",
+        "LinkedHashMap"
+      ]
+    },
+    {
+      "id": "j265",
+      "type": "choice",
+      "q": "TreeMap 相比 HashMap 的主要优势是？",
+      "options": [
+        "允许重复 key",
+        "一定更快",
+        "不需要 key",
+        "支持有序范围查询"
+      ]
+    },
+    {
+      "id": "j266",
+      "type": "choice",
+      "q": "Optional.orElse 的作用是？",
+      "options": [
+        "为空时返回给定默认值",
+        "转换为数组",
+        "删除值",
+        "为空时抛异常"
+      ]
+    },
+    {
+      "id": "j267",
+      "type": "choice",
+      "q": "Optional.orElseGet 与 orElse 的关键区别是？",
+      "options": [
+        "默认值由 Supplier 延迟计算",
+        "返回 Optional",
+        "会抛异常",
+        "只能用于字符串"
+      ]
+    },
+    {
+      "id": "j268",
+      "type": "choice",
+      "q": "Optional.map 在值存在时会？",
+      "options": [
+        "对值应用函数并包装结果",
+        "抛异常",
+        "返回 null",
+        "删除值"
+      ]
+    },
+    {
+      "id": "j269",
+      "type": "choice",
+      "q": "直接对空 Optional 调用 get() 会？",
+      "options": [
+        "返回 0",
+        "返回 null",
+        "抛出 NoSuchElementException",
+        "自动创建值"
+      ]
+    },
+    {
+      "id": "j270",
+      "type": "choice",
+      "q": "Optional.isPresent 用于？",
+      "options": [
+        "删除值",
+        "排序",
+        "获取值",
+        "判断值是否存在"
+      ]
+    },
+    {
+      "id": "j271",
+      "type": "choice",
+      "q": "Stream 的 filter 属于哪类操作？",
+      "options": [
+        "中间操作",
+        "终端操作",
+        "编译操作",
+        "构造操作"
+      ]
+    },
+    {
+      "id": "j272",
+      "type": "choice",
+      "q": "Stream 的 collect 属于哪类操作？",
+      "options": [
+        "中间操作",
+        "惰性操作",
+        "终端操作",
+        "排序操作"
+      ]
+    },
+    {
+      "id": "j273",
+      "type": "choice",
+      "q": "Stream.map 的典型作用是？",
+      "options": [
+        "去重元素",
+        "排序元素",
+        "过滤元素",
+        "把每个元素转换成另一个元素"
+      ]
+    },
+    {
+      "id": "j274",
+      "type": "choice",
+      "q": "Stream 流水线能否重复使用？",
+      "options": [
+        "只能用于字符串",
+        "只能用于数组",
+        "不能，通常只能消费一次",
+        "可以无限次"
+      ]
+    },
+    {
+      "id": "j275",
+      "type": "choice",
+      "q": "以下哪个是 Stream 的终端操作？",
+      "options": [
+        "sorted",
+        "forEach",
+        "filter",
+        "map"
+      ]
+    },
+    {
+      "id": "j276",
+      "type": "choice",
+      "q": "try-with-resources 要求资源实现哪个接口？",
+      "options": [
+        "Serializable",
+        "Runnable",
+        "Cloneable",
+        "AutoCloseable"
+      ]
+    },
+    {
+      "id": "j277",
+      "type": "choice",
+      "q": "多个资源在 try-with-resources 中关闭顺序通常是？",
+      "options": [
+        "随机",
+        "与声明顺序相反",
+        "与声明顺序相同",
+        "只关闭第一个"
+      ]
+    },
+    {
+      "id": "j278",
+      "type": "choice",
+      "q": "try-with-resources 相比 finally 的主要优势是？",
+      "options": [
+        "自动关闭并保留异常抑制信息",
+        "不需要异常处理",
+        "可以关闭任意对象",
+        "一定更快"
+      ]
+    },
+    {
+      "id": "j279",
+      "type": "choice",
+      "q": "如果 try 块和 close 都抛出异常，通常？",
+      "options": [
+        "两个异常都丢失",
+        "只抛 close 异常",
+        "close 异常被抑制并附加到主异常",
+        "close 异常覆盖主异常"
+      ]
+    },
+    {
+      "id": "j280",
+      "type": "choice",
+      "q": "以下哪种资源适合放在 try-with-resources 中？",
+      "options": [
+        "文件输入流",
+        "int 变量",
+        "字符串常量",
+        "数组长度"
+      ]
+    },
+    {
+      "id": "j281",
+      "type": "choice",
+      "q": "Java record 的字段默认具有什么特性？",
+      "options": [
+        "必须为 null",
+        "final 且不可变引用",
+        "可变且公开",
+        "静态共享"
+      ]
+    },
+    {
+      "id": "j282",
+      "type": "choice",
+      "q": "record 自动生成哪些方法？",
+      "options": [
+        "map、filter、collect",
+        "equals、hashCode、toString",
+        "main、run、start",
+        "read、write、close"
+      ]
+    },
+    {
+      "id": "j283",
+      "type": "choice",
+      "q": "record 的访问器方法通常叫什么？",
+      "options": [
+        "与组件同名",
+        "readXxx",
+        "fieldXxx",
+        "getXxx"
+      ]
+    },
+    {
+      "id": "j284",
+      "type": "choice",
+      "q": "record 能否继承另一个类？",
+      "options": [
+        "必须继承 Object 以外的类",
+        "可以继承任意类",
+        "只能继承抽象类",
+        "不能，record 是 final 的"
+      ]
+    },
+    {
+      "id": "j285",
+      "type": "choice",
+      "q": "record 适合用来表达？",
+      "options": [
+        "线程调度器",
+        "不可变的数据载体",
+        "需要频繁修改的实体",
+        "数据库连接池"
+      ]
+    },
+    {
+      "id": "j286",
+      "type": "choice",
+      "q": "Java enum 的 values() 返回什么？",
+      "options": [
+        "第一个常量",
+        "字符串数组",
+        "全部枚举常量的数组",
+        "Map"
+      ]
+    },
+    {
+      "id": "j287",
+      "type": "choice",
+      "q": "枚举常量的 ordinal() 从几开始？",
+      "options": [
+        "1",
+        "随机",
+        "-1",
+        "0"
+      ]
+    },
+    {
+      "id": "j288",
+      "type": "choice",
+      "q": "Enum.valueOf 的作用是？",
+      "options": [
+        "按序号查找",
+        "创建新常量",
+        "按名称查找枚举常量",
+        "删除常量"
+      ]
+    },
+    {
+      "id": "j289",
+      "type": "choice",
+      "q": "Java enum 能否定义字段和方法？",
+      "options": [
+        "只能定义构造器",
+        "可以",
+        "不可以",
+        "只能定义常量"
+      ]
+    },
+    {
+      "id": "j290",
+      "type": "choice",
+      "q": "枚举常量在 JVM 中通常是？",
+      "options": [
+        "单例对象",
+        "字符串",
+        "每次新建对象",
+        "整数"
+      ]
+    },
+    {
+      "id": "j291",
+      "type": "choice",
+      "q": "Comparator.compare(a,b) 返回负数通常表示？",
+      "options": [
+        "两者相等",
+        "a 排在 b 后面",
+        "排序失败",
+        "a 排在 b 前面"
+      ]
+    },
+    {
+      "id": "j292",
+      "type": "choice",
+      "q": "Comparator.reversed() 的作用是？",
+      "options": [
+        "只比较字符串",
+        "反转当前比较器的顺序",
+        "删除元素",
+        "随机排序"
+      ]
+    },
+    {
+      "id": "j293",
+      "type": "choice",
+      "q": "thenComparing 用于？",
+      "options": [
+        "在前一个比较结果相等时继续比较",
+        "合并两个列表",
+        "只比较第一个元素",
+        "忽略前一个比较器"
+      ]
+    },
+    {
+      "id": "j294",
+      "type": "choice",
+      "q": "Comparator.naturalOrder 适合什么类型？",
+      "options": [
+        "只能字符串",
+        "实现了 Comparable 的类型",
+        "任意对象",
+        "只能数字"
+      ]
+    },
+    {
+      "id": "j295",
+      "type": "choice",
+      "q": "List.sort(comparator) 会？",
+      "options": [
+        "按比较器原地排序列表",
+        "创建新列表",
+        "删除重复元素",
+        "只返回副本"
+      ]
+    },
+    {
+      "id": "j296",
+      "type": "choice",
+      "q": "Java 的 var 可以用于哪种场景？",
+      "options": [
+        "字段类型",
+        "局部变量类型推断",
+        "方法返回类型",
+        "包名"
+      ]
+    },
+    {
+      "id": "j297",
+      "type": "choice",
+      "q": "var x = null 在 Java 中会？",
+      "options": [
+        "推断为 Object",
+        "运行时错误",
+        "推断为 null",
+        "编译错误，无法推断类型"
+      ]
+    },
+    {
+      "id": "j298",
+      "type": "choice",
+      "q": "switch 箭头语法的主要特点是？",
+      "options": [
+        "不能返回值",
+        "必须写 break",
+        "不会贯穿到下一个分支",
+        "只能用于字符串"
+      ]
+    },
+    {
+      "id": "j299",
+      "type": "choice",
+      "q": "switch 表达式通常使用哪个关键字返回值？",
+      "options": [
+        "return",
+        "yield",
+        "throw",
+        "break"
+      ]
+    },
+    {
+      "id": "j300",
+      "type": "choice",
+      "q": "var 声明的变量类型在什么时候确定？",
+      "options": [
+        "GC 时",
+        "第一次赋值后运行时",
+        "运行时",
+        "编译期"
+      ]
     }
   ],
   "python": [
@@ -4517,6 +5067,556 @@
         "定位真正的热点",
         "自动生成代码",
         "猜测性能"
+      ]
+    },
+    {
+      "id": "p251",
+      "type": "choice",
+      "q": "Python 的 @dataclass 主要自动生成什么？",
+      "options": [
+        "线程池",
+        "网络请求",
+        "数据库连接",
+        "__init__、__repr__ 和 __eq__"
+      ]
+    },
+    {
+      "id": "p252",
+      "type": "choice",
+      "q": "dataclass 中可变默认值应使用？",
+      "options": [
+        "写 tuple()",
+        "写 None",
+        "直接写 []",
+        "field(default_factory=list)"
+      ]
+    },
+    {
+      "id": "p253",
+      "type": "choice",
+      "q": "@dataclass(frozen=True) 的主要效果是？",
+      "options": [
+        "自动排序",
+        "禁止修改字段",
+        "自动加锁",
+        "自动序列化"
+      ]
+    },
+    {
+      "id": "p254",
+      "type": "choice",
+      "q": "@dataclass(order=True) 会生成？",
+      "options": [
+        "比较方法",
+        "异步方法",
+        "上下文管理器",
+        "装饰器"
+      ]
+    },
+    {
+      "id": "p255",
+      "type": "choice",
+      "q": "dataclass 字段的类型注解主要作用是？",
+      "options": [
+        "提供结构和类型提示",
+        "强制运行时检查",
+        "自动建表",
+        "自动加密"
+      ]
+    },
+    {
+      "id": "p256",
+      "type": "choice",
+      "q": "Python 生成器函数使用哪个关键字逐步产出值？",
+      "options": [
+        "yield",
+        "raise",
+        "return",
+        "await"
+      ]
+    },
+    {
+      "id": "p257",
+      "type": "choice",
+      "q": "生成器表达式与列表推导式相比通常？",
+      "options": [
+        "只能用于数字",
+        "不能迭代",
+        "一定更快",
+        "更省内存"
+      ]
+    },
+    {
+      "id": "p258",
+      "type": "choice",
+      "q": "对生成器调用 next 耗尽后会抛出？",
+      "options": [
+        "KeyError",
+        "RuntimeError",
+        "IndexError",
+        "StopIteration"
+      ]
+    },
+    {
+      "id": "p259",
+      "type": "choice",
+      "q": "生成器通常可以迭代几次？",
+      "options": [
+        "两次",
+        "无限次",
+        "一次",
+        "只能索引访问"
+      ]
+    },
+    {
+      "id": "p260",
+      "type": "choice",
+      "q": "生成器表达式通常写成？",
+      "options": [
+        "(x for x in nums)",
+        "[x for x in nums]",
+        "{x for x in nums}",
+        "dict(x)"
+      ]
+    },
+    {
+      "id": "p261",
+      "type": "choice",
+      "q": "Python 装饰器的本质是？",
+      "options": [
+        "编译代码",
+        "创建数据库",
+        "启动线程",
+        "接收函数并返回新函数"
+      ]
+    },
+    {
+      "id": "p262",
+      "type": "choice",
+      "q": "@decorator 等价于什么？",
+      "options": [
+        "func = decorator()",
+        "decorator(func) 后丢弃",
+        "func = func(decorator)",
+        "func = decorator(func)"
+      ]
+    },
+    {
+      "id": "p263",
+      "type": "choice",
+      "q": "functools.wraps 的主要作用是？",
+      "options": [
+        "保留被装饰函数的元数据",
+        "提高运行速度",
+        "删除参数",
+        "自动加锁"
+      ]
+    },
+    {
+      "id": "p264",
+      "type": "choice",
+      "q": "装饰器代码通常在什么时候执行？",
+      "options": [
+        "GC 时",
+        "函数每次调用时",
+        "函数定义时",
+        "程序退出时"
+      ]
+    },
+    {
+      "id": "p265",
+      "type": "choice",
+      "q": "多个装饰器叠加时通常？",
+      "options": [
+        "从内到外装饰，从外到内调用",
+        "只执行第一个",
+        "随机顺序",
+        "从外到内装饰"
+      ]
+    },
+    {
+      "id": "p266",
+      "type": "choice",
+      "q": "with 语句依赖对象实现哪两个方法？",
+      "options": [
+        "__iter__ 和 __next__",
+        "__enter__ 和 __exit__",
+        "__init__ 和 __del__",
+        "__get__ 和 __set__"
+      ]
+    },
+    {
+      "id": "p267",
+      "type": "choice",
+      "q": "with 块中发生异常时，__exit__ 通常会？",
+      "options": [
+        "不会执行",
+        "删除异常",
+        "自动重启程序",
+        "收到异常信息并决定是否抑制"
+      ]
+    },
+    {
+      "id": "p268",
+      "type": "choice",
+      "q": "contextlib.contextmanager 装饰器用于？",
+      "options": [
+        "生成 SQL",
+        "把生成器函数转成上下文管理器",
+        "创建线程",
+        "编译正则"
+      ]
+    },
+    {
+      "id": "p269",
+      "type": "choice",
+      "q": "with open(...) as f 中 f 来自？",
+      "options": [
+        "__exit__ 的返回值",
+        "__enter__ 的返回值",
+        "文件名",
+        "模块全局变量"
+      ]
+    },
+    {
+      "id": "p270",
+      "type": "choice",
+      "q": "上下文管理器最适合管理？",
+      "options": [
+        "需要成对打开/关闭的资源",
+        "纯数学计算",
+        "字符串常量",
+        "布尔判断"
+      ]
+    },
+    {
+      "id": "p271",
+      "type": "choice",
+      "q": "s[::-1] 的结果是？",
+      "options": [
+        "反转序列",
+        "删除末尾",
+        "复制首元素",
+        "排序"
+      ]
+    },
+    {
+      "id": "p272",
+      "type": "choice",
+      "q": "s[1:4] 包含哪些下标？",
+      "options": [
+        "1、2、3、4",
+        "0、1、2、3",
+        "1、2、3",
+        "2、3、4"
+      ]
+    },
+    {
+      "id": "p273",
+      "type": "choice",
+      "q": "s[::2] 表示？",
+      "options": [
+        "取前两个",
+        "取后两个",
+        "反转",
+        "每隔一个取一个"
+      ]
+    },
+    {
+      "id": "p274",
+      "type": "choice",
+      "q": "负索引 s[-1] 表示？",
+      "options": [
+        "空值",
+        "第一个元素",
+        "越界错误",
+        "最后一个元素"
+      ]
+    },
+    {
+      "id": "p275",
+      "type": "choice",
+      "q": "列表切片赋值 list[1:3] = [...] 会？",
+      "options": [
+        "只能删除",
+        "替换对应区间的元素",
+        "创建新列表并丢弃",
+        "报错"
+      ]
+    },
+    {
+      "id": "p276",
+      "type": "choice",
+      "q": "字典推导式的基本形式是？",
+      "options": [
+        "dict{k: v}",
+        "(k: v for ...)",
+        "[k: v for ...]",
+        "{k: v for ...}"
+      ]
+    },
+    {
+      "id": "p277",
+      "type": "choice",
+      "q": "字典推导中重复 key 通常？",
+      "options": [
+        "自动合并列表",
+        "保留第一个",
+        "报错",
+        "后出现的值覆盖前一个"
+      ]
+    },
+    {
+      "id": "p278",
+      "type": "choice",
+      "q": "字典推导可以带 if 过滤吗？",
+      "options": [
+        "可以",
+        "不可以",
+        "只能用于列表",
+        "只能用于集合"
+      ]
+    },
+    {
+      "id": "p279",
+      "type": "choice",
+      "q": "Python 3.7+ 普通 dict 通常保持？",
+      "options": [
+        "字母顺序",
+        "哈希顺序",
+        "插入顺序",
+        "随机顺序"
+      ]
+    },
+    {
+      "id": "p280",
+      "type": "choice",
+      "q": "合并两个字典常用的语法是？",
+      "options": [
+        "merge(a,b)",
+        "{**a, **b}",
+        "a + b",
+        "a || b"
+      ]
+    },
+    {
+      "id": "p281",
+      "type": "choice",
+      "q": "raise NewError from old 的作用是？",
+      "options": [
+        "删除异常",
+        "忽略旧异常",
+        "设置异常因果链",
+        "自动重试"
+      ]
+    },
+    {
+      "id": "p282",
+      "type": "choice",
+      "q": "异常对象的 __cause__ 表示？",
+      "options": [
+        "堆栈行号",
+        "显式指定的原因异常",
+        "异常类型",
+        "异常消息"
+      ]
+    },
+    {
+      "id": "p283",
+      "type": "choice",
+      "q": "裸 raise 的作用是？",
+      "options": [
+        "抛出空异常",
+        "创建新异常",
+        "重新抛出当前异常",
+        "忽略异常"
+      ]
+    },
+    {
+      "id": "p284",
+      "type": "choice",
+      "q": "Python 的 finally 子句通常？",
+      "options": [
+        "只在失败时执行",
+        "无论是否异常都会执行",
+        "只在成功时执行",
+        "从不执行"
+      ]
+    },
+    {
+      "id": "p285",
+      "type": "choice",
+      "q": "捕获异常时只写 except: 的主要问题是？",
+      "options": [
+        "会吞掉包括 KeyboardInterrupt 在内的异常",
+        "不能编译",
+        "只能捕获字符串",
+        "会自动重试"
+      ]
+    },
+    {
+      "id": "p286",
+      "type": "choice",
+      "q": "Python 中 list[int] 这种写法表示？",
+      "options": [
+        "创建整数列表",
+        "运行时强制转换",
+        "类型提示",
+        "删除元素"
+      ]
+    },
+    {
+      "id": "p287",
+      "type": "choice",
+      "q": "Optional[int] 等价于？",
+      "options": [
+        "只能是 int",
+        "int | None",
+        "int 或 str",
+        "只能是 None"
+      ]
+    },
+    {
+      "id": "p288",
+      "type": "choice",
+      "q": "类型注解在运行时通常会？",
+      "options": [
+        "自动序列化",
+        "不被强制检查",
+        "抛出 TypeError",
+        "自动转换类型"
+      ]
+    },
+    {
+      "id": "p289",
+      "type": "choice",
+      "q": "from __future__ import annotations 的作用是？",
+      "options": [
+        "启用异步",
+        "自动加锁",
+        "延迟注解求值",
+        "关闭类型系统"
+      ]
+    },
+    {
+      "id": "p290",
+      "type": "choice",
+      "q": "Protocol 主要用于表达？",
+      "options": [
+        "结构化子类型",
+        "数据库事务",
+        "线程锁",
+        "文件编码"
+      ]
+    },
+    {
+      "id": "p291",
+      "type": "choice",
+      "q": "functools.lru_cache 的主要作用是？",
+      "options": [
+        "排序列表",
+        "缓存函数结果",
+        "加密参数",
+        "创建线程"
+      ]
+    },
+    {
+      "id": "p292",
+      "type": "choice",
+      "q": "lru_cache 对参数通常有什么要求？",
+      "options": [
+        "必须可迭代",
+        "必须可哈希",
+        "必须是字符串",
+        "必须是整数"
+      ]
+    },
+    {
+      "id": "p293",
+      "type": "choice",
+      "q": "lru_cache(maxsize=None) 表示？",
+      "options": [
+        "只缓存一次",
+        "缓存不设上限",
+        "缓存 None",
+        "禁用缓存"
+      ]
+    },
+    {
+      "id": "p294",
+      "type": "choice",
+      "q": "cache_info() 可以查看？",
+      "options": [
+        "异常堆栈",
+        "命中率和缓存大小",
+        "文件路径",
+        "线程数"
+      ]
+    },
+    {
+      "id": "p295",
+      "type": "choice",
+      "q": "传入可变列表给 lru_cache 通常会？",
+      "options": [
+        "自动复制列表",
+        "正常缓存",
+        "报不可哈希错误",
+        "自动转字符串"
+      ]
+    },
+    {
+      "id": "p296",
+      "type": "choice",
+      "q": "async def 定义的函数调用后返回？",
+      "options": [
+        "普通值",
+        "协程对象",
+        "线程",
+        "进程"
+      ]
+    },
+    {
+      "id": "p297",
+      "type": "choice",
+      "q": "await 的主要作用是？",
+      "options": [
+        "创建新线程",
+        "等待异步结果并让出控制权",
+        "阻塞整个进程",
+        "删除协程"
+      ]
+    },
+    {
+      "id": "p298",
+      "type": "choice",
+      "q": "asyncio.gather 用于？",
+      "options": [
+        "创建线程池",
+        "并发运行多个 awaitable",
+        "关闭事件循环",
+        "串行执行"
+      ]
+    },
+    {
+      "id": "p299",
+      "type": "choice",
+      "q": "asyncio.create_task 的作用是？",
+      "options": [
+        "创建子进程",
+        "打开文件",
+        "把协程排入事件循环",
+        "立即阻塞等待"
+      ]
+    },
+    {
+      "id": "p300",
+      "type": "choice",
+      "q": "在 async 函数中直接调用 time.sleep 通常会？",
+      "options": [
+        "创建新线程",
+        "报语法错误",
+        "自动异步",
+        "阻塞事件循环"
       ]
     }
   ],
@@ -6778,6 +7878,556 @@
         "没有影响",
         "一定降低性能"
       ]
+    },
+    {
+      "id": "c251",
+      "type": "choice",
+      "q": "C++ RAII 的核心思想是？",
+      "options": [
+        "只使用全局变量",
+        "手动 new/delete",
+        "资源生命周期绑定对象生命周期",
+        "运行时垃圾回收"
+      ]
+    },
+    {
+      "id": "c252",
+      "type": "choice",
+      "q": "RAII 对象离开作用域时通常会？",
+      "options": [
+        "自动调用析构函数",
+        "永久保留",
+        "复制到堆",
+        "被垃圾回收"
+      ]
+    },
+    {
+      "id": "c253",
+      "type": "choice",
+      "q": "RAII 对异常安全的主要帮助是？",
+      "options": [
+        "禁止异常",
+        "把异常转成返回值",
+        "栈展开时自动释放资源",
+        "自动重试"
+      ]
+    },
+    {
+      "id": "c254",
+      "type": "choice",
+      "q": "以下哪个最符合 RAII？",
+      "options": [
+        "全局数组",
+        "malloc 返回值",
+        "std::unique_ptr",
+        "裸指针"
+      ]
+    },
+    {
+      "id": "c255",
+      "type": "choice",
+      "q": "析构函数中抛异常通常？",
+      "options": [
+        "总是安全",
+        "自动重试",
+        "自动忽略",
+        "危险，可能导致终止"
+      ]
+    },
+    {
+      "id": "c256",
+      "type": "choice",
+      "q": "std::unique_ptr 表示？",
+      "options": [
+        "弱引用",
+        "共享所有权",
+        "裸指针别名",
+        "独占所有权"
+      ]
+    },
+    {
+      "id": "c257",
+      "type": "choice",
+      "q": "std::shared_ptr 通过什么管理生命周期？",
+      "options": [
+        "引用计数",
+        "全局锁",
+        "垃圾回收",
+        "手动 delete"
+      ]
+    },
+    {
+      "id": "c258",
+      "type": "choice",
+      "q": "std::weak_ptr 主要用于？",
+      "options": [
+        "观察 shared_ptr 而不增加计数",
+        "替代所有指针",
+        "独占所有权",
+        "自动 delete"
+      ]
+    },
+    {
+      "id": "c259",
+      "type": "choice",
+      "q": "创建 unique_ptr 推荐使用？",
+      "options": [
+        "new 后手动包装",
+        "std::make_unique",
+        "std::make_shared",
+        "malloc"
+      ]
+    },
+    {
+      "id": "c260",
+      "type": "choice",
+      "q": "unique_ptr 可以复制吗？",
+      "options": [
+        "不可以，只能移动",
+        "只能复制一次",
+        "可以隐式共享",
+        "可以任意复制"
+      ]
+    },
+    {
+      "id": "c261",
+      "type": "choice",
+      "q": "vector.reserve(n) 会改变什么？",
+      "options": [
+        "元素值",
+        "容量 capacity",
+        "迭代器类型",
+        "大小 size"
+      ]
+    },
+    {
+      "id": "c262",
+      "type": "choice",
+      "q": "vector.size() 与 capacity() 的区别是？",
+      "options": [
+        "完全相同",
+        "size 是元素数，capacity 是已分配空间",
+        "capacity 是元素数",
+        "size 是字节数"
+      ]
+    },
+    {
+      "id": "c263",
+      "type": "choice",
+      "q": "push_back 可能导致？",
+      "options": [
+        "自动排序",
+        "重新分配并使迭代器失效",
+        "删除元素",
+        "改变类型"
+      ]
+    },
+    {
+      "id": "c264",
+      "type": "choice",
+      "q": "vector.at(i) 与 operator[] 的关键区别是？",
+      "options": [
+        "没有区别",
+        "at 更快",
+        "at 做越界检查",
+        "operator[] 抛异常"
+      ]
+    },
+    {
+      "id": "c265",
+      "type": "choice",
+      "q": "vector 扩容时已有元素通常会？",
+      "options": [
+        "自动排序",
+        "被删除",
+        "被移动或复制到新空间",
+        "变成指针"
+      ]
+    },
+    {
+      "id": "c266",
+      "type": "choice",
+      "q": "const 成员函数通常承诺？",
+      "options": [
+        "只能被静态调用",
+        "不能读取成员",
+        "一定更快",
+        "不修改对象的非 mutable 成员"
+      ]
+    },
+    {
+      "id": "c267",
+      "type": "choice",
+      "q": "const 对象可以调用哪些成员函数？",
+      "options": [
+        "任意成员函数",
+        "只有析构函数",
+        "const 成员函数",
+        "只有构造函数"
+      ]
+    },
+    {
+      "id": "c268",
+      "type": "choice",
+      "q": "const 引用传参的主要好处是？",
+      "options": [
+        "避免复制且禁止通过引用修改",
+        "允许空引用",
+        "一定更快",
+        "自动转换类型"
+      ]
+    },
+    {
+      "id": "c269",
+      "type": "choice",
+      "q": "constexpr 变量通常要求？",
+      "options": [
+        "编译期可求值",
+        "必须是字符串",
+        "运行时赋值",
+        "必须是全局变量"
+      ]
+    },
+    {
+      "id": "c270",
+      "type": "choice",
+      "q": "mutable 成员在 const 成员函数中？",
+      "options": [
+        "也被禁止",
+        "仍然可以被修改",
+        "自动删除",
+        "变成静态"
+      ]
+    },
+    {
+      "id": "c271",
+      "type": "choice",
+      "q": "C++ 函数模板在什么时候实例化？",
+      "options": [
+        "运行时",
+        "链接时",
+        "编译期按使用类型实例化",
+        "每次调用运行时"
+      ]
+    },
+    {
+      "id": "c272",
+      "type": "choice",
+      "q": "模板参数前常使用哪个关键字表示类型？",
+      "options": [
+        "class 只能用于类",
+        "typename",
+        "type",
+        "template"
+      ]
+    },
+    {
+      "id": "c273",
+      "type": "choice",
+      "q": "模板特化用于？",
+      "options": [
+        "禁用模板",
+        "为特定类型提供不同实现",
+        "自动排序",
+        "创建线程"
+      ]
+    },
+    {
+      "id": "c274",
+      "type": "choice",
+      "q": "模板代码过多可能导致？",
+      "options": [
+        "无法链接",
+        "编译膨胀和编译时间增加",
+        "运行时更慢",
+        "自动优化"
+      ]
+    },
+    {
+      "id": "c275",
+      "type": "choice",
+      "q": "C++20 concepts 主要用于？",
+      "options": [
+        "替代所有类型",
+        "约束模板参数",
+        "启动线程",
+        "管理内存"
+      ]
+    },
+    {
+      "id": "c276",
+      "type": "choice",
+      "q": "C++ lambda 的捕获列表 [=] 表示？",
+      "options": [
+        "按值捕获用到的外部变量",
+        "按引用捕获",
+        "不捕获",
+        "捕获全局变量"
+      ]
+    },
+    {
+      "id": "c277",
+      "type": "choice",
+      "q": "[&] 表示？",
+      "options": [
+        "按值捕获",
+        "只捕获 this",
+        "不捕获",
+        "按引用捕获用到的外部变量"
+      ]
+    },
+    {
+      "id": "c278",
+      "type": "choice",
+      "q": "mutable lambda 允许？",
+      "options": [
+        "修改按值捕获的变量副本",
+        "修改外部原变量",
+        "自动加锁",
+        "改变捕获列表"
+      ]
+    },
+    {
+      "id": "c279",
+      "type": "choice",
+      "q": "lambda 的闭包类型是？",
+      "options": [
+        "固定 std::function",
+        "总是类模板",
+        "总是函数指针",
+        "编译器生成的唯一类型"
+      ]
+    },
+    {
+      "id": "c280",
+      "type": "choice",
+      "q": "捕获 this 主要用于？",
+      "options": [
+        "捕获全局变量",
+        "创建线程",
+        "在成员函数中访问对象成员",
+        "分配内存"
+      ]
+    },
+    {
+      "id": "c281",
+      "type": "choice",
+      "q": "std::move 本身实际做了什么？",
+      "options": [
+        "把表达式转换为右值引用",
+        "删除对象",
+        "移动内存",
+        "调用析构"
+      ]
+    },
+    {
+      "id": "c282",
+      "type": "choice",
+      "q": "被移动后的对象通常处于？",
+      "options": [
+        "有效但未指定状态",
+        "不可访问",
+        "永远为空",
+        "立即销毁"
+      ]
+    },
+    {
+      "id": "c283",
+      "type": "choice",
+      "q": "移动构造通常用于？",
+      "options": [
+        "创建线程",
+        "从临时对象/右值窃取资源",
+        "复制所有资源",
+        "深拷贝"
+      ]
+    },
+    {
+      "id": "c284",
+      "type": "choice",
+      "q": "复制省略（copy elision）可以？",
+      "options": [
+        "禁止移动",
+        "自动加锁",
+        "改变类型",
+        "省略临时对象的复制/移动"
+      ]
+    },
+    {
+      "id": "c285",
+      "type": "choice",
+      "q": "返回局部对象时，现代 C++ 通常会？",
+      "options": [
+        "总是深拷贝",
+        "自动 new",
+        "禁止返回",
+        "优先使用 RVO/NRVO 或移动"
+      ]
+    },
+    {
+      "id": "c286",
+      "type": "choice",
+      "q": "std::map 的 key 通常按什么顺序？",
+      "options": [
+        "随机",
+        "按哈希值",
+        "按插入时间",
+        "按比较器排序"
+      ]
+    },
+    {
+      "id": "c287",
+      "type": "choice",
+      "q": "std::map 查找的平均复杂度是？",
+      "options": [
+        "O(n^2)",
+        "O(log n)",
+        "O(n)",
+        "O(1)"
+      ]
+    },
+    {
+      "id": "c288",
+      "type": "choice",
+      "q": "map 的 operator[] 访问不存在的 key 会？",
+      "options": [
+        "插入默认值",
+        "抛异常",
+        "返回空指针",
+        "删除 key"
+      ]
+    },
+    {
+      "id": "c289",
+      "type": "choice",
+      "q": "unordered_map 与 map 的关键区别是？",
+      "options": [
+        "两者相同",
+        "unordered_map 有序",
+        "unordered_map 无序但平均查找更快",
+        "map 不能存字符串"
+      ]
+    },
+    {
+      "id": "c290",
+      "type": "choice",
+      "q": "map.find 找不到时返回？",
+      "options": [
+        "抛出异常",
+        "end() 迭代器",
+        "0",
+        "nullptr"
+      ]
+    },
+    {
+      "id": "c291",
+      "type": "choice",
+      "q": "C++ 异常安全的基本保障通常依赖？",
+      "options": [
+        "禁用异常",
+        "手动 delete",
+        "RAII 和栈展开",
+        "全局变量"
+      ]
+    },
+    {
+      "id": "c292",
+      "type": "choice",
+      "q": "析构函数通常应标记为？",
+      "options": [
+        "virtual 且抛异常",
+        "static",
+        "const",
+        "noexcept"
+      ]
+    },
+    {
+      "id": "c293",
+      "type": "choice",
+      "q": "捕获异常时推荐？",
+      "options": [
+        "只捕获...",
+        "不捕获",
+        "按引用捕获",
+        "按值捕获大对象"
+      ]
+    },
+    {
+      "id": "c294",
+      "type": "choice",
+      "q": "异常离开函数时，局部对象会？",
+      "options": [
+        "被垃圾回收",
+        "按构造逆序析构",
+        "全部泄漏",
+        "永不析构"
+      ]
+    },
+    {
+      "id": "c295",
+      "type": "choice",
+      "q": "强异常保证是指？",
+      "options": [
+        "操作失败时对象保持原状态",
+        "一定不抛异常",
+        "自动重试",
+        "异常被忽略"
+      ]
+    },
+    {
+      "id": "c296",
+      "type": "choice",
+      "q": "constexpr 函数在 C++14 后可以？",
+      "options": [
+        "不能递归",
+        "只能返回字面量",
+        "包含局部变量和循环等",
+        "只能用于数组"
+      ]
+    },
+    {
+      "id": "c297",
+      "type": "choice",
+      "q": "const 与 constexpr 的区别是？",
+      "options": [
+        "constexpr 只能用于指针",
+        "constexpr 要求编译期可求值",
+        "const 更快",
+        "完全相同"
+      ]
+    },
+    {
+      "id": "c298",
+      "type": "choice",
+      "q": "if constexpr 的主要用途是？",
+      "options": [
+        "运行时条件",
+        "编译期分支",
+        "异常处理",
+        "循环"
+      ]
+    },
+    {
+      "id": "c299",
+      "type": "choice",
+      "q": "static_assert 用于？",
+      "options": [
+        "日志输出",
+        "编译期断言",
+        "运行时检查",
+        "内存分配"
+      ]
+    },
+    {
+      "id": "c300",
+      "type": "choice",
+      "q": "constexpr 变量通常存储在？",
+      "options": [
+        "编译期常量/只读区域（视上下文）",
+        "堆上",
+        "栈上动态分配",
+        "数据库中"
+      ]
     }
   ],
   "javascript": [
@@ -9037,6 +10687,556 @@
         "增加复杂度但收益不明确",
         "没有影响",
         "一定降低性能"
+      ]
+    },
+    {
+      "id": "js251",
+      "type": "choice",
+      "q": "JavaScript 中 Promise.then 回调通常属于？",
+      "options": [
+        "同步任务",
+        "微任务",
+        "宏任务",
+        "渲染任务"
+      ]
+    },
+    {
+      "id": "js252",
+      "type": "choice",
+      "q": "setTimeout 回调通常属于？",
+      "options": [
+        "微任务优先",
+        "同步任务",
+        "微任务",
+        "宏任务"
+      ]
+    },
+    {
+      "id": "js253",
+      "type": "choice",
+      "q": "事件循环在一轮中通常先执行？",
+      "options": [
+        "所有微任务再执行下一个宏任务",
+        "随机任务",
+        "只执行同步代码",
+        "所有宏任务再微任务"
+      ]
+    },
+    {
+      "id": "js254",
+      "type": "choice",
+      "q": "async 函数中 await 之后的代码通常？",
+      "options": [
+        "同步立即执行",
+        "永不执行",
+        "进入宏任务",
+        "作为微任务继续"
+      ]
+    },
+    {
+      "id": "js255",
+      "type": "choice",
+      "q": "微任务过多可能导致？",
+      "options": [
+        "自动并行",
+        "清空调用栈",
+        "阻塞渲染和后续宏任务",
+        "自动扩容"
+      ]
+    },
+    {
+      "id": "js256",
+      "type": "choice",
+      "q": "JavaScript 闭包捕获的是？",
+      "options": [
+        "词法作用域中的变量绑定",
+        "函数参数类型",
+        "变量值的快照",
+        "全局对象"
+      ]
+    },
+    {
+      "id": "js257",
+      "type": "choice",
+      "q": "var 在 for 循环中创建的闭包常见问题是？",
+      "options": [
+        "无法访问变量",
+        "每个闭包独立副本",
+        "自动加锁",
+        "多个闭包共享同一个变量"
+      ]
+    },
+    {
+      "id": "js258",
+      "type": "choice",
+      "q": "闭包可以用来实现？",
+      "options": [
+        "跨域请求",
+        "编译优化",
+        "私有状态",
+        "垃圾回收"
+      ]
+    },
+    {
+      "id": "js259",
+      "type": "choice",
+      "q": "闭包可能导致内存泄漏，因为？",
+      "options": [
+        "它复制全局变量",
+        "它自动创建定时器",
+        "它禁止 GC",
+        "它可能持有外部变量的引用"
+      ]
+    },
+    {
+      "id": "js260",
+      "type": "choice",
+      "q": "返回内部函数时，外部函数已经返回，内部函数仍能？",
+      "options": [
+        "访问外部函数作用域变量",
+        "自动重建作用域",
+        "读取磁盘",
+        "访问不存在的变量"
+      ]
+    },
+    {
+      "id": "js261",
+      "type": "choice",
+      "q": "JavaScript 对象属性查找会沿着？",
+      "options": [
+        "原型链向上查找",
+        "事件队列",
+        "数组索引",
+        "调用栈"
+      ]
+    },
+    {
+      "id": "js262",
+      "type": "choice",
+      "q": "函数的 prototype 属性主要用于？",
+      "options": [
+        "保存参数",
+        "构造函数创建实例时作为原型",
+        "保存返回值",
+        "保存函数名"
+      ]
+    },
+    {
+      "id": "js263",
+      "type": "choice",
+      "q": "Object.getPrototypeOf(obj) 返回？",
+      "options": [
+        "对象的原型",
+        "构造函数",
+        "属性数组",
+        "对象自身"
+      ]
+    },
+    {
+      "id": "js264",
+      "type": "choice",
+      "q": "class extends 在底层通常基于？",
+      "options": [
+        "原型继承",
+        "闭包",
+        "宏任务",
+        "复制构造函数"
+      ]
+    },
+    {
+      "id": "js265",
+      "type": "choice",
+      "q": "hasOwnProperty 用于判断？",
+      "options": [
+        "原型链上是否存在",
+        "属性是否可枚举",
+        "属性是否属于对象自身",
+        "属性是否为字符串"
+      ]
+    },
+    {
+      "id": "js266",
+      "type": "choice",
+      "q": "普通函数作为对象方法调用时，this 通常指向？",
+      "options": [
+        "全局对象",
+        "函数本身",
+        "调用它的对象",
+        "undefined 总是"
+      ]
+    },
+    {
+      "id": "js267",
+      "type": "choice",
+      "q": "箭头函数的 this 取决于？",
+      "options": [
+        "定义时外层作用域",
+        "调用方式",
+        "call 参数",
+        "new 绑定"
+      ]
+    },
+    {
+      "id": "js268",
+      "type": "choice",
+      "q": "单独调用普通函数（非严格模式）时 this 通常是？",
+      "options": [
+        "undefined",
+        "函数自身",
+        "null",
+        "全局对象"
+      ]
+    },
+    {
+      "id": "js269",
+      "type": "choice",
+      "q": "fn.call(obj) 的作用是？",
+      "options": [
+        "创建新函数",
+        "异步调用",
+        "复制 obj",
+        "把 this 绑定为 obj 并调用"
+      ]
+    },
+    {
+      "id": "js270",
+      "type": "choice",
+      "q": "new 调用构造函数时 this 指向？",
+      "options": [
+        "原型对象",
+        "新创建的实例",
+        "全局对象",
+        "构造函数本身"
+      ]
+    },
+    {
+      "id": "js271",
+      "type": "choice",
+      "q": "Promise.all 的行为是？",
+      "options": [
+        "等待全部完成并忽略失败",
+        "全部成功才成功，任一失败即失败",
+        "只返回第一个结果",
+        "第一个成功即成功"
+      ]
+    },
+    {
+      "id": "js272",
+      "type": "choice",
+      "q": "Promise.allSettled 的行为是？",
+      "options": [
+        "等待全部完成并返回每个结果状态",
+        "只返回成功值",
+        "任一失败即失败",
+        "第一个成功即返回"
+      ]
+    },
+    {
+      "id": "js273",
+      "type": "choice",
+      "q": "Promise.race 的行为是？",
+      "options": [
+        "只接受同步值",
+        "等待全部",
+        "返回数组",
+        "第一个 settled 的结果决定结果"
+      ]
+    },
+    {
+      "id": "js274",
+      "type": "choice",
+      "q": "Promise.any 的行为是？",
+      "options": [
+        "第一个 fulfilled 成功，全部 reject 才失败",
+        "等待全部",
+        "第一个 reject 即失败",
+        "返回所有值"
+      ]
+    },
+    {
+      "id": "js275",
+      "type": "choice",
+      "q": "Promise.all 返回结果的顺序通常？",
+      "options": [
+        "与输入 Promise 顺序一致",
+        "按长度排序",
+        "随机",
+        "按完成时间排序"
+      ]
+    },
+    {
+      "id": "js276",
+      "type": "choice",
+      "q": "ES Module 中导出默认值使用？",
+      "options": [
+        "module.exports",
+        "export =",
+        "exports.default",
+        "export default"
+      ]
+    },
+    {
+      "id": "js277",
+      "type": "choice",
+      "q": "import 语句通常必须位于？",
+      "options": [
+        "模块顶层",
+        "循环内",
+        "if 块内",
+        "函数内部任意位置"
+      ]
+    },
+    {
+      "id": "js278",
+      "type": "choice",
+      "q": "动态 import() 返回？",
+      "options": [
+        "undefined",
+        "Promise",
+        "字符串",
+        "模块对象本身"
+      ]
+    },
+    {
+      "id": "js279",
+      "type": "choice",
+      "q": "ES Module 的 import 绑定通常是？",
+      "options": [
+        "可重新赋值的副本",
+        "字符串",
+        "深拷贝",
+        "只读活绑定"
+      ]
+    },
+    {
+      "id": "js280",
+      "type": "choice",
+      "q": "在浏览器中使用 ES Module 通常需要？",
+      "options": [
+        "script type=\"module\"",
+        "link rel=module",
+        "style type=module",
+        "script type=\"text/javascript\""
+      ]
+    },
+    {
+      "id": "js281",
+      "type": "choice",
+      "q": "const [a,b] = [1,2] 中 b 是？",
+      "options": [
+        "2",
+        "undefined",
+        "数组",
+        "1"
+      ]
+    },
+    {
+      "id": "js282",
+      "type": "choice",
+      "q": "const {x: y} = {x:1} 中 y 是？",
+      "options": [
+        "x",
+        "undefined",
+        "1",
+        "对象"
+      ]
+    },
+    {
+      "id": "js283",
+      "type": "choice",
+      "q": "解构默认值何时生效？",
+      "options": [
+        "值为 null 时",
+        "总是",
+        "值为 0 时",
+        "对应值严格为 undefined 时"
+      ]
+    },
+    {
+      "id": "js284",
+      "type": "choice",
+      "q": "对象解构中的 ...rest 会？",
+      "options": [
+        "收集剩余属性",
+        "创建数组",
+        "删除属性",
+        "复制原型"
+      ]
+    },
+    {
+      "id": "js285",
+      "type": "choice",
+      "q": "嵌套解构 const {a:{b}} = obj 要求？",
+      "options": [
+        "a 必须是数字",
+        "obj.a 存在且可解构",
+        "b 必须是字符串",
+        "obj 必须是数组"
+      ]
+    },
+    {
+      "id": "js286",
+      "type": "choice",
+      "q": "obj?.a 在 obj 为 null/undefined 时返回？",
+      "options": [
+        "null",
+        "undefined",
+        "报错",
+        "0"
+      ]
+    },
+    {
+      "id": "js287",
+      "type": "choice",
+      "q": "a ?? b 在 a 为什么时返回 b？",
+      "options": [
+        "任何假值",
+        "null 或 undefined",
+        "0 或空字符串",
+        "只有 undefined"
+      ]
+    },
+    {
+      "id": "js288",
+      "type": "choice",
+      "q": "a || b 与 a ?? b 的关键区别是？",
+      "options": [
+        "?? 会替换 false",
+        "|| 会把 0、\"\" 等假值也替换",
+        "|| 只认 null",
+        "完全相同"
+      ]
+    },
+    {
+      "id": "js289",
+      "type": "choice",
+      "q": "obj?.fn?.() 的作用是？",
+      "options": [
+        "删除方法",
+        "安全调用可能不存在的方法",
+        "创建函数",
+        "同步阻塞"
+      ]
+    },
+    {
+      "id": "js290",
+      "type": "choice",
+      "q": "可选链可以用于赋值左侧吗？",
+      "options": [
+        "不可以",
+        "只能用于数组",
+        "可以任意赋值",
+        "只能用于数字"
+      ]
+    },
+    {
+      "id": "js291",
+      "type": "choice",
+      "q": "JavaScript Map 的 key 可以是？",
+      "options": [
+        "只能是 Symbol",
+        "只能是数字",
+        "只能是字符串",
+        "任意类型"
+      ]
+    },
+    {
+      "id": "js292",
+      "type": "choice",
+      "q": "Map 相比普通对象，直接获取元素个数使用？",
+      "options": [
+        "Object.length",
+        "map.length",
+        "map.size",
+        "map.count"
+      ]
+    },
+    {
+      "id": "js293",
+      "type": "choice",
+      "q": "普通对象的属性键通常会被转换为什么？",
+      "options": [
+        "布尔",
+        "数字",
+        "字符串或 Symbol",
+        "对象"
+      ]
+    },
+    {
+      "id": "js294",
+      "type": "choice",
+      "q": "Map 的迭代顺序通常是？",
+      "options": [
+        "哈希顺序",
+        "字母顺序",
+        "随机",
+        "插入顺序"
+      ]
+    },
+    {
+      "id": "js295",
+      "type": "choice",
+      "q": "WeakMap 的 key 必须是？",
+      "options": [
+        "字符串",
+        "任意值",
+        "对象",
+        "数字"
+      ]
+    },
+    {
+      "id": "js296",
+      "type": "choice",
+      "q": "async 函数总是返回？",
+      "options": [
+        "普通值",
+        "生成器",
+        "回调",
+        "Promise"
+      ]
+    },
+    {
+      "id": "js297",
+      "type": "choice",
+      "q": "await 一个 rejected Promise 会？",
+      "options": [
+        "抛出异常",
+        "自动重试",
+        "忽略",
+        "返回 undefined"
+      ]
+    },
+    {
+      "id": "js298",
+      "type": "choice",
+      "q": "在 async 函数中用 try/catch 可以捕获？",
+      "options": [
+        "await 的拒绝",
+        "所有同步异常和 await 拒绝",
+        "只能捕获语法错误",
+        "只能捕获同步"
+      ]
+    },
+    {
+      "id": "js299",
+      "type": "choice",
+      "q": "要并行等待多个独立 Promise，通常用？",
+      "options": [
+        "setTimeout",
+        "try/catch",
+        "Promise.all",
+        "for 循环逐个 await"
+      ]
+    },
+    {
+      "id": "js300",
+      "type": "choice",
+      "q": "await 放在普通函数中会？",
+      "options": [
+        "语法错误",
+        "返回 Promise",
+        "自动异步",
+        "阻塞线程"
       ]
     }
   ]

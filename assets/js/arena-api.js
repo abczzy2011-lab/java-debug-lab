@@ -136,6 +136,7 @@
     teamDraftSave(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/draft', { method: 'POST', body: payload }); }
     teamChat(id, since) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/chat?since=' + encodeURIComponent(since || 0)); }
     teamChatSend(id, payload) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/chat', { method: 'POST', body: payload, timeout: 12000 }); }
+    teamPresence(id, qIndex = 0) { return this.request('/api/team/match/' + encodeURIComponent(id) + '/presence?qIndex=' + encodeURIComponent(qIndex || 0), { timeout: 8000 }); }
     teamForfeit(id) { return this.request('/api/team/match/' + encodeURIComponent(id), { method: 'DELETE', timeout: 12000 }); }
 
     /* 反作弊监考 */

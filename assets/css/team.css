@@ -914,3 +914,52 @@
 .club-hero{background:linear-gradient(135deg,rgba(233,201,139,.09),rgba(110,247,223,.04) 46%,rgba(4,10,16,.78));box-shadow:0 18px 48px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035)}
 .club-monogram{box-shadow:inset 0 0 24px rgba(233,201,139,.08),0 0 30px rgba(233,201,139,.05)}
 @media (max-width:760px){.club-tier{display:inline-block;margin:0 0 0 4px}.club-rating{flex-wrap:wrap}.club-rating small{flex-basis:100%}}
+
+/* ---------- z206 teammate connectivity ---------- */
+.team-connectivity{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0;padding:9px 12px;border:1px solid rgba(110,247,223,.14);border-radius:12px;background:linear-gradient(100deg,rgba(110,247,223,.055),rgba(10,18,28,.38) 42%,rgba(233,201,139,.035));overflow:hidden}
+.team-connectivity::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--a-cyan),transparent);opacity:.5}
+.conn-link{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-width:118px}
+.conn-dot{width:7px;height:7px;border-radius:50%;background:var(--a-muted);box-shadow:0 0 0 rgba(0,0,0,0);transition:background .2s ease,box-shadow .2s ease}
+.conn-link b{display:block;font-family:var(--a-mono);font-size:8px;letter-spacing:.14em;color:var(--a-sub);font-weight:600}
+.conn-link span{display:block;font-family:var(--a-mono);font-size:8px;letter-spacing:.03em;color:var(--a-muted);margin-top:1px;white-space:nowrap}
+.conn-link.linked .conn-dot{background:var(--a-mint);box-shadow:0 0 10px rgba(184,255,122,.55)}
+.conn-link.linked b{color:var(--a-mint)}
+.conn-link.weak .conn-dot{background:var(--a-gold);box-shadow:0 0 10px rgba(233,201,139,.45)}
+.conn-link.weak b{color:var(--a-gold)}
+.conn-link.reconnecting .conn-dot,.conn-link.connecting .conn-dot{background:var(--a-gold);animation:connPulse 1.1s ease-in-out infinite}
+.conn-link.reconnecting b,.conn-link.connecting b{color:var(--a-gold)}
+.conn-link.lost .conn-dot{background:var(--a-red);box-shadow:0 0 10px rgba(255,107,122,.45)}
+.conn-link.lost b{color:var(--a-red)}
+@keyframes connPulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.conn-mates{display:flex;align-items:center;gap:5px;flex:1 1 180px;flex-wrap:wrap;min-width:0}
+.conn-placeholder{font-family:var(--a-mono);font-size:8px;color:var(--a-muted);letter-spacing:.06em}
+.conn-chip{display:flex;align-items:center;gap:6px;min-width:0;padding:3px 7px 3px 3px;border:1px solid rgba(126,226,215,.12);border-radius:999px;background:rgba(5,12,20,.5)}
+.conn-chip.is-me{border-color:rgba(110,247,223,.32);background:rgba(110,247,223,.06)}
+.conn-chip.is-offline{opacity:.62}
+.conn-chip.is-typing{border-color:rgba(233,201,139,.34);background:rgba(233,201,139,.06)}
+.conn-chip.is-bot{border-color:rgba(233,201,139,.14);opacity:.82}
+.conn-chip img{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.1);object-fit:cover;flex:0 0 auto}
+.conn-chip .cn-copy{display:flex;align-items:center;gap:5px;min-width:0}
+.conn-chip b{display:block;max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:600;color:var(--a-text)}
+.conn-chip em{display:block;font-style:normal;font-family:var(--a-mono);font-size:7px;letter-spacing:.06em;color:var(--a-muted);white-space:nowrap}
+.conn-chip .cn-dot{width:5px;height:5px;border-radius:50%;background:var(--a-muted);flex:0 0 auto}
+.conn-chip .cn-dot.online{background:var(--a-mint);box-shadow:0 0 7px rgba(184,255,122,.55)}
+.conn-chip .cn-dot.typing{background:var(--a-gold);box-shadow:0 0 8px rgba(233,201,139,.55)}
+.conn-chip .cn-dot.offline{background:var(--a-red);opacity:.7}
+.conn-chip .cn-dot.ai{background:var(--a-cyan);box-shadow:0 0 7px rgba(110,247,223,.4)}
+.conn-tools{display:flex;align-items:center;gap:7px;margin-left:auto;flex:0 0 auto}
+.conn-state{font-family:var(--a-mono);font-size:7px;letter-spacing:.07em;color:var(--a-muted);white-space:nowrap}
+.conn-state.warn{color:var(--a-gold)}
+.conn-state.bad{color:var(--a-red)}
+.conn-reconnect{appearance:none;border:1px solid rgba(126,226,215,.22);border-radius:6px;background:rgba(110,247,223,.07);color:var(--a-cyan);font-family:var(--a-mono);font-size:7.5px;letter-spacing:.08em;padding:5px 8px;cursor:pointer;min-height:26px;transition:background .18s ease,border-color .18s ease}
+.conn-reconnect:hover{background:rgba(110,247,223,.14);border-color:rgba(110,247,223,.4)}
+@media (max-width:760px){
+  .team-connectivity{gap:8px;padding:8px 9px;margin:9px 0}
+  .conn-link{min-width:96px}
+  .conn-link span{max-width:108px;overflow:hidden;text-overflow:ellipsis}
+  .conn-mates{flex-basis:100%;order:3}
+  .conn-tools{margin-left:0}
+  .conn-state{display:none}
+  .conn-chip b{max-width:88px}
+  .conn-chip{padding-right:6px}
+}
