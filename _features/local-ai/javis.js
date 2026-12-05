@@ -12,8 +12,9 @@ import { createAssistant, MODELS, DEFAULT_MODEL_KEY, recommendModelKey, MODEL_FI
 import { checkHealth, askCloud } from './src/cloud-client.js?v=20261122b';
 import { analyzeQuestion } from './src/query.js?v=20261123a';
 import { answerSiteQuestion } from './src/site-answer.js?v=20261122c';
-import { buildLocalMessages, trimHistory } from './src/tutor-prompt.js?v=20261122b';
+import { buildLocalMessages, trimHistory } from './src/tutor-prompt.js?v=20261205z175';
 import { compactAnswer } from './src/answer-format.js?v=20261122c';
+import { canonicalJavaConcept } from './src/concepts.js?v=20261205z175';
 
 window.__JAVIS_STAGE = 'imported';
 const CLOUD_BASE = (() => { try { return String(window.__JAVIS_CLOUD_BASE__ || ''); } catch { return ''; } })();
@@ -2107,6 +2108,8 @@ function conceptReply(question) {
   const n = normalizeText(question);
   if (/第[0-9一二两三四五六七八九十百千零]+课|这课|那课|这门|那门|本课|本节/.test(n)) return null;
   if (/代码|例子|示例|demo|实现|怎么写|报错|调试/i.test(n)) return null;
+  const core = canonicalJavaConcept(question);
+  if (core) return { text: core, meta: '本站概念 · 速答' };
   const cmp = compareParts(question);
   if (cmp.length >= 2) {
     const text = canonicalComparison(cmp);
