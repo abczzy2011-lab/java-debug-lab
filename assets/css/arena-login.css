@@ -116,3 +116,11 @@ body.login-page::after{
   .login-page .auth-terminal{padding-bottom:env(safe-area-inset-bottom,0px);}
 }
 .login-page .term-field input:focus{outline:none!important;}
+
+/* z218 · 24h session hint */
+.login-session-hint{
+  margin:10px 0 0;text-align:center;
+  font-family:var(--a-mono,ui-monospace,monospace);font-size:9px;letter-spacing:.1em;
+  color:rgba(160,185,205,.62);
+}
+html[data-theme="light"] .login-session-hint{color:#6D7A84}

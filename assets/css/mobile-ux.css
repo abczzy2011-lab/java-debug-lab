@@ -1,0 +1,427 @@
+/* z256 · mobile interaction layer
+ * Loaded after every page stylesheet so it can tune touch ergonomics
+ * without changing the desktop HUD layout.
+ */
+
+@media (max-width: 760px) {
+  :root {
+    --m-tap: 44px;
+    --m-input: 48px;
+    --m-safe-b: env(safe-area-inset-bottom, 0px);
+    --m-safe-t: env(safe-area-inset-top, 0px);
+    --m-focus-ring: 0 0 0 2px rgba(110, 247, 223, .28), 0 0 22px rgba(110, 247, 223, .12);
+  }
+
+  html {
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overscroll-behavior-x: none;
+  }
+
+
+  /* z213 · 顶栏横向滚动时用渐隐遮罩，避免半截按钮显得像被裁切 */
+  .top-nav {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  }
+
+  /* 44px tap surface: buttons, pills, icon controls and form fields. */
+  .btn,
+  .btn-sm,
+  .btn-md,
+  .btn-lg,
+  .nav-btn,
+  .icon-btn,
+  .modal-close,
+  .auth-tab,
+  .term-submit,
+  .auth-switch button,
+  .auth-guest .btn,
+  .user-chip,
+  .team-user-chip,
+  .season-pill,
+  .team-season-pill,
+  .sound-mini-card,
+  .sound-pack .btn,
+  .kill-thumb,
+  .team-lang-card,
+  .team-diff,
+  .team-chat-toggle,
+  .chat-close,
+  .chat-send,
+  .team-mobile-cta .btn,
+  .entry-skip,
+  .jv-orb-min,
+  .fx-top,
+  .round-pill,
+  .option,
+  .choice-card,
+  .difficulty-card,
+  .mode-card,
+  .match-kind-btn {
+    min-height: var(--m-tap);
+    box-sizing: border-box;
+  }
+
+  button,
+  .btn,
+  .nav-btn,
+  .icon-btn,
+  .modal-close,
+  .auth-tab,
+  .term-submit,
+  .kill-thumb,
+  .sound-mini-card,
+  .team-lang-card,
+  .team-diff,
+  .round-pill,
+  .team-chat-toggle,
+  .chat-close,
+  .chat-send {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn:not(:disabled):active,
+  .nav-btn:not(:disabled):active,
+  .icon-btn:not(:disabled):active,
+  .modal-close:not(:disabled):active,
+  .auth-tab:not(:disabled):active,
+  .term-submit:not(:disabled):active,
+  .sound-pack .btn:not(:disabled):active,
+  .team-mobile-cta .btn:not(:disabled):active,
+  button:not(:disabled):active {
+    filter: brightness(.9);
+    transition-duration: 60ms;
+  }
+
+  .btn-sm {
+    padding-inline: 12px;
+  }
+
+  .icon-btn,
+  .modal-close {
+    min-width: var(--m-tap);
+  }
+
+  .auth-slot .btn-sm {
+    min-height: var(--m-tap);
+  }
+
+  .user-chip {
+    padding: 5px 10px 5px 6px;
+  }
+
+  .user-chip .wallet-coin {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-family: var(--a-mono);
+    font-size: 10px;
+    color: var(--a-gold, #e9c98b);
+  }
+
+  .user-chip .wallet-coin img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .team-user-chip {
+    padding: 5px 12px 5px 5px;
+  }
+
+  /* Horizontal nav becomes a finger-scrollable rail with snap points. */
+  .top-nav {
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-inline: 3px 7px;
+    mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+  }
+
+  .top-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .top-nav .nav-btn {
+    scroll-snap-align: center;
+  }
+
+  .team-page .top-nav .nav-btn {
+    flex: 0 0 auto;
+    min-width: 68px;
+    padding-inline: 10px;
+  }
+
+  /* Form controls: 16px stops iOS focus zoom; 48px is comfortable for thumbs. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  select,
+  textarea {
+    min-height: var(--m-input);
+    font-size: 16px;
+    line-height: 1.35;
+    scroll-margin-block: 112px;
+  }
+
+  textarea {
+    min-height: 96px;
+  }
+
+  .auth-terminal .term-field input {
+    height: var(--m-input) !important;
+    padding-block: 10px !important;
+  }
+
+  .auth-terminal .term-submit {
+    height: 52px;
+    font-size: 11px;
+  }
+
+  .auth-terminal .modal-close,
+  .login-page #loginBack {
+    width: var(--m-tap);
+    height: var(--m-tap);
+    min-width: var(--m-tap);
+  }
+
+  .auth-terminal .auth-tabs {
+    gap: 8px;
+  }
+
+  .auth-terminal .auth-tab {
+    padding: 10px 12px 12px;
+    font-size: 10px;
+  }
+
+  .auth-terminal .auth-guest {
+    gap: 10px;
+  }
+
+  .auth-terminal .auth-guest .btn {
+    height: var(--m-tap);
+    padding-inline: 14px;
+  }
+
+  .auth-terminal .auth-switch button {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 4px;
+  }
+
+  .login-page .auth-terminal {
+    max-height: calc(100dvh - 4px);
+    padding-bottom: var(--m-safe-b);
+  }
+
+  .login-page .auth-terminal .modal-body {
+    padding-bottom: calc(18px + var(--m-safe-b));
+  }
+
+  /* Dialogue surfaces stay inside the visual viewport and scroll internally. */
+  .modal-backdrop {
+    padding-top: max(12px, var(--m-safe-t));
+    padding-bottom: max(12px, var(--m-safe-b));
+  }
+
+  .modal,
+  .modal-card,
+  .auth-terminal {
+    max-height: calc(100dvh - max(24px, var(--m-safe-t)) - var(--m-safe-b));
+  }
+
+  .modal-body,
+  .auth-terminal .modal-body,
+  .chat-log,
+  .board-table-wrap,
+  .code-side,
+  .code-scroll,
+  .target-panel pre,
+  .api-doc-body,
+  .lesson-body,
+  .doc-content {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Game controls: larger answer rows and a clear submit target. */
+  .options .option {
+    min-height: 56px;
+    padding-block: 14px;
+  }
+
+  .fill-wrap input {
+    min-height: 50px;
+  }
+
+  .fill-wrap .btn {
+    min-height: 50px;
+  }
+
+  .team-mobile-cta {
+    padding-bottom: calc(10px + var(--m-safe-b));
+  }
+
+  .team-chat-panel {
+    max-height: calc(100dvh - 70px);
+    padding-bottom: var(--m-safe-b);
+  }
+
+  .team-chat-panel .chat-log {
+    max-height: min(38dvh, 300px);
+  }
+
+  .chat-compose input,
+  #teamChatInput {
+    min-height: var(--m-tap);
+    font-size: 16px;
+  }
+
+  .chat-send,
+  .team-chat-toggle,
+  .chat-close {
+    width: var(--m-tap);
+    height: var(--m-tap);
+    min-width: var(--m-tap);
+  }
+
+  .entry-skip {
+    padding: 10px 0;
+    font-size: 10px;
+  }
+
+  .fx-top {
+    width: var(--m-tap);
+    height: var(--m-tap);
+  }
+
+  .jv-orb-min {
+    width: var(--m-tap);
+    height: var(--m-tap);
+  }
+
+  /* Page bottoms: keep the last real control close to the edge instead of
+     reserving a decorative blank band. Fixed bars opt in separately. */
+  body.arena-home-page main {
+    padding-bottom: calc(20px + var(--m-safe-b));
+  }
+
+  body.cards-page .cards-main {
+    padding-bottom: calc(20px + var(--m-safe-b));
+  }
+
+  .archive-main {
+    padding-bottom: calc(20px + var(--m-safe-b));
+  }
+
+  body.team-page:not(.team5-page) .team-main {
+    padding-bottom: calc(26px + var(--m-safe-b));
+  }
+
+  body.team-page.team-mobile-cta-open:not(.team5-page) .team-main {
+    padding-bottom: calc(112px + var(--m-safe-b));
+  }
+
+  body.team5-page .team-main {
+    min-height: calc(100vh - 124px);
+    min-height: calc(100svh - 124px);
+    padding-bottom: calc(24px + var(--m-safe-b));
+  }
+
+  /* Short empty states should breathe around the card, not leave a tail. */
+  body.team5-page #team5Guest.active,
+  body.team5-page #team5NoTeam.active {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  body.team5-page #team5Guest .team5-guest,
+  body.team5-page #team5NoTeam .team5-empty {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  /* Keep focus visible on touch after the tap highlight. */
+  .btn:focus-visible,
+  .nav-btn:focus-visible,
+  .icon-btn:focus-visible,
+  .modal-close:focus-visible,
+  .auth-tab:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid rgba(110, 247, 223, .72);
+    outline-offset: 2px;
+    box-shadow: var(--m-focus-ring);
+  }
+
+  /* Hover effects must not stick after a tap on touch screens. */
+  .btn:hover,
+  .nav-btn:hover,
+  .icon-btn:hover,
+  .modal-close:hover,
+  .sound-mini-card:hover,
+  .sound-pack:hover,
+  .kill-thumb:hover img,
+  .entry-card:hover,
+  .mode-card:hover,
+  .lang-tile:hover,
+  .team-lang-card:hover,
+  .team-diff:hover,
+  .option:hover {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 390px) {
+  :root {
+    --m-tap: 44px;
+  }
+
+  .topbar {
+    padding-inline: 10px;
+  }
+
+  .top-nav {
+    padding-inline: 2px 5px;
+  }
+
+  .team-page .top-nav .nav-btn {
+    min-width: 62px;
+    font-size: 10.5px;
+    padding-inline: 8px;
+  }
+
+  .auth-slot .btn-sm {
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+
+  .user-chip .wallet-coin {
+    font-size: 9px;
+  }
+
+  .login-page .auth-terminal .term-title-block h2 {
+    font-size: 21px;
+  }
+}
+
+@media (hover: none) {
+  .btn:hover,
+  .nav-btn:hover,
+  .icon-btn:hover,
+  .modal-close:hover,
+  .mode-card:hover,
+  .lang-tile:hover,
+  .sound-mini-card:hover,
+  .sound-pack:hover,
+  .team-lang-card:hover,
+  .team-diff:hover,
+  .option:hover {
+    transform: none !important;
+  }
+}

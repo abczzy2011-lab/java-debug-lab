@@ -1,0 +1,135 @@
+/* ============================================================
+   Java 练习改错网站 · 手机端外壳
+   z256：隐藏移动端占宽滚动条槽，避免明亮模式右侧露白；
+   全站深色画布、无横向溢出、刘海/底部安全区适配，
+   并配合 manifest 在“添加到主屏幕”后进入无浏览器边框的独立窗口。
+   ============================================================ */
+
+:root{
+  --mobile-canvas:#04070d;
+  --mobile-canvas-light:#f3f0e8;
+}
+
+/* 让浏览器在加载前就把画布涂成深色，避免首帧闪白/露白 */
+html{
+  background-color:var(--mobile-canvas);
+  color-scheme:dark;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+
+/* 站点已有的明亮模式不强行改色 */
+html[data-theme="light"],
+html.theme-light{
+  background-color:var(--mobile-canvas-light);
+  color-scheme:light;
+}
+
+html[data-theme="light"] body,
+html.theme-light body{
+  background-color:var(--mobile-canvas-light);
+}
+
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  background-color:var(--mobile-canvas);
+}
+
+/* 移动端：锁住横向溢出，避免任何装饰层把页面撑出白边 */
+@media (max-width:900px){
+  html,
+  body{
+    width:100%;
+    max-width:100%;
+    overflow-x:clip;
+    /* 移动浏览器不需要一条占宽的竖向滚动条；桌面窄窗口也不留白槽 */
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar{
+    width:0;
+    height:0;
+    display:none;
+  }
+
+  body{
+    min-height:100svh;
+    overscroll-behavior-y:none;
+  }
+
+  /* 全屏背景/光效层不允许产生横向滚动条 */
+  .arena-bg,
+  .team-bg,
+  .login-bg,
+  .aurora-bg,
+  .bg-grid,
+  .grid-bg,
+  .noise-layer{
+    max-width:100vw;
+    overflow:hidden;
+  }
+
+  /* 常见的页面容器允许收缩到 100% */
+  main,
+  .page,
+  .page-wrap,
+  .wrap,
+  .shell,
+  .container,
+  .content,
+  .board-page,
+  .profile-page,
+  .team-page,
+  .login-page,
+  .login-shell{
+    min-width:0;
+  }
+}
+
+/* 独立窗口（添加到主屏幕 / PWA）才启用安全区，普通浏览器内不额外加边 */
+@media (display-mode:standalone){
+  body{
+    box-sizing:border-box;
+    min-height:100svh;
+    padding-top:env(safe-area-inset-top);
+    padding-right:env(safe-area-inset-right);
+    padding-bottom:env(safe-area-inset-bottom);
+    padding-left:env(safe-area-inset-left);
+  }
+
+  /* sticky 顶栏滚动后也要避开刘海/状态栏 */
+  .topbar{
+    top:env(safe-area-inset-top);
+  }
+
+  /* 底部悬浮提示避开 Home 指示条 */
+  #toast-root{
+    bottom:calc(26px + env(safe-area-inset-bottom));
+  }
+}
+
+/* 登录页在移动端铺满视口；有安全区时由上面的 body padding 兜底 */
+@media (max-width:900px){
+  .login-page,
+  .login-shell{
+    min-height:100svh;
+  }
+}
+
+/* 极窄屏：避免任何最小宽度把页面顶出屏幕 */
+@media (max-width:390px){
+  img,
+  video,
+  canvas,
+  svg{
+    max-width:100%;
+  }
+
+  pre,
+  code{
+    overflow-wrap:anywhere;
+  }
+}

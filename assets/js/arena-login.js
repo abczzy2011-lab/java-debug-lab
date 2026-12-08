@@ -5,21 +5,69 @@
   'use strict';
 
   const DEFAULT_API = 'https://java-arena-api.abczzy2011.workers.dev';
+  const PAGES_HOST_RE = /(^|\.)pages\.dev$/i;
+  const CANONICAL_PAGES_ORIGIN = 'https://java-arena.pages.dev';
   const TOKEN_KEY = 'arena_token_v1';
+  const TOKEN_COOKIE = 'arena_session_v1';
+  const TOKEN_MAX_AGE = 86400; // 24h：登录后 24 小时内免重复登录
   const API_KEY = 'arena_api_base_v1';
+
+  function readSessionCookie() {
+    try {
+      const parts = String(document.cookie || '').split(';');
+      for (let i = 0; i < parts.length; i += 1) {
+        const item = parts[i].trim();
+        if (item.indexOf(TOKEN_COOKIE + '=') === 0) return decodeURIComponent(item.slice(TOKEN_COOKIE.length + 1));
+      }
+    } catch (e) {}
+    return '';
+  }
+  function writeSessionCookie(token) {
+    try {
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = TOKEN_COOKIE + '=' + encodeURIComponent(token) + '; Path=/; Max-Age=' + TOKEN_MAX_AGE + '; SameSite=Lax' + secure;
+    } catch (e) {}
+  }
+  function clearSessionCookie() {
+    try {
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = TOKEN_COOKIE + '=; Path=/; Max-Age=0; SameSite=Lax' + secure;
+    } catch (e) {}
+  }
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const USERNAME_RE = /^[\p{L}\p{N}_-]{2,64}$/u;
   const params = new URLSearchParams(location.search);
-  const apiParam = params.get('api');
-  const API_BASE = (apiParam || localStorage.getItem(API_KEY) || DEFAULT_API).replace(/\/+$/, '');
+  function sanitizeApiBase(raw) {
+    const value = String(raw || '').trim();
+    if (!value) return '';
+    if (PAGES_HOST_RE.test(location.hostname) && (value.includes('workers.dev') || PAGES_HOST_RE.test(value))) return '';
+    return value.replace(/\/+$/, '');
+  }
+  const apiParam = sanitizeApiBase(params.get('api'));
+  // Pages 同源 /api/* 由 functions/api 代理到 Worker，避免直连被污染的 *.workers.dev。
+  // 预览部署没有 Functions，统一回到正式 Pages 的同源 API。
+  const canonicalPagesBase = () => location.hostname === 'java-arena.pages.dev' ? location.origin : CANONICAL_PAGES_ORIGIN;
+  const defaultApi = PAGES_HOST_RE.test(location.hostname) ? canonicalPagesBase() : DEFAULT_API;
+  const storedApi = localStorage.getItem(API_KEY);
+  const API_BASE = (apiParam
+    || (PAGES_HOST_RE.test(location.hostname) && (!storedApi || storedApi.includes('workers.dev') || PAGES_HOST_RE.test(storedApi)) ? canonicalPagesBase() : storedApi)
+    || defaultApi).replace(/\/+$/, '');
+  let requestBase = API_BASE;
   if (apiParam) {
     try { localStorage.setItem(API_KEY, API_BASE); } catch (e) {}
   }
 
   const $ = (s) => document.querySelector(s);
-  const next = resolveNext(params.get('next'));
+  const next = canonicalTarget(resolveNext(params.get('next')));
   let mode = params.get('tab') === 'register' || location.hash === '#register' ? 'register' : 'login';
   let busy = false;
+
+  function canonicalTarget(path) {
+    if (PAGES_HOST_RE.test(location.hostname) && location.hostname !== 'java-arena.pages.dev') {
+      return CANONICAL_PAGES_ORIGIN + (path.charAt(0) === '/' ? path : '/' + path);
+    }
+    return path;
+  }
 
   function defaultNext() {
     const page = location.pathname.split('/').pop() || '';
@@ -33,7 +81,17 @@
       const url = new URL(raw, location.href);
       if (url.origin !== location.origin) return fallback;
       const path = url.pathname.replace(/\/+$/, '');
-      if (!path.endsWith('/arena') && !path.endsWith('/arena.html')) return fallback;
+      const allowedPaths = new Set([
+        '/arena', '/arena.html',
+        '/team', '/team.html',
+        '/team5', '/team5.html',
+        '/cards', '/cards.html',
+        '/cards-preview', '/cards-preview.html',
+        '/groups', '/groups.html',
+        '/chat', '/chat.html',
+        '/history', '/history.html'
+      ]);
+      if (!allowedPaths.has(path)) return fallback;
       return url.pathname + url.search + url.hash;
     } catch (e) {
       return fallback;
@@ -55,8 +113,8 @@
 
     if (title) title.textContent = reg ? '创建极光身份' : '身份核验';
     if (sub) sub.textContent = reg
-      ? '使用邮箱创建极光身份；账号只用于竞技匹配与战绩。'
-      : '输入邮箱与密码，验证极光身份；验证通过后进入竞技场。';
+      ? '邮箱 + 密码，创建竞技身份'
+      : '邮箱 / 用户名 + 密码';
     if (command) command.textContent = reg ? 'auth register --email' : 'auth login --email';
     if (nickname) nickname.style.display = reg ? '' : 'none';
     if (hint) hint.textContent = reg ? '注册邮箱不会公开展示；昵称可稍后修改' : '用于登录的邮箱；老账号可直接输入用户名';
@@ -121,13 +179,24 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 12000);
     try {
-      const res = await fetch(API_BASE + path, {
+      const init = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
         signal: controller.signal
-      });
-      const text = await res.text();
+      };
+      let res = await fetch(requestBase + path, init);
+      let text = await res.text();
+      // 页面或 localStorage 仍指向旧预览时，POST 会被静态托管 405；自动改走正式站。
+      if (res.status === 405 && PAGES_HOST_RE.test(location.hostname)) {
+        const canonical = canonicalPagesBase();
+        if (requestBase !== canonical) {
+          requestBase = canonical;
+          try { localStorage.setItem(API_KEY, canonical); } catch (e) {}
+          res = await fetch(canonical + path, init);
+          text = await res.text();
+        }
+      }
       let data = {};
       try { data = text ? JSON.parse(text) : {}; } catch (e) {}
       if (!res.ok) throw new Error(data.error || data.message || ('认证失败（HTTP ' + res.status + '）'));
@@ -205,6 +274,9 @@
       if (!data || !data.token) throw new Error('服务器没有返回登录凭证');
 
       try { localStorage.setItem(TOKEN_KEY, data.token); } catch (e) {}
+      writeSessionCookie(data.token);
+      // 登录结束只播一次身份核验过场；刷新、后退不会重播。
+      try { sessionStorage.setItem('arena_intro_pending_v1', '1'); } catch (e) {}
       try { sessionStorage.removeItem('arena_guest_v1'); } catch (e) {}
       if (data.user) {
         try { localStorage.setItem('arena_profile_v1', JSON.stringify(data.user)); } catch (e) {}
@@ -230,6 +302,62 @@
         btn.disabled = false;
         if (!btn.textContent || btn.textContent.indexOf('✓') === 0) btn.textContent = oldLabel;
       }
+    }
+  }
+
+  async function verifySession(token) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 7000);
+    try {
+      const res = await fetch(requestBase + '/api/me', {
+        headers: { 'Accept': 'application/json', 'Authorization': 'Bearer ' + token },
+        signal: controller.signal,
+        cache: 'no-store'
+      });
+      const text = await res.text();
+      let data = {};
+      try { data = text ? JSON.parse(text) : {}; } catch (e) {}
+      if (!res.ok) {
+        const err = new Error(data.error || data.message || ('HTTP ' + res.status));
+        err.status = res.status;
+        throw err;
+      }
+      return data.user || data.me || data;
+    } catch (err) {
+      if (err.name === 'AbortError') throw new Error('本机会话验证超时');
+      if (err instanceof TypeError) throw new Error('无法连接认证服务');
+      throw err;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function restoreSession(token) {
+    setOutput('', 'SESSION FOUND // 正在验证本机登录状态…');
+    const command = $('#authCommand');
+    if (command) command.textContent = 'auth --restore';
+    try {
+      const user = await verifySession(token);
+      try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+      writeSessionCookie(token);
+      const display = (user && (user.nickname || user.username)) || 'identity';
+      setOutput('ok', 'SESSION RESTORED // ' + display);
+      if (command) command.textContent = 'auth --session restored';
+      $('.auth-terminal')?.classList.add('is-granted');
+      await sleep(matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 460);
+      location.replace(next);
+      return true;
+    } catch (err) {
+      if (err.status === 401 || err.status === 403) {
+        try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+        clearSessionCookie();
+        setOutput('err', '本机登录已过期，请重新验证。');
+      } else {
+        setOutput('', '本机登录凭证仍在，网络恢复后可直接进入。');
+        showError(err.message || '本机会话验证失败');
+      }
+      setTimeout(() => $('#authUsername')?.focus({ preventScroll: true }), 140);
+      return false;
     }
   }
 
@@ -266,12 +394,15 @@
     });
 
     setMode(mode);
-    if (localStorage.getItem(TOKEN_KEY)) {
-      setOutput('', 'local session token present // re-authentication will replace this identity');
+    let existing = '';
+    try { existing = localStorage.getItem(TOKEN_KEY) || readSessionCookie() || ''; } catch (e) {}
+    if (existing && params.get('switch') !== '1') {
+      restoreSession(existing);
+    } else {
+      setTimeout(() => {
+        if (matchMedia('(pointer:fine)').matches) $('#authUsername')?.focus({ preventScroll: true });
+      }, 140);
     }
-    setTimeout(() => {
-      if (matchMedia('(pointer:fine)').matches) $('#authUsername')?.focus({ preventScroll: true });
-    }, 140);
   }
 
   init();

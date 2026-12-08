@@ -1,5 +1,5 @@
 /* Arena data — 题库、代码题、视觉常量
- * 版本：z209 · 2026-12-04
+ * 版本：z210 · 2026-12-04
  * 题库与代码题均在前端本地；对局双方用同一 seed 抽同一套题。
  */
 (function () {
@@ -30019,11 +30019,11 @@
 
   const SOUND_PACKS = [
     { id: 'default', name: '默认', en: 'Default', color: '#8BE9FD', desc: '干净的电子脉冲，第一套击杀音效。' },
-    { id: 'sovereign', name: '主权', en: 'Sovereign', color: '#E8C989', desc: '冰晶与圣殿钟声，冷静而锋利。' },
-    { id: 'forsaken', name: '遗落', en: 'Forsaken', color: '#B18CFF', desc: '暗紫回响，适合逆风翻盘。' },
-    { id: 'evori', name: '伊沃里梦翼', en: 'Evori Dreamwings', color: '#FF9BD2', desc: '梦翼振翅，轻盈的连杀节奏。' },
-    { id: 'champions', name: '冠军 2021', en: 'Champions 2021', color: '#F5D36B', desc: '冠军赛场的金色号角。' },
-    { id: 'gaia', name: "盖亚复仇", en: "Gaia's Vengeance", color: '#9CFF8A', desc: '森林与大地之力，厚重而回响。' }
+    { id: 'sovereign', name: '天界神兵', en: 'Sovereign', color: '#E8C989', desc: '冰晶与圣殿钟声，冷静而锋利。' },
+    { id: 'forsaken', name: '堕天遗武', en: 'Forsaken', color: '#B18CFF', desc: '暗紫回响，适合逆风翻盘。' },
+    { id: 'evori', name: '艾沃里梦之翼', en: 'Evori Dreamwings', color: '#FF9BD2', desc: '梦翼振翅，轻盈的连杀节奏。' },
+    { id: 'champions', name: '2021 全球冠军赛', en: 'Champions 2021', color: '#F5D36B', desc: '冠军赛场的金色号角。' },
+    { id: 'gaia', name: "盖亚的复仇", en: "Gaia's Vengeance", color: '#9CFF8A', desc: '森林与大地之力，厚重而回响。' }
   ];
 
   const AVATARS = Array.from({ length: 8 }, (_, i) => `aurora-${i + 1}`);

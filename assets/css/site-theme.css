@@ -1853,3 +1853,22 @@ html[data-theme="light"] .editor-wrap .code-input{color:#E6EDF3!important;-webki
   .py-topbar .py-back{padding:0 8px}
   .py-topbar .py-top-actions .py-btn{padding:0 6px}
 }
+
+/* z283 · 主题开关入场：让固定球与页面其他浮层同一节奏出现 */
+@keyframes siteThemeFabIn{
+  from{opacity:0;transform:translate3d(0,8px,0) scale(.9)}
+  to{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .site-theme-toggle.is-fab{animation:siteThemeFabIn .48s cubic-bezier(.22,1,.36,1) .28s backwards}
+}
+
+/* 主站首屏有常驻竞技场入口时，主题球跟随入口落在右上，避开学科卡内容 */
+@media (max-width:760px){
+  body:has(.arena-dock) .site-theme-toggle.is-fab{
+    top:calc(60px + env(safe-area-inset-top,0px));
+    right:max(12px,env(safe-area-inset-right,0px));
+    bottom:auto;left:auto;
+    width:38px;height:38px;min-height:38px;
+  }
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- mobile-shell:start -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="极光竞技场">
+    <meta name="application-name" content="极光竞技场">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/mobile-shell.css?v=20261205z256">
+    <!-- mobile-shell:end -->
+<meta name="theme-color" content="#04070D">
+<meta name="color-scheme" content="dark light">
+<title>组队聊天 · 群聊 | ARENA CHAT</title>
+<link rel="icon" type="image/png" href="./assets/icons/target.png">
+<script src="./assets/js/arena-theme.js?v=20261206z284"></script>
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261206z284">
+<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261204z218">
+<link rel="stylesheet" href="./assets/css/arena-smooth.css?v=20261204z218">
+<link rel="stylesheet" href="./assets/css/chat.css?v=20261206z285">
+<link rel="stylesheet" href="./assets/css/groups.css?v=20261205z250">
+<link rel="stylesheet" href="./assets/css/mobile-ux.css?v=20261205z256">
+<link rel="stylesheet" href="./assets/css/arena-nav.css?v=20261205z277">
+</head>
+<body class="chat-page groups-page">
+<div class="arena-bg" aria-hidden="true"><div class="aurora-beam beam-1"></div><div class="aurora-beam beam-2"></div><div class="aurora-beam beam-3"></div></div>
+<div class="arena-noise" aria-hidden="true"></div>
+
+<header class="topbar nav-aurora">
+  <a class="brand" href="./arena.html?v=20261205z243" aria-label="回到竞技场首页">
+    <div class="brand-mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2" opacity=".8"/><path d="M20 9 29.5 14.5v11L20 31l-9.5-5.5v-11L20 9Z" stroke="#E9C98B" stroke-width="1" opacity=".75"/><circle cx="20" cy="20" r="2.4" fill="#EAFFF9"/></svg></div>
+    <div class="brand-text"><b>ARENA</b><small>极光竞技场</small></div>
+  </a>
+  <a class="season-pill" href="./arena.html?v=20261205z243#board"><span class="dot"></span><span>S1 · 「极光」</span></a>
+  <nav class="top-nav nav-aurora" aria-label="主导航">
+    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261204z218"><span>学习页</span><em>JAVIS</em></a>
+    <a class="nav-btn" href="./arena.html?v=20261205z243">竞技场</a>
+    <a class="nav-btn" href="./team.html?v=20261205z243">2V2 团队战</a>
+    <a class="nav-btn" href="./team5.html?v=20261205z250">5V5 战队战</a>
+    <a class="nav-btn" href="./chat.html?v=20261205z243">聊天</a>
+    <a class="nav-btn active" href="./groups.html?v=20261205z250" aria-current="page">群聊</a>
+    <a class="nav-btn" href="./cards.html?v=20261205z260">卡面抽奖</a>
+    <a class="nav-btn" href="./arena.html?v=20261205z243#board">赛季天梯</a>
+    <a class="nav-btn" href="./history.html?v=20261205z243">赛季档案</a>
+  </nav>
+  <button class="icon-btn arena-theme-btn" id="arenaThemeToggle" type="button" aria-label="切换到浅色主题" aria-pressed="false"><span class="arena-theme-icon" aria-hidden="true"><svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.35 5.35l1.5 1.5M17.15 17.15l1.5 1.5M18.65 5.35l-1.5 1.5M6.85 17.15l-1.5 1.5"/></svg><svg class="ico-moon" viewBox="0 0 24 24"><path d="M20.2 14.3A8.45 8.45 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z"/><path d="M16.8 4.2v2.1M15.75 5.25h2.1"/></svg></span><span class="arena-theme-label sr-only">浅色</span></button>
+  <div class="auth-slot" id="groupAuthSlot" aria-live="polite">
+    <span class="auth-booting" role="status"><i></i>身份验证中…</span>
+  </div>
+</header>
+
+<main class="chat-main">
+  <section class="chat-guest glass" id="groupGuest" hidden>
+    <div class="chat-guest-mark" aria-hidden="true"><span class="guest-ring"></span><svg viewBox="0 0 48 48" fill="none"><path d="M8 15.5A6.5 6.5 0 0 1 14.5 9h19A6.5 6.5 0 0 1 40 15.5v13a6.5 6.5 0 0 1-6.5 6.5H24l-9 7v-7h-.5A6.5 6.5 0 0 1 8 28.5v-13Z" stroke="currentColor" stroke-width="1.4"/><circle cx="17" cy="21" r="1.7" fill="currentColor"/><circle cx="24" cy="21" r="1.7" fill="currentColor"/><circle cx="31" cy="21" r="1.7" fill="currentColor"/></svg></div>
+    <div class="eyebrow">GROUP CHANNEL / 组队聊天</div>
+    <h1><span class="grad">拉个群，开始聊。</span></h1>
+    <p>把好友拉进群，发文字和图片，约 5V5、聊战术都行。</p>
+    <div class="chat-guest-actions"><a class="btn btn-primary btn-md" href="./login.html?next=groups.html&v=20261205z250">登录并进入群聊 <span class="arw">→</span></a><a class="btn btn-ghost btn-md" href="./login.html?tab=register&next=groups.html&v=20261205z250">创建账号</a></div>
+  </section>
+
+  <div class="chat-shell glass" id="groupShell" hidden>
+    <aside class="chat-side" aria-label="群聊列表">
+      <div class="chat-side-head">
+        <div class="eyebrow">GROUP LINE / 群聊</div>
+        <div class="chat-title-row"><h1>群聊<span>.</span></h1><span class="chat-live"><i></i>LIVE</span></div>
+        <p>好友拉群 · 文字与图片</p>
+      </div>
+      <div class="chat-side-actions">
+        <button class="btn btn-primary btn-sm chat-add-btn" id="createGroupBtn" type="button"><span class="plus-mark">＋</span> 创建群聊</button>
+      </div>
+      <label class="chat-filter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.1 4.1"/></svg><input id="groupFilter" type="search" placeholder="搜索群聊" autocomplete="off" aria-label="搜索群聊"></label>
+      <div class="chat-list-head"><span>群聊</span><span id="groupCount">0</span></div>
+      <div class="thread-list" id="groupList" role="list" aria-live="polite"></div>
+      <div class="chat-side-foot">
+        <div class="chat-side-stat"><span>GROUPS</span><b id="groupCountFoot">0</b></div>
+        <div class="chat-side-stat"><span>UNREAD</span><b id="groupUnread">0</b></div>
+        <a class="chat-profile-link" href="./chat.html?v=20261205z243">私聊 <span>↗</span></a>
+      </div>
+    </aside>
+
+    <section class="chat-pane" id="groupPane" aria-label="群聊窗口">
+      <div class="chat-empty" id="groupEmpty">
+        <div class="chat-empty-visual" aria-hidden="true"><span class="ce-ring r1"></span><span class="ce-ring r2"></span><span class="ce-ring r3"></span><div class="ce-core"><svg viewBox="0 0 48 48" fill="none"><path d="M8 15.5A6.5 6.5 0 0 1 14.5 9h19A6.5 6.5 0 0 1 40 15.5v13a6.5 6.5 0 0 1-6.5 6.5H24l-9 7v-7h-.5A6.5 6.5 0 0 1 8 28.5v-13Z" stroke="currentColor" stroke-width="1.3"/><path d="M15 19h18M15 24h11" stroke="currentColor" stroke-width="1.2" opacity=".62"/><circle cx="36" cy="10" r="3" fill="currentColor"/></svg></div><span class="ce-tag ce-tag-a">SQUAD</span><span class="ce-tag ce-tag-b">5V5</span></div>
+        <div class="eyebrow">SQUAD CHANNEL / 组队频道</div>
+        <h2>拉一个群，<br><span class="grad">把战术说清楚。</span></h2>
+        <p>群聊支持文字与图片。把好友拉进来，约训练赛、分位置、复盘都更方便。</p>
+        <button class="btn btn-primary btn-md" id="emptyCreateGroup" type="button">创建第一个群聊 <span class="arw">→</span></button>
+      </div>
+
+      <div class="chat-active" id="groupActive" hidden>
+        <header class="chat-active-head">
+          <button class="chat-back" id="groupBack" type="button" aria-label="返回群聊列表"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+          <div class="group-avatar group-avatar-lg" id="groupAvatar" aria-hidden="true">G</div>
+          <div class="chat-peer-id"><h2 id="groupName">群聊</h2><span id="groupMeta">0 人 · 好友群</span></div>
+          <div class="chat-head-side"><button class="btn btn-ghost btn-sm" id="inviteBtn" type="button">邀请好友</button><span class="secure-pill"><i></i>GROUP</span></div>
+        </header>
+        <div class="chat-messages" id="groupMessageList" role="log" aria-live="polite" aria-label="群聊消息">
+          <div class="chat-day-divider"><span id="groupDayLabel">今天</span></div>
+          <div class="chat-thread-intro"><span class="cti-line"></span><p>群聊已建立。只有群成员能看见这里。</p><span class="cti-line"></span></div>
+          <div id="groupMessageRows"></div>
+        </div>
+        <div class="chat-composer" id="groupComposer">
+          <div class="image-preview" id="groupImagePreview" hidden><img id="groupPreviewImage" alt="待发送图片预览"><div class="image-preview-copy"><b>图片已就绪</b><span id="groupPreviewSize">发送前会自动压缩</span></div><button class="image-remove" id="groupRemoveImage" type="button" aria-label="移除图片">×</button></div>
+          <div class="composer-row">
+            <button class="chat-icon-btn" id="groupPickImage" type="button" aria-label="发送图片" title="发送图片"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m5.5 17 4.3-4.2a1.7 1.7 0 0 1 2.3 0l2.6 2.5 1.4-1.4a1.7 1.7 0 0 1 2.4 0l1.5 1.5"/></svg></button>
+            <textarea id="groupInput" rows="1" maxlength="500" placeholder="在群里说点什么…" aria-label="群聊消息"></textarea>
+            <button class="chat-send" id="groupSend" type="button" aria-label="发送消息"><span>发送</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 16-7-5.2 14-2.8-5.1L4 12Z"/><path d="m12 13.9 4-4.4"/></svg></button>
+          </div>
+          <div class="composer-hint"><span>Enter 发送 · Shift + Enter 换行</span><span>PNG / JPG / WebP · 自动压缩</span></div>
+          <input id="groupImageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="chat-modal" id="groupModal" hidden>
+  <div class="chat-modal-backdrop" data-close-group></div>
+  <section class="group-modal-panel" role="dialog" aria-modal="true" aria-labelledby="groupModalTitle">
+    <header class="group-modal-head"><div><div class="eyebrow">NEW SQUAD / 新群聊</div><h2 id="groupModalTitle">创建群聊<span>.</span></h2></div><button class="modal-close" id="groupModalClose" type="button" aria-label="关闭">×</button></header>
+    <div class="group-modal-body">
+      <label class="group-field"><span>群名</span><input id="groupNameInput" maxlength="24" placeholder="例如 极光 5V5 战术组" autocomplete="off"></label>
+      <div class="group-pick-head"><b>拉好友进群</b><span id="groupFriendCount">0 位好友</span></div>
+      <div class="group-friend-list" id="groupFriendList"><p class="friend-hint">正在读取好友…</p></div>
+      <div class="form-error" id="groupModalError" role="alert"></div>
+    </div>
+    <footer class="group-modal-foot"><span>群成员上限 20 人 · 只能邀请好友</span><button class="btn btn-primary btn-sm" id="groupCreateSubmit" type="button">创建群聊</button></footer>
+  </section>
+</div>
+
+<div class="chat-modal" id="inviteModal" hidden>
+  <div class="chat-modal-backdrop" data-close-invite></div>
+  <section class="group-modal-panel" role="dialog" aria-modal="true" aria-labelledby="inviteModalTitle">
+    <header class="group-modal-head"><div><div class="eyebrow">ADD MEMBERS / 邀请</div><h2 id="inviteModalTitle">邀请好友<span>.</span></h2></div><button class="modal-close" id="inviteModalClose" type="button" aria-label="关闭">×</button></header>
+    <div class="group-modal-body"><div class="group-pick-head"><b>可邀请的好友</b><span id="inviteFriendCount">0 位</span></div><div class="group-friend-list" id="inviteFriendList"><p class="friend-hint">正在读取好友…</p></div><div class="form-error" id="inviteModalError" role="alert"></div></div>
+    <footer class="group-modal-foot"><span>已经在群里的好友不会重复出现</span><button class="btn btn-primary btn-sm" id="inviteSubmit" type="button">拉进群</button></footer>
+  </section>
+</div>
+
+<div class="chat-lightbox" id="groupLightbox" hidden role="dialog" aria-modal="true" aria-label="图片预览"><button class="lightbox-close" id="groupLightboxClose" type="button" aria-label="关闭图片">×</button><img id="groupLightboxImage" alt="聊天图片"></div>
+<div class="chat-toast" id="groupToast" role="status" aria-live="polite"></div>
+
+<script>
+window.ARENA_API_BASE = /(^|\.)pages\.dev$/.test(location.hostname) ? location.origin : 'https://java-arena-api.abczzy2011.workers.dev';
+</script>
+<script src="./assets/js/arena-api.js?v=20261208z296"></script>
+<script src="./assets/js/groups-app.js?v=20261208z296"></script>
+<script src="./assets/js/arena-nav.js?v=20261205z278" defer></script>
+</body>
+</html>

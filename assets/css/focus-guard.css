@@ -1,9 +1,9 @@
 /* ============================================================
-   FOCUS GUARD · 竞技答题监考
+   OMNI SENTINEL · 竞技答题监考
    1V1 / 2V2 共用；深色冷调 HUD + 浅色主题覆盖
    ============================================================ */
 .fg-notice{
-  position:fixed;top:70px;left:50%;transform:translateX(-50%);
+  position:fixed;top:var(--fg-notice-top,70px);left:50%;transform:translateX(-50%);
   z-index:120;display:flex;align-items:center;gap:10px;
   width:max-content;max-width:calc(100vw - 32px);
   padding:10px 12px 10px 13px;border:1px solid rgba(110,247,223,.26);
@@ -143,7 +143,7 @@ html[data-theme="light"] .fg-action.final{color:#5e2a13;background:linear-gradie
 html[data-theme="light"] .fg-foot{color:#8d8175}
 
 @media (max-width:680px){
-  .fg-notice{top:64px;width:calc(100vw - 20px);max-width:none;padding:9px 10px}
+  .fg-notice{top:64px;left:calc(50% - 42px);width:calc(100vw - 96px);max-width:none;padding:9px 10px}
   .fg-notice-copy span{white-space:normal}
   .fg-overlay{padding:14px}
   .fg-panel{padding:22px 20px 19px;border-radius:20px}

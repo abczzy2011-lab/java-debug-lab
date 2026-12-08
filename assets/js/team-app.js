@@ -9,6 +9,8 @@
   const API = window.ArenaAPI;
   const AD = window.ArenaData;
   const FG = window.FocusGuard;
+  const humanRun = (task) => (window.HumanCheck && typeof window.HumanCheck.run === 'function')
+    ? window.HumanCheck.run(task) : task();
   const ROUND_SECONDS = 90;
   const TEAM_SIZE = 4;
   const RANKS = [
@@ -55,15 +57,17 @@
       poll: null, saveTimer: null, localTimer: null, retryTimer: null,
       lastRemote: 0, lastRemoteRev: 0, baseUpdatedAt: 0, baseRev: 0, baseCode: '', mergeBaseCode: '', pending: null, current: null,
       dirty: false, saving: false, saveAgain: false, polling: false, error: '', inflight: null,
+      longPollSupported: null,
       remoteAt: 0, remoteBy: '', remoteLine: 0, remoteActiveAt: 0, typingAt: 0, pollFail: 0,
       conflictOpen: false, choices: [], channel: null, loading: false, loadedTaskId: '',
     },
     chat: {
       poll: null, matchId: '', messages: [], latestId: 0, unread: 0, open: false,
       polling: false, sending: false, disabled: false, error: '',
+      longPollSupported: null, liveToken: 0, controller: null,
     },
     connectivity: {
-      poll: null, data: null, latency: null, error: '', failures: 0, polling: false,
+      poll: null, data: null, latency: null, latencySamples: [], error: '', failures: 0, polling: false,
       lastOkAt: 0, matchError: '', matchFailures: 0, lastMatchOkAt: 0, prevStatus: {},
     },
   };
@@ -73,6 +77,23 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  const PROFILE_CACHE_KEY = 'arena_profile_v1';
+  function readProfileCache() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(PROFILE_CACHE_KEY) || 'null');
+      if (parsed && (parsed.id === 'preview-user' || parsed.username === 'preview')) return null;
+      return parsed;
+    } catch (e) { return null; }
+  }
+  function writeProfileCache(user) {
+    try {
+      if (user) localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(user));
+      else localStorage.removeItem(PROFILE_CACHE_KEY);
+    } catch (e) {}
+  }
+  function authBootingMarkup() {
+    return '<span class="auth-booting" role="status"><i></i>身份验证中…</span>';
+  }
   function fmtClock(seconds) {
     const s = Math.max(0, Math.ceil(seconds));
     return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
@@ -80,11 +101,14 @@
   const ANSWER_STORE = 'courseReader.team.answered.v1';
   const DRAFT_STORE = 'courseReader.team.drafts.v1';
   const DRAFT_POLL_MS = 700;
-  const DRAFT_POLL_FAST = 420;
-  const DRAFT_POLL_IDLE = 1200;
+  const DRAFT_POLL_FAST = 220;
+  const DRAFT_POLL_IDLE = 800;
   const DRAFT_POLL_BG = 6000;
-  const DRAFT_SAVE_MS = 320;
-  const DRAFT_RETRY_MS = 2600;
+  const DRAFT_SAVE_MS = 90;
+  const DRAFT_RETRY_MS = 2000;
+  const DRAFT_WAIT_SECONDS = 1;
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, Math.max(0, ms)));
+  const CHAT_WAIT_SECONDS = 4;
   const MERGE = window.TeamDraftMerge || null;
   function readAnswered(matchId) {
     try {
@@ -254,9 +278,10 @@
     if (!slot) return;
     if (state.user) {
       const name = state.user.nickname || state.user.username || 'PLAYER';
-      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261204z209" title="打开 1V1 个人主页">'
+      slot.innerHTML = '<a class="team-user-chip" href="./arena.html?v=20261204z211" title="打开 1V1 个人主页">'
         + '<img src="' + esc(avatar(state.user)) + '" alt="">'
         + '<div><b>' + esc(name) + '</b><small>' + esc(rankOf(state.user.rating).current.name) + ' · READY</small></div></a>'
+        + '<span class="team-coin" data-coin-balance title="爪哇币余额"><img src="./assets/icons/javacoin.svg?v=20261204z219" alt=""><b data-coin-value>0</b></span>'
         + '<button class="btn btn-ghost btn-sm" id="teamLogoutBtn" type="button">退出</button>';
       const out = $('#teamLogoutBtn');
       if (out) out.addEventListener('click', async () => {
@@ -280,7 +305,9 @@
         }
         await API.logout();
         API.clearToken();
+        writeProfileCache(null);
         state.user = null;
+        if (window.ArenaEconomy) window.ArenaEconomy.bindUser(null);
         stopFriendPolling();
         stopClubPolling();
         closeFriends();
@@ -294,6 +321,9 @@
         renderSetup();
         toast('已退出账号');
       });
+    } else if (API.loggedIn) {
+      // Token exists but /api/me is still in flight: never flash “登录 / 注册”.
+      slot.innerHTML = authBootingMarkup();
     } else {
       slot.innerHTML = '<button class="btn btn-ghost btn-sm" id="teamLoginBtn" type="button">登录</button>'
         + '<button class="btn btn-primary btn-sm" id="teamRegisterBtn" type="button">注册</button>';
@@ -302,6 +332,7 @@
     renderRankLockup();
     renderFriendsEntry();
     renderClubsEntry();
+    if (window.ArenaEconomy) window.ArenaEconomy.render();
   }
   function bindAuthButtons() {
     const login = $('#teamLoginBtn');
@@ -426,6 +457,8 @@
         : await API.login(username, password);
       API.setToken(data.token);
       state.user = data.user;
+      writeProfileCache(state.user);
+      if (window.ArenaEconomy) window.ArenaEconomy.bindUser(state.user);
       closeAuth();
       renderAuthSlot();
       renderSetup();
@@ -460,6 +493,10 @@
     }
   }
 
+  function founderChip(u, extra) {
+    return window.ArenaFounder ? window.ArenaFounder.chip(u, extra) : '';
+  }
+
   /* ---------------- friends ---------------- */
   function friendUser(user) {
     return {
@@ -483,7 +520,7 @@
     const u = friendUser(user);
     return '<div class="friend-item' + (pending ? ' pending' : '') + '">'
       + '<img class="friend-avatar" src="' + esc(u.avatar) + '" alt="">'
-      + '<div class="friend-meta"><b>' + esc(u.name) + '</b><small>@' + esc(u.username)
+      + '<div class="friend-meta"><b>' + esc(u.name) + founderChip(u, 'sm') + '</b><small>@' + esc(u.username)
       + ' · RATING <span class="friend-rating">' + u.rating + '</span>' + (extraMeta || '') + '</small></div>'
       + '<div class="friend-actions">' + (actions || '') + '</div></div>';
   }
@@ -648,6 +685,7 @@
       if (e.status === 401) {
         state.user = null;
         API.clearToken();
+        if (window.ArenaEconomy) window.ArenaEconomy.bindUser(null);
         stopFriendPolling();
         closeFriends();
         renderAuthSlot();
@@ -875,6 +913,7 @@
       if (e.status === 401) {
         state.user = null;
         API.clearToken();
+        if (window.ArenaEconomy) window.ArenaEconomy.bindUser(null);
         stopClubPolling();
         closeClubs();
         renderAuthSlot();
@@ -926,10 +965,9 @@
     }
     return '';
   }
-  function clubPositionLabel(position) {
-    if (position === 'starter1') return '首发 1';
-    if (position === 'starter2') return '首发 2';
-    return '替补';
+  function clubSeatLabel(seat) {
+    const n = Number(seat || 0);
+    return n >= 1 && n <= 5 ? '第 ' + n + ' 位' : '待分配';
   }
   function renderClubPanel() {
     const box = $('#teamClubsBody');
@@ -941,19 +979,19 @@
     }
     if (!team) {
       box.innerHTML = '<div class="club-empty">'
-        + '<div class="club-empty-head"><div class="club-kicker">STUDIO / TWO STARTERS + SUBSTITUTES</div>'
-        + '<h3>把几个人，变成一支战队。</h3>'
-        + '<p>一支战队最多 6 人。队长可以自由分配一号首发、二号首发和替补；排位时由两名首发上场，其余成员在工作室等待轮换。</p></div>'
+        + '<div class="club-empty-head"><div class="club-kicker">STUDIO / FIVE SEATS · 5V5 READY</div>'
+        + '<h3>五个人，一支战队。</h3>'
+        + '<p>一支战队最多 5 人，每人一个固定座位。2V2 由一、二号位上场；5V5 五个座位全部出战。队长可以自由换位。</p></div>'
         + '<div class="club-empty-grid">'
         + '<form class="club-entry-card" id="clubCreateForm"><h4>创建战队</h4><p>给工作室一个名字和标签，生成邀请码。</p>'
         + '<div class="club-form-row"><label class="club-field"><span>战队名</span><input id="clubCreateName" maxlength="18" placeholder="例如 极光工作室" required></label>'
         + '<label class="club-field"><span>标签</span><input id="clubCreateTag" maxlength="6" placeholder="极光" required></label></div>'
         + '<label class="club-field"><span>一句话公告</span><input id="clubCreateMotto" maxlength="48" placeholder="一起把代码写出来"></label>'
         + '<button class="btn btn-primary" type="submit">创建并进入工作室</button></form>'
-        + '<form class="club-entry-card" id="clubJoinForm"><h4>加入战队</h4><p>输入队长分享的 6 位邀请码。加入后默认成为二号首发，满员则进入替补席。</p>'
+        + '<form class="club-entry-card" id="clubJoinForm"><h4>加入战队</h4><p>输入队长分享的 6 位邀请码。加入后自动分配空位，满 5 人截止。</p>'
         + '<label class="club-field"><span>战队邀请码</span><input id="clubJoinCode" maxlength="6" placeholder="6 位字母 / 数字" style="text-transform:uppercase;letter-spacing:.2em" required></label>'
         + '<button class="btn btn-ghost" type="submit">用邀请码加入</button></form>'
-        + '</div><div class="club-note">战队排位是 2V2：两名首发上场，6 秒内没有另一支战队应战，AI 补位。战队 rating 独立计算，跨赛季长期保留。</div></div>';
+        + '</div><div class="club-note">战队支持 2V2 与 5V5：2V2 由一、二号位上场；5V5 五个座位全部出战。6 秒内没有另一支战队应战，AI 补位。战队 rating 独立计算，跨赛季长期保留。</div></div>';
       return;
     }
     const t = team;
@@ -962,22 +1000,22 @@
     const memberRows = members.map(item => {
       const u = item.user || {};
       const isMe = u.id === (state.user && state.user.id);
-      const isStarter = item.position === 'starter1' || item.position === 'starter2';
+      const seat = Number(item.seat || 0);
+      const isStarter = seat === 1 || seat === 2;
       const controls = t.canManage
         ? '<div class="club-member-actions">'
-          + ['starter1', 'starter2', 'sub'].map(pos => '<button class="btn btn-ghost btn-sm ' + (item.position === pos ? 'active' : '') + '" type="button" data-club-action="position" data-user-id="' + esc(u.id) + '" data-position="' + pos + '">' + clubPositionLabel(pos) + '</button>').join('')
+          + [1, 2, 3, 4, 5].map(n => '<button class="btn btn-ghost btn-sm ' + (seat === n ? 'active' : '') + '" type="button" data-club-action="seat" data-user-id="' + esc(u.id) + '" data-seat="' + n + '">' + n + ' 号位</button>').join('')
           + (isMe ? '' : '<button class="btn btn-ghost btn-sm danger" type="button" data-club-action="kick" data-user-id="' + esc(u.id) + '">移出</button>')
           + '</div>'
         : '';
       return '<div class="club-member ' + (isStarter ? 'starter' : 'sub') + '">'
         + '<img src="' + esc(avatar(u)) + '" alt="">'
-        + '<div class="club-member-meta"><b>' + esc(u.nickname || u.username || 'PLAYER') + (isMe ? ' · 你' : '') + '</b>'
+        + '<div class="club-member-meta"><b>' + esc(u.nickname || u.username || 'PLAYER') + (isMe ? ' · 你' : '') + founderChip(u, 'sm') + '</b>'
         + '<small>@' + esc(u.username || '') + ' · ' + (item.role === 'owner' ? 'OWNER' : 'MEMBER') + ' · ' + esc(rankOf(u.rating).current.name) + ' · R ' + Number(u.rating || 1000) + '</small></div>'
-        + '<span class="club-member-pos">' + clubPositionLabel(item.position) + '</span>'
+        + '<span class="club-member-pos">' + clubSeatLabel(seat) + '</span>'
         + controls + '</div>';
     }).join('');
-    const starter1 = starter.starter1 ? (starter.starter1.nickname || starter.starter1.username) : '待分配';
-    const starter2 = starter.starter2 ? (starter.starter2.nickname || starter.starter2.username) : '待分配';
+    const seatNames = (starter.starters || [starter.starter1, starter.starter2]).map((u, i) => u ? (u.nickname || u.username) : '第 ' + (i + 1) + ' 位待分配');
     const queueText = clubQueueStatusText(t);
     const queued = Boolean(t.queue || state.clubs.ticketId);
     const config = state.clubs.config;
@@ -995,9 +1033,9 @@
       + (t.canManage ? '<button class="btn btn-ghost btn-sm" type="button" data-club-action="rotate-code">换一个</button>' : '')
       + (t.isOwner ? '<button class="btn btn-ghost btn-sm danger" type="button" data-club-action="disband">解散战队</button>' : '<button class="btn btn-ghost btn-sm danger" type="button" data-club-action="leave">退出战队</button>')
       + '</div>'
-      + '<div class="club-layout"><section class="club-panel"><div class="club-panel-head"><b>工作室名册</b><span>2 STARTERS + SUBS</span></div>'
-      + '<div class="club-lineup-banner">首发阵容：<b>' + esc(starter1) + '</b> + <b>' + esc(starter2) + '</b>'
-      + (starter.complete ? ' · 已就位' : ' · 还需要一名首发') + '</div>'
+      + '<div class="club-layout"><section class="club-panel"><div class="club-panel-head"><b>工作室名册</b><span>FIVE SEATS · 5V5</span></div>'
+      + '<div class="club-lineup-banner">战队阵容：<b>' + seatNames.map(esc).join('</b> · <b>') + '</b>'
+      + (starter.complete5 ? ' · 五人已就位' : ' · 还差 ' + (5 - seatNames.filter(n => !/待分配/.test(n)).length) + ' 人') + '</div>'
       + '<div class="club-member-list">' + (memberRows || '<div class="club-ladder-empty">还没有成员。</div>') + '</div></section>'
       + '<aside class="club-side"><div class="club-queue-card"><h4>战队排位</h4><p>两名首发进入 2V2。等待 6 秒仍没有另一支战队，AI 补位。换人会取消等待中的排位。</p>'
       + '<div class="club-config"><label class="club-field wide"><span>语言</span><select id="clubLanguage">' + langOptions + '</select></label>'
@@ -1051,7 +1089,7 @@
     if (!t.lineup || !t.lineup.complete) { toast('先把两名首发安排好'); return; }
     const cfg = state.clubs.config;
     try {
-      const data = await API.clubQueue(cfg.language, cfg.mode, cfg.difficulty);
+      const data = await humanRun(() => API.clubQueue(cfg.language, cfg.mode, cfg.difficulty));
       if (data.matchId) {
         state.clubs.lastEnteredMatchId = data.matchId;
         await enterClubMatch(data.matchId, '战队排位已开局');
@@ -1117,11 +1155,11 @@
         state.clubs.data = data.team;
         renderClubPanel();
         toast('邀请码已更新');
-      } else if (action === 'position') {
-        const data = await API.clubSetPosition(trigger.dataset.userId, trigger.dataset.position);
+      } else if (action === 'seat') {
+        const data = await API.clubSetSeat(trigger.dataset.userId, Number(trigger.dataset.seat));
         state.clubs.data = data.team;
         renderClubPanel();
-        toast('位置已调整');
+        toast('座位已调整');
       } else if (action === 'kick') {
         const data = await API.clubKick(trigger.dataset.userId);
         state.clubs.data = data.team;
@@ -1217,7 +1255,7 @@
     renderPreview();
     const note = $('#teamPreviewNote');
     if (note) note.textContent = state.user
-      ? '你已登录。开始匹配后，队友与对手会按加入顺序分配；人数不足 6 秒后 AI 补位（仅占位，不输出）。'
+      ? '你已登录。开始匹配后，队友与对手会按加入顺序分配；人数不足 6 秒后 AI 补位；AI 会逐题作答、提交并计入团队分。'
       : '登录后开始匹配，队友可能是真人，也可能是 AI。';
     updateStartLabel();
     syncMobileCta();
@@ -1273,7 +1311,7 @@
     renderQueueSlots(1);
     updateQueueUI();
     try {
-      const data = await API.teamQueue(state.setup.language, state.setup.mode, state.setup.difficulty);
+      const data = await humanRun(() => API.teamQueue(state.setup.language, state.setup.mode, state.setup.difficulty));
       if (data.match) { enterMatch(data.match); return; }
       state.queue.ticketId = data.ticketId;
       state.queue.players = Number(data.players || 1);
@@ -1449,6 +1487,7 @@
     state.draft.remoteActiveAt = 0;
     state.draft.typingAt = 0;
     state.draft.pollFail = 0;
+    state.draft.longPollSupported = null;
     state.draft.conflictOpen = false;
     state.draft.choices = [];
     state.draft.inflight = null;
@@ -1467,7 +1506,7 @@
     startFocusGuard(match);
     startConnectivity(match);
     if (match.aiFill && Number(match.createdAt || 0) && Date.now() - Number(match.createdAt || 0) < 15000) {
-      setTimeout(() => toast('AI 已补位 · 仅占位，不输出'), 350);
+      setTimeout(() => toast('AI 已补位 · 会逐题作答并计入团队分'), 350);
     }
     if (match.status === 'finished') showResult();
   }
@@ -1624,6 +1663,7 @@
       state.game.taskId = task.id;
       state.game.task = task;
       state.game.code = task.starter || '';
+      if (window.AnswerProof) window.AnswerProof.reset();
       state.game.locked = false;
       state.game.submitting = false;
       state.game.lastScore = 0;
@@ -1647,6 +1687,7 @@
       state.draft.remoteActiveAt = 0;
       state.draft.typingAt = 0;
       state.draft.pollFail = 0;
+      state.draft.longPollSupported = null;
       state.draft.conflictOpen = false;
       state.draft.choices = [];
       state.draft.loadedTaskId = '';
@@ -1687,10 +1728,12 @@
     const mine = Number(team.team) === Number(match.myTeam);
     const players = (team.players || []).map(p => {
       const isMe = p.profile && p.profile.id === (state.user && state.user.id);
-      const mateBot = p.isBot && mine;
-      const points = match.mode === 'coop'
-        ? (mateBot ? '旁观' : Number(p.score || 0) + ' pts')
-        : (mateBot ? '0 pts' : Number(p.score || 0) + ' pts');
+      // AI 队友和真人一样显示实际得分；作答中显示进度，完成后显示最终 pts。
+      const total = Math.max(1, Number(match.questionCount || 3));
+      const pts = Number(p.score || 0);
+      const points = p.isBot
+        ? (p.done ? pts + ' pts' : Math.max(0, Math.min(total, Number(p.answered || 0))) + '/' + total + ' · ' + pts + 'p')
+        : pts + ' pts';
       return '<div class="sb-player ' + (isMe ? 'is-me ' : '') + (p.isBot ? 'is-bot' : '') + '">'
         + '<img src="' + esc(avatar(p.profile)) + '" alt="">'
         + '<div><b>' + esc((p.profile && (p.profile.nickname || p.profile.username)) || 'PLAYER') + '</b><span class="sb-pts">' + points + '</span></div>'
@@ -1716,14 +1759,18 @@
   }
   function connectivityPlayers(match) {
     const c = state.connectivity;
-    if (c.data) {
-      const me = c.data.me ? Object.assign({}, c.data.me, { online: true, status: 'online' }) : null;
-      const mates = (c.data.teammates || []).slice();
-      return me ? [me].concat(mates) : mates;
-    }
     const team = match && Array.isArray(match.teams)
       ? match.teams.find(t => Number(t.team) === Number(match.myTeam))
       : null;
+    const latestBySlot = new Map(((team && team.players) || []).map(p => [Number(p.slot), p]));
+    if (c.data) {
+      const me = c.data.me ? Object.assign({}, c.data.me, { online: true, status: 'online' }) : null;
+      const mates = (c.data.teammates || []).slice();
+      return (me ? [me] : []).concat(mates).map(p => {
+        const latest = latestBySlot.get(Number(p.slot)) || {};
+        return Object.assign({}, latest, p, { profile: p.profile || latest.profile || {} });
+      });
+    }
     return ((team && team.players) || []).map(p => Object.assign({}, p, {
       profile: p.profile || {}, isBot: Boolean(p.isBot),
       online: Boolean(p.isBot), status: p.isBot ? 'ai' : 'unknown',
@@ -1751,22 +1798,26 @@
     const syncClass = errors.length ? 'bad' : (multiClient ? 'bad' : (state.draft.dirty ? 'warn' : ''));
     const lost = Number(c.failures || 0) >= 2 || Number(c.matchFailures || 0) >= 2;
     const reconnecting = (Boolean(c.error) || Boolean(c.matchError)) && !lost;
-    const cls = lost ? 'lost' : reconnecting ? 'reconnecting' : !hasData ? 'connecting' : (Number(c.latency) > 2500 ? 'weak' : 'linked');
+    const latency = Number(c.latency);
+    const hasLatency = Number.isFinite(latency) && latency > 0;
+    const weak = hasLatency && latency > 2500;
+    const cls = lost ? 'lost' : reconnecting ? 'reconnecting' : !hasData ? 'connecting' : (weak ? 'weak' : 'linked');
     const linkText = lost ? '链路丢失 · 自动重试' : reconnecting ? ('重连中 · 第 ' + Math.max(Number(c.failures || 1), Number(c.matchFailures || 1)) + ' 次') : !hasData
-      ? '正在握手…' : (Number(c.latency) > 2500 ? '弱网 · ' + Number(c.latency) + 'ms' : '已连接 · ' + Number(c.latency) + 'ms');
+      ? '正在握手…' : (weak ? '弱网 · ' + latency + 'ms' : hasLatency ? '已连接 · ' + latency + 'ms' : '已连接');
     const players = connectivityPlayers(match);
     const humans = players.filter(p => !p.isBot);
     const online = humans.filter(p => p.online);
     const chips = players.map(p => {
       const isMe = p.profile && String(p.profile.id) === String(state.user && state.user.id);
       const isBot = Boolean(p.isBot);
+      const botDone = isBot && Boolean(p.done);
       const typing = !isBot && p.draftActiveMsAgo != null && Number(p.draftActiveMsAgo) < 8000;
       const onlineNow = isMe ? true : Boolean(p.online);
-      const dot = isBot ? 'ai' : typing ? 'typing' : onlineNow ? 'online' : 'offline';
-      let meta = isBot ? 'AI 作答中' : typing ? '输入中' : onlineNow ? '在线' : (p.lastSeenMsAgo != null ? '离线 ' + agoLabel(p.lastSeenMsAgo) : '未连接');
+      const dot = isBot ? (botDone ? 'online' : 'ai') : typing ? 'typing' : onlineNow ? 'online' : 'offline';
+      let meta = isBot ? (botDone ? 'AI 完成' : 'AI 作答中') : typing ? '输入中' : onlineNow ? '在线' : (p.lastSeenMsAgo != null ? '离线 ' + agoLabel(p.lastSeenMsAgo) : '未连接');
       if (isMe) meta = '你 · ' + (typing ? '输入中' : '在线');
       const nick = (p.profile && (p.profile.nickname || p.profile.username)) || (isMe ? '你' : '队友');
-      return '<span class="conn-chip ' + (isMe ? 'is-me ' : '') + (isBot ? 'is-bot ' : '') + (!onlineNow && !isBot ? 'is-offline ' : '') + (typing ? 'is-typing' : '') + '" title="' + esc(nick + ' · ' + meta) + '">'
+      return '<span class="conn-chip ' + (isMe ? 'is-me ' : '') + (isBot ? 'is-bot ' : '') + (botDone ? 'is-bot-done ' : '') + (!onlineNow && !isBot ? 'is-offline ' : '') + (typing ? 'is-typing' : '') + '" title="' + esc(nick + ' · ' + meta) + '">'
         + '<img src="' + esc(avatar(p.profile || {})) + '" alt="">'
         + '<span class="cn-dot ' + dot + '"></span>'
         + '<span class="cn-copy"><b>' + esc(nick) + '</b><em>' + esc(meta) + '</em></span></span>';
@@ -1808,7 +1859,9 @@
       });
       c.prevStatus = nextStatus;
       c.data = data || null;
-      c.latency = Math.max(0, Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - started));
+      const measured = Math.max(0, Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - started));
+      c.latencySamples = (c.latencySamples || []).concat(measured).slice(-5);
+      c.latency = c.latencySamples.length >= 3 ? Math.min.apply(null, c.latencySamples) : null;
       c.error = '';
       c.failures = 0;
       c.lastOkAt = Date.now();
@@ -1826,7 +1879,7 @@
   function startConnectivity(match) {
     stopConnectivity();
     state.connectivity = {
-      poll: null, data: null, latency: null, error: '', failures: 0, polling: false, lastOkAt: 0,
+      poll: null, data: null, latency: null, latencySamples: [], error: '', failures: 0, polling: false, lastOkAt: 0,
       matchError: '', matchFailures: 0, lastMatchOkAt: 0, prevStatus: {},
     };
     if (!match) return;
@@ -1840,20 +1893,23 @@
     if (!box) return;
     const team = match.teams.find(t => Number(t.team) === Number(match.myTeam));
     if (!team) { box.innerHTML = ''; return; }
+    const total = Math.max(1, Number(match.questionCount || 3));
     box.innerHTML = (team.players || []).map(p => {
       const isMe = p.profile && p.profile.id === (state.user && state.user.id);
       const pts = Number(p.score || 0);
+      const answered = Math.max(0, Math.min(total, Number(p.answered || 0)));
+      const botStatus = (p.done ? 'AI 完成' : 'AI 作答中') + ' · ' + answered + '/' + total + ' · ' + pts + 'p';
       const mateHot = Date.now() - Number(state.draft.remoteAt || 0) < 9000;
       const coopStatus = p.isBot
-        ? (p.done ? 'AI 已完成 · ' + pts + ' pts' : 'AI 作答中 · ' + pts + ' pts')
+        ? botStatus
         : (team.done ? '团队完成' : (isMe
           ? (state.draft.saving ? '保存中…' : state.draft.dirty ? '编辑中 · 待同步' : '草稿已同步')
           : (mateHot ? '编辑中 · 刚刚' : '共享草稿')));
       const status = match.mode === 'coop'
         ? coopStatus
-        : (p.isBot ? (p.done ? 'AI 已完成 · ' + pts + ' pts' : 'AI 作答中 · ' + pts + ' pts') : (p.done ? '已完成 · ' + pts + ' pts' : '作答中 · ' + pts + ' pts'));
+        : (p.isBot ? botStatus : (p.done ? '完成' : '作答中') + ' · ' + answered + '/' + total + ' · ' + pts + 'p');
       const rowDone = Boolean(p.done);
-      return '<div class="roster-line ' + (rowDone ? 'done ' : '') + (isMe ? 'me' : '') + '">'
+      return '<div class="roster-line ' + (rowDone ? 'done ' : '') + (isMe ? 'me ' : '') + (p.isBot ? 'is-bot' : '') + '">'
         + '<span class="rl-dot"></span><b>' + esc((p.profile && (p.profile.nickname || p.profile.username)) || 'PLAYER') + '</b>'
         + '<span>' + esc(status) + '</span></div>';
     }).join('');
@@ -1928,6 +1984,9 @@
     }
     const mate = (match.teams.find(t => Number(t.team) === Number(match.myTeam)) || {}).players || [];
     const hasBot = mate.some(p => p.isBot);
+    const botMate = mate.find(p => p.isBot) || null;
+    const botDone = Boolean(botMate && botMate.done);
+    const botPts = Number((botMate && botMate.score) || 0);
     const pending = state.draft.pending && typeof state.draft.pending === 'object' ? state.draft.pending : null;
     const mateHot = Date.now() - Number(state.draft.remoteAt || 0) < 9000;
     const mateLine = Number(state.draft.remoteLine || 0);
@@ -1967,8 +2026,10 @@
       sub = esc(state.draft.error) + ' · 会自动重试';
       actions = action('pull', '重试');
     } else if (hasBot) {
-      title = 'AI 队友作答中';
-      sub = 'AI 会独立写代码、提交并计入团队分 · 共享草稿由你与队友同步';
+      title = botDone ? 'AI 队友已完成' : 'AI 队友作答中';
+      sub = botDone
+        ? '已贡献 ' + botPts + ' pts · 不会覆盖共享草稿'
+        : 'AI 会独立写代码、提交并计入团队分 · 共享草稿由你与队友同步';
       actions = action('pull', '同步');
     } else if (state.draft.dirty) {
       title = '共享草稿 · 修改待保存';
@@ -2209,7 +2270,8 @@
           qid: g.task.id,
           issueId: g.issueId,
           code: ed.value,
-          timeout: Boolean(auto)
+          timeout: Boolean(auto),
+          proof: window.AnswerProof ? window.AnswerProof.snapshot() : null
         };
         if (m.mode === 'coop') {
           payload.team = Number(m.myTeam);
@@ -2224,7 +2286,7 @@
         const code = (err && err.data && err.data.code) || (err && err.code);
         const retryMs = Number(err && err.data && err.data.retryAfterMs);
         if (code === 'ANSWER_TOO_FAST' && attempt === 0) {
-          await sleep(Math.max(80, Math.min(700, retryMs || 600)));
+          await sleep(Math.max(80, Math.min(1000, retryMs || 900)));
           continue;
         }
         if (code === 'QUESTION_NOT_ISSUED' && attempt === 0) {
@@ -2244,8 +2306,21 @@
       setEditorEnabled(true);
       updateSubmitLabels();
       if (out) {
+        const errCode = String((error && (error.code || (error.data && error.data.code))) || '');
+        const hints = {
+          HUMAN_PROOF_REQUIRED: '未检测到真实编辑。请在代码区输入或修改后再提交；本题未计分。',
+          MULTI_CLIENT_ACTIVE: '同一账号在另一个窗口活跃；关闭另一个窗口后约 15 秒自动恢复。',
+          ANSWER_TOO_FAST: '作答节奏过快，已自动校准；请稍等片刻再提交。',
+          MONITOR_OFFLINE: '监考链路未就绪，请保持页面在前台后重试。',
+          MONITOR_STALE: '监考心跳已过期，请等待 HUD 重新连接后重试。',
+          MONITOR_THIN: '本局有效监考时间过短，无法确认完整作答；请保持页面在前台，等 HUD 稳定后重试。',
+          MONITOR_GAP: '本局出现较长的监考断档，本题未计分；请保持页面在前台后重试。',
+          TIMEOUT_TOO_EARLY: '超时提交过早，服务端尚未确认本题到时；请等待计时结束后再提交。',
+          HUMAN_VERIFY_REQUIRED: '需要真人安全校验，请返回匹配入口完成校验。'
+        };
+        const hint = hints[errCode] || '本题未计分，请检查监考心跳后重试。';
         out.className = 'run-output show bad';
-        out.innerHTML = '<b>提交失败。</b> 本题未计分，请检查监考心跳后重试。<br><span style="color:var(--a-muted)">'
+        out.innerHTML = '<b>提交失败。</b> ' + hint + '<br><span style="color:var(--a-muted)">'
           + esc((error && error.message) || '网络或监考服务不可用') + '</span>';
       }
       return;
@@ -2508,6 +2583,12 @@
     if (state.draft.poll) { clearTimeout(state.draft.poll); state.draft.poll = null; }
     if (!m || m.mode !== 'coop' || m.status !== 'playing') return;
     const matchId = m.id;
+    // Once the Worker supports `wait`, the request itself holds the line for
+    // up to a second and reconnects immediately. Otherwise keep the bounded
+    // short-poll fallback so an old Worker still works.
+    const continuous = state.draft.longPollSupported === true && !document.hidden &&
+      !state.draft.saving && !state.draft.pollFail;
+    const nextDelay = continuous ? 0 : Math.max(0, Number(delay == null ? draftPollDelay() : delay));
     state.draft.poll = setTimeout(async () => {
       state.draft.poll = null;
       await pollDraft(false).catch(() => {});
@@ -2515,7 +2596,7 @@
       if (cur && cur.id === matchId && cur.mode === 'coop' && cur.status === 'playing') {
         scheduleDraftPoll();
       }
-    }, Math.max(0, Number(delay == null ? draftPollDelay() : delay)));
+    }, nextDelay);
   }
   function startDraftPolling() {
     if (state.draft.poll) { clearTimeout(state.draft.poll); state.draft.poll = null; }
@@ -2565,7 +2646,7 @@
 
 
   /* ---------------- co-op team chat ---------------- */
-  const CHAT_POLL_MS = 1600;
+  const CHAT_POLL_MS = 900;
   function chatAvailable(match) {
     return Boolean(match && match.mode === 'coop' && match.status !== 'finished' && match.status !== 'cancelled');
   }
@@ -2607,7 +2688,7 @@
       log.innerHTML = '<div class="chat-empty">'
         + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.2H9.8L5.6 19v-3.3H4.5V5.5Z"/><path d="M8 9.2h8M8 12.4h5.6"/></svg>'
         + '<b>' + (teammates.length ? '还没有队友消息' : '当前队友是 AI') + '</b>'
-        + '<span>' + (teammates.length ? '说说你的思路，或者提醒队友先跑一遍样例。' : 'AI 队友会独立作答并计分，但不会回复聊天；消息会保留在这局频道里。') + '</span>'
+        + '<span>' + (teammates.length ? '说说你的思路，或者提醒队友先跑一遍样例。' : 'AI 队友会写代码、交卷并计分；聊天频道只保留你与真人队友的消息。') + '</span>'
         + '</div>';
     } else {
       log.innerHTML = messages.map(message => {
@@ -2676,14 +2757,17 @@
     if (options.initial) state.chat.unread = 0;
     renderChat(Boolean(options.forceScroll));
   }
-  async function pollChat(initial) {
+  async function pollChat(initial, token, wait = 0, signal = null) {
     const match = state.match;
     if (!match || !state.chat.matchId || match.id !== state.chat.matchId || !chatAvailable(match)) return;
     if (state.chat.polling) return;
+    if (token != null && token !== state.chat.liveToken) return;
     state.chat.polling = true;
     try {
-      const data = await API.teamChat(match.id, state.chat.latestId);
+      const data = await API.teamChat(match.id, state.chat.latestId, wait, signal ? { signal } : {});
       if (!state.match || state.match.id !== match.id || state.chat.matchId !== match.id) return;
+      if (token != null && token !== state.chat.liveToken) return;
+      if (wait > 0) state.chat.longPollSupported = Boolean(data.longPoll);
       if (data && data.latestId) {
         state.chat.latestId = Math.max(Number(state.chat.latestId) || 0, Number(data.latestId) || 0);
       }
@@ -2691,6 +2775,8 @@
       state.chat.error = '';
       absorbChatMessages(data && data.messages, { initial: Boolean(initial), forceScroll: Boolean(initial) });
     } catch (error) {
+      if (token != null && token !== state.chat.liveToken) return;
+      if (error && error.code === 'ABORTED') return;
       if (!state.match || state.match.id !== match.id || state.chat.matchId !== match.id) return;
       state.chat.disabled = error && error.status === 404;
       state.chat.error = error && error.status === 404
@@ -2717,13 +2803,36 @@
     state.chat.disabled = false;
     state.chat.polling = false;
     state.chat.sending = false;
+    state.chat.longPollSupported = null;
     if (toggle) toggle.hidden = false;
     renderChat(true);
-    pollChat(true);
-    if (state.chat.poll) clearInterval(state.chat.poll);
-    state.chat.poll = setInterval(() => pollChat(false), CHAT_POLL_MS);
+    const run = ++state.chat.liveToken;
+    const controller = new AbortController();
+    state.chat.controller = controller;
+    (async () => {
+      await pollChat(true, run, 0, controller.signal);
+      while (run === state.chat.liveToken && !controller.signal.aborted &&
+        state.chat.matchId === match.id && chatAvailable(state.match)) {
+        if (document.hidden) {
+          await sleep(700);
+          continue;
+        }
+        const wait = state.chat.longPollSupported === false ? 0 : CHAT_WAIT_SECONDS;
+        const startedAt = Date.now();
+        await pollChat(false, run, wait, controller.signal);
+        if (run !== state.chat.liveToken || controller.signal.aborted) break;
+        if (state.chat.longPollSupported === false) await sleep(CHAT_POLL_MS);
+        else if (Date.now() - startedAt < 200) await sleep(200);
+      }
+    })();
   }
   function stopChat() {
+    state.chat.liveToken += 1;
+    if (state.chat.controller) {
+      const controller = state.chat.controller;
+      state.chat.controller = null;
+      try { controller.abort(); } catch (e) {}
+    }
     if (state.chat.poll) { clearInterval(state.chat.poll); state.chat.poll = null; }
     state.chat.matchId = '';
     state.chat.messages = [];
@@ -2892,7 +3001,7 @@
     state.draft.baseUpdatedAt = cached ? Number(cached.baseUpdatedAt || 0) : 0;
     state.draft.baseRev = cached ? Number(cached.baseRev || 0) : 0;
     try {
-      const data = await API.teamDraft(m.id, team, idx);
+      const data = await API.teamDraft(m.id, team, idx, 0);
       if (draftStale(ctx)) return;
       state.draft.pollFail = 0;
       const remote = data && data.draft;
@@ -3104,9 +3213,32 @@
     if (state.draft.polling || state.draft.saving) return;
     state.draft.polling = true;
     try {
-      const data = await API.teamDraft(ctx.m.id, ctx.team, ctx.idx);
+      const wait = manual ? 0 : (state.draft.longPollSupported === false ? 0 : DRAFT_WAIT_SECONDS);
+      const data = await API.teamDraft(ctx.m.id, ctx.team, ctx.idx, Number(state.draft.baseRev || 0), wait);
+      // An initial empty draft is answered immediately without a `longPoll`
+      // field; don't treat that as "unsupported" or we would never upgrade
+      // once a teammate creates the first revision.
+      if (wait > 0 && data && (data.draft || data.unchanged)) {
+        state.draft.longPollSupported = Boolean(data.longPoll);
+      }
       if (draftStale(ctx)) return;
       state.draft.pollFail = 0;
+      const act = data && data.activity;
+      if (data && data.unchanged) {
+        // 没有新代码时只刷新队友光标/活跃状态，不重绘编辑器。
+        if (act && draftOtherEdited(act)) {
+          const activeAt = Number(act.activeAt || 0) || Number(act.updatedAt || 0);
+          if (activeAt >= Number(state.draft.remoteActiveAt || 0)) {
+            state.draft.remoteAt = Date.now();
+            state.draft.remoteBy = act.updatedBy || '';
+            state.draft.remoteLine = Number(act.caretLine || 0);
+            state.draft.remoteActiveAt = activeAt || Date.now();
+            renderCoopSync(ctx.m, '');
+          }
+        }
+        if (manual) toast('共享草稿已是最新');
+        return;
+      }
       const draft = data && data.draft;
       if (!draft) {
         if (manual) toast('还没有队友草稿');
@@ -3159,54 +3291,20 @@
     renderCoopSync(ctx.m, '');
     let run;
     run = (async () => {
-      let code = snapshot;
-      const prevBaseCode = state.draft.baseCode;
+      const code = snapshot;
+      const baseRev = Number(state.draft.baseRev || 0);
       try {
-        if (state.draft.current) {
-          const latest = await API.teamDraft(ctx.m.id, ctx.team, ctx.idx);
-          if (draftStale(ctx)) return true;
-          const remote = latest && latest.draft;
-          if (remote && remote.code != null) {
-            const remoteCode = String(remote.code);
-            const remoteAt = Number(remote.updatedAt || 0);
-            const remoteRev = Number(remote.rev || 0);
-            const newer = draftRemoteNewer(remote, remoteCode);
-            if (newer) {
-              if (remoteCode !== code) {
-                const merged = mergeDrafts(state.draft.mergeBaseCode || state.draft.baseCode || remoteCode, code, remoteCode);
-                if (!merged.ok) {
-                  state.draft.pending = conflictPending(
-                    state.draft.mergeBaseCode || state.draft.baseCode || remoteCode, code, remote);
-                  state.draft.dirty = true;
-                  state.draft.conflictOpen = Boolean(state.draft.pending.segments);
-                  renderConflictPanel(ctx.m);
-                  renderCoopSync(ctx.m, '');
-                  return false;
-                }
-                code = merged.code;
-                if (ed.value !== code) applyDraftCode(code, { keepCaret: true });
-              }
-              state.draft.baseCode = remoteCode;
-              state.draft.mergeBaseCode = remoteCode;
-              state.draft.baseUpdatedAt = remoteAt;
-              if (remoteRev > 0) state.draft.baseRev = remoteRev;
-              state.draft.dirty = ed.value !== code;
-            }
-          }
-        }
         const saved = await API.teamDraftSave(ctx.m.id, {
-          team: ctx.team, qIndex: ctx.idx, code, caretLine: caretLineOf(ed),
+          team: ctx.team, qIndex: ctx.idx, code, caretLine: caretLineOf(ed), baseRev,
         });
         if (draftStale(ctx)) return true;
         state.draft.baseCode = code;
-        if (!state.draft.mergeBaseCode || code === state.draft.mergeBaseCode) state.draft.mergeBaseCode = code;
+        state.draft.mergeBaseCode = code;
         state.draft.baseUpdatedAt = Number((saved && saved.updatedAt) || Date.now());
         const savedRev = Number(saved && saved.rev || 0);
         if (savedRev > 0) {
           state.draft.baseRev = savedRev;
           state.draft.lastRemoteRev = Math.max(Number(state.draft.lastRemoteRev || 0), savedRev);
-        } else if (code !== prevBaseCode) {
-          state.draft.baseRev = Number(state.draft.baseRev || 0) + 1;
         }
         state.draft.lastRemote = Math.max(Number(state.draft.lastRemote || 0), state.draft.baseUpdatedAt);
         state.draft.dirty = ed.value !== code;
@@ -3224,6 +3322,28 @@
         return true;
       } catch (e) {
         if (draftStale(ctx)) return false;
+        // 服务端条件写拒绝：队友的 rev 已经前进。这里用返回的最新草稿做一次
+        // 三方合并，然后把合并结果重新排到保存队列，不再先 GET 再 POST。
+        if (e && e.status === 409 && e.data && Object.prototype.hasOwnProperty.call(e.data, 'draft')) {
+          const remote = e.data.draft;
+          if (remote) {
+            receiveRemoteDraft(remote, { force: true });
+          } else {
+            // 草稿被清空/删除：回到 rev 0 重新建立，不上报成用户可见冲突。
+            state.draft.baseRev = 0;
+            state.draft.baseCode = '';
+            state.draft.baseUpdatedAt = 0;
+            state.draft.dirty = true;
+          }
+          state.draft.error = '';
+          if (state.draft.pending && state.draft.pending.conflict) return false;
+          if (state.draft.dirty) {
+            state.draft.saveAgain = true;
+            renderCoopSync(ctx.m, '已合并队友最新草稿 · 正在重试');
+            return false;
+          }
+          return true;
+        }
         state.draft.error = e && e.message ? e.message : '同步失败';
         state.draft.dirty = true;
         renderCoopSync(ctx.m, '');
@@ -3350,9 +3470,12 @@
     const myTeam = Number(m.myTeam);
     const t1 = m.teams.find(t => Number(t.team) === 1) || { score: 0, players: [] };
     const t2 = m.teams.find(t => Number(t.team) === 2) || { score: 0, players: [] };
-    const won = m.winnerTeam != null && Number(m.winnerTeam) === myTeam;
-    const draw = m.winnerTeam == null;
-    const mine = m.teams.find(t => Number(t.team) === myTeam) || t1;
+    const aiScore = team => (team.players || []).filter(p => p.isBot).reduce((n, p) => n + Number(p.score || 0), 0);
+    const t1Ai = aiScore(t1);
+    const t2Ai = aiScore(t2);
+    const voided = Boolean(m.integrity && m.integrity.status === 'void');
+    const won = !voided && m.winnerTeam != null && Number(m.winnerTeam) === myTeam;
+    const draw = !voided && m.winnerTeam == null;    const mine = m.teams.find(t => Number(t.team) === myTeam) || t1;
     const other = m.teams.find(t => Number(t.team) !== myTeam) || t2;
     const ordered = [...(mine.players || []), ...(other.players || [])];
     const displayScore = new Map();
@@ -3407,24 +3530,30 @@
     const mvpHtml = mvpHasScore
       ? '<div class="result-mvp"><span>本局 MVP</span><b>' + esc((mvp.profile && (mvp.profile.nickname || mvp.profile.username)) || 'PLAYER') + '</b><em>' + Number(mvp.score || 0) + ' pts</em></div>'
       : '';
-    const note = m.mode === 'coop'
-      ? '合作结算：每题取团队提交分，AI 队友会独立作答并计入团队分；个人 rating 按段位、对手强度、团队分差与表现结算，战队 rating 只在与真人战队对局时结算。'
-      : '各自输出：团队分为两名队员个人分相加，AI 队友也会写代码并计分；个人 rating 按段位、对手强度、团队分差与个人贡献结算，战队 rating 只在与真人战队对局时结算。';
+    const note = voided
+      ? '本局不写入 rating、段位、赛季积分、战队积分与战绩；如持续出现异常，账号会进入监考复核。'
+      : m.mode === 'coop'
+        ? '合作结算：每题取团队提交分，AI 队友会独立作答并计入团队分；个人 rating 按段位、对手强度、团队分差与表现结算，战队 rating 只在与真人战队对局时结算。'
+        : '各自输出：团队分为两名队员个人分相加，AI 队友也会写代码并计分；个人 rating 按段位、对手强度、团队分差与个人贡献结算，战队 rating 只在与真人战队对局时结算。';
     const box = $('#teamResultInner');
     if (!box) return;
-    box.innerHTML = '<div class="result-kicker">2V2 · MATCH COMPLETE · ' + esc((AD.language(m.language) || {}).name || m.language).toUpperCase() + '</div>'
-      + '<h1 class="result-title ' + (won ? '' : 'lose') + '">' + (draw ? '团队平局' : won ? '团队胜利' : '团队落败') + '</h1>'
-      + '<p class="result-sub">' + (draw ? '两边咬得很紧，谁也没让出这一分。' : won ? '你和队友把团队分打到了对面前面。' : '对面团队分更高，但下一局还可以打回来。') + '</p>'
+    box.innerHTML = '<div class="result-kicker">2V2 · MATCH ' + (voided ? 'VOID' : 'COMPLETE') + ' · ' + esc((AD.language(m.language) || {}).name || m.language).toUpperCase() + '</div>'
+      + '<h1 class="result-title ' + (voided || !won ? 'lose' : '') + '">' + (voided ? '对局作废' : draw ? '团队平局' : won ? '团队胜利' : '团队落败') + '</h1>'
+      + '<p class="result-sub">' + (voided
+        ? '系统判定本局存在高风险自动化或异常作答，整局作废：不写入 rating、段位、赛季积分与战绩。'
+        : draw ? '两边咬得很紧，谁也没让出这一分。' : won ? '你和队友把团队分打到了对面前面。' : '对面团队分更高，但下一局还可以打回来。') + '</p>'
       + '<div class="result-scoreline">'
-      + '<div class="result-team a ' + (m.winnerTeam === 1 ? 'win' : '') + '"><div class="rt-label">TEAM A' + (m.clubs && m.clubs[1] ? ' · ' + esc(m.clubs[1].tag) : '') + '</div><div class="rt-score">' + Number(t1.score || 0) + '</div></div>'
+      + '<div class="result-team a ' + (m.winnerTeam === 1 ? 'win' : '') + '"><div class="rt-label">TEAM A' + (m.clubs && m.clubs[1] ? ' · ' + esc(m.clubs[1].tag) : '') + '</div><div class="rt-score">' + Number(t1.score || 0) + '</div>' + (t1Ai ? '<div class="rt-ai">AI +' + t1Ai + ' pts</div>' : '') + '</div>'
       + '<div class="result-vs">VS</div>'
-      + '<div class="result-team b ' + (m.winnerTeam === 2 ? 'win' : '') + '"><div class="rt-label">TEAM B' + (m.clubs && m.clubs[2] ? ' · ' + esc(m.clubs[2].tag) : '') + '</div><div class="rt-score">' + Number(t2.score || 0) + '</div></div>'
+      + '<div class="result-team b ' + (m.winnerTeam === 2 ? 'win' : '') + '"><div class="rt-label">TEAM B' + (m.clubs && m.clubs[2] ? ' · ' + esc(m.clubs[2].tag) : '') + '</div><div class="rt-score">' + Number(t2.score || 0) + '</div>' + (t2Ai ? '<div class="rt-ai">AI +' + t2Ai + ' pts</div>' : '') + '</div>'
       + '</div>'
-      + (m.clubs && (m.clubs[1] || m.clubs[2]) ? '<div class="result-club-line">STUDIO MATCH' + (m.teamDeltas && m.teamDeltas[myTeam] != null ? ' · 战队积分 ' + (Number(m.teamDeltas[myTeam]) > 0 ? '+' : '') + Number(m.teamDeltas[myTeam]) : '') + '</div>' : '')
+      + (!voided && m.clubs && (m.clubs[1] || m.clubs[2]) ? '<div class="result-club-line">STUDIO MATCH' + (m.teamDeltas && m.teamDeltas[myTeam] != null ? ' · 战队积分 ' + (Number(m.teamDeltas[myTeam]) > 0 ? '+' : '') + Number(m.teamDeltas[myTeam]) : '') + '</div>' : '')
       + roundsHtml
       + mvpHtml
       + '<div class="result-players">' + ordered.map(p => {
-        const score = m.mode === 'coop' ? '—' : (displayScore.has(Number(p.slot)) ? displayScore.get(Number(p.slot)) : Number(p.score || 0));
+        const score = m.mode === 'coop'
+          ? (p.isBot ? Number(p.score || 0) : '—')
+          : (displayScore.has(Number(p.slot)) ? displayScore.get(Number(p.slot)) : Number(p.score || 0));
         const delta = Number(p.delta || 0);
         const isMvp = mvpHasScore && Number(p.slot) === Number(mvp.slot);
         return '<div class="result-player ' + (p.isBot ? 'bot' : '') + '">'
@@ -3434,10 +3563,28 @@
           + (delta ? '<span class="rp-delta ' + (delta < 0 ? 'neg' : '') + '">' + (delta > 0 ? '+' : '') + delta + '</span>' : '')
           + '</div>';
       }).join('') + '</div>'
+      + '<div class="result-coinline" id="teamResultCoin" hidden><img src="./assets/icons/javacoin.svg?v=20261204z219" alt=""><span>爪哇币 / JAVA COIN</span><b id="teamResultCoinValue">结算中…</b></div>'
       + '<div class="result-actions"><button class="btn btn-primary" id="teamRematchBtn" type="button">再来一局 2V2</button>'
       + '<button class="btn btn-ghost" id="teamBackBtn" type="button">返回配置</button>'
-      + '<a class="btn btn-ghost" href="./arena.html?v=20261204z209">回到 1V1</a></div>'
+      + '<a class="btn btn-ghost" href="./arena.html?v=20261204z211">回到 1V1</a></div>'
       + '<p class="result-note">' + note + '</p>';
+    if (state.user && m.id && !voided && window.ArenaEconomy) {
+      const coin = $('#teamResultCoin');
+      const coinValue = $('#teamResultCoinValue');
+      if (coin) coin.hidden = false;
+      const coinOutcome = draw ? 'draw' : (won ? 'win' : 'loss');
+      window.ArenaEconomy.awardMatch('2v2', m.id, { outcome: coinOutcome }).then(result => {
+        if (!coinValue) return;
+        if (!result || result.pending) { coinValue.textContent = '待结算'; coinValue.className = 'pending'; }
+        else if (result.unlimited) { coinValue.textContent = '∞ 无限 · 创始人账户'; coinValue.className = 'gain is-infinite'; }
+        else if (result.amount > 0) {
+          coinValue.textContent = '+' + result.amount + ' 爪哇币';
+          coinValue.className = 'gain';
+          toast('本局爪哇币 +' + result.amount + '，余额 ' + window.ArenaEconomy.format(result.balance) + '。');
+        } else if (result.already) { coinValue.textContent = '本局奖励已领取'; coinValue.className = 'muted'; }
+        else { coinValue.textContent = '暂不可用'; coinValue.className = 'muted'; }
+      }).catch(() => { if (coinValue) { coinValue.textContent = '暂不可用'; coinValue.className = 'muted'; } });
+    }
     const again = $('#teamRematchBtn');
     if (again) again.addEventListener('click', () => {
       state.match = null;
@@ -3577,6 +3724,19 @@
       clubsModal.addEventListener('change', onClubConfigChange);
     }
 
+    // The auth dialog already handled Escape above; keep the two social
+    // dialogs consistent so keyboard users are never trapped in them.
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      if (friendsModal && friendsModal.classList.contains('open')) {
+        event.preventDefault();
+        closeFriends();
+      } else if (clubsModal && clubsModal.classList.contains('open')) {
+        event.preventDefault();
+        closeClubs();
+      }
+    });
+
     const syncBox = $('#teamCoopSync');
     if (syncBox) syncBox.addEventListener('click', onDraftAction);
     const connBox = $('#teamConnectivity');
@@ -3708,17 +3868,42 @@
   }
 
   async function init() {
+    // Paint the cached identity before /api/me returns; the live response
+    // below replaces it. This avoids a 1–2s “登录 / 注册” flash on reload.
+    if (API.loggedIn) {
+      const cached = readProfileCache();
+      if (cached) state.user = cached;
+    }
     renderSetup();
     bindEvents();
     bindChatEvents();
+    renderAuthSlot();
     if (API.loggedIn) {
       try {
         const data = await API.me();
-        state.user = data.user;
+        if (data && data.user) {
+          state.user = data.user;
+          writeProfileCache(state.user);
+        }
       } catch (e) {
-        API.clearToken();
-        state.user = null;
+        if (e && e.status === 401) {
+          API.clearToken();
+          writeProfileCache(null);
+          state.user = null;
+        }
+        // A network blip must not silently log the player out; keep the
+        // cached identity and token so a later refresh can verify again.
       }
+    }
+    if (window.ArenaEconomy) {
+      window.ArenaEconomy.onGrant((grant) => {
+        if (!grant || !grant.amount) return;
+        if (window.ArenaEconomy.state.unlimited) return;
+        if (grant.kind === 'welcome') toast('新用户见面礼 +100 爪哇币已到账。');
+        else if (grant.kind === 'season_top') toast('赛季周榜第一 · +50 爪哇币已到账。');
+        else if (grant.kind === 'team_top') toast('战队周榜第一 · +10 爪哇币已到账。');
+      });
+      window.ArenaEconomy.bindUser(state.user);
     }
     renderAuthSlot();
     renderSetup();

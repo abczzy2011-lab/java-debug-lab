@@ -1,0 +1,520 @@
+/* ============================================================
+   ARENA · nav-aurora  z277
+   A quieter, more tactile command rail for the shared top bar.
+   The active pill is a real moving element (see arena-nav.js), so
+   the rail can glide between pages/views instead of hard-cutting.
+   ============================================================ */
+
+.topbar.nav-aurora{
+  --nav-shell:rgba(13,24,37,.62);
+  --nav-shell-2:rgba(8,15,24,.48);
+  --nav-border:rgba(126,226,215,.16);
+  --nav-border-hi:rgba(126,226,215,.30);
+  --nav-hover:rgba(255,255,255,.075);
+  --nav-hover-line:rgba(126,226,215,.23);
+  --nav-active-ink:#04110f;
+  --nav-active-from:#8df9e4;
+  --nav-active-mid:#a9f7bd;
+  --nav-active-to:#e9c98b;
+  --nav-spot:rgba(110,247,223,.11);
+  --nav-gold-spot:rgba(233,201,139,.075);
+  position:sticky;
+  top:0;
+  z-index:60;
+  display:flex;
+  align-items:center;
+  gap:clamp(12px,1.8vw,20px);
+  min-height:84px;
+  padding:14px clamp(18px,3.2vw,44px);
+  border-bottom:1px solid rgba(126,226,215,.10);
+  background:linear-gradient(180deg,rgba(4,7,13,.92) 0%,rgba(4,7,13,.78) 74%,rgba(4,7,13,.68) 100%);
+  box-shadow:0 14px 36px rgba(0,0,0,.16);
+  -webkit-backdrop-filter:blur(26px) saturate(145%);
+  backdrop-filter:blur(26px) saturate(145%);
+  isolation:isolate;
+}
+.topbar.nav-aurora::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(560px 130px at 26% 0%,var(--nav-spot),transparent 70%),
+    radial-gradient(460px 120px at 78% 100%,var(--nav-gold-spot),transparent 72%);
+  opacity:.9;
+}
+.topbar.nav-aurora::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-1px;
+  height:1px;
+  z-index:3;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,rgba(110,247,223,.34) 24%,rgba(233,201,139,.28) 72%,transparent 100%);
+  opacity:.72;
+}
+.topbar.nav-aurora > *{
+  position:relative;
+  z-index:1;
+}
+
+/* Light is the paper/aurora variant: less black glass, more warm frost. */
+html[data-theme="light"] .topbar.nav-aurora{
+  --nav-shell:rgba(255,253,248,.72);
+  --nav-shell-2:rgba(250,245,235,.54);
+  --nav-border:rgba(35,40,45,.13);
+  --nav-border-hi:rgba(14,111,130,.26);
+  --nav-hover:rgba(14,111,130,.075);
+  --nav-hover-line:rgba(14,111,130,.19);
+  --nav-active-ink:#0B3B38;
+  --nav-active-from:#c8eee4;
+  --nav-active-mid:#dff0ca;
+  --nav-active-to:#f0e3c4;
+  --nav-spot:rgba(14,111,130,.065);
+  --nav-gold-spot:rgba(233,201,139,.14);
+  border-bottom-color:rgba(35,40,45,.10);
+  background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(249,245,236,.88) 74%,rgba(246,242,232,.82) 100%);
+  box-shadow:0 12px 32px rgba(80,64,42,.065);
+}
+html[data-theme="light"] .topbar.nav-aurora::after{
+  background:linear-gradient(90deg,transparent 0%,rgba(14,111,130,.24) 24%,rgba(138,101,32,.20) 72%,transparent 100%);
+  opacity:.62;
+}
+
+/* ---------- Brand ---------- */
+.topbar.nav-aurora .brand{
+  flex:none;
+  padding:3px 4px 3px 0;
+  border-radius:12px;
+  transition:transform .22s cubic-bezier(.22,.8,.24,1),background .22s ease;
+}
+.topbar.nav-aurora .brand:hover{
+  transform:translateY(-1px);
+  background:rgba(255,255,255,.035);
+}
+html[data-theme="light"] .topbar.nav-aurora .brand:hover{
+  background:rgba(14,111,130,.035);
+}
+.topbar.nav-aurora .brand-mark{
+  transition:transform .55s cubic-bezier(.22,.8,.24,1),filter .35s ease;
+}
+.topbar.nav-aurora .brand:hover .brand-mark{
+  transform:rotate(8deg) scale(1.055);
+  filter:drop-shadow(0 0 14px rgba(110,247,223,.46));
+}
+html[data-theme="light"] .topbar.nav-aurora .brand:hover .brand-mark{
+  filter:drop-shadow(0 0 10px rgba(14,111,130,.2));
+}
+.topbar.nav-aurora .brand:active{
+  transform:translateY(0) scale(.985);
+}
+.topbar.nav-aurora .brand-text b{
+  transition:letter-spacing .35s ease,color .25s ease;
+}
+.topbar.nav-aurora .brand:hover .brand-text b{
+  letter-spacing:.235em;
+}
+html[data-theme="light"] .topbar.nav-aurora .brand:hover .brand-text b{
+  color:#0B3B38;
+}
+
+/* ---------- The rail ---------- */
+.top-nav.nav-aurora{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  gap:3px;
+  height:48px;
+  margin-left:auto;
+  padding:5px;
+  border:1px solid var(--nav-border);
+  border-radius:15px;
+  background:linear-gradient(180deg,var(--nav-shell) 0%,var(--nav-shell-2) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.085),0 8px 24px rgba(0,0,0,.16);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+  isolation:isolate;
+}
+html[data-theme="light"] .top-nav.nav-aurora{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 24px rgba(80,64,42,.055);
+}
+.top-nav.nav-aurora::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:radial-gradient(190px circle at var(--nav-x,50%) var(--nav-y,50%),var(--nav-spot),transparent 74%);
+  opacity:0;
+  transition:opacity .24s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  .top-nav.nav-aurora.is-pointing::before{opacity:1}
+}
+.top-nav.nav-aurora::after{
+  content:"";
+  position:absolute;
+  left:13px;
+  right:13px;
+  bottom:0;
+  height:1px;
+  z-index:3;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.20),transparent);
+  opacity:.55;
+}
+html[data-theme="light"] .top-nav.nav-aurora::after{
+  background:linear-gradient(90deg,transparent,rgba(14,111,130,.15),transparent);
+}
+
+/* ---------- Items ---------- */
+.top-nav.nav-aurora .nav-btn{
+  position:relative;
+  z-index:2;
+  height:38px;
+  padding:0 12px;
+  border-radius:10px;
+  color:var(--a-sub);
+  font-size:12.8px;
+  font-weight:650;
+  letter-spacing:.005em;
+  line-height:1;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  background:transparent;
+  transition:color .18s ease,transform .18s cubic-bezier(.22,.8,.24,1),background .18s ease;
+}
+.top-nav.nav-aurora .nav-btn:hover{
+  color:var(--a-text);
+  background:transparent;
+  transform:translateY(-1px);
+}
+.top-nav.nav-aurora .nav-btn:active{
+  transform:translateY(0) scale(.965);
+}
+.top-nav.nav-aurora .nav-btn:focus-visible{
+  outline:2px solid var(--a-cyan);
+  outline-offset:3px;
+}
+html[data-theme="light"] .top-nav.nav-aurora .nav-btn:hover{
+  color:#17130C;
+}
+html[data-theme="light"] .top-nav.nav-aurora .nav-btn:focus-visible{
+  outline-color:#0E6F82;
+}
+
+/* Learning is an intentional side-door, not just another tab. */
+.top-nav.nav-aurora .nav-btn.nav-learn{
+  color:var(--a-gold);
+  padding:0 12px;
+  background:linear-gradient(135deg,rgba(233,201,139,.11),rgba(233,201,139,.035));
+  box-shadow:inset 0 0 0 1px rgba(233,201,139,.16);
+}
+.top-nav.nav-aurora .nav-btn.nav-learn:hover{
+  color:#fff7dc;
+  background:linear-gradient(135deg,rgba(233,201,139,.18),rgba(233,201,139,.07));
+  box-shadow:inset 0 0 0 1px rgba(233,201,139,.32);
+}
+.top-nav.nav-aurora .nav-btn.nav-learn::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  flex:none;
+  background:var(--a-cyan);
+  box-shadow:0 0 9px rgba(110,247,223,.9);
+}
+.top-nav.nav-aurora .nav-btn.nav-learn em{
+  font-style:normal;
+  font-family:var(--a-mono);
+  font-size:8px;
+  line-height:1;
+  letter-spacing:.1em;
+  color:rgba(110,247,223,.62);
+  margin-left:1px;
+}
+html[data-theme="light"] .top-nav.nav-aurora .nav-btn.nav-learn{
+  color:#6F4E15;
+  background:linear-gradient(135deg,rgba(233,201,139,.22),rgba(255,252,246,.36));
+  box-shadow:inset 0 0 0 1px rgba(138,101,32,.18);
+}
+html[data-theme="light"] .top-nav.nav-aurora .nav-btn.nav-learn:hover{
+  color:#3F2B0C;
+  background:linear-gradient(135deg,rgba(233,201,139,.34),rgba(255,252,246,.58));
+  box-shadow:inset 0 0 0 1px rgba(138,101,32,.34);
+}
+html[data-theme="light"] .top-nav.nav-aurora .nav-btn.nav-learn::before{
+  background:#0E6F82;
+  box-shadow:0 0 7px rgba(14,111,130,.55);
+}
+html[data-theme="light"] .top-nav.nav-aurora .nav-btn.nav-learn em{
+  color:rgba(14,111,130,.72);
+}
+
+/* ---------- Gliders (added by arena-nav.js) ---------- */
+.top-nav.nav-aurora .nav-glider{
+  position:absolute;
+  top:0;
+  left:0;
+  width:0;
+  height:0;
+  z-index:1;
+  border-radius:10px;
+  pointer-events:none;
+  opacity:0;
+  will-change:transform,width,height;
+}
+.top-nav.nav-aurora.nav-fx-ready .nav-glider{
+  transition:transform .36s cubic-bezier(.22,.85,.24,1),width .36s cubic-bezier(.22,.85,.24,1),height .36s cubic-bezier(.22,.85,.24,1),opacity .18s ease;
+}
+.top-nav.nav-aurora .nav-active-glider{
+  overflow:hidden;
+  background:linear-gradient(135deg,var(--nav-active-from) 0%,var(--nav-active-mid) 58%,var(--nav-active-to) 125%);
+  box-shadow:0 7px 22px rgba(110,247,223,.24),inset 0 0 0 1px rgba(110,247,223,.24),inset 0 1px 0 rgba(255,255,255,.48);
+}
+.top-nav.nav-aurora.nav-fx-ready.nav-has-active .nav-active-glider{
+  opacity:1;
+}
+.top-nav.nav-aurora .nav-active-glider::before{
+  content:"";
+  position:absolute;
+  left:11px;
+  right:11px;
+  top:3px;
+  height:1px;
+  border-radius:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.68),transparent);
+  opacity:.65;
+}
+.top-nav.nav-aurora .nav-active-glider::after{
+  content:"";
+  position:absolute;
+  top:-45%;
+  bottom:-45%;
+  left:-52%;
+  width:38%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),transparent);
+  transform:translateX(-160%) skewX(-16deg);
+  animation:navGliderSheen 6.2s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes navGliderSheen{
+  0%,42%{transform:translateX(-160%) skewX(-16deg);opacity:0}
+  54%{opacity:.75}
+  74%,100%{transform:translateX(300%) skewX(-16deg);opacity:0}
+}
+.top-nav.nav-aurora .nav-hover-glider{
+  border:1px solid var(--nav-hover-line);
+  background:linear-gradient(135deg,var(--nav-hover),rgba(233,201,139,.045));
+  box-shadow:0 4px 14px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.065);
+}
+.top-nav.nav-aurora.nav-fx-ready.is-hovering .nav-hover-glider{
+  opacity:1;
+}
+html[data-theme="light"] .top-nav.nav-aurora .nav-active-glider{
+  background:linear-gradient(135deg,#c8eee4 0%,#dff0ca 58%,#f0e3c4 125%);
+  box-shadow:0 7px 20px rgba(14,111,130,.13),inset 0 0 0 1px rgba(14,111,130,.13),inset 0 1px 0 rgba(255,255,255,.92);
+}
+html[data-theme="light"] .top-nav.nav-aurora .nav-active-glider::after{
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);
+}
+html[data-theme="light"] .top-nav.nav-aurora .nav-hover-glider{
+  border-color:rgba(14,111,130,.14);
+  background:linear-gradient(135deg,rgba(14,111,130,.06),rgba(233,201,139,.06));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+}
+
+/* Once JS has placed the glider, remove the old static fill. This is
+   scoped to .nav-fx-ready so a blocked script still gets a usable nav. */
+.top-nav.nav-aurora.nav-fx-ready .nav-btn.active{
+  color:var(--nav-active-ink);
+  background:transparent;
+  box-shadow:none;
+  transform:none;
+  font-weight:700;
+}
+html[data-theme="light"] .top-nav.nav-aurora.nav-fx-ready .nav-btn.active{
+  color:#0B3B38;
+  background:transparent;
+  box-shadow:none;
+}
+.top-nav.nav-aurora.nav-fx-ready .nav-btn.active::after{
+  content:"";
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  flex:none;
+  margin-left:1px;
+  background:currentColor;
+  opacity:.46;
+  box-shadow:0 0 7px currentColor;
+}
+
+/* ---------- Right-side controls ---------- */
+.topbar.nav-aurora .season-pill{
+  position:relative;
+  overflow:hidden;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.topbar.nav-aurora .season-pill::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.26) 48%,transparent 76%);
+  transform:translateX(-130%);
+  transition:transform .65s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none;
+}
+.topbar.nav-aurora .season-pill:hover{
+  transform:translateY(-1px);
+  border-color:rgba(233,201,139,.42);
+  box-shadow:0 8px 20px rgba(0,0,0,.16);
+}
+.topbar.nav-aurora .season-pill:hover::after{
+  transform:translateX(130%);
+}
+html[data-theme="light"] .topbar.nav-aurora .season-pill:hover{
+  box-shadow:0 8px 18px rgba(138,101,32,.10);
+}
+.topbar.nav-aurora .user-chip{
+  transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.topbar.nav-aurora .user-chip:hover{
+  transform:translateY(-1px);
+  background:rgba(110,247,223,.055);
+  box-shadow:0 8px 20px rgba(0,0,0,.14);
+}
+html[data-theme="light"] .topbar.nav-aurora .user-chip:hover{
+  background:#fff;
+  box-shadow:0 8px 20px rgba(80,64,42,.08);
+}
+.topbar.nav-aurora .user-chip img{
+  transition:box-shadow .2s ease,transform .2s ease;
+}
+.topbar.nav-aurora .user-chip:hover img{
+  transform:scale(1.055);
+  box-shadow:0 0 0 1px rgba(110,247,223,.55),0 0 15px rgba(110,247,223,.18);
+}
+html[data-theme="light"] .topbar.nav-aurora .user-chip:hover img{
+  box-shadow:0 0 0 1px rgba(14,111,130,.42),0 0 12px rgba(14,111,130,.12);
+}
+.topbar.nav-aurora .user-chip:active,
+.topbar.nav-aurora .season-pill:active{
+  transform:translateY(0) scale(.985);
+}
+.topbar.nav-aurora .auth-exit{
+  transition:transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease;
+}
+.topbar.nav-aurora .auth-exit:hover{
+  transform:translateY(-1px);
+}
+.topbar.nav-aurora .auth-exit:active{
+  transform:translateY(0) scale(.98);
+}
+
+/* ---------- Responsive rail ---------- */
+@media (max-width:1320px){
+  .topbar.nav-aurora{
+    flex-wrap:wrap;
+    min-height:0;
+    gap:10px;
+    padding:12px 18px;
+  }
+  .top-nav.nav-aurora{
+    order:4;
+    width:100%;
+    margin:0;
+    height:46px;
+    padding:4px 8px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    justify-content:flex-start;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);
+  }
+  .top-nav.nav-aurora::-webkit-scrollbar{
+    display:none;
+  }
+  .top-nav.nav-aurora .nav-btn{
+    flex:0 0 auto;
+    height:38px;
+  }
+}
+
+@media (max-width:760px){
+  .topbar.nav-aurora{
+    padding:10px 14px;
+    gap:8px;
+  }
+  .top-nav.nav-aurora{
+    height:50px;
+    padding:3px 14px 3px 5px;
+    border-radius:14px;
+    scroll-padding-inline:10px;
+  }
+  .top-nav.nav-aurora .nav-btn{
+    height:44px;
+    min-height:44px;
+    padding:0 13px;
+    font-size:12px;
+  }
+  .top-nav.nav-aurora .nav-btn.nav-learn{
+    padding:0 12px;
+  }
+  .top-nav.nav-aurora .nav-btn.nav-learn em{
+    display:none;
+  }
+  .topbar.nav-aurora .brand-mark{
+    width:34px;
+    height:34px;
+  }
+  html[data-theme="light"] .topbar.nav-aurora::before,
+  .topbar.nav-aurora::before{
+    opacity:.72;
+  }
+}
+
+@media (max-width:390px){
+  .topbar.nav-aurora{
+    padding-inline:12px;
+  }
+  .top-nav.nav-aurora .nav-btn{
+    padding-inline:12px;
+  }
+}
+
+@media (hover:none){
+  .top-nav.nav-aurora .nav-active-glider::after{
+    animation:none;
+    opacity:0;
+  }
+  .top-nav.nav-aurora .nav-btn:hover{
+    transform:none;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .topbar.nav-aurora *,
+  .topbar.nav-aurora *::before,
+  .topbar.nav-aurora *::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+  .topbar.nav-aurora .nav-btn:hover,
+  .topbar.nav-aurora .brand:hover,
+  .topbar.nav-aurora .user-chip:hover,
+  .topbar.nav-aurora .season-pill:hover{
+    transform:none;
+  }
+}

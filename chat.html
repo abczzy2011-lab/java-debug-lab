@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- mobile-shell:start -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="极光竞技场">
+    <meta name="application-name" content="极光竞技场">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/mobile-shell.css?v=20261205z256">
+    <!-- mobile-shell:end -->
+<meta name="theme-color" content="#04070D">
+<meta name="color-scheme" content="dark light">
+<title>聊天 · 私聊 | ARENA CHAT</title>
+<link rel="icon" type="image/png" href="./assets/icons/target.png">
+<script src="./assets/js/arena-theme.js?v=20261206z284"></script>
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261206z284">
+<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261204z218">
+<link rel="stylesheet" href="./assets/css/arena-smooth.css?v=20261204z218">
+<link rel="stylesheet" href="./assets/css/chat.css?v=20261206z285">
+<link rel="stylesheet" href="./assets/css/mobile-ux.css?v=20261205z256">
+<link rel="stylesheet" href="./assets/css/arena-nav.css?v=20261205z277">
+</head>
+<body class="chat-page">
+<div class="arena-bg" aria-hidden="true">
+  <div class="aurora-beam beam-1"></div>
+  <div class="aurora-beam beam-2"></div>
+  <div class="aurora-beam beam-3"></div>
+</div>
+<div class="arena-noise" aria-hidden="true"></div>
+
+<header class="topbar nav-aurora">
+  <a class="brand" href="./arena.html?v=20261205z243" aria-label="回到竞技场首页">
+    <div class="brand-mark">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2" opacity=".8"/>
+        <path d="M20 9 29.5 14.5v11L20 31l-9.5-5.5v-11L20 9Z" stroke="#E9C98B" stroke-width="1" opacity=".75"/>
+        <path d="M20 9v22M10.5 14.5 29.5 25.5M29.5 14.5 10.5 25.5" stroke="#6EF7DF" stroke-width=".8" opacity=".35"/>
+        <circle cx="20" cy="20" r="2.4" fill="#EAFFF9"/>
+        <circle cx="20" cy="20" r="6" stroke="#6EF7DF" stroke-width=".7" opacity=".5"/>
+      </svg>
+    </div>
+    <div class="brand-text"><b>ARENA</b><small>极光竞技场</small></div>
+  </a>
+  <a class="season-pill" href="./arena.html?v=20261205z243#board" title="查看当前赛季排行">
+    <span class="dot"></span><span>S1 · 「极光」</span>
+  </a>
+  <nav class="top-nav nav-aurora" aria-label="主导航">
+    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261204z218" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
+    <a class="nav-btn" href="./arena.html?v=20261205z243">竞技场</a>
+    <a class="nav-btn" href="./team.html?v=20261205z243">2V2 团队战</a>
+    <a class="nav-btn" href="./team5.html?v=20261205z250">5V5 战队战</a>
+    <a class="nav-btn active" href="./chat.html?v=20261205z243" aria-current="page">聊天</a>
+    <a class="nav-btn" href="./groups.html?v=20261205z250">群聊</a>
+    <a class="nav-btn" href="./cards.html?v=20261205z260">卡面抽奖</a>
+    <a class="nav-btn" href="./arena.html?v=20261205z243#board">赛季天梯</a>
+    <a class="nav-btn" href="./history.html?v=20261205z243">赛季档案</a>
+  </nav>
+  <button class="icon-btn arena-theme-btn" id="arenaThemeToggle" type="button" aria-label="切换到浅色主题" aria-pressed="false" title="切换到浅色主题">
+    <span class="arena-theme-icon" aria-hidden="true">
+      <svg class="ico-sun" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.35 5.35l1.5 1.5M17.15 17.15l1.5 1.5M18.65 5.35l-1.5 1.5M6.85 17.15l-1.5 1.5"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" focusable="false"><path d="M20.2 14.3A8.45 8.45 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z"/><path d="M16.8 4.2v2.1M15.75 5.25h2.1"/></svg>
+    </span>
+    <span class="arena-theme-label sr-only">浅色</span>
+  </button>
+  <div class="auth-slot" id="chatAuthSlot" aria-live="polite">
+    <span class="auth-booting" role="status"><i></i>身份验证中…</span>
+  </div>
+</header>
+
+<main class="chat-main">
+  <section class="chat-guest glass" id="chatGuest" hidden>
+    <div class="chat-guest-mark" aria-hidden="true">
+      <span class="guest-ring"></span>
+      <svg viewBox="0 0 48 48" fill="none">
+        <path d="M10 13.5A5.5 5.5 0 0 1 15.5 8h17A5.5 5.5 0 0 1 38 13.5v13a5.5 5.5 0 0 1-5.5 5.5H22l-8.5 7v-7h-2A1.5 1.5 0 0 1 10 30.5v-17Z" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="18" cy="20" r="1.7" fill="currentColor"/><circle cx="24" cy="20" r="1.7" fill="currentColor"/><circle cx="30" cy="20" r="1.7" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="eyebrow">PRIVATE CHANNEL / 私聊频道</div>
+    <h1><span class="grad">私聊频道</span></h1>
+    <p>登录后和好友私聊 · 支持文字与图片</p>
+    <div class="chat-guest-actions">
+      <a class="btn btn-primary btn-md" href="./login.html?next=chat.html&v=20261204z218">登录并进入聊天 <span class="arw">→</span></a>
+      <a class="btn btn-ghost btn-md" href="./login.html?tab=register&next=chat.html&v=20261204z218">创建账号</a>
+    </div>
+  </section>
+
+  <div class="chat-shell glass" id="chatShell" hidden>
+    <aside class="chat-side" aria-label="会话列表">
+      <div class="chat-side-head">
+        <div class="eyebrow">DIRECT LINE / 私聊</div>
+        <div class="chat-title-row">
+          <h1>聊天<span>.</span></h1>
+          <span class="chat-live"><i></i>LIVE</span>
+        </div>
+        <p>好友私聊 · 文字与图片</p>
+      </div>
+
+      <div class="chat-side-actions">
+        <button class="btn btn-primary btn-sm chat-add-btn" id="newFriendBtn" type="button">
+          <span class="plus-mark">＋</span> 添加好友
+        </button>
+        <button class="btn btn-ghost btn-sm chat-request-btn" id="requestsBtn" type="button">
+          新的朋友 <b id="requestBadge" class="req-badge" hidden>0</b>
+        </button>
+      </div>
+
+      <label class="chat-filter">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.1 4.1"/></svg>
+        <input id="threadFilter" type="search" placeholder="搜索好友" autocomplete="off" aria-label="搜索好友">
+      </label>
+
+      <div class="chat-list-head"><span>消息</span><span id="threadCount">0</span></div>
+      <div class="thread-list" id="threadList" role="list" aria-live="polite">
+        <div class="chat-skeleton" aria-hidden="true"><i></i><div><b></b><span></span></div></div>
+        <div class="chat-skeleton" aria-hidden="true"><i></i><div><b></b><span></span></div></div>
+      </div>
+
+      <div class="chat-side-foot">
+        <div class="chat-side-stat"><span>FRIENDS</span><b id="friendCount">0</b></div>
+        <div class="chat-side-stat"><span>UNREAD</span><b id="unreadCount">0</b></div>
+        <a class="chat-profile-link" href="./arena.html?v=20261205z243" title="打开竞技场个人主页">个人主页 <span>↗</span></a>
+      </div>
+    </aside>
+
+    <section class="chat-pane" id="chatPane" aria-label="聊天窗口">
+      <div class="chat-empty" id="chatEmpty">
+        <div class="chat-empty-visual" aria-hidden="true">
+          <span class="ce-ring r1"></span><span class="ce-ring r2"></span><span class="ce-ring r3"></span>
+          <div class="ce-core">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M9 15.5A6.5 6.5 0 0 1 15.5 9h17A6.5 6.5 0 0 1 39 15.5v12A6.5 6.5 0 0 1 32.5 34H23l-9 7v-7h-1.5A6.5 6.5 0 0 1 6 27.5v-12Z" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M15 19h18M15 24h11" stroke="currentColor" stroke-width="1.2" opacity=".62"/>
+              <circle cx="36" cy="10" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+          <span class="ce-tag ce-tag-a">SECURE</span>
+          <span class="ce-tag ce-tag-b">1 : 1</span>
+        </div>
+        <div class="eyebrow">SECURE CHANNEL / 双人频道</div>
+        <h2>选一个好友，<br><span class="grad">开始说话。</span></h2>
+        <p>好友之间的私聊只对你们两个人可见。发送的图片会在本地压缩，不占用对局带宽。</p>
+        <button class="btn btn-primary btn-md" id="emptyAddFriend" type="button"><span id="emptyAddLabel">添加第一个好友</span> <span class="arw">→</span></button>
+      </div>
+
+      <div class="chat-active" id="chatActive" hidden>
+        <header class="chat-active-head">
+          <button class="chat-back" id="chatBack" type="button" aria-label="返回会话列表">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+          </button>
+          <img class="chat-peer-avatar" id="peerAvatar" src="./assets/img/arena/avatars/aurora-1.svg" alt="">
+          <div class="chat-peer-id">
+            <h2 id="peerName">好友</h2>
+            <span id="peerMeta">好友 · RATING 1000</span>
+          </div>
+          <div class="chat-head-side">
+            <span class="secure-pill"><i></i>PRIVATE</span>
+            <span class="chat-head-en">CHANNEL 01</span>
+          </div>
+        </header>
+
+        <div class="chat-messages" id="messageList" role="log" aria-live="polite" aria-label="聊天消息">
+          <div class="chat-day-divider"><span id="chatDayLabel">今天</span></div>
+          <div class="chat-thread-intro">
+            <span class="cti-line"></span>
+            <p>你和 <b id="introPeerName">好友</b> 的私聊频道已建立。只有你们能看见这里。</p>
+            <span class="cti-line"></span>
+          </div>
+          <div id="messageRows"></div>
+        </div>
+
+        <div class="chat-composer" id="composer">
+          <div class="image-preview" id="imagePreview" hidden>
+            <img id="previewImage" alt="待发送图片预览">
+            <div class="image-preview-copy"><b>图片已就绪</b><span id="previewSize">发送前会自动压缩</span></div>
+            <button class="image-remove" id="removeImageBtn" type="button" aria-label="移除图片">×</button>
+          </div>
+          <div class="composer-row">
+            <button class="chat-icon-btn" id="pickImageBtn" type="button" aria-label="发送图片" title="发送图片">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m5.5 17 4.3-4.2a1.7 1.7 0 0 1 2.3 0l2.6 2.5 1.4-1.4a1.7 1.7 0 0 1 2.4 0l1.5 1.5"/></svg>
+            </button>
+            <textarea id="messageInput" rows="1" maxlength="500" placeholder="发消息给好友…" aria-label="消息内容"></textarea>
+            <button class="chat-send" id="sendBtn" type="button" aria-label="发送消息">
+              <span>发送</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 16-7-5.2 14-2.8-5.1L4 12Z"/><path d="m12 13.9 4-4.4"/></svg>
+            </button>
+          </div>
+          <div class="composer-hint"><span>Enter 发送 · Shift + Enter 换行</span><span id="imageHint">PNG / JPG / WebP · 自动压缩</span></div>
+          <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="chat-modal" id="friendModal" hidden>
+  <div class="chat-modal-backdrop" data-close-friends></div>
+  <section class="friend-modal-panel" role="dialog" aria-modal="true" aria-labelledby="friendModalTitle">
+    <header class="friend-modal-head">
+      <div>
+        <div class="eyebrow">NEW CONTACT / 新的朋友</div>
+        <h2 id="friendModalTitle">添加好友<span>.</span></h2>
+      </div>
+      <button class="modal-close" id="friendModalClose" type="button" aria-label="关闭">×</button>
+    </header>
+    <div class="friend-modal-body">
+      <div class="friend-search-row">
+        <label class="friend-search-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.1 4.1"/></svg>
+          <input id="friendSearchInput" type="search" placeholder="输入用户名或昵称" autocomplete="off" aria-label="搜索玩家">
+        </label>
+        <button class="btn btn-primary btn-sm" id="friendSearchBtn" type="button">搜索</button>
+      </div>
+      <div class="friend-search-results" id="friendSearchResults">
+        <p class="friend-hint">输入用户名或昵称，找到你想加的人。</p>
+      </div>
+
+      <section class="friend-section" aria-labelledby="incomingTitle">
+        <div class="friend-section-head"><h3 id="incomingTitle">收到的好友申请</h3><span id="incomingCount">0</span></div>
+        <div class="friend-list" id="incomingList"><p class="friend-hint">暂时没有人向你发申请。</p></div>
+      </section>
+
+      <section class="friend-section" aria-labelledby="outgoingTitle">
+        <div class="friend-section-head"><h3 id="outgoingTitle">我发出的申请</h3><span id="outgoingCount">0</span></div>
+        <div class="friend-list" id="outgoingList"><p class="friend-hint">还没有等待验证的申请。</p></div>
+      </section>
+    </div>
+    <footer class="friend-modal-foot"><span><i></i>好友申请通过后，会在左侧出现私聊入口</span><button class="btn btn-ghost btn-sm" id="friendModalDone" type="button">完成</button></footer>
+  </section>
+</div>
+
+<div class="chat-lightbox" id="imageLightbox" hidden role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭图片">×</button>
+  <img id="lightboxImage" alt="聊天图片">
+</div>
+
+<div class="chat-toast" id="chatToast" role="status" aria-live="polite"></div>
+
+<script>
+window.ARENA_API_BASE = /(^|\.)pages\.dev$/.test(location.hostname)
+  ? location.origin
+  : 'https://java-arena-api.abczzy2011.workers.dev';
+</script>
+<script src="./assets/js/arena-api.js?v=20261208z296"></script>
+<script src="./assets/js/chat-app.js?v=20261208z296"></script>
+<script src="./assets/js/arena-nav.js?v=20261205z278" defer></script>
+</body>
+</html>

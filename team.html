@@ -3,20 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- mobile-shell:start -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="极光竞技场">
+    <meta name="application-name" content="极光竞技场">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/mobile-shell.css?v=20261205z256">
+    <!-- mobile-shell:end -->
 <meta name="theme-color" content="#04070D">
 <meta name="color-scheme" content="dark light">
-<title>2V2 团队战 · 极光 | 编程竞技</title>
+<title>2V2 团队战 · 极光 | OmniCode 万象代码</title>
 <link rel="icon" type="image/png" href="./assets/icons/target.png">
-<link rel="preconnect" href="https://java-arena-api.abczzy2011.workers.dev" crossorigin>
-<link rel="dns-prefetch" href="//java-arena-api.abczzy2011.workers.dev">
-<script src="./assets/js/arena-theme.js?v=20261204z209"></script>
-<link rel="preload" href="./assets/css/arena.css?v=20261204z209" as="style">
-<link rel="stylesheet" href="./assets/css/arena.css?v=20261204z209">
-<link rel="stylesheet" href="./assets/css/team.css?v=20261204z209">
-<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261204z209">
-<link rel="stylesheet" href="./assets/css/team-theme.css?v=20261204z209">
-<link rel="stylesheet" href="./assets/css/focus-guard.css?v=20261204z209">
-<link rel="stylesheet" href="./assets/css/arena-smooth.css?v=20261204z209">
+<script src="./assets/js/arena-theme.js?v=20261206z284"></script>
+<link rel="preload" href="./assets/css/arena.css?v=20261206z284" as="style">
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261206z284">
+<link rel="stylesheet" href="./assets/css/team.css?v=20261205z252">
+<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261204z225">
+<link rel="stylesheet" href="./assets/css/team-theme.css?v=20261204z225">
+<link rel="stylesheet" href="./assets/css/team-social.css?v=20261205z250">
+<link rel="stylesheet" href="./assets/css/focus-guard.css?v=20261206z285">
+<link rel="stylesheet" href="./assets/css/arena-smooth.css?v=20261204z225">
+<link rel="stylesheet" href="./assets/css/mobile-ux.css?v=20261205z256">
+  <link rel="stylesheet" href="./assets/css/arena-economy.css?v=20261204z225">
+<link rel="stylesheet" href="./assets/css/arena-nav.css?v=20261205z277">
 </head>
 <body class="team-page">
 <div class="arena-bg" aria-hidden="true">
@@ -26,8 +38,8 @@
 </div>
 <div class="arena-noise" aria-hidden="true"></div>
 
-<header class="topbar">
-  <a class="brand" href="./arena.html?v=20261204z209" aria-label="回到竞技场首页">
+<header class="topbar nav-aurora">
+  <a class="brand" href="./arena.html?v=20261205z243" aria-label="回到竞技场首页">
     <div class="brand-mark">
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2" opacity=".8"/>
@@ -36,15 +48,19 @@
         <circle cx="20" cy="20" r="2.4" fill="#EAFFF9"/>
       </svg>
     </div>
-    <div class="brand-text"><b>ARENA</b><small>2V2 团队战</small></div>
+    <div class="brand-text" title="OmniCode 万象代码 · 2V2"><b>OMNI</b><small>万象代码 · 2V2</small></div>
   </a>
   <div class="team-season-pill"><span class="dot"></span>SEASON 01 · 极光</div>
-  <nav class="top-nav" aria-label="主导航">
-    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261204z209" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
-    <a class="nav-btn" href="./arena.html?v=20261204z209">1V1 竞技场</a>
-    <a class="nav-btn active" href="./team.html?v=20261204z209">2V2 团队战</a>
-    <a class="nav-btn" href="./arena.html?v=20261204z209#board">排行榜</a>
-    <a class="nav-btn" href="./history.html?v=20261204z209">历史版本</a>
+  <nav class="top-nav nav-aurora" aria-label="主导航">
+    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261204z225" title="回到上一版学习页，Javis 可用"><span>学习页</span><em>JAVIS</em></a>
+    <a class="nav-btn" href="./arena.html?v=20261205z243">1V1 竞技场</a>
+    <a class="nav-btn active" href="./team.html?v=20261205z243">2V2 团队战</a>
+    <a class="nav-btn" href="./team5.html?v=20261205z250">5V5 战队战</a>
+    <a class="nav-btn" href="./chat.html?v=20261205z243">聊天</a>
+    <a class="nav-btn" href="./groups.html?v=20261205z250">群聊</a>
+    <a class="nav-btn" href="./cards.html?v=20261205z260">卡面抽奖</a>
+    <a class="nav-btn" href="./arena.html?v=20261205z243#board">赛季天梯</a>
+    <a class="nav-btn" href="./history.html?v=20261205z243">赛季档案</a>
   </nav>
   <button class="icon-btn arena-theme-btn" id="arenaThemeToggle" type="button" aria-label="切换到浅色主题" aria-pressed="false" title="切换到浅色主题">
     <span class="arena-theme-icon" aria-hidden="true">
@@ -62,8 +78,7 @@
     </button>
   </div>
   <div class="auth-slot" id="teamAuthSlot">
-    <button class="btn btn-ghost btn-sm" id="teamLoginBtn" type="button">登录</button>
-    <button class="btn btn-primary btn-sm" id="teamRegisterBtn" type="button">注册</button>
+    <span class="auth-booting" role="status"><i></i>身份验证中…</span>
   </div>
 </header>
 
@@ -73,8 +88,8 @@
     <div class="team-hero">
       <div class="team-hero-copy">
         <div class="hero-kicker"><span class="season-dot"></span><span>2V2 · DUO ARENA</span><span class="line"></span></div>
-        <h1><span class="grad">两个人，</span><span class="grad">打一场团队战。</span><span class="thin">TWO PLAYERS. ONE SCORE.</span></h1>
-        <p class="hero-sub">四人成局，两人一队。给定目标输出，从零写代码；或者两个人共用一块编辑器，合作把代码改到能跑。<b>团队总分</b>定胜负，人数不足时 AI 补位，仅占位不输出。</p>
+        <h1><span class="grad">2V2 团队战</span><span class="thin">TEAM ARENA · FOUR PLAYERS</span></h1>
+        <p class="hero-sub">四人成局 · 两人一队 · AI 补位 · 团队总分</p>
         <div class="hero-stats team-hero-stats">
           <div class="hero-stat"><b>2V2</b><span>Team Size</span></div>
           <div class="hero-stat"><b>2</b><span>Play Styles</span></div>
@@ -139,7 +154,7 @@
         <div class="setup-block">
           <div class="setup-label"><b>AI 补位强度</b><span>BOT DIFFICULTY</span></div>
           <div class="team-diff-row" id="teamDifficultyRow"></div>
-          <p class="setup-hint" id="teamSetupHint">4 人齐开；等待 6 秒仍不足，自动用所选难度的 AI 补位；AI 不生成答案、不提交。</p>
+          <p class="setup-hint" id="teamSetupHint">4 人齐开；等待 6 秒仍不足，自动用所选难度的 AI 补位；AI 会逐题作答、提交并计入团队分。</p>
         </div>
 
         <div class="team-start-row">
@@ -343,11 +358,16 @@
 </aside>
 <div id="toast-root" aria-live="polite"></div>
 
-<script src="./assets/js/arena-data.js?v=20261204z209" defer></script>
-<script src="./assets/js/arena-api.js?v=20261204z209" defer></script>
-<script src="./assets/js/focus-guard.js?v=20261204z209" defer></script>
-<script src="./assets/js/arena-smooth.js?v=20261204z209" defer></script>
-<script src="./assets/js/team-merge.js?v=20261204z209" defer></script>
-<script src="./assets/js/team-app.js?v=20261204z209" defer></script>
+<script src="./assets/js/arena-data.js?v=20261204z225" defer></script>
+<script src="./assets/js/arena-api.js?v=20261208z296" defer></script>
+<script src="./assets/js/human-check.js?v=20261205z254" defer></script>
+<script src="./assets/js/arena-economy.js?v=20261204z225" defer></script>
+<script src="./assets/js/focus-guard.js?v=20261206z285" defer></script>
+<script src="./assets/js/arena-smooth.js?v=20261204z225" defer></script>
+<script src="./assets/js/team-merge.js?v=20261204z225" defer></script>
+<script src="./assets/js/arena-founder.js?v=20261204z225" defer></script>
+<script src="./assets/js/team-app.js?v=20261206z285" defer></script>
+<script src="./assets/js/team-social.js?v=20261208z296" defer></script>
+<script src="./assets/js/arena-nav.js?v=20261205z278" defer></script>
 </body>
 </html>

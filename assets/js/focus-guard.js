@@ -1,4 +1,4 @@
-/* 竞技答题监考 · Focus Guard
+/* 竞技答题监考 · OMNI SENTINEL
  * 浏览器无法阻止 Cmd/Ctrl+Tab，但可以检测离开答题页并锁定作答。
  * 切标签 / 切窗口 / 刷新离开页面 都会被记录；默认第 3 次判负或移出本局。
  * 计时不暂停，避免用切屏换取思考时间。
@@ -16,11 +16,16 @@
   const CLIENT_STORE_KEY = 'arena_focus_client_v1';
   const HEARTBEAT_MS = 750;
   const SERVER_BEAT_MS = 3000;
+  // 离开确认窗口：切标签/切后台要持续超过该时长才记一次离开。
+  // 刷新、关闭页面会在几毫秒内触发 pagehide，从而取消这次待确认事件。
+  const AWAY_CONFIRM_MS = 900;
   const DEBUG_LOG_LIMIT = 12;
 
   let active = null;
   let els = null;
   let listenersBound = false;
+  let noticePlaceBound = false;
+  let noticeResizeObserver = null;
   let noticeTimer = null;
   let countdownTimer = null;
   let heartbeatTimer = null;
@@ -30,6 +35,41 @@
   let tabId = '';
   let clientSessionId = '';
   let beatSeq = 0;
+
+  /* 真实作答交互证明：只统计浏览器可信事件的数量，不采集按键内容或剪贴板内容。 */
+  let answerProof = null;
+  function blankAnswerProof() {
+    return { events: 0, pointer: 0, keys: 0, inputs: 0, paste: 0, firstAt: 0, lastAt: 0 };
+  }
+  function resetAnswerProof() {
+    answerProof = blankAnswerProof();
+  }
+  function recordAnswerProof(kind, event) {
+    if (!event || event.isTrusted !== true) return;
+    const target = event.target;
+    if (!target || typeof target.closest !== 'function') return;
+    if (!target.closest('#gameBody, #teamGameView, #team5Match')) return;
+    if (!answerProof) answerProof = blankAnswerProof();
+    const at = now();
+    answerProof.events += 1;
+    answerProof[kind] = (answerProof[kind] || 0) + 1;
+    if (!answerProof.firstAt) answerProof.firstAt = at;
+    answerProof.lastAt = at;
+  }
+  function answerProofSnapshot() {
+    const p = answerProof || blankAnswerProof();
+    const elapsed = p.firstAt ? Math.max(0, now() - p.firstAt) : 0;
+    return {
+      trusted: p.events > 0,
+      events: p.events,
+      pointer: p.pointer,
+      keys: p.keys,
+      inputs: p.inputs,
+      paste: p.paste,
+      ms: elapsed
+    };
+  }
+  resetAnswerProof();
 
   function now() { return Date.now(); }
   function storageKey(key) { return STORE_PREFIX + key; }
@@ -66,6 +106,19 @@
 
   function clearStrikes(key) {
     try { localStorage.removeItem(storageKey(key)); } catch (err) {}
+  }
+
+  /* 心跳序号按对局持久化在 sessionStorage：刷新页面后继续递增，
+     避免服务端把“新页面 seq 从 1 开始”误判成旧序号重放。 */
+  const SEQ_PREFIX = 'arena_focus_seq_v1:';
+  function loadBeatSeq(key) {
+    try { return Math.max(0, Math.trunc(Number(sessionStorage.getItem(SEQ_PREFIX + key)) || 0)); } catch (err) { return 0; }
+  }
+  function saveBeatSeq(key, seq) {
+    try { sessionStorage.setItem(SEQ_PREFIX + key, String(seq)); } catch (err) {}
+  }
+  function clearBeatSeq(key) {
+    try { sessionStorage.removeItem(SEQ_PREFIX + key); } catch (err) {}
   }
 
   function perfNow() {
@@ -245,19 +298,19 @@
     notice.setAttribute('aria-live', 'polite');
     notice.innerHTML = '<span class="fg-notice-shield" aria-hidden="true">'
       + '<svg viewBox="0 0 24 24"><path d="M12 2.8 20 6v5.5c0 5-3.3 8.3-8 9.7-4.7-1.4-8-4.7-8-9.7V6l8-3.2Z"/><path d="M12 7.5v5.2M12 16.2v.4"/></svg>'
-      + '</span><div class="fg-notice-copy"><b>竞技监考已开启</b><span id="fgNoticeText">切屏、切标签页或打开其他网页都会被记录。</span></div>'
+      + '</span><div class="fg-notice-copy"><b>OMNI SENTINEL 已开启</b><span id="fgNoticeText">切屏、切标签页或打开其他网页都会被记录。</span></div>'
       + '<button class="fg-notice-close" id="fgNoticeClose" type="button" aria-label="关闭监考提示">×</button>';
 
     const corner = document.createElement('aside');
     corner.id = 'fgCorner';
     corner.className = 'fg-corner';
     corner.hidden = true;
-    corner.setAttribute('aria-label', '反作弊监考运行中');
+    corner.setAttribute('aria-label', 'OMNI SENTINEL 监考运行中');
     corner.innerHTML = '<div class="fg-corner-head">'
       + '<span class="fg-corner-rec" aria-hidden="true"><i></i></span>'
       + '<span class="fg-corner-shield" aria-hidden="true">'
       + '<svg viewBox="0 0 24 24"><rect x="3.2" y="6.4" width="12.8" height="11.2" rx="2.2"/><path d="m16 10 4.2-2.2v8.4L16 14"/><path d="M7.4 10.3h4.4"/></svg></span>'
-      + '<b>FOCUS GUARD</b><span class="fg-corner-live">REC</span></div>'
+      + '<b>OMNI SENTINEL</b><span class="fg-corner-live">REC</span></div>'
       + '<div class="fg-corner-sub"><span>CAM 01</span><i></i><span id="fgCornerState">MONITORING</span></div>'
       + '<p id="fgCornerText">监考运行中。切屏、切标签或打开其他网页都会被记录。</p>'
       + '<div class="fg-corner-foot"><span class="fg-corner-strikes" id="fgCornerStrikes" aria-label="违规次数"><i></i><i></i><i></i></span>'
@@ -272,7 +325,7 @@
     overlay.tabIndex = -1;
     overlay.innerHTML = '<div class="fg-aurora" aria-hidden="true"></div>'
       + '<div class="fg-panel" role="dialog" aria-modal="true" aria-labelledby="fgTitle">'
-      + '<div class="fg-top"><span class="fg-kicker">FOCUS GUARD / 竞技监考</span><span class="fg-signal" aria-hidden="true"><i></i><i></i><i></i></span></div>'
+      + '<div class="fg-top"><span class="fg-kicker">OMNI SENTINEL / 万象哨兵</span><span class="fg-signal" aria-hidden="true"><i></i><i></i><i></i></span></div>'
       + '<div class="fg-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 40 11.5v11c0 9.8-6.6 16.4-16 19.3-9.4-2.9-16-9.5-16-19.3v-11L24 5Z"/><path d="M24 15v10M24 31.8v.6"/></svg></div>'
       + '<div class="fg-strike-meta" id="fgStrikeMeta">STRIKE 1 / 3</div>'
       + '<h2 id="fgTitle">检测到你离开了答题页</h2>'
@@ -310,6 +363,16 @@
     return els;
   }
 
+  function placeNotice() {
+    if (!els || !els.notice || els.notice.hidden) return;
+    const bar = document.querySelector('.topbar');
+    const fallback = window.matchMedia('(max-width: 680px)').matches ? 64 : 70;
+    const top = bar
+      ? Math.max(10, Math.round(bar.getBoundingClientRect().bottom + 10))
+      : fallback;
+    els.notice.style.top = top + 'px';
+  }
+
   function showNotice(text, tone) {
     const ui = ensureUi();
     if (!ui) return;
@@ -317,6 +380,19 @@
     ui.noticeText.textContent = text;
     ui.notice.classList.toggle('warn', tone === 'warn');
     ui.notice.hidden = false;
+    placeNotice();
+    if (!noticePlaceBound) {
+      noticePlaceBound = true;
+      window.addEventListener('resize', placeNotice, { passive: true });
+      window.addEventListener('orientationchange', placeNotice, { passive: true });
+      if ('ResizeObserver' in window) {
+        const bar = document.querySelector('.topbar');
+        if (bar) {
+          noticeResizeObserver = new ResizeObserver(placeNotice);
+          noticeResizeObserver.observe(bar);
+        }
+      }
+    }
     noticeTimer = setTimeout(() => { ui.notice.hidden = true; }, tone === 'warn' ? 7600 : 5600);
   }
 
@@ -359,8 +435,8 @@
     els.corner.classList.toggle('warn', strike > 0);
     els.corner.classList.toggle('risk', riskScore > 0);
     els.corner.setAttribute('aria-label', strike
-      ? '反作弊监考运行中，已记录 ' + strike + ' 次离开'
-      : '反作弊监考运行中');
+      ? 'OMNI SENTINEL 监考运行中，已记录 ' + strike + ' 次离开'
+      : 'OMNI SENTINEL 监考运行中');
   }
 
   function renderMeta() {
@@ -388,8 +464,10 @@
     ui.body.textContent = active.opts.mode === 'team'
       ? '切屏、切换标签页或打开其他网页都会被记录。本题计时仍在继续。'
       : '切屏、切换标签页或打开其他网页都会被记录。本题计时仍在继续。';
-    ui.note.textContent = '第 ' + active.strikes + ' 次记录 · 再发生 ' + (MAX_STRIKES - active.strikes) + ' 次将'
-      + (active.opts.mode === 'team' ? '被移出本局' : '判负');
+    ui.note.textContent = active.opts.monitorOnly
+      ? '本局已记录 ' + active.strikes + ' 次独立离开 · 仅审计，不会自动判负'
+      : '第 ' + active.strikes + ' 次记录 · 再发生 ' + (MAX_STRIKES - active.strikes) + ' 次将'
+        + (active.opts.mode === 'team' ? '被移出本局' : '判负');
     renderMeta();
     ui.action.classList.remove('final');
     ui.action.disabled = true;
@@ -426,7 +504,7 @@
     ui.overlay.hidden = false;
     const tampered = active.finalReason === 'ui-tamper';
     if (tampered) {
-      ui.title.textContent = active.opts.mode === 'team' ? '你已被移出本局' : '反作弊判负';
+      ui.title.textContent = active.opts.mode === 'team' ? '你已被移出本局' : 'OMNI SENTINEL 判负';
       ui.body.textContent = active.opts.mode === 'team'
         ? '监测到监考遮罩被移除或篡改。你已失去本局作答资格，队友可以继续完成。'
         : '监测到监考遮罩被移除或篡改。本局按反作弊规则判负并结算。';
@@ -436,7 +514,7 @@
       ui.body.textContent = active.opts.finalBody || (active.opts.mode === 'team'
         ? '已记录第 3 次离开答题页。你已失去本局作答资格，队友可以继续完成。'
         : '已记录第 3 次离开答题页。本局按反作弊规则判负并结算。');
-      ui.note.textContent = active.opts.finalNote || 'FOCUS GUARD · 第 3 次记录 · 判罚已生效';
+      ui.note.textContent = active.opts.finalNote || 'OMNI SENTINEL · 第 3 次记录 · 判罚已生效';
     }
     renderMeta();
     ui.dots.forEach(dot => dot.classList.add('danger'));
@@ -504,6 +582,8 @@
       mode: active.opts.mode,
       event: kind,
       at: now(),
+      away: Boolean(active.away),
+      visibility: document.visibilityState || (document.hidden ? 'hidden' : 'visible'),
       clientId: ensureClientId(),
       seq: ++beatSeq
     };
@@ -531,7 +611,7 @@
         active.strikes = Math.min(MAX_STRIKES, serverStrikes);
         saveStrikes(active.key, active.strikes);
         if (active.mode === 'warn') {
-          if (active.strikes >= MAX_STRIKES) finalize('server');
+          if (active.strikes >= MAX_STRIKES && !active.opts.monitorOnly) finalize('server');
           else renderWarning();
         }
       }
@@ -541,10 +621,10 @@
         saveStrikes(active.key, active.strikes);
         if (active.mode === 'warn' && active.strikes > 0 && !document.hidden) renderWarning();
       }
-      if (res.penalty && active.strikes >= MAX_STRIKES) finalize('server-penalty');
+      if (res.penalty && active.strikes >= MAX_STRIKES && !active.opts.monitorOnly) finalize('server-penalty');
       if (res.multiClient && !active.multiClient) {
         active.multiClient = true;
-        showNotice('检测到同一账号在另一个客户端活跃：关闭另一个答题窗口后才能继续提交。', 'warn');
+        showNotice('检测到同一账号在另一个窗口活跃。关闭另一个答题窗口后，约 15 秒本端自动恢复提交。', 'warn');
       }
       return res;
     }).catch(() => {
@@ -556,6 +636,11 @@
 
   function addStrike(kind) {
     if (!active || active.finalized) return;
+    const awayEvent = kind === 'tab' || kind === 'blur' || kind === 'leave';
+    if (awayEvent) {
+      if (active.awayEpisode) return;
+      active.awayEpisode = true;
+    }
     const t = now();
     if (t < active.armedAt) return;
     if (t - active.lastEventAt < DEDUPE_MS) return;
@@ -564,8 +649,13 @@
     saveStrikes(active.key, active.strikes);
     debugEvent(kind, 'strike');
     const report = reportStrike(kind);
-    if (active.strikes >= MAX_STRIKES) finalize('strike', report);
-    else {
+    if (active.strikes >= MAX_STRIKES && !active.opts.monitorOnly) finalize('strike', report);
+    else if (active.opts.monitorOnly) {
+      // 5V5 只审计：不铺阻断层、不锁提交，正常用户回来即可继续答题。
+      active.mode = 'idle';
+      showNotice('已记录一次离开答题页（第 ' + active.strikes + ' 次）· 仅审计，不影响本局提交。', 'warn');
+      updateCorner();
+    } else {
       active.mode = 'warn';
       if (!document.hidden) renderWarning();
     }
@@ -628,10 +718,12 @@
     if (!active || active.finalized || active.suspended) return;
     if (document.hidden) {
       active.away = true;
-      addStrike('tab');
-      serverBeat(true);
+      scheduleAway('tab');
     } else {
+      clearAwayTimer();
+      if (active.away && document.hasFocus()) active.recovered = true;
       active.away = false;
+      if (document.hasFocus()) active.awayEpisode = false;
       if (active.strikes > 0 && active.mode === 'warn') {
         // 回到页面时保持警告层；倒计时从真正看见警告时开始。
         renderWarning();
@@ -642,7 +734,33 @@
   function onBlur() {
     if (!active || active.finalized || active.suspended) return;
     active.away = true;
-    addStrike('blur');
+    // 点击地址栏、系统弹窗也可能瞬间失焦；延迟确认，避免瞬切被记离开。
+    scheduleAway('blur');
+  }
+
+  function clearAwayTimer() {
+    if (!active || !active.awayTimer) return;
+    try { clearTimeout(active.awayTimer); } catch (err) {}
+    active.awayTimer = null;
+  }
+
+  function scheduleAway(kind) {
+    if (!active || active.finalized || active.suspended) return;
+    if (active.awayTimer) {
+      active.awayKind = kind || active.awayKind;
+      return;
+    }
+    const episodeOwner = active;
+    active.awayKind = kind;
+    active.awayTimer = setTimeout(() => {
+      if (!active || active !== episodeOwner) return;
+      active.awayTimer = null;
+      if (active.finalized || active.suspended) return;
+      // 已经回到页面/恢复可见，说明只是瞬切或刷新恢复，不记离开。
+      if (!document.hidden && document.hasFocus()) return;
+      addStrike(active.awayKind || kind);
+      serverBeat(true);
+    }, AWAY_CONFIRM_MS);
   }
 
   /*
@@ -687,9 +805,12 @@
 
   function onFocus() {
     if (!active || active.finalized || active.suspended) return;
+    clearAwayTimer();
+    if (active.away && !document.hidden) active.recovered = true;
     active.away = false;
+    if (!document.hidden) active.awayEpisode = false;
     if (els && els.overlay.hidden) showCorner();
-    if (active.strikes > 0 && els) {
+    if (active.strikes > 0 && els && !active.opts.monitorOnly) {
       if (active.mode === 'warn' && els.overlay.hidden) renderWarning();
       else {
         els.overlay.hidden = false;
@@ -700,13 +821,18 @@
 
   function onPageHide() {
     if (!active || active.finalized || active.suspended) return;
+    clearAwayTimer();
     active.away = true;
-    addStrike('leave');
-    // 页面即将卸载，本地记录已经落盘；下一次进入同一局会继续沿用。
+    // 刷新/关闭页面本身不再记 strike：刷新是产品明确支持的恢复方式，
+    // 且卸载事件无法区分“刷新”“关标签”“导航离开”。真正离开会被服务端
+    // 心跳断档与对局超时覆盖，这里只保留本地状态，避免误伤正常刷新。
+    debugEvent('page-hide', 'no-strike');
   }
 
   function onBeforeUnload(event) {
     if (!active || active.finalized || active.suspended) return '';
+    // 5V5 明确支持“刷新继续”，只审计不拦刷新，避免原生确认框打断正常恢复。
+    if (active.opts.monitorOnly) return '';
     const message = '答题中关闭或刷新页面可能记录一次切屏；点「退出本局」主动离场不计作弊。确定离开？';
     event.preventDefault();
     event.returnValue = message;
@@ -731,7 +857,7 @@
     const strikes = Math.max(0, Math.min(MAX_STRIKES, Number(data.strikes) || 0));
     if (strikes <= active.strikes) return;
     active.strikes = strikes;
-    if (strikes >= MAX_STRIKES) {
+    if (strikes >= MAX_STRIKES && !active.opts.monitorOnly) {
       finalize('other-tab');
       return;
     }
@@ -754,7 +880,7 @@
       finalTitle: '同一对局已在另一个标签页打开',
       finalBody: '监考只允许一个标签页作答。请关闭另一个标签页后再进入本局；本标签页不会继续答题，也不会记录判罚。',
       finalButton: active.opts.mode === 'team' ? '返回 2V2 大厅' : '返回竞技场',
-      finalNote: 'FOCUS GUARD · 单标签页保护'
+      finalNote: 'OMNI SENTINEL · 单标签页保护'
     });
     renderFinal();
     setFinalReady();
@@ -794,8 +920,9 @@
     if (hidden || !focused) {
       if (active.away) return;
       active.away = true;
-      addStrike(hidden ? 'tab' : 'blur');
+      scheduleAway(hidden ? 'tab' : 'blur');
     } else if (active.away) {
+      clearAwayTimer();
       active.away = false;
       if (active.strikes > 0 && active.mode === 'warn' && els && els.overlay.hidden) renderWarning();
     }
@@ -844,15 +971,22 @@
       visibility: document.visibilityState || (document.hidden ? 'hidden' : 'visible'),
       focus: document.hasFocus(),
       at: t,
+      away: Boolean(a.away),
+      visibility: document.visibilityState || (document.hidden ? 'hidden' : 'visible'),
       clientId: ensureClientId(),
-      seq: ++beatSeq
+      seq: ++beatSeq,
+      resume: !a.firstBeatDone || a.recovered === true,
+      automation: Boolean(navigator.webdriver)
     };
+    saveBeatSeq(a.key, beatSeq);
     let pending;
     try { pending = a.opts.beat(payload); } catch (err) {
       if (a.metrics) a.metrics.serverBeatErrors += 1;
       return;
     }
+    a.recovered = false;
     if (!pending || typeof pending.then !== 'function') return;
+    a.firstBeatDone = true;
     a.serverBeatPending = true;
     if (a.metrics) a.metrics.serverBeats += 1;
     Promise.resolve(pending).then(res => {
@@ -864,14 +998,14 @@
         a.strikes = Math.min(MAX_STRIKES, strikes);
         saveStrikes(a.key, a.strikes);
         if (!document.hidden && a.mode !== 'final') {
-          if (a.strikes >= MAX_STRIKES) finalize('server-penalty');
+          if (a.strikes >= MAX_STRIKES && !a.opts.monitorOnly) finalize('server-penalty');
           else if (a.mode === 'idle') { a.mode = 'warn'; renderWarning(); }
         }
       }
-      if (res.penalty && Number(res.strikes) >= MAX_STRIKES) finalize('server-penalty');
+      if (res.penalty && Number(res.strikes) >= MAX_STRIKES && !a.opts.monitorOnly) finalize('server-penalty');
       if (res.multiClient && !a.multiClient) {
         a.multiClient = true;
-        showNotice('检测到同一账号在另一个客户端活跃：关闭另一个答题窗口后才能继续提交。', 'warn');
+        showNotice('检测到同一账号在另一个窗口活跃。关闭另一个答题窗口后，约 15 秒本端自动恢复提交。', 'warn');
         debugEvent('multi-client', 'risk');
       }
     }).catch(() => {
@@ -945,6 +1079,10 @@
     window.addEventListener('focus', onFocus);
     document.addEventListener('keydown', onKeyTrap, true);
     document.addEventListener('paste', onPaste, true);
+    document.addEventListener('pointerdown', (event) => recordAnswerProof('pointer', event), true);
+    document.addEventListener('keydown', (event) => recordAnswerProof('keys', event), true);
+    document.addEventListener('input', (event) => recordAnswerProof('inputs', event), true);
+    document.addEventListener('paste', (event) => recordAnswerProof('paste', event), true);
     window.addEventListener('online', onOnline);
     window.addEventListener('pagehide', onPageHide);
     window.addEventListener('pageshow', onPageShow);
@@ -983,6 +1121,8 @@
         lastEventAt: 0,
         mode: 'idle',
         away: false,
+        awayTimer: null,
+        awayKind: '',
         readyAt: 0,
         blocked: false,
         finalized: false,
@@ -993,13 +1133,18 @@
         events: [],
         metrics: newMetrics()
       };
+      resetAnswerProof();
+      beatSeq = loadBeatSeq(active.key);
+      const resumedSession = beatSeq > 0;
       if (ui) {
         ui.overlay.hidden = true;
         ui.notice.hidden = true;
         ui.corner.hidden = false;
         updateCorner();
       }
-      if (active.strikes > 0) {
+      if (active.opts.monitorOnly) {
+        showNotice('切屏与切后台会留下服务端审计；本模式不会仅因此自动判负。');
+      } else if (active.strikes > 0) {
         showNotice('本局已记录 ' + active.strikes + ' 次离开答题页 · 第 3 次将'
           + (active.opts.mode === 'team' ? '被移出本局' : '判负'), 'warn');
       } else {
@@ -1010,9 +1155,18 @@
       startHeartbeat();
       serverBeat(true);
       if (active.debug) { ensureDebugUi(); renderDebug(); }
-      if (active.strikes >= MAX_STRIKES) {
+      if (active.strikes >= MAX_STRIKES && !active.opts.monitorOnly) {
         // 刷新后仍保留第 3 次记录：直接进入判罚层。
         finalize('restored');
+      } else if (active.opts.monitorOnly) {
+        // 刷新恢复不铺阻断层：5V5 只审计，回来自动继续答题。
+        active.mode = 'idle';
+        showNotice(resumedSession
+          ? '刷新已恢复 · 本局监考仅审计，可继续作答。'
+          : '切屏与切后台会留下服务端审计；本模式不会仅因此自动判负。');
+      } else if (active.strikes > 0) {
+        active.mode = 'warn';
+        if (!document.hidden) renderWarning();
       }
       return snapshot();
     },
@@ -1027,6 +1181,7 @@
         return;
       }
       const key = active.key;
+      clearAwayTimer();
       active = null;
       stopHeartbeat();
       closeTabChannel();
@@ -1038,7 +1193,7 @@
         els.notice.hidden = true;
         els.corner.hidden = true;
       }
-      if (opts.clear) clearStrikes(key);
+      if (opts.clear) { clearStrikes(key); clearBeatSeq(key); }
     },
 
     active() { return Boolean(active && !active.finalized); },
@@ -1056,6 +1211,7 @@
       return true;
     },
     state() { return snapshot(); },
+    clientId() { return ensureClientId(); },
     debugSnapshot() { return debugSnapshot(); },
     _test: {
       heartbeat,
@@ -1089,4 +1245,12 @@
   };
 
   window.FocusGuard = FocusGuard;
+  Object.defineProperty(window, 'AnswerProof', {
+    value: Object.freeze({
+      reset: resetAnswerProof,
+      snapshot: answerProofSnapshot
+    }),
+    writable: false,
+    configurable: false
+  });
 })();

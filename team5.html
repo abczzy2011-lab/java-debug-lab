@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- mobile-shell:start -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="极光竞技场">
+    <meta name="application-name" content="极光竞技场">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/mobile-shell.css?v=20261205z256">
+    <!-- mobile-shell:end -->
+<meta name="theme-color" content="#04070D">
+<meta name="color-scheme" content="dark light">
+<title>5V5 战队战 · 极光 | OmniCode 万象代码</title>
+<link rel="icon" type="image/png" href="./assets/icons/target.png">
+<script src="./assets/js/arena-theme.js?v=20261206z284"></script>
+<link rel="stylesheet" href="./assets/css/arena.css?v=20261206z284">
+<link rel="stylesheet" href="./assets/css/team.css?v=20261205z252">
+<link rel="stylesheet" href="./assets/css/team-theme.css?v=20261204z225">
+<link rel="stylesheet" href="./assets/css/team-social.css?v=20261205z250">
+<link rel="stylesheet" href="./assets/css/team5.css?v=20261205z254">
+<link rel="stylesheet" href="./assets/css/arena-theme.css?v=20261204z225">
+<link rel="stylesheet" href="./assets/css/focus-guard.css?v=20261206z285">
+<link rel="stylesheet" href="./assets/css/arena-smooth.css?v=20261204z225">
+<link rel="stylesheet" href="./assets/css/mobile-ux.css?v=20261205z256">
+<link rel="stylesheet" href="./assets/css/arena-nav.css?v=20261205z277">
+</head>
+<body class="team-page team5-page">
+<div class="arena-bg" aria-hidden="true"><div class="aurora-beam beam-1"></div><div class="aurora-beam beam-2"></div><div class="aurora-beam beam-3"></div></div>
+<div class="arena-noise" aria-hidden="true"></div>
+
+<header class="topbar nav-aurora">
+  <a class="brand" href="./arena.html?v=20261205z243" aria-label="回到竞技场首页">
+    <div class="brand-mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="#6EF7DF" stroke-width="1.2" opacity=".8"/><path d="M20 9 29.5 14.5v11L20 31l-9.5-5.5v-11L20 9Z" stroke="#E9C98B" stroke-width="1" opacity=".75"/><path d="M20 9v22M10.5 14.5 29.5 25.5M29.5 14.5 10.5 25.5" stroke="#6EF7DF" stroke-width=".8" opacity=".35"/><circle cx="20" cy="20" r="2.4" fill="#EAFFF9"/></svg></div>
+    <div class="brand-text"><b>OMNI</b><small>万象代码 · 5V5</small></div>
+  </a>
+  <div class="team-season-pill"><span class="dot"></span>SEASON 01 · 极光</div>
+  <nav class="top-nav nav-aurora" aria-label="主导航">
+    <a class="nav-btn nav-learn" href="./index.html?entry=learn&amp;v=20261204z225"><span>学习页</span><em>JAVIS</em></a>
+    <a class="nav-btn" href="./arena.html?v=20261205z243">1V1 竞技场</a>
+    <a class="nav-btn" href="./team.html?v=20261205z243">2V2 团队战</a>
+    <a class="nav-btn active" href="./team5.html?v=20261205z250" aria-current="page">5V5 战队战</a>
+    <a class="nav-btn" href="./chat.html?v=20261205z243">聊天</a>
+    <a class="nav-btn" href="./groups.html?v=20261205z250">群聊</a>
+    <a class="nav-btn" href="./cards.html?v=20261205z260">卡面抽奖</a>
+    <a class="nav-btn" href="./arena.html?v=20261205z243#board">赛季天梯</a>
+  </nav>
+  <button class="icon-btn arena-theme-btn" id="arenaThemeToggle" type="button" aria-label="切换到浅色主题" aria-pressed="false"><span class="arena-theme-icon" aria-hidden="true"><svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.35 5.35l1.5 1.5M17.15 17.15l1.5 1.5M18.65 5.35l-1.5 1.5M6.85 17.15l-1.5 1.5"/></svg><svg class="ico-moon" viewBox="0 0 24 24"><path d="M20.2 14.3A8.45 8.45 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z"/><path d="M16.8 4.2v2.1M15.75 5.25h2.1"/></svg></span><span class="arena-theme-label sr-only">浅色</span></button>
+  <div class="team-social-actions" id="team5SocialActions"></div>
+  <div class="auth-slot" id="team5AuthSlot"><span class="auth-booting" role="status"><i></i>身份验证中…</span></div>
+</header>
+
+<main class="team-main team5-main">
+  <section class="team5-view active" id="team5Guest">
+    <div class="team5-guest glass">
+      <div class="team5-guest-mark" aria-hidden="true"><span></span><span></span><b>5</b><i>V</i><b>5</b></div>
+      <div class="hero-kicker"><span class="season-dot"></span><span>5V5 · FIVE VS FIVE</span><span class="line"></span></div>
+      <h1><span class="grad">五个人，<br>一起赢。</span></h1>
+      <p>五人战队、五个座位、五题定胜负。登录后创建或加入战队，满 5 人开排。</p>
+      <div class="team5-guest-actions"><a class="btn btn-primary btn-lg" href="./login.html?next=team5.html&v=20261205z250">登录并进入 5V5 <span class="arw">→</span></a><a class="btn btn-ghost btn-lg" href="./team.html?v=20261205z243">先去组战队</a></div>
+    </div>
+  </section>
+
+  <section class="team5-view" id="team5NoTeam" hidden>
+    <div class="team5-empty glass">
+      <div class="eyebrow">NO STUDIO / 还没有战队</div>
+      <h1>先凑齐五个人。</h1>
+      <p>5V5 需要一支满 5 人的战队。创建战队后把邀请码发给队友，五个座位坐满就能开排。</p>
+      <div class="team5-guest-actions"><a class="btn btn-primary btn-lg" href="./team.html?v=20261205z243#clubs">去创建 / 加入战队 <span class="arw">→</span></a><a class="btn btn-ghost btn-lg" href="./groups.html?v=20261205z250">先拉个群</a></div>
+    </div>
+  </section>
+
+  <section class="team5-view" id="team5Lobby" hidden>
+    <div class="team5-hero">
+      <div class="team5-hero-copy">
+        <div class="hero-kicker"><span class="season-dot"></span><span>5V5 · STUDIO ARENA</span><span class="line"></span></div>
+        <h1><span class="grad">5V5 战队战</span><span class="thin">FIVE SEATS · FIVE ROUNDS</span></h1>
+        <p class="hero-sub">五人成队 · 五个座位 · 五题定胜负 · AI 补位</p>
+        <div class="team5-live"><span id="team5TeamTag">TEAM</span><b id="team5TeamName">加载战队…</b><em id="team5TeamRating">R 1000</em></div>
+      </div>
+      <div class="team5-core" aria-hidden="true"><div class="team5-core-ring"></div><div class="team5-core-ring r2"></div><div class="team5-core-inner"><span>5</span><small>V</small><span>5</span></div><span class="team5-core-label">SQUAD CORE / FIVE SEATS</span></div>
+    </div>
+
+    <div class="team5-layout">
+      <section class="glass panel team5-roster-panel">
+        <div class="section-head"><div><h2>首发五人 <span class="en">STARTING FIVE</span></h2><p>五个座位全部出战；缺一个都不能开排。</p></div><span class="mono setup-step" id="team5RosterCount">0 / 5</span></div>
+        <div class="team5-roster" id="team5Roster"></div>
+        <div class="team5-roster-note" id="team5RosterNote">正在读取战队名册…</div>
+        <div class="team5-quick-actions"><button class="btn btn-ghost btn-sm" id="team5OpenChannel" type="button">打开战队频道</button><a class="btn btn-ghost btn-sm" href="./groups.html?v=20261205z250">组队群聊</a><a class="btn btn-text" href="./team.html?v=20261205z243#clubs">管理阵容 →</a></div>
+      </section>
+
+      <aside class="team5-side">
+        <div class="glass panel team5-queue-card">
+          <div class="section-head"><div><h2>5V5 排位 <span class="en">RANKED QUEUE</span></h2><p>6 秒没有对手，AI 补位。</p></div></div>
+          <div class="team5-config">
+            <label class="club-field wide"><span>语言</span><select id="team5Language"></select></label>
+            <label class="club-field"><span>AI 强度</span><select id="team5Difficulty"></select></label>
+          </div>
+          <div class="team5-queue-actions">
+            <button class="btn btn-primary btn-lg" id="team5StartBtn" type="button">开始 5V5 排位 <span class="arw">→</span></button>
+            <button class="btn btn-ghost" id="team5FillBtn" type="button" hidden>AI 补位开局</button>
+            <button class="btn btn-ghost" id="team5CancelBtn" type="button" hidden>取消排队</button>
+          </div>
+          <div class="team5-queue-status" id="team5QueueStatus" hidden></div>
+          <div class="form-error" id="team5Error" role="alert"></div>
+        </div>
+        <div class="glass panel team5-brief">
+          <div class="section-head"><div><h2>规则 <span class="en">HOW IT WORKS</span></h2></div></div>
+          <ol class="team-rules">
+            <li><b>五人成队</b><span>一支战队五个座位，5V5 全员上场。</span></li>
+            <li><b>五题定胜负</b><span>每人按顺序完成同一套 5 题，逐题提交，刷新后从当前题继续。</span></li>
+            <li><b>团队总分</b><span>五名队员得分相加，总分高者获胜；同分比总用时。</span></li>
+            <li><b>战队频道</b><span>开局前后都能在战队频道讨论战术，支持图片。</span></li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="team5-view" id="team5Match" hidden>
+    <div class="team5-match-top">
+      <button class="btn btn-text" id="team5ExitBtn" type="button">← 退出本局</button>
+      <div class="match-id" id="team5MatchId">TEAM5 · —</div>
+      <div class="team5-match-actions"><button class="btn btn-ghost btn-sm" id="team5TacticsBtn" type="button">战队频道 · 讨论战术</button><div class="match-clock"><span id="team5ClockLabel">TIME LEFT</span><b id="team5Clock">--:--</b></div></div>
+    </div>
+    <div class="team5-scoreboard glass" id="team5Scoreboard"></div>
+    <div class="team5-match-grid">
+      <section class="glass panel team5-question-panel" id="team5QuestionPanel">
+        <div class="team5-question-head"><div><span class="panel-kicker" id="team5QuestionKicker">QUESTION 1 / 5</span><h2 id="team5QuestionTitle">加载题目…</h2></div><span class="team5-q-type" id="team5QuestionType">CHOICE</span></div>
+        <div class="team5-question-nav" id="team5QuestionNav"></div>
+        <p class="team5-question-prompt" id="team5QuestionPrompt"></p>
+        <div class="team5-options" id="team5Options"></div>
+        <div class="team5-question-actions">
+          <button class="btn btn-ghost" id="team5PrevBtn" type="button">上一题</button>
+          <button class="btn btn-ghost" id="team5NextBtn" type="button">下一题</button>
+          <button class="btn btn-primary" id="team5SubmitBtn" type="button">提交本题 <span class="arw">→</span></button>
+        </div>
+        <div class="team5-waiting" id="team5Waiting" hidden><b>答案已提交</b><span>等待队友完成，或者等 AI 结算。</span></div>
+        <div class="form-error" id="team5SubmitError" role="alert"></div>
+      </section>
+      <aside class="glass panel team5-tactics-card">
+        <div class="panel-kicker">TACTICS / 战术频道</div>
+        <h3>边打边聊。</h3>
+        <p>5V5 进行中也能打开战队频道。分题、报答案、互相提醒，都在这里。</p>
+        <button class="btn btn-primary" id="team5TacticsOpenBtn" type="button">打开战队频道 <span class="arw">→</span></button>
+        <div class="team5-tactics-log" id="team5TacticsLog"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="team5-view" id="team5Result" hidden>
+    <div class="glass team5-result" id="team5ResultInner"></div>
+  </section>
+</main>
+
+<div class="chat-toast" id="team5Toast" role="status" aria-live="polite"></div>
+
+<script src="./assets/js/arena-data.js?v=20261204z225" defer></script>
+<script src="./assets/js/arena-api.js?v=20261208z298" defer></script>
+<script src="./assets/js/human-check.js?v=20261205z254" defer></script>
+<script src="./assets/js/arena-economy.js?v=20261204z225" defer></script>
+<script src="./assets/js/focus-guard.js?v=20261208z298" defer></script>
+<script src="./assets/js/arena-smooth.js?v=20261204z225" defer></script>
+<script src="./assets/js/arena-founder.js?v=20261204z225" defer></script>
+<script src="./assets/js/team-social.js?v=20261208z298" defer></script>
+<script src="./assets/js/team5-app.js?v=20261208z298" defer></script>
+<script src="./assets/js/arena-nav.js?v=20261205z278" defer></script>
+</body>
+</html>

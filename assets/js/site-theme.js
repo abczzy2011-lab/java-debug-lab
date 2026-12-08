@@ -109,6 +109,44 @@
     return btn;
   }
 
+  function reducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  /* z283 · 主题切换从按钮位置向外扩散，和竞技场保持同一种空间感。
+     不支持 View Transitions 或减少动画时直接切换，功能不受影响。 */
+  function commit(theme, origin) {
+    theme = normalize(theme);
+    if (!document.startViewTransition || reducedMotion()) {
+      apply(theme, true, true);
+      return;
+    }
+    var x = window.innerWidth / 2;
+    var y = window.innerHeight / 2;
+    if (origin && origin.getBoundingClientRect) {
+      var rect = origin.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    }
+    var rx = Math.max(x, window.innerWidth - x);
+    var ry = Math.max(y, window.innerHeight - y);
+    var radius = Math.sqrt(rx * rx + ry * ry);
+    var transition;
+    try {
+      transition = document.startViewTransition(function () { apply(theme, true, true); });
+    } catch (err) {
+      apply(theme, true, true);
+      return;
+    }
+    if (!transition || !transition.ready) return;
+    transition.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 460, easing: 'cubic-bezier(.22,.8,.24,1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(function () {});
+  }
+
   function bind() {
     if (embedded) {
       updateButton(current());
@@ -121,7 +159,7 @@
     if (btn.getAttribute('data-theme-bound') === '1') return;
     btn.setAttribute('data-theme-bound', '1');
     btn.addEventListener('click', function () {
-      apply(current() === 'light' ? 'dark' : 'light', true, true);
+      commit(current() === 'light' ? 'dark' : 'light', btn);
     });
   }
 
@@ -147,6 +185,7 @@
 
   window.SiteTheme = {
     apply: function (theme) { return apply(theme, true, true); },
+    toggle: function () { commit(current() === 'light' ? 'dark' : 'light', document.querySelector('.site-theme-toggle')); },
     place: function () {
       placeToggle(document.querySelector('.site-theme-toggle'));
       updateButton(current());

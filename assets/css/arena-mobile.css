@@ -1,0 +1,152 @@
+/* z256 · arena detail polish + mobile adaptation
+   Loaded only by arena.html after mobile-ux.css so the HUD can be
+   reflowed without changing the shared site-wide mobile layer. */
+
+@media (max-width: 680px) {
+  /* The active rail item is scrolled into view by arena-app; leave a
+     visible gutter so it never ends underneath the fade mask. */
+  .top-nav { padding-right: 14px; }
+  .modal-close { width: 44px; height: 44px; font-size: 18px; }
+
+  /* Match HUD: at 320px the score used to squeeze both names to ~9px. */
+  .match-hud {
+    grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+    gap: 4px;
+    padding: 9px 10px;
+  }
+  .hud-player {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    grid-template-areas: "avatar name score";
+    align-items: center;
+    gap: 4px;
+  }
+  .hud-player.right {
+    grid-template-columns: auto minmax(0, 1fr) 26px;
+    grid-template-areas: "score name avatar";
+  }
+  .hud-player img {
+    grid-area: avatar;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
+  .hud-player .hp-name { grid-area: name; min-width: 0; }
+  .hud-player .hp-name b { font-size: 9.5px; max-width: none; }
+  .hud-player .hp-name small { display: none; }
+  .hud-player .hud-score { grid-area: score; justify-self: end; font-size: 16px; line-height: 1; }
+  .hud-player.right .hud-score { justify-self: start; }
+  .hud-player.right .hp-name { text-align: right; }
+  .hud-center { min-width: 0; }
+  .round-label { font-size: 6.5px; letter-spacing: .08em; white-space: nowrap; }
+  .match-clock { font-size: 18px; }
+  .match-progress { gap: 3px; }
+  .match-progress i { width: 5px; }
+
+  /* Quiz card should hug its content instead of leaving a 200px void. */
+  .game-main { min-height: 0; }
+  /* Leave room for the fixed sentinel once, not twice: main already carries
+     the page gutter and safe-area inset, this spacer only clears the monitor. */
+  .game-body { padding-bottom: 34px; }
+  .fill-wrap input { min-width: 0; padding-inline: 12px; font-size: 16px; }
+  .fill-wrap .btn { flex: 0 0 auto; min-width: 56px; padding-inline: 14px; }
+
+  /* The fixed OMNI SENTINEL dock must never hide the last answer control
+     or the opponent card when the page is scrolled to the bottom. */
+
+  /* Keep the anti-cheat monitor informative without covering the board. */
+  .fg-corner {
+    left: 10px;
+    right: auto;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: calc(100vw - 20px);
+    padding: 7px 9px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .fg-corner-head { flex: 0 0 auto; gap: 5px; }
+  .fg-corner-head b { font-size: 8px; letter-spacing: .1em; }
+  .fg-corner-shield { width: 18px; height: 18px; flex-basis: 18px; border-radius: 5px; }
+  .fg-corner-shield svg { width: 11px; height: 11px; }
+  .fg-corner-live { font-size: 6px; padding: 0 3px; }
+  .fg-corner-sub, .fg-corner p { display: none; }
+  .fg-corner-foot { margin: 0 0 0 auto; padding: 0; border-top: 0; gap: 5px; }
+  .fg-corner-foot small { display: none; }
+  .fg-corner-strikes i { width: 5px; height: 5px; }
+  .fg-corner-count { font-size: 6.5px; letter-spacing: .04em; }
+  .fg-corner::after { display: none; }
+
+  /* Match setup: two compact columns and an always-reachable CTA. */
+  .match-kind { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .match-kind-btn { padding: 9px 10px; }
+  .match-kind-btn .mk-en { font-size: 7px; }
+  .match-kind-btn b { font-size: 11.5px; }
+  .match-kind-btn small { font-size: 8px; }
+  .choice-cards.modes { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .choice-cards.modes .choice-card { padding: 10px 11px; gap: 8px; }
+  .choice-cards.modes .choice-card .cc-ico { width: 28px; height: 28px; }
+  .match-footer {
+    position: sticky;
+    bottom: -1px;
+    z-index: 6;
+    margin-top: 14px;
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, rgba(7, 13, 21, .88) 0%, rgba(7, 13, 21, .97) 26%, rgba(7, 13, 21, .99));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .match-footer .modal-summary { margin-top: 0; padding: 11px 12px; gap: 8px; }
+  .match-footer .modal-summary b { font-size: 11px; }
+  .match-footer .bot-link { margin-top: 8px; }
+  html[data-theme="light"] .match-footer {
+    background: linear-gradient(180deg, rgba(255, 253, 248, .92) 0%, rgba(255, 253, 248, .97) 26%, rgba(255, 253, 248, .99));
+  }
+}
+
+@media (max-width: 390px) {
+  /* On 320–390px screens keep all four choices close to the question
+     instead of letting the last option disappear under the fold. */
+  .options { gap: 8px; }
+  .options .option { min-height: 52px; padding-block: 10px; }
+}
+
+@media (max-width: 360px) {
+  /* During a live duel the nav cannot be used anyway; reclaim its row so
+     all four choices can sit above the fixed sentinel dock. */
+  body.in-game .top-nav { display: none; }
+
+  /* Keep the arena wordmark on 320px-class phones instead of an orphan icon. */
+  .brand { gap: 8px; }
+  .brand-text { display: flex; }
+  .brand-text b { font-size: 13px; letter-spacing: .14em; }
+  .brand-text small { display: none; }
+  .topbar { gap: 8px; }
+
+  /* Three profile actions read as a deliberate 2+1 grid. */
+  .id-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .id-actions #profileMatchBtn { grid-column: 1 / -1; }
+
+  /* The shortest phones need one more section above the sticky CTA. */
+  #matchModalSub { display: none; }
+  #matchModal .modal-head { padding-bottom: 10px; }
+  .match-kind-btn { padding: 7px 9px; }
+  .match-kind-btn small { display: none; }
+  .lang-choice .choice-card { padding: 8px 9px; gap: 5px; }
+  .lang-choice .choice-card .cc-ico { width: 24px; height: 24px; }
+  .lang-choice .choice-card .cc-ico img { width: 22px; height: 22px; }
+  .lang-choice .choice-card b { font-size: 11px; }
+  .lang-choice .choice-card small { font-size: 7.5px; }
+}
+
+/* Light theme used to place white neon kill art on a cream tile. Keep the
+   small thumbnails on a dark stage so the art stays legible. */
+html[data-theme="light"] .kill-thumb {
+  background: radial-gradient(circle at 50% 42%, #223039 0%, #0A1118 72%);
+}
+html[data-theme="light"] .kill-thumb .kt-num {
+  color: rgba(255, 255, 255, .76);
+  text-shadow: 0 1px 6px #000;
+}

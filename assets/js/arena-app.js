@@ -18,6 +18,8 @@
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   const AUTH_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const AUTH_USERNAME_RE = /^[A-Za-z0-9_\u4e00-\u9fa5]{3,20}$/;
+  const humanRun = (task) => (window.HumanCheck && typeof window.HumanCheck.run === 'function')
+    ? window.HumanCheck.run(task) : task();
 
   const DEFAULT_SEASON = { id: 'aurora', index: 1, nameZh: '极光', nameEn: '极光' };
   const RANKS = [
@@ -42,6 +44,7 @@
     boardLoaded: false,
     authMode: 'login',
     authTrigger: null,
+    matchTrigger: null,
     pendingMatch: null,
     edit: { avatar: 'aurora-1', avatarImage: '', card: 'aurora', cardImage: '' },
     matchSetup: { language: 'java', mode: 'quiz', quizType: 'mixed', opponent: 'human', difficulty: 'standard' },
@@ -51,6 +54,7 @@
     serverOnline: null,
     soundAudio: null,
     killTimer: null,
+    pendingPurchase: null,
     toastCount: 0,
     admin: { data: null, loading: false, query: '', filter: 'all', metrics: null }
   };
@@ -77,7 +81,7 @@
     s = s || DEFAULT_SEASON;
     return '「' + (s.nameZh || '极光') + '」';
   }
-  function avatarOf(u) { return D.avatarPath(u && u.avatar, u && u.avatarImage); }
+  function avatarOf(u) { return D.avatarPath(u && u.avatar, u && (u.avatarImage || u.avatar_image)); }
   function cardOf(u) { return D.cardImage(u) ? 'card-custom' : 'card-' + (D.CARDS.some(c => c.id === (u && u.card)) ? u.card : 'aurora'); }
   function applyCardImage(el, u) {
     const bg = el && el.querySelector('.id-bg');
@@ -88,6 +92,11 @@
     bg.style.backgroundPosition = image ? 'center' : '';
   }
   function soundOf(u) { return D.soundPack(u && u.soundPack); }
+  function equippedSoundId() {
+    const id = state.user ? soundOf(state.user).id : 'default';
+    if (window.ArenaEconomy && window.ArenaEconomy.state.loaded && !window.ArenaEconomy.isOwned(id)) return 'default';
+    return id;
+  }
   function userDisplay(u) { return (u && (u.nickname || u.username)) || '未登录'; }
 
   function normUser(raw) {
@@ -115,6 +124,22 @@
       bannedReason: String(u.bannedReason != null ? u.bannedReason : (u.banned_reason || '')),
       bannedAt: num(u.bannedAt != null ? u.bannedAt : u.banned_at, 0)
     };
+  }
+  const PROFILE_CACHE_KEY = 'arena_profile_v1';
+  function readCachedUser() {
+    try {
+      const raw = window.localStorage.getItem(PROFILE_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && (parsed.id === 'preview-user' || parsed.username === 'preview')) return null;
+      return parsed ? normUser(parsed) : null;
+    } catch (err) { return null; }
+  }
+  function writeCachedUser(u) {
+    try {
+      if (u) window.localStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(u));
+      else window.localStorage.removeItem(PROFILE_CACHE_KEY);
+    } catch (err) {}
   }
   function normSeason(raw) {
     if (!raw) return { ...DEFAULT_SEASON };
@@ -144,6 +169,11 @@
     root.appendChild(el);
     setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 240); }, 3600);
   }
+  function haptic(pattern) {
+    try {
+      if (navigator.vibrate) navigator.vibrate(pattern);
+    } catch (e) {}
+  }
   function showError(el, msg) {
     if (!el) return;
     el.textContent = msg || '';
@@ -151,6 +181,29 @@
   }
 
   /* ---------------- 视图与导航 ---------------- */
+  function syncNav(name) {
+    const nav = $('.top-nav');
+    const navName = name === 'game' ? 'home' : name;
+    $$('.nav-btn').forEach(b => {
+      const active = b.dataset.view === navName;
+      b.classList.toggle('active', active);
+      if (active && b.dataset.view) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    const active = nav && nav.querySelector('.nav-btn.active');
+    if (!nav || !active || nav.scrollWidth <= nav.clientWidth + 1) return;
+    requestAnimationFrame(() => {
+      const nr = nav.getBoundingClientRect();
+      const br = active.getBoundingClientRect();
+      // Keep a small breathing edge so the active pill never sits under the fade mask.
+      if (br.left >= nr.left + 14 && br.right <= nr.right - 14) return;
+      const left = nav.scrollLeft + (br.left - nr.left) - (nav.clientWidth - br.width) / 2;
+      nav.scrollTo({
+        left: Math.max(0, left),
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      });
+    });
+  }
   function setView(name) {
     if (state.game && state.game.active && name !== 'game') {
       toast('对局进行中，先完成这一局或认输退出。', 'error');
@@ -158,8 +211,9 @@
     }
     if (!['home', 'profile', 'sounds', 'board', 'game'].includes(name)) name = 'home';
     state.view = name;
+    document.body.classList.toggle('in-game', name === 'game');
     $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
-    $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+    syncNav(name);
     try { history.replaceState(null, '', '#' + name); } catch (e) {}
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (name === 'profile') renderProfile();
@@ -194,7 +248,7 @@
     if (!pending) {
       const pageName = location.pathname.split('/').pop() || '';
       const targetPage = pageName === 'arena' ? 'arena' : 'arena.html';
-      const target = targetPage + '?intro=0' + (state.view && state.view !== 'home' ? '#' + state.view : '#home');
+      const target = targetPage + (state.view && state.view !== 'home' ? '#' + state.view : '#home');
       const api = new URLSearchParams(location.search).get('api') || localStorage.getItem('arena_api_base_v1');
       const loginUrl = 'login.html?next=' + encodeURIComponent(target)
         + (api ? '&api=' + encodeURIComponent(api) : '');
@@ -296,6 +350,7 @@
       if (!data || !data.token) throw new Error('服务器没有返回登录凭证');
       API.setToken(data.token);
       state.user = normUser(data.user || data);
+      if (window.ArenaEconomy) window.ArenaEconomy.bindUser(state.user);
       state.admin.data = null;
       state.season = normSeason(data.season || state.season);
       const grantText = state.authMode === 'register' ? 'ACCOUNT CREATED' : 'ACCESS GRANTED';
@@ -343,12 +398,13 @@
   }
 
   async function loadMe(silent) {
-    if (!API.loggedIn) { state.user = null; updateAuthUI(); return; }
+    if (!API.loggedIn) { state.user = null; writeCachedUser(null); updateAuthUI(); return; }
     try {
       const data = await API.me();
       const nextUser = normUser(data.user || data);
       if (!state.user || !nextUser || state.user.id !== nextUser.id) state.admin.data = null;
       state.user = nextUser;
+      writeCachedUser(nextUser);
       if (data.season) state.season = normSeason(data.season);
       updateAuthUI();
       renderProfile();
@@ -356,6 +412,7 @@
       if (err.status === 401) {
         API.clearToken();
         state.user = null;
+        writeCachedUser(null);
         updateAuthUI();
         if (!silent) toast('登录已过期，请重新登录。', 'error');
       } else if (!silent) {
@@ -376,10 +433,12 @@
     }
     await API.logout();
     API.clearToken();
+    writeCachedUser(null);
     state.user = null;
     state.admin.data = null;
     state.leaderboard = [];
     state.boardLoaded = false;
+    if (window.ArenaEconomy) window.ArenaEconomy.bindUser(null);
     updateAuthUI();
     renderProfile();
     renderHomeYou();
@@ -396,14 +455,23 @@
       slot.innerHTML = '<button class="user-chip" id="userChip" type="button" title="打开个人主页">'
         + '<img src="' + esc(avatarOf(state.user)) + '" alt="">'
         + '<b>' + esc(userDisplay(state.user)) + '</b>'
-        + '<span class="rating">' + esc(r.rating) + '</span></button>';
+        + '<span class="rating">' + esc(r.rating) + '</span>'
+        + '<span class="wallet-coin" data-coin-balance title="爪哇币余额"><img src="./assets/icons/javacoin.svg?v=20261204z219" alt=""><b data-coin-value>0</b></span>'
+        + '</button>'
+        + '<button class="btn btn-ghost btn-sm auth-exit" id="navLogoutBtn" type="button" title="退出登录">退出登录</button>';
       $('#userChip').addEventListener('click', () => setView('profile'));
+      const navLogout = $('#navLogoutBtn');
+      if (navLogout) navLogout.addEventListener('click', logout);
+    } else if (API.loggedIn) {
+      // 有凭证但 /api/me 还没返回：先显示验证中，避免闪一下“登录/注册”。
+      slot.innerHTML = '<span class="auth-booting" role="status"><i></i>身份验证中…</span>';
     } else {
       slot.innerHTML = '<button class="btn btn-ghost btn-sm" id="loginBtn" type="button">登录</button>'
         + '<button class="btn btn-primary btn-sm" id="registerBtn" type="button">注册</button>';
       $('#loginBtn').addEventListener('click', () => openAuth('login'));
       $('#registerBtn').addEventListener('click', () => openAuth('register'));
     }
+    if (window.ArenaEconomy) window.ArenaEconomy.render();
   }
 
   function renderSeason() {
@@ -412,7 +480,7 @@
     $('#heroSeason').textContent = 'SEASON ' + pad2(state.season.index) + ' · ' + (state.season.nameZh || '极光');
     $('#profileSeasonIndex').textContent = pad2(state.season.index);
     $('#profileSeasonName').textContent = seasonName(state.season);
-    $('#boardHeroSub').textContent = seasonLabel(state.season) + ' · 按评分排序。每局按段位、对手强度与表现结算；段位层级与阈值不变。';
+    $('#boardHeroSub').textContent = seasonLabel(state.season) + ' · 实时评分 · 每赛季降两段';
     $('#homeBoardSub').textContent = 'S' + state.season.index + ' · ' + (state.season.nameZh || '极光') + ' · 实时排名 · 每赛季降两段';
     $('#seasonInfo').innerHTML = '<b style="color:var(--a-gold)">' + esc(seasonLabel(state.season)) + '</b><br>'
       + '<b style="color:var(--a-mint)">每赛季降两个段位：</b>新赛季首次结算时 rating 自动下降两档（最低停在青铜）；段位层级 青铜→白银→黄金→铂金→钻石→星耀→极光 与阈值保持不变。每个赛季独立记录赛季积分与赛季榜单。<br>'
@@ -460,13 +528,15 @@
   function renderHomeSounds() {
     const box = $('#homeSounds');
     if (!box) return;
-    const equipped = state.user ? soundOf(state.user).id : 'default';
-    box.innerHTML = D.SOUND_PACKS.slice(0, 3).map(p =>
-      '<button class="sound-mini-card ' + (p.id === equipped ? 'selected' : '') + '" data-view="sounds" type="button">'
-      + '<img src="assets/img/arena/kills/' + p.id + '.png" alt="' + esc(p.name) + '">'
-      + '<div class="eq"><i></i><i></i><i></i></div>'
-      + '<div class="sm-name">' + esc(p.name) + '<span>' + esc(p.en) + '</span></div></button>'
-    ).join('');
+    const eq = equippedSoundId();
+    const eco = window.ArenaEconomy;
+    box.innerHTML = D.SOUND_PACKS.slice(0, 3).map(p => {
+      const owned = eco ? eco.isOwned(p.id) : p.id === 'default';
+      return '<button class="sound-mini-card ' + (p.id === eq ? 'selected' : '') + (owned ? '' : ' locked') + '" data-view="sounds" type="button">'
+        + '<img src="assets/img/arena/kills/' + p.id + '.png" alt="' + esc(p.name) + '">'
+        + (owned ? '<div class="eq"><i></i><i></i><i></i></div>' : '<span class="sm-price"><img src="./assets/icons/javacoin.svg?v=20261204z219" alt="">4,000</span>')
+        + '<div class="sm-name">' + esc(p.name) + '<span>' + (owned ? esc(p.en) : '未解锁') + '</span></div></button>';
+    }).join('');
   }
   function boardRows(list, limit, compact) {
     if (!list || !list.length) return '<div class="board-empty home-board-empty"><b>虚位以待</b><br>成为第一位登上天梯的人。<button class="board-empty-link" data-view="board" type="button">查看天梯 →</button></div>';
@@ -587,7 +657,7 @@
     return '<div class="podium-card p' + place + (me ? ' me' : '') + '" style="--podium:' + color + '">'
       + '<div class="podium-place">' + placeLabel + '</div>'
       + '<div class="podium-ava"><img src="' + esc(avatarOf(u)) + '" alt=""><b>' + placeLabel + '</b></div>'
-      + '<div class="podium-name">' + esc(u.nickname) + (me ? '<em>YOU</em>' : '') + '</div>'
+      + '<div class="podium-name">' + esc(u.nickname) + (me ? '<em>YOU</em>' : '') + founderChip(u, 'sm') + '</div>'
       + '<div class="podium-tag">@' + esc(u.username) + ' · ' + esc(r.name + ' ' + r.en) + '</div>'
       + '<div class="podium-rating">' + u.rating + '<small>RATING</small></div>'
       + '<div class="podium-meta"><span>' + u.wins + ' W</span><span>·</span><span>' + u.seasonPoints + ' PTS</span></div>'
@@ -600,6 +670,9 @@
     const slots = [list[1], list[0], list[2]];
     box.innerHTML = slots.map((u, i) => podiumCard(u, [2, 1, 3][i])).join('');
   }
+  function founderChip(u, extra) {
+    return window.ArenaFounder ? window.ArenaFounder.chip(u, extra) : '';
+  }
   function boardRowsMarkup() {
     return state.leaderboard.map((u, i) => {
       const me = state.user && (u.id === state.user.id || u.username === state.user.username);
@@ -608,7 +681,7 @@
       return '<div class="board-row ' + (me ? 'me' : '') + '">'
         + '<span class="board-rank ' + (numRank <= 3 ? 'rank-' + numRank : '') + '">' + pad2(numRank) + '</span>'
         + '<div class="board-player"><img class="board-ava" src="' + esc(avatarOf(u)) + '" alt="">'
-        + '<div class="board-name">' + esc(u.nickname) + (me ? '<em class="you-tag">YOU</em>' : '')
+        + '<div class="board-name">' + esc(u.nickname) + (me ? '<em class="you-tag">YOU</em>' : '') + founderChip(u, 'sm')
         + '<small>@' + esc(u.username) + ' · ' + (u.streak ? u.streak + ' 连击' : '未连击') + '</small></div></div>'
         + '<span class="board-tier" style="--tier:' + t.color + '"><i></i>' + esc(t.name) + '<small>' + esc(t.en) + '</small></span>'
         + '<span class="board-rating">' + u.rating + '</span>'
@@ -640,17 +713,29 @@
   function renderBoard(error) {
     const table = $('#leaderboardTable');
     if (!table) return;
-    renderPodium();
-    renderBoardStats();
+    const podium = $('#boardPodium');
+    const failed = Boolean(error);
+    if (podium) {
+      podium.style.display = failed ? 'none' : '';
+      podium.setAttribute('aria-hidden', failed ? 'true' : 'false');
+    }
     renderBoardMeta();
-    if (error) {
-      table.innerHTML = '<div class="board-empty board-empty-rich"><div class="be-mark">!</div><b>排行榜暂时不可用</b><p>' + esc(error) + '</p><button class="btn btn-ghost btn-sm" id="retryBoardBtn" type="button">重试</button></div>';
+    if (failed) {
+      ['statPlayers', 'statMatches', 'statAvg'].forEach(id => {
+        const el = $('#' + id);
+        if (el) el.textContent = '—';
+      });
+      const updated = $('#boardUpdated');
+      if (updated) updated.textContent = '同步失败 · OFFLINE';
+      table.innerHTML = '<div class="board-empty board-empty-rich" role="status" aria-live="polite"><div class="be-mark">!</div><b>排行榜暂时不可用</b><p>' + esc(error) + '</p><button class="btn btn-ghost btn-sm" id="retryBoardBtn" type="button">重试</button></div>';
       const b = $('#retryBoardBtn'); if (b) b.addEventListener('click', () => { state.boardLoaded = false; loadLeaderboard(true); });
       renderRankCard();
       return;
     }
+    renderPodium();
+    renderBoardStats();
     table.innerHTML = state.leaderboard.length ? boardRowsMarkup()
-      : '<div class="board-empty board-empty-rich"><div class="be-mark">◈</div><b>赛季天梯虚位以待</b><p>首位完成定级的玩家会占据榜首。<br>注册后打一场 1V1，名字就会写进极光赛季。</p><button class="btn btn-primary btn-sm" data-auth="register" type="button">注册并抢占首位</button></div>';
+      : '<div class="board-empty board-empty-rich" role="status" aria-live="polite"><div class="be-mark">◈</div><b>赛季天梯虚位以待</b><p>首位完成定级的玩家会占据榜首。<br>注册后打一场 1V1，名字就会写进极光赛季。</p><button class="btn btn-primary btn-sm" data-auth="register" type="button">注册并抢占首位</button></div>';
     renderRankCard();
   }
 
@@ -658,25 +743,54 @@
   function renderSounds() {
     const grid = $('#soundGrid');
     if (!grid) return;
-    const eq = state.user ? soundOf(state.user).id : 'default';
+    const eq = equippedSoundId();
+    const eco = window.ArenaEconomy;
+    const ecoState = eco && eco.state ? eco.state : { balance: 0, allUnlocked: false, loaded: false };
+    const owned = id => eco ? eco.isOwned(id) : id === 'default';
+    const balance = Number(ecoState.balance || 0);
+    const unlimited = Boolean(ecoState.unlimited);
     $('#soundEquippedName').textContent = D.soundPack(eq).name + ' ' + D.soundPack(eq).en;
-    grid.innerHTML = D.SOUND_PACKS.map(p => {
+    grid.innerHTML = D.SOUND_PACKS.map((p, index) => {
+      const eager = index < 2;
+      const loading = eager ? 'eager' : 'lazy';
       const on = p.id === eq;
-      return '<div class="glass sound-pack ' + (on ? 'equipped' : '') + '" style="--pack-color:' + p.color + '">'
-        + '<div class="sp-head"><div class="sp-cover"><img src="assets/img/arena/kills/' + p.id + '.png" alt=""></div>'
+      const has = owned(p.id);
+      const price = p.id === 'default' ? 0 : (eco ? eco.packPrice(p.id) : 4000);
+      const priceText = price ? price.toLocaleString('zh-CN') : '免费';
+      const check = on
+        ? '<span class="sp-check">✓ 已装备</span>'
+        : has
+          ? '<span class="sp-check owned">已解锁</span>'
+          : '<span class="sp-check locked"><img src="./assets/icons/javacoin.svg?v=20261204z219" alt="">' + priceText + '</span>';
+      const hint = on
+        ? '当前装备 · 连续答对时自动播放'
+        : has
+          ? '已解锁 · 装备后永久使用'
+          : (state.user
+            ? '需要 ' + priceText + ' 爪哇币 · 当前 ' + balance.toLocaleString('zh-CN')
+            : '登录后可用 100 初始爪哇币开始收集');
+      const action = on
+        ? '<button class="btn btn-ghost" data-equip="' + p.id + '" type="button">试听</button>'
+        : has
+          ? '<button class="btn btn-primary" data-equip="' + p.id + '" type="button">装备</button>'
+          : '<button class="btn btn-buy" data-buy="' + p.id + '" data-buy-label="' + (state.user ? priceText + ' 爪哇币解锁' : '登录后解锁') + '" type="button">'
+            + (state.user ? '<img src="./assets/icons/javacoin.svg?v=20261204z219" alt="">' + priceText + ' 解锁' : '登录后解锁') + '</button>';
+      return '<div class="glass sound-pack ' + (on ? 'equipped' : '') + (has ? '' : ' locked') + '" style="--pack-color:' + p.color + '">'
+        + '<div class="sp-head"><div class="sp-cover"><img src="assets/img/arena/kills/' + p.id + '.png" alt="" width="300" height="300" loading="' + loading + '" decoding="async"></div>'
         + '<div class="sp-title"><h3>' + esc(p.name) + '</h3><div class="sp-en">' + esc(p.en) + '</div><p>' + esc(p.desc) + '</p></div>'
-        + '<span class="sp-check ' + (on ? '' : 'off') + '">' + (on ? '✓ 已装备' : '未装备') + '</span></div>'
+        + check + '</div>'
         + '<div class="sp-kills">' + [1, 2, 3, 4, 5].map(n =>
           '<button class="kill-thumb" data-play-sound="' + p.id + '" data-sound-n="' + n + '" type="button" title="试听 ' + n + ' 连击杀">'
-          + '<img src="' + D.killImage(p.id, n) + '" alt="' + esc(p.name) + ' ' + n + ' 杀">'
+          + '<img src="' + D.killImage(p.id, n) + '" alt="' + esc(p.name) + ' ' + n + ' 杀" width="300" height="300" loading="' + loading + '" decoding="async">'
           + '<span class="kt-play">▶</span></button>').join('') + '</div>'
-        + '<div class="sp-foot"><span class="sp-hint">连续答对 ' + (on ? '时自动播放' : '，装备后生效') + ' · 第 5 连及以后固定第 5 声</span>'
-        + '<button class="btn ' + (on ? 'btn-ghost' : 'btn-primary') + '" data-equip="' + p.id + '" type="button">' + (on ? '试听' : '装备') + '</button></div></div>';
+        + '<div class="sp-foot"><span class="sp-hint">' + hint + '</span>' + action + '</div></div>';
     }).join('');
   }
   function playKill(pack, streak) {
     const n = Math.max(1, Math.min(5, num(streak, 1)));
-    const p = D.soundPack(pack);
+    const requested = D.soundPack(pack);
+    const p = window.ArenaEconomy && window.ArenaEconomy.state.loaded && !window.ArenaEconomy.isOwned(requested.id)
+      ? D.soundPack('default') : requested;
     try {
       if (state.soundAudio) { state.soundAudio.pause(); state.soundAudio.currentTime = 0; }
       const audio = new Audio(D.packAudio(p.id, n));
@@ -706,22 +820,73 @@
   }
   async function equipSound(pack) {
     if (!state.user) { toast('登录后才能保存音效装备。游客可以试听。', 'error'); openAuth('login'); return; }
+    if (window.ArenaEconomy && !window.ArenaEconomy.isOwned(pack)) {
+      toast('「' + D.soundPack(pack).name + '」还没有解锁，先去音效商城兑换。', 'error');
+      setView('sounds');
+      return;
+    }
     const old = state.user.soundPack;
     state.user.soundPack = pack;
     renderSounds(); renderHomeSounds(); renderProfile();
     try {
-      const data = await API.patchProfile({ soundPack: pack });
-      if (data && data.user) state.user = normUser(data.user);
+      if (window.ArenaEconomy) await window.ArenaEconomy.equip(pack);
+      else await API.patchProfile({ soundPack: pack });
       toast('已装备「' + D.soundPack(pack).name + '」击杀音效。', 'gold');
     } catch (err) {
       state.user.soundPack = old;
+      if (window.ArenaEconomy) window.ArenaEconomy.state.equipped = old;
       renderSounds(); renderHomeSounds(); renderProfile();
       toast(err.message || '音效保存失败', 'error');
     }
   }
 
+  async function buySound(pack, button) {
+    if (!window.ArenaEconomy) { toast('爪哇币服务暂不可用。', 'error'); return; }
+    if (!state.user) { openAuth('login'); return; }
+    const eco = window.ArenaEconomy;
+    const sound = D.soundPack(pack);
+    if (eco.state.unlimited) { await equipSound(pack); return; }
+    if (eco.isOwned(pack)) { await equipSound(pack); return; }
+    if (!eco.state.loaded) await eco.load();
+    const price = eco.packPrice(pack);
+    if (Number(eco.state.balance || 0) < price) {
+      toast('爪哇币不够：还差 ' + (price - Number(eco.state.balance || 0)).toLocaleString('zh-CN') + ' 枚。赢一局 +10，慢慢攒。', 'error');
+      return;
+    }
+    if (state.pendingPurchase !== pack) {
+      document.querySelectorAll('[data-buy]').forEach(other => {
+        if (other === button) return;
+        other.classList.remove('confirm');
+        other.disabled = false;
+        other.textContent = other.dataset.buyLabel || other.textContent;
+      });
+      state.pendingPurchase = pack;
+      const original = button.dataset.buyLabel || button.textContent;
+      button.dataset.buyOriginal = original;
+      button.classList.add('confirm');
+      button.textContent = '再点一次确认 · -' + price.toLocaleString('zh-CN');
+      toast('确认购买「' + sound.name + '」？再点一次按钮扣除 ' + price.toLocaleString('zh-CN') + ' 爪哇币。', 'gold');
+      return;
+    }
+    state.pendingPurchase = null;
+    button.disabled = true;
+    button.textContent = '正在解锁…';
+    try {
+      await eco.purchase(pack);
+      await equipSound(pack);
+      toast('已解锁「' + sound.name + '」并自动装备。', 'gold');
+      renderSounds();
+      if (state.view === 'sounds') window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      button.disabled = false;
+      button.textContent = button.dataset.buyLabel || (price.toLocaleString('zh-CN') + ' 爪哇币解锁');
+      toast(err.message || '解锁失败，请稍后重试。', 'error');
+    }
+  }
+
   /* ---------------- 个人主页 ---------------- */
   function renderProfile() {
+    if (window.ArenaEconomy) window.ArenaEconomy.render();
     const guest = $('#profileGuest'), content = $('#profileContent');
     const refresh = $('#profileRefreshBtn');
     if (refresh) refresh.classList.toggle('hidden', !state.user);
@@ -737,6 +902,8 @@
     const u = state.user, r = rankOf(u.rating);
     $('#profileAvatar').src = avatarOf(u);
     $('#profileName').textContent = u.nickname;
+    const founderBadge = $('#profileFounderBadge');
+    if (founderBadge) founderBadge.hidden = !(window.ArenaFounder && window.ArenaFounder.isFounder(u));
     $('#profileUsername').textContent = '@' + u.username;
     $('#profileTagline').textContent = u.tagline || '这个玩家还没有写下竞技宣言。';
     $('#profileRankBadge').textContent = rankName(u.rating);
@@ -865,6 +1032,16 @@
         + '<div class="admin-stat"><b>' + num(stats.flagged, 0) + '</b><span>作弊 ≥3</span></div>'
         + '<div class="admin-stat"><b>' + num(stats.banned, 0) + '</b><span>封禁中</span></div>';
     }
+    const grantSel = $('#adminGrantUser');
+    if (grantSel) {
+      const prev = grantSel.value;
+      const users = (data.users || []).slice().sort((a, b) => String(a.username || '').localeCompare(String(b.username || '')));
+      grantSel.innerHTML = '<option value="">选择账号…</option>' + users.map(u => {
+        const label = '@' + u.username + (u.nickname ? ' · ' + u.nickname : '') + (u.banned ? ' · 封禁中' : '');
+        return '<option value="' + esc(u.id) + '">' + esc(label) + '</option>';
+      }).join('');
+      if (prev && users.some(u => String(u.id) === prev)) grantSel.value = prev;
+    }
     const rows = adminRowsFiltered();
     const body = $('#adminUsersBody');
     if (body) {
@@ -906,6 +1083,33 @@
           + adminControls(u)
           + '</div>';
       }).join('') : '<div class="admin-empty">暂无触发判罚的账号。</div>';
+    }
+  }
+  async function adminGrantCoins() {
+    if (!state.user || !state.user.isAdmin) return;
+    const sel = $('#adminGrantUser');
+    const input = $('#adminGrantAmount');
+    const btn = $('#adminGrantBtn');
+    const id = sel ? sel.value : '';
+    const amount = Math.trunc(Number(input ? input.value : 0));
+    if (!id) { toast('先选择要发放的账号', 'error'); return; }
+    if (!Number.isFinite(amount) || amount <= 0) { toast('发放数量要是正整数', 'error'); if (input) input.focus(); return; }
+    if (amount > 1000000) { toast('单次最多发放 1,000,000', 'error'); return; }
+    const u = (state.admin.data && state.admin.data.users || []).find(x => String(x.id) === id);
+    const name = u ? '@' + u.username : '该账号';
+    if (!window.confirm('确认给 ' + name + ' 发放 ' + amount.toLocaleString('zh-CN') + ' 爪哇币？')) return;
+    if (btn) { btn.disabled = true; btn.textContent = '发放中…'; }
+    try {
+      const r = await API.economyGrant(id, amount);
+      toast('已发放 ' + amount + ' 爪哇币给 ' + name + ' · 当前余额 ' + num(r.balance, 0), 'gold');
+      if (input) input.value = '';
+      if (state.user && String(state.user.id) === id && window.ArenaEconomy && window.ArenaEconomy.load) {
+        window.ArenaEconomy.load(true);
+      }
+    } catch (err) {
+      toast(err.message || '发放失败', 'error');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '发放爪哇币'; }
     }
   }
   function loadAdminOverview(force = false) {
@@ -1190,7 +1394,7 @@
         const delta = m.me ? num(m.me.delta, 0) : num(m.myDelta != null ? m.myDelta : m.my_delta != null ? m.my_delta : m.delta, 0);
         const opp = m.opponent || m.opp || {};
         return '<div class="history-row"><span class="history-dot ' + (win ? '' : draw ? 'draw' : 'loss') + '"></span>'
-          + '<span class="history-opp">' + (win ? '胜利' : draw ? '平局' : '失败') + ' · vs ' + esc(opp.nickname || opp.username || 'AI 镜像') + '</span>'
+          + '<span class="history-opp">' + (win ? '胜利' : draw ? '平局' : '失败') + ' · vs ' + esc(opp.nickname || opp.username || 'AI 镜像') + founderChip(opp, 'sm') + '</span>'
           + '<span class="history-score">' + myScore + ' : ' + oppScore + '</span>'
           + '<span class="history-delta ' + (delta < 0 ? 'neg' : '') + '">' + (delta > 0 ? '+' : '') + delta + '</span></div>';
       }).join('');
@@ -1212,8 +1416,16 @@
     state.matchSetup.opponent = opponent === 'bot' ? 'bot' : 'human';
     if (state.matchSetup.mode === 'code') state.matchSetup.quizType = 'mixed';
     renderMatchSetup();
-    $('#matchModal').classList.add('open');
+    const modal = $('#matchModal');
+    const wasOpen = modal.classList.contains('open');
+    if (!wasOpen) {
+      const active = document.activeElement;
+      state.matchTrigger = active && active !== document.body ? active : null;
+    }
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
+    if (!wasOpen) setTimeout(() => $('#matchModalClose').focus({ preventScroll: true }), 120);
   }
   function openBotMatch(mode, language, quizType) {
     openMatch(mode || state.matchSetup.mode, language || state.matchSetup.language, quizType || state.matchSetup.quizType, 'bot');
@@ -1221,8 +1433,22 @@
   function closeMatchModal() {
     if (state.queue.ticketId) cancelQueue(true);
     if (state.matchedTimer) { clearInterval(state.matchedTimer); state.matchedTimer = null; }
-    $('#matchModal').classList.remove('open');
+    const modal = $('#matchModal');
+    const wasOpen = modal.classList.contains('open');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
     if (!$('#authModal').classList.contains('open') && !(state.game && state.game.active)) document.body.classList.remove('no-scroll');
+    if (!wasOpen) return;
+    const trigger = state.matchTrigger;
+    state.matchTrigger = null;
+    setTimeout(() => {
+      if (trigger && document.contains(trigger) && typeof trigger.focus === 'function') {
+        trigger.focus({ preventScroll: true });
+        return;
+      }
+      const fallback = $('#heroMatchBtn') || $('#heroBotBtn');
+      if (fallback) fallback.focus({ preventScroll: true });
+    }, 0);
   }
   function selectedLanguage(id) { return D.language(id); }
   function difficultyCards(selected) {
@@ -1262,9 +1488,9 @@
         + '<div class="code-side-note" style="margin-top:16px"><span>⌘</span> 输出实现会真实运行代码：JavaScript 在浏览器 Worker，Python / Java / C++ 通过在线判题；输出与结构共同评分。</div>')
       + (isBot ? '<div class="modal-sec difficulty-sec"><div class="modal-sec-title"><b>选择 AI 难度 / DIFFICULTY</b><span>' + diff.en + ' SELECTED</span></div>'
         + '<div class="difficulty-grid">' + difficultyCards(s.difficulty) + '</div></div>' : '')
-      + '<div class="modal-summary"><div><div class="ms-label">MATCH CONFIG</div><b>' + lang.name + ' · ' + D.MODES[s.mode].name + ' · ' + typeName + (isBot ? ' · AI ' + diff.name : '') + '</b></div>'
+      + '<div class="match-footer"><div class="modal-summary"><div><div class="ms-label">MATCH CONFIG</div><b>' + lang.name + ' · ' + D.MODES[s.mode].name + ' · ' + typeName + (isBot ? ' · AI ' + diff.name : '') + '</b></div>'
       + '<button class="btn btn-primary btn-md" id="startQueueBtn" type="button">' + (state.user ? (isBot ? '开始人机对战' : '开始匹配') : '登录并开始') + '</button></div>'
-      + '<button class="bot-link" data-set-opponent="' + (isBot ? 'human' : 'bot') + '" type="button">' + (isBot ? '切换真人匹配 →' : '人机对战 · 选择 AI 难度 →') + '</button>';
+      + '<button class="bot-link" data-set-opponent="' + (isBot ? 'human' : 'bot') + '" type="button">' + (isBot ? '切换真人匹配 →' : '人机对战 · 选择 AI 难度 →') + '</button></div>';
     $('#matchModalTitle').textContent = isBot ? '人机对战 · 选择难度' : '创建一场 1V1';
     const sub = $('#matchModalSub');
     if (sub) sub.textContent = isBot
@@ -1292,7 +1518,7 @@
     if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 入队中…'; }
     state.queue.cancelled = false;
     try {
-      const data = await API.startQueue(s.language, s.mode, s.quizType);
+      const data = await humanRun(() => API.startQueue(s.language, s.mode, s.quizType));
       if (data && (data.matchId || data.match_id || data.match)) {
         const mid = data.matchId || data.match_id || (data.match && data.match.id);
         if (mid) { renderMatched(data.match || { id: mid }); return; }
@@ -1368,6 +1594,34 @@
     if (ticket) API.cancelQueue(ticket);
     if (!silent) { renderMatchSetup(); toast('已取消匹配。'); }
   }
+  function renderBotSync(diff) {
+    const body = $('#matchModalBody');
+    if (!body) return;
+    $('#matchModalTitle').textContent = '锻造 AI 镜像';
+    const sub = $('#matchModalSub');
+    if (sub) sub.textContent = '扫描你的竞技画像，生成一个与你同频的 AI 对手。';
+    body.innerHTML = '<div class="bot-sync" style="--bot-diff:' + esc(diff.color || '#e9c98b') + '">'
+      + '<div class="bs-eyebrow"><i></i>NEURAL MIRROR FORGE</div>'
+      + '<div class="bs-stage" aria-hidden="true">'
+      + '<div class="bs-grid"></div>'
+      + '<div class="bs-ring bs-ring-a"></div><div class="bs-ring bs-ring-b"></div><div class="bs-ring bs-ring-c"></div>'
+      + '<div class="bs-hypercube"><div class="hc-cube hc-outer">' + '<i></i>'.repeat(6) + '</div><div class="hc-cube hc-inner">' + '<i></i>'.repeat(6) + '</div></div>'
+      + '<div class="bs-scan"></div>'
+      + '<div class="bs-core"><span>AI</span><b>' + esc(diff.en) + '</b></div>'
+      + '<span class="bs-spark s1"></span><span class="bs-spark s2"></span><span class="bs-spark s3"></span><span class="bs-spark s4"></span>'
+      + '</div>'
+      + '<div class="bs-title">正在锻造 <b>' + esc(diff.name) + ' 镜像</b></div>'
+      + '<div class="bs-sub">读取你的 rating 与偏好，生成一个 ' + esc(diff.en) + ' 强度的对手。</div>'
+      + '<div class="bs-steps">'
+      + '<span style="--d:.15s"><i></i>SCAN RATING</span>'
+      + '<span style="--d:.55s"><i></i>MAP LANGUAGE</span>'
+      + '<span style="--d:.95s"><i></i>FORGE PERSONA</span>'
+      + '<span style="--d:1.35s"><i></i>LOCK MIRROR</span>'
+      + '</div>'
+      + '<div class="bs-bar"><i></i></div>'
+      + '<div class="bs-status"><span class="bs-status-dot"></span>SYNCING MIRROR · ' + esc(diff.en) + '</div>'
+      + '</div>';
+  }
   async function startBot(auto) {
     if (!state.user) { openAuth('login', { ...state.matchSetup }); return; }
     const s = state.matchSetup;
@@ -1376,10 +1630,12 @@
     if (state.queue.ticketId) await cancelQueue(true);
     clearQueueTimers();
     state.queue.cancelled = true;
-    const body = $('#matchModalBody');
-    body.innerHTML = '<div class="queue-wrap"><div class="radar"><div class="radar-sweep"></div><div class="radar-core"><span style="font-size:22px">⌁</span></div></div><div class="queue-title">正在生成 AI · ' + diff.name + '镜像</div><div class="queue-sub">读取你的评分与语言偏好，构造一个 ' + diff.en + ' 强度的对手…</div><div class="queue-wait">SYNCING MIRROR · ' + diff.en + '</div></div>';
+    renderBotSync(diff);
+    // 让镜像锻造动画至少完整播放一轮，避免接口过快导致画面一闪而过。
+    const minSync = new Promise(resolve => setTimeout(resolve, 1850));
     try {
-      const data = await API.startBot(s.language, s.mode, s.quizType, difficulty);
+      const data = await humanRun(() => API.startBot(s.language, s.mode, s.quizType, difficulty));
+      await minSync;
       let m = data.match || data;
       const mid = data.matchId || data.match_id || (m && m.id);
       if (!m || !m.id) {
@@ -1389,6 +1645,7 @@
       if (auto) toast('等待较久，已为你匹配 AI 镜像。', 'gold');
       renderMatched(m);
     } catch (err) {
+      await minSync;
       renderMatchSetup();
       toast(err.message || 'AI 镜像创建失败', 'error');
     }
@@ -1431,12 +1688,16 @@
     const mode = D.MODES[m.mode || state.matchSetup.mode] || D.MODES.quiz;
     const botDiff = D.botDifficulty(m.botDifficulty || state.matchSetup.difficulty);
     const startAt = num(m.startedAt || m.started_at, 0) || (Date.now() + 4500);
-    $('#matchModalTitle').textContent = '对手已锁定';
-    $('#matchModalBody').innerHTML = '<div class="matched-wrap"><div class="eyebrow">MATCH FOUND</div>'
-      + '<div class="vs-line"><div class="vs-player"><img src="' + esc(avatarOf(my)) + '" alt=""><b>' + esc(userDisplay(my)) + '</b><small>' + esc(rankName(my.rating || 1000)) + '</small></div>'
-      + '<div class="vs-mid"><div class="vs-en">VERSUS</div><div class="vs-x">VS</div></div>'
-      + '<div class="vs-player right"><img src="' + esc(avatarOf(opp)) + '" alt=""><b>' + esc(userDisplay(opp)) + '</b><small>' + (m.isBot ? 'AI · ' + botDiff.en : esc(rankName(opp.rating || 1000))) + '</small></div></div>'
-      + '<div class="countdown" id="matchCountdown">' + Math.max(1, Math.ceil((startAt - Date.now()) / 1000)) + '</div><div class="countdown-label">准备进入战场</div>'
+    const botStyle = m.isBot ? ' style="--bot-diff:' + esc(botDiff.color || '#e9c98b') + '"' : '';
+    $('#matchModalTitle').textContent = m.isBot ? 'AI 镜像已锁定' : '对手已锁定';
+    const matchedSub = $('#matchModalSub');
+    if (matchedSub) matchedSub.textContent = m.isBot ? '镜像同步完成，正在接入战场。' : '对手已锁定，准备进入战场。';
+    $('#matchModalBody').innerHTML = '<div class="matched-wrap' + (m.isBot ? ' bot-match' : '') + '"' + botStyle + '><div class="eyebrow">' + (m.isBot ? 'AI MIRROR · LOCKED' : 'MATCH FOUND') + '</div>'
+      + '<div class="vs-line"><div class="vs-player"><div class="vs-frame"><img src="' + esc(avatarOf(my)) + '" alt=""></div><b>' + esc(userDisplay(my)) + '</b><small>' + esc(rankName(my.rating || 1000)) + '</small></div>'
+      + '<div class="vs-mid' + (m.isBot ? ' ai-vs' : '') + '"><div class="vs-en">' + (m.isBot ? 'NEURAL LINK' : 'VERSUS') + '</div><div class="vs-x">VS</div>' + (m.isBot ? '<span class="vs-ai-chip">AI</span>' : '') + '</div>'
+      + '<div class="vs-player right' + (m.isBot ? ' ai-side' : '') + '"><div class="vs-frame' + (m.isBot ? ' ai-frame' : '') + '"><img src="' + esc(avatarOf(opp)) + '" alt="">' + (m.isBot ? '<span class="vs-frame-scan"></span>' : '') + '</div><b>' + esc(userDisplay(opp)) + '</b><small>' + (m.isBot ? 'AI · ' + botDiff.en : esc(rankName(opp.rating || 1000))) + '</small></div></div>'
+      + (m.isBot ? '<div class="matched-ai-line"><span>MIRROR SYNC 100%</span><i></i><span>' + esc(botDiff.en) + ' PROFILE</span></div>' : '')
+      + '<div class="countdown' + (m.isBot ? ' bot-countdown' : '') + '" id="matchCountdown">' + Math.max(1, Math.ceil((startAt - Date.now()) / 1000)) + '</div><div class="countdown-label">准备进入战场</div>'
       + '<div class="matched-meta"><span><i></i>' + lang.name + '</span><span><i></i>' + mode.name + '</span><span><i></i>' + mode.questions + ' 题</span><span><i></i>' + (m.isBot ? 'AI · ' + botDiff.name : '真人对手') + '</span></div>'
       + '<div class="queue-actions" style="margin-top:20px"><button class="btn btn-ghost btn-sm" id="matchedCancelBtn" type="button">退出本局</button></div></div>';
     if (state.matchedTimer) clearInterval(state.matchedTimer);
@@ -1532,27 +1793,36 @@
     const m = normalizeMatch(rawMatch);
     if (!m) return;
     $('#matchModal').classList.remove('open');
+    $('#matchModal').setAttribute('aria-hidden', 'true');
+    state.matchTrigger = null;
     document.body.classList.remove('no-scroll');
     state.match = m;
     const mode = m.mode || state.matchSetup.mode;
     const language = m.language || state.matchSetup.language;
     const quizType = m.quizType || m.quiz_type || state.matchSetup.quizType;
     const seed = m.seed || m.id;
-    // 题库由服务端下发：客户端只拿题干/选项，不再持有 answer 或 explain。
+    // 题库由服务端按题发放：matchView 只给题号/题型，题干与选项在 /issue 握手时取回。
+    // 保留旧版完整 questions 的兼容路径；禁止客户端用 seed 自行补题，否则会与服务端题序不一致。
+    const totalQuestions = mode === 'quiz'
+      ? (Number(m.questionCount || (Array.isArray(m.questions) ? m.questions.length : 0)) || 7)
+      : (Number(m.questionCount || (Array.isArray(m.tasks) ? m.tasks.length : 0)) || 3);
     const questions = mode === 'quiz'
-      ? ((Array.isArray(m.questions) && m.questions.length) ? m.questions : D.pickQuestions(language, quizType, seed, 7))
+      ? Array.from({ length: totalQuestions }, (_, i) => (Array.isArray(m.questions) && m.questions[i]) || {})
       : ((Array.isArray(m.tasks) && m.tasks.length) ? m.tasks : D.pickCode(language, seed, 3));
+    const startIndex = mode === 'quiz'
+      ? Math.min(Number(m.me && m.me.answered || 0), Math.max(0, totalQuestions - 1))
+      : 0;
     const isBot = m.isBot;
     const botDiff = D.botDifficulty(m.botDifficulty || state.matchSetup.difficulty);
     const botTarget = isBot ? (Number(m.botTarget || m.bot_target || 0) || makeBotScore(mode, seed, botDiff.id)) : 0;
     state.game = {
       active: true, mode, language, quizType, seed, questions,
       match: m, isBot, botTarget, botDifficulty: botDiff.id, botTick: botDiff.tick,
-      index: 0, score: 0, opponentScore: m.opponent.score || 0,
+      index: startIndex, score: Number(m.me.score || 0), opponentScore: m.opponent.score || 0,
       streak: 0, maxStreak: 0, answers: [], results: [],
       qStart: 0, timeLeft: mode === 'quiz' ? 15 : 90, duration: mode === 'quiz' ? 15 : 90,
       timer: null, poll: null, botTimer: null, locked: false, done: false, finishing: false,
-      issueId: '', issuePromise: null, issueError: '',
+      issueId: '', issuePromise: null, issueError: '', renewOnce: true,
       startedAt: Date.now(), submitted: {}, codeScores: []
     };
     setView('game');
@@ -1561,11 +1831,13 @@
     $('#hudMeName').textContent = userDisplay(m.me.profile || state.user || {});
     $('#hudMeSub').textContent = m.isBot ? 'YOU · PLAYER' : 'YOU · ' + (state.user ? rankName(state.user.rating).split(' ')[0] : 'PLAYER');
     $('#hudOppAvatar').src = avatarOf(m.opponent.profile || {});
-    $('#hudOppName').textContent = userDisplay(m.opponent.profile || {});
+    const hudOpp = m.opponent.profile || {};
+    const hudOppName = m.isBot ? 'AI · ' + botDiff.name : userDisplay(hudOpp);
+    $('#hudOppName').innerHTML = esc(hudOppName) + (m.isBot ? '' : founderChip(hudOpp, 'sm'));
     $('#hudOppSub').textContent = m.isBot ? 'AI MIRROR · ' + botDiff.en : (m.opponent.profile && m.opponent.profile.rating ? 'RATING ' + m.opponent.profile.rating : 'OPPONENT');
     updateHud();
     startOpponentPolling();
-    if (mode === 'quiz') renderQuizQuestion(0);
+    if (mode === 'quiz') renderQuizQuestion(startIndex);
     else renderCodeQuestion(0);
     startFocusGuard(m);
   }
@@ -1652,10 +1924,38 @@
     if (left <= 0) { clearInterval(g.timer); g.timer = null; onEnd(); }
   }
 
+  // On phones a long answer card can leave the next question rendered above
+  // the current scroll position. Bring the card back under the sticky HUD,
+  // but leave the page alone when the user is already looking at the question.
+  function ensureQuestionVisible() {
+    if (!window.matchMedia('(max-width: 760px)').matches) return;
+    const g = state.game;
+    if (!g || !g.active) return;
+    const card = $('#gameBody .game-main') || $('#gameBody .code-wrap');
+    if (!card) return;
+    const hud = $('#matchHud');
+    const topbar = $('.topbar');
+    const hudBottom = hud ? hud.getBoundingClientRect().bottom : 0;
+    const topbarBottom = topbar ? topbar.getBoundingClientRect().bottom : 0;
+    // Once the HUD has scrolled away its rect can be negative; still keep a
+    // top comfort gap instead of treating that as a valid anchor.
+    const top = Math.max(8, Math.max(hudBottom, topbarBottom, 0) + 8);
+    const r = card.getBoundingClientRect();
+    if (r.top >= top - 8 && r.top <= window.innerHeight * 0.55) return;
+    const y = Math.max(0, window.scrollY + r.top - top);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function scheduleQuestionVisible() {
+    requestAnimationFrame(ensureQuestionVisible);
+    // Scroll anchoring can move the card after the first layout pass.
+    setTimeout(ensureQuestionVisible, 180);
+  }
+
   /* ---------------- 答题模式 ---------------- */
   function sideHtml(g) {
     const opp = g.match.opponent.profile || {};
-    const nodes = [1, 2, 3, 4, 5].map(n => '<div class="kill-mini ' + (g.streak >= n ? 'active' : '') + '"><img src="' + D.killImage(soundOf(state.user).id, n) + '" alt=""><span><b>' + n + ' KILL</b>' + (g.streak >= n ? '已点燃' : '待触发') + '</span></div>').join('');
+    const nodes = [1, 2, 3, 4, 5].map(n => '<div class="kill-mini ' + (g.streak >= n ? 'active' : '') + '"><img src="' + D.killImage(equippedSoundId(), n) + '" alt=""><span><b>' + n + ' KILL</b>' + (g.streak >= n ? '已点燃' : '待触发') + '</span></div>').join('');
     return '<aside class="game-side">'
       + '<div class="side-card"><h4>STREAK / 连杀音效</h4><div class="streak-rail">' + [1, 2, 3, 4, 5].map(n => '<span class="streak-node ' + (g.streak >= n ? 'on' : '') + '"></span>').join('') + '</div>'
       + '<div class="streak-label"><span>当前连对</span><b>' + g.streak + ' / 5</b></div>'
@@ -1666,15 +1966,19 @@
   }
   function prepareQuestion(g) {
     const q = g && g.questions && g.questions[g.index];
-    g.issueId = '';
-    g.issueError = '';
     if (!q || !q.id) {
       g.issuePromise = Promise.reject(new Error('题目缺少服务端 ID'));
       return g.issuePromise;
     }
-    g.issuePromise = API.issueQuestion(g.match.id, { index: g.index, qid: q.id }).then(data => {
+    if (g.issuePromise && g.issueIndex === g.index && g.issueId) return g.issuePromise;
+    g.issueId = '';
+    g.issueError = '';
+    g.issueIndex = g.index;
+    g.issuePromise = API.issueQuestion(g.match.id, { index: g.index, qid: q.id, renew: Boolean(g.renewOnce) }).then(data => {
       if (!data || !data.issueId) throw new Error('服务端没有返回发题凭证');
       g.issueId = data.issueId;
+      g.renewOnce = false;
+      if (data.question) g.questions[g.index] = data.question;
       return data;
     }).catch(err => {
       g.issueError = err && err.message ? err.message : '发题握手失败';
@@ -1686,38 +1990,85 @@
   function renderQuizQuestion(index) {
     const g = state.game; if (!g) return;
     g.index = index; g.locked = false; g.qStart = Date.now(); g.timeLeft = g.duration = 15;
-    const q = g.questions[index];
-    if (!q) { finishMatch(); return; }
+    if (window.AnswerProof) window.AnswerProof.reset();
+    let q = g.questions[index];
+    // 新协议只下发题号/题型；题干与选项必须走 /issue，服务端只放行当前待答题。
+    if (!q || !q.q || (q.type === 'choice' && !Array.isArray(q.options))) {
+      if (g.timer) { clearInterval(g.timer); g.timer = null; }
+      g.locked = true;
+      const total = g.questions.length || 7;
+      $('#gameBody').innerHTML = '<div class="game-grid"><div class="glass game-main">'
+        + '<div class="quiz-head"><div class="q-tags"><span class="q-tag lang">' + selectedLanguage(g.language).name + '</span><span class="q-tag type">服务端发题</span></div>'
+        + '<div class="q-index"><b>Q' + (index + 1) + '</b> / ' + pad2(total) + '</div></div>'
+        + '<div class="question" style="opacity:.7">正在校验发题凭证…</div>'
+        + '<div class="issue-loading"><span class="issue-pulse"></span><span>SERVER ISSUE HANDSHAKE</span></div>'
+        + '<div class="answer-feedback show pending" role="status" aria-live="polite" aria-atomic="true" style="display:block"><b>正在领取本题。</b> 题面只会在服务端确认当前题序后下发。</div>'
+        + '</div>' + sideHtml(g) + '</div>';
+      updateHud();
+      scheduleQuestionVisible();
+      const retry = (err) => {
+        if (!state.game || state.game !== g || g.index !== index) return;
+        g.locked = false;
+        const fb = $('#answerFeedback');
+        if (fb) {
+          fb.className = 'answer-feedback show bad';
+          fb.innerHTML = '<b>发题失败。</b> ' + esc((err && err.message) || '网络或监考服务不可用')
+            + '<br><span style="color:var(--a-muted)">请检查网络后重试；本题尚未计分。</span>'
+            + '<div style="margin-top:10px"><button class="btn btn-ghost btn-sm" id="issueRetryBtn" type="button">重新领取</button></div>';
+          const b = $('#issueRetryBtn');
+          if (b) b.addEventListener('click', () => { if (state.game === g) renderQuizQuestion(index); });
+        }
+      };
+      prepareQuestion(g).then(() => {
+        if (!state.game || state.game !== g || g.index !== index) return;
+        const loaded = g.questions[index];
+        if (!loaded || !loaded.q) { retry(new Error('服务端没有返回题面')); return; }
+        renderQuizQuestion(index);
+      }).catch(retry);
+      return;
+    }
     const isChoice = q.type !== 'fill';
     const typeName = isChoice ? '选择题' : '填空题';
     const lang = selectedLanguage(g.language);
     const body = isChoice
       ? '<div class="options">' + q.options.map((o, i) =>
-        '<button class="option" data-opt="' + i + '" type="button"><span class="opt-key">' + String.fromCharCode(65 + i) + '</span><span>' + esc(o) + '</span><span class="opt-mark">✓</span></button>').join('') + '</div>'
-      : '<div class="fill-wrap"><input id="fillInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入答案，回车提交"><button class="btn btn-primary" id="fillSubmit" type="button">提交</button></div>';
+        '<button class="option" data-opt="' + i + '" type="button" aria-pressed="false"><span class="opt-key">' + String.fromCharCode(65 + i) + '</span><span>' + esc(o) + '</span><span class="opt-mark">✓</span></button>').join('') + '</div>'
+      : '<div class="fill-wrap"><input id="fillInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="输入答案，回车提交"><button class="btn btn-primary" id="fillSubmit" type="button">提交</button></div>';
     $('#gameBody').innerHTML = '<div class="game-grid"><div class="glass game-main">'
       + '<div class="quiz-head"><div class="q-tags"><span class="q-tag lang">' + lang.name + '</span><span class="q-tag type">' + typeName + '</span><span class="q-tag">极光题库</span></div>'
       + '<div class="q-index"><b>Q' + (index + 1) + '</b> / ' + pad2(g.questions.length) + '</div></div>'
       + '<div class="question">' + esc(q.q).replace(/\n/g, '<br>') + '</div>' + body
-      + '<div class="answer-feedback" id="answerFeedback"></div>'
+      + '<div class="answer-feedback" id="answerFeedback" role="status" aria-live="polite" aria-atomic="true"></div>'
       + '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:13px;border-top:1px solid rgba(126,226,215,.08)"><div class="question-timer"><span class="timer-ring" id="timerRing"></span><span id="qTimeText">15s</span></div><span class="mono" style="font-size:8px;color:var(--a-muted)">SERVER JUDGE · BONUS UP TO +50</span></div>'
       + '</div>' + sideHtml(g) + '</div>';
     updateHud();
+    scheduleQuestionVisible();
+    if (!g.issueId) prepareQuestion(g).catch(() => {});
     const ring = $('#timerRing');
     g.timer = setInterval(() => timerTick(g, ring, () => {
       if (g.locked) return;
       submitQuizAnswer(g, null, null, true);
     }), 100);
-    prepareQuestion(g).catch(() => {});
   }
 
+
+  function showJudging() {
+    const fb = $('#answerFeedback');
+    if (!fb) return;
+    fb.className = 'answer-feedback show pending';
+    fb.innerHTML = '<b>判题中。</b> 服务端正在校验答案与作答节奏，请稍候…';
+  }
   function answerChoice(i) {
     const g = state.game; if (!g || g.locked) return;
+    haptic(8);
     const opts = $$('.option', $('#gameBody'));
     opts.forEach((el, idx) => {
       el.classList.add('disabled');
+      el.setAttribute('aria-disabled', 'true');
+      el.setAttribute('aria-pressed', idx === i ? 'true' : 'false');
       if (idx === i) el.classList.add('selected');
     });
+    showJudging();
     submitQuizAnswer(g, i, null, false);
   }
 
@@ -1727,6 +2078,8 @@
     const val = input.value.trim();
     if (!val) { input.focus(); return; }
     input.disabled = true;
+    haptic(8);
+    showJudging();
     submitQuizAnswer(g, null, val, false);
   }
 
@@ -1739,11 +2092,12 @@
     if (correct) {
       g.streak += 1;
       g.maxStreak = Math.max(g.maxStreak, g.streak);
-      playKill(soundOf(state.user).id, g.streak);
+      playKill(equippedSoundId(), g.streak);
     } else {
       g.streak = 0;
     }
     g.answers[g.index] = { correct, timeout: Boolean(result.timeout), timeMs: Number(result.timeMs || 0), points: gained };
+    haptic(correct ? [12, 40, 18] : 24);
     updateHud();
 
     const fb = $('#answerFeedback');
@@ -1753,16 +2107,25 @@
         fb.innerHTML = '<b>+ ' + gained + '</b> 分 · 服务端判定正确 · 连对 <b>' + g.streak + '</b> 题';
       } else {
         const answerText = result.answerText || '';
-        fb.innerHTML = (result.timeout ? '<b>时间到。</b>' : '<b>答错了。</b>')
-          + ' 正确答案：<b>' + esc(answerText) + '</b><br>' + esc(result.explain || '');
+        if (result.answerSealed || !answerText) {
+          fb.innerHTML = (result.timeout ? '<b>时间到。</b>' : '<b>答错了。</b>')
+            + ' 本题答案已封存，避免被脚本批量采集；答对后才会显示解析。';
+        } else {
+          fb.innerHTML = (result.timeout ? '<b>时间到。</b>' : '<b>答错了。</b>')
+            + ' 正确答案：<b>' + esc(answerText) + '</b><br>' + esc(result.explain || '');
+        }
       }
     }
 
     // 服务端已判定后，只按服务端返回的正确答案着色；客户端不再持有 answer。
     if (q && q.type === 'choice' && Array.isArray(q.options)) {
       const correctIdx = q.options.findIndex(o => String(o) === String(result.answerText));
-      $$('.option', $('#gameBody')).forEach((el, idx) => {
+      const options = $$('.option', $('#gameBody'));
+      const selectedIdx = options.findIndex(el => el.classList.contains('selected'));
+      options.forEach((el, idx) => {
         if (idx === correctIdx) el.classList.add('correct');
+        else if (idx === selectedIdx) el.classList.add('wrong');
+        el.setAttribute('aria-pressed', idx === selectedIdx ? 'true' : 'false');
       });
     }
     if (q && q.type === 'fill') {
@@ -1783,13 +2146,49 @@
     if (code === 'MULTI_CLIENT_ACTIVE') {
       return {
         title: '检测到多端冲突。',
-        hint: '同一账号在另一个答题窗口活跃；请关闭另一个窗口后再提交。本题未计分。'
+        hint: '同一账号在另一个答题窗口活跃；关闭另一个窗口后约 15 秒自动恢复，本题未计分。'
+      };
+    }
+    if (code === 'ANSWER_TOO_FAST') {
+      return {
+        title: '作答节奏过快。',
+        hint: '系统正在校准提交节奏，请稍等片刻再试；本题未计分。'
+      };
+    }
+    if (code === 'HUMAN_VERIFY_REQUIRED') {
+      return {
+        title: '需要真人安全校验。',
+        hint: '请返回匹配入口完成一次安全校验后再开始计分对局。'
+      };
+    }
+    if (code === 'HUMAN_PROOF_REQUIRED') {
+      return {
+        title: '未检测到真实作答。',
+        hint: '请在题目区完成选择、输入或编辑后再提交；本题未计分。'
       };
     }
     if (code === 'MONITOR_OFFLINE' || code === 'MONITOR_STALE') {
       return {
         title: '监考链路未就绪。',
         hint: '请保持答题页在前台，等待监考 HUD 重新连接后再提交；本题未计分。'
+      };
+    }
+    if (code === 'MONITOR_THIN') {
+      return {
+        title: '监考心跳不足。',
+        hint: '本局有效监考时间过短，无法确认完整作答；请保持答题页在前台，等 HUD 稳定后重试。'
+      };
+    }
+    if (code === 'MONITOR_GAP') {
+      return {
+        title: '监考心跳中断。',
+        hint: '本局出现较长的监考断档，本题未计分；请保持答题页在前台后重试。'
+      };
+    }
+    if (code === 'TIMEOUT_TOO_EARLY') {
+      return {
+        title: '超时提交过早。',
+        hint: '服务端尚未确认本题到时，请等待计时结束后再提交；本题未计分。'
       };
     }
     return {
@@ -1807,6 +2206,7 @@
     if (timeout) body.timeout = true;
     else if (typeof choice === 'number') body.choice = choice;
     else body.answer = String(text == null ? '' : text);
+    body.proof = window.AnswerProof ? window.AnswerProof.snapshot() : null;
 
     let lastError = null;
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -1823,7 +2223,7 @@
         const code = (err && err.data && err.data.code) || (err && err.code);
         const retryMs = Number(err && err.data && err.data.retryAfterMs);
         if (code === 'ANSWER_TOO_FAST' && attempt === 0) {
-          await sleep(Math.max(80, Math.min(700, retryMs || 600)));
+          await sleep(Math.max(80, Math.min(1000, retryMs || 900)));
           continue;
         }
         if (code === 'QUESTION_NOT_ISSUED' && attempt === 0) {
@@ -1843,7 +2243,11 @@
       fb.innerHTML = '<b>' + esc(failure.title) + '</b> ' + esc(failure.hint) + '<br><span style="color:var(--a-muted)">'
         + esc((lastError && lastError.message) || g.issueError || '网络或监考服务不可用') + '</span>';
     }
-    $$('.option', $('#gameBody')).forEach(el => el.classList.remove('disabled', 'selected'));
+    $$('.option', $('#gameBody')).forEach(el => {
+      el.classList.remove('disabled', 'selected', 'correct', 'wrong');
+      el.removeAttribute('aria-disabled');
+      el.setAttribute('aria-pressed', 'false');
+    });
     const input = $('#fillInput');
     if (input) input.disabled = false;
     g.timer = setInterval(() => timerTick(g, null, () => {
@@ -1856,6 +2260,7 @@
   function renderCodeQuestion(index) {
     const g = state.game; if (!g) return;
     g.index = index; g.locked = false; g.qStart = Date.now(); g.timeLeft = g.duration = 90;
+    if (window.AnswerProof) window.AnswerProof.reset();
     const task = g.questions[index];
     if (!task) { finishMatch(); return; }
     const lang = selectedLanguage(g.language);
@@ -1875,6 +2280,7 @@
       + '</div><div class="run-output" id="runOutput"></div></div></div></div>'
       + '<div style="margin-top:15px">' + side + '</div>';
     updateHud();
+    scheduleQuestionVisible();
     prepareQuestion(g).catch(() => {});
     const ring = null;
     g.timer = setInterval(() => timerTick(g, ring, () => {
@@ -1927,7 +2333,8 @@
           qid: task && task.id,
           issueId: g.issueId,
           code: ed.value,
-          timeout: Boolean(auto)
+          timeout: Boolean(auto),
+          proof: window.AnswerProof ? window.AnswerProof.snapshot() : null
         });
         if (!data || !data.result) throw new Error('服务端没有返回判题结果');
         break;
@@ -1936,7 +2343,7 @@
         const code = (err && err.data && err.data.code) || (err && err.code);
         const retryMs = Number(err && err.data && err.data.retryAfterMs);
         if (code === 'ANSWER_TOO_FAST' && attempt === 0) {
-          await sleep(Math.max(80, Math.min(700, retryMs || 600)));
+          await sleep(Math.max(80, Math.min(1000, retryMs || 900)));
           continue;
         }
         if (code === 'QUESTION_NOT_ISSUED' && attempt === 0) {
@@ -1976,7 +2383,7 @@
     if (score >= 70) {
       g.streak += 1;
       g.maxStreak = Math.max(g.maxStreak, g.streak);
-      playKill(soundOf(state.user).id, g.streak);
+      playKill(equippedSoundId(), g.streak);
     } else {
       g.streak = 0;
     }
@@ -2151,36 +2558,42 @@
     const myScore = num(m.me && m.me.score, g.score);
     const oppScore = num(m.opponent && m.opponent.score, g.opponentScore);
     const winnerId = m.winnerId || m.winner_id || '';
+    const voided = Boolean(m.integrity && m.integrity.status === 'void');
     let outcome;
-    if (!winnerId) outcome = myScore === oppScore ? 'draw' : myScore > oppScore ? 'win' : 'loss';
+    if (voided) outcome = 'void';
+    else if (!winnerId) outcome = myScore === oppScore ? 'draw' : myScore > oppScore ? 'win' : 'loss';
     else outcome = winnerId === (state.user && state.user.id) ? 'win' : 'loss';
-    if (m.winnerSide && m.winnerSide === g.mySide) outcome = 'win';
-    const tieBreak = Boolean(winnerId) && myScore === oppScore && !m.forfeitedBy;
-    const label = outcome === 'win' ? 'VICTORY' : outcome === 'loss' ? 'DEFEAT' : 'DRAW';
-    const zh = outcome === 'win'
-      ? (tieBreak ? '同分 · 用时判定胜' : '胜利')
-      : outcome === 'loss'
-        ? (tieBreak ? '同分 · 用时判定负' : '惜败')
-        : '平局';
-    let delta = m.me && m.me.delta != null ? num(m.me.delta, 0) : null;
-    if (delta == null && m.status === 'finished' && winnerId) delta = g.isBot ? (outcome === 'win' ? 12 : -10) : (outcome === 'win' ? 24 : -24);
+    if (!voided && m.winnerSide && m.winnerSide === g.mySide) outcome = 'win';
+    const tieBreak = !voided && Boolean(winnerId) && myScore === oppScore && !m.forfeitedBy;
+    const label = voided ? 'VOID' : outcome === 'win' ? 'VICTORY' : outcome === 'loss' ? 'DEFEAT' : 'DRAW';
+    const zh = voided
+      ? '对局作废'
+      : outcome === 'win'
+        ? (tieBreak ? '同分 · 用时判定胜' : '胜利')
+        : outcome === 'loss'
+          ? (tieBreak ? '同分 · 用时判定负' : '惜败')
+          : '平局';
+    let delta = voided ? 0 : (m.me && m.me.delta != null ? num(m.me.delta, 0) : null);
+    if (!voided && delta == null && m.status === 'finished' && winnerId) delta = g.isBot ? (outcome === 'win' ? 12 : -10) : (outcome === 'win' ? 24 : -24);
     if (delta == null) delta = 0;
-    let pts = m.me && (m.me.seasonPointsDelta != null ? m.me.seasonPointsDelta : m.me.pointsDelta);
+    let pts = voided ? 0 : (m.me && (m.me.seasonPointsDelta != null ? m.me.seasonPointsDelta : m.me.pointsDelta));
     if (pts == null) pts = outcome === 'win' ? 30 : outcome === 'draw' ? 10 : 5;
     const mode = D.MODES[m.mode || g.mode] || D.MODES.quiz;
     const lang = selectedLanguage(m.language || g.language);
     const botDiff = D.botDifficulty(m.botDifficulty || g.botDifficulty || (oppProfile && oppProfile.difficulty));
-    const note = customNote || (error ? '结算请求异常：' + error + '。本局以本地分数展示，可能未写入服务器。' : (m.me && m.me.local ? (m.note || '本局为本地结算。') : '本局已写入赛季战绩。'));
+    const note = voided
+      ? '系统判定本局存在高风险自动化或异常作答，整局作废：不写入 rating、段位、赛季积分与战绩。'
+      : customNote || (error ? '结算请求异常：' + error + '。本局以本地分数展示，可能未写入服务器。' : (m.me && m.me.local ? (m.note || '本局为本地结算。') : '本局已写入赛季战绩。'));
     const deltaCls = delta < 0 ? 'neg' : '';
     const beforeRating = state.user ? num(state.user.rating, 1000) : null;
     const afterRating = beforeRating != null ? Math.max(100, beforeRating + delta) : num(myProfile.rating, 1000);
     const beforeRank = rankOf(beforeRating != null ? beforeRating : afterRating);
     const afterRank = rankOf(afterRating);
-    const rankLine = beforeRating == null ? '' : (afterRank.current.name !== beforeRank.current.name
+    const rankLine = voided ? 'rating 未变动' : (beforeRating == null ? '' : (afterRank.current.name !== beforeRank.current.name
       ? (afterRank.current.min > beforeRank.current.min ? '晋级至 ' : '跌至 ') + afterRank.current.name + ' ' + afterRank.current.en
-      : (afterRank.next ? '距 ' + afterRank.next.name + ' 还差 ' + Math.max(0, afterRank.next.min - afterRating) + ' 分' : '已达极光顶段'));
+      : (afterRank.next ? '距 ' + afterRank.next.name + ' 还差 ' + Math.max(0, afterRank.next.min - afterRating) + ' 分' : '已达极光顶段')));
     const rankCls = afterRank.current.min < beforeRank.current.min ? 'neg' : 'gold';
-    $('#resultCard').className = 'result-card ' + (outcome === 'loss' ? 'defeat' : '');
+    $('#resultCard').className = 'result-card ' + (voided || outcome === 'loss' ? 'defeat' : '');
     $('#resultInner').innerHTML = '<div class="result-kicker">' + (m.isBot ? 'AI MIRROR · ' + botDiff.en : 'RANKED 1V1') + ' · ' + esc(lang.name) + ' · ' + esc(mode.en) + '</div>'
       + '<div class="result-title">' + label + '</div><div class="result-sub">' + zh + ' · ' + esc(mode.name) + ' · ' + (m.isBot ? 'AI 镜像 · ' + botDiff.name : '真人对手') + '</div>'
       + '<div class="result-scoreline"><div class="rs-side"><img src="' + esc(avatarOf(myProfile)) + '" alt=""><div class="rs-name">' + esc(userDisplay(myProfile)) + '</div><div class="rs-score">' + myScore + '</div></div>'
@@ -2190,12 +2603,40 @@
       + '<div class="rd-chip"><span>RANK</span><b class="' + rankCls + '">' + esc(afterRank.current.name) + '</b></div>'
       + '<div class="rd-chip"><span>SEASON PTS</span><b class="gold">+' + pts + '</b></div>'
       + '<div class="rd-chip"><span>MAX STREAK</span><b>' + g.maxStreak + '</b></div></div>'
+      + '<div class="result-coinline" id="resultCoinLine" hidden><img src="./assets/icons/javacoin.svg?v=20261204z219" alt=""><span>爪哇币 / JAVA COIN</span><b id="resultCoinValue">结算中…</b></div>'
       + '<div class="result-actions"><button class="btn btn-primary btn-md" data-result-action="again" type="button">再来一局</button>'
       + '<button class="btn btn-ghost btn-md" data-result-action="home" type="button">返回竞技场</button>'
       + '<button class="btn btn-ghost btn-md" data-result-action="board" type="button">看排行</button></div>'
       + '<div class="result-meta">' + (tieBreak ? '双方同分，服务端按完成用时判定胜负。<br>' : '') + (rankLine ? '段位进度：' + esc(rankLine) + '<br>' : '') + esc(note) + '<br>' + esc(seasonLabel(state.season)) + ' · MATCH ' + esc(String(m.id || '').slice(0, 8)) + '</div>';
     $('#resultOverlay').classList.add('open');
     document.body.classList.add('no-scroll');
+    if (state.user && m.id && !voided && !(m.me && m.me.local) && window.ArenaEconomy) {
+      const line = $('#resultCoinLine');
+      const value = $('#resultCoinValue');
+      if (line) line.hidden = false;
+      window.ArenaEconomy.awardMatch('1v1', m.id, { outcome }).then(result => {
+        if (!value) return;
+        if (!result || result.pending) {
+          value.textContent = '待结算';
+          value.className = 'pending';
+        } else if (result.unlimited) {
+          value.textContent = '∞ 无限 · 创始人账户';
+          value.className = 'gain is-infinite';
+        } else if (result.amount > 0) {
+          value.textContent = '+' + result.amount + ' 爪哇币';
+          value.className = 'gain';
+          toast('本局爪哇币 +' + result.amount + '，余额 ' + window.ArenaEconomy.format(result.balance) + '。', 'gold');
+        } else if (result.already) {
+          value.textContent = '本局奖励已领取';
+          value.className = 'muted';
+        } else {
+          value.textContent = '暂不可用';
+          value.className = 'muted';
+        }
+      }).catch(() => {
+        if (value) { value.textContent = '暂不可用'; value.className = 'muted'; }
+      });
+    }
     if (state.user && (!m.me || !m.me.local)) setTimeout(() => loadMe(true), 700);
   }
   function resetGame() {
@@ -2238,8 +2679,23 @@
       if (adminBan) { adminBanUser(adminBan.dataset.adminBan, adminBan); return; }
       const adminUnban = e.target.closest('[data-admin-unban]');
       if (adminUnban) { adminUnbanUser(adminUnban.dataset.adminUnban); return; }
+      const ledgerBtn = e.target.closest('[data-ledger]');
+      if (ledgerBtn) {
+        e.preventDefault();
+        if (window.ArenaEconomy) window.ArenaEconomy.openLedger();
+        else toast('爪哇币服务未加载，请刷新重试。', 'error');
+        return;
+      }
       const viewBtn = e.target.closest('[data-view]');
-      if (viewBtn) { setView(viewBtn.dataset.view); return; }
+      if (viewBtn) {
+        const from = state.view;
+        setView(viewBtn.dataset.view);
+        if (viewBtn.classList.contains('nav-btn') && viewBtn.dataset.view === 'home'
+          && from !== 'home' && state.view === 'home' && window.ArenaIntro) {
+          window.ArenaIntro.play();
+        }
+        return;
+      }
       const modeBtn = e.target.closest('[data-mode]');
       if (modeBtn) { openMatch(modeBtn.dataset.mode); return; }
       const langBtn = e.target.closest('[data-lang]');
@@ -2250,6 +2706,8 @@
       if (tabBtn) { state.authMode = tabBtn.dataset.authTab; syncAuthTab(); return; }
       const playBtn = e.target.closest('[data-play-sound]');
       if (playBtn) { previewSound(playBtn.dataset.playSound, num(playBtn.dataset.soundN, 1)); return; }
+      const buyBtn = e.target.closest('[data-buy]');
+      if (buyBtn) { buySound(buyBtn.dataset.buy, buyBtn); return; }
       const equipBtn = e.target.closest('[data-equip]');
       if (equipBtn) {
         const pack = D.soundPack(equipBtn.dataset.equip);
@@ -2283,8 +2741,13 @@
       if (resultBtn) { resultAction(resultBtn.dataset.resultAction); return; }
     });
 
-    $('#brandHome').addEventListener('click', () => setView('home'));
-    $('#brandHome').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') setView('home'); });
+    function goArenaHome() {
+      const from = state.view;
+      setView('home');
+      if (from !== 'home' && state.view === 'home' && window.ArenaIntro) window.ArenaIntro.play();
+    }
+    $('#brandHome').addEventListener('click', goArenaHome);
+    $('#brandHome').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') goArenaHome(); });
     $('#heroMatchBtn').addEventListener('click', () => openMatch('quiz', null, null, 'human'));
     $('#heroBotBtn')?.addEventListener('click', () => openBotMatch('quiz'));
     $('#profileMatchBtn').addEventListener('click', () => openMatch('quiz', null, null, 'human'));
@@ -2320,6 +2783,10 @@
     $('#adminRefreshBtn')?.addEventListener('click', () => { loadAdminOverview(true); toast('正在刷新账号与作弊记录…'); });
     $('#adminSearch')?.addEventListener('input', (e) => { state.admin.query = e.target.value || ''; renderAdminPanel(); });
     $('#adminFilter')?.addEventListener('change', (e) => { state.admin.filter = e.target.value || 'all'; renderAdminPanel(); });
+    $('#adminGrantBtn')?.addEventListener('click', adminGrantCoins);
+    $('#adminGrantAmount')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); adminGrantCoins(); }
+    });
     $('#adminUnbanBtn')?.addEventListener('click', adminUnbanByInput);
     $('#adminUnbanTarget')?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); adminUnbanByInput(); }
@@ -2349,8 +2816,12 @@
         if (e.key === 'Escape') { e.preventDefault(); closeAuth(); return; }
         if (e.key === 'Tab') { trapFocus(authModal, e); return; }
       }
+      const matchModal = $('#matchModal');
+      if (matchModal && matchModal.classList.contains('open') && !(state.game && state.game.active)) {
+        if (e.key === 'Escape') { e.preventDefault(); resetMatched(); closeMatchModal(); return; }
+        if (e.key === 'Tab') { trapFocus(matchModal, e); return; }
+      }
       if (e.key !== 'Escape') return;
-      if ($('#matchModal').classList.contains('open') && !(state.game && state.game.active)) { resetMatched(); closeMatchModal(); return; }
       if ($('#resultOverlay').classList.contains('open')) return;
     });
     window.addEventListener('hashchange', () => {
@@ -2428,6 +2899,11 @@
     bindEvents();
     bindIntroSettings();
     renderSeason();
+    // 先用上次登录缓存占位，避免已登录用户首屏闪出“登录/注册”。
+    if (API.loggedIn) {
+      const cached = readCachedUser();
+      if (cached) state.user = cached;
+    }
     renderHome();
     updateAuthUI();
     renderBoard();
@@ -2441,7 +2917,21 @@
     }
     loadSeason();
     loadLeaderboard(true);
+    if (window.ArenaEconomy) {
+      window.ArenaEconomy.onGrant((grant) => {
+        if (!grant || !grant.amount) return;
+        if (window.ArenaEconomy.state.unlimited) return;
+        if (grant.kind === 'welcome') toast('新用户见面礼 +100 爪哇币已到账。', 'gold');
+        else if (grant.kind === 'season_top') toast('赛季周榜第一 · +50 爪哇币已到账。', 'gold');
+        else if (grant.kind === 'team_top') toast('战队周榜第一 · +10 爪哇币已到账。', 'gold');
+      });
+      window.ArenaEconomy.onChange(() => {
+        renderHomeSounds();
+        if (state.view === 'sounds') renderSounds();
+      });
+    }
     await loadMe(true);
+    if (window.ArenaEconomy) window.ArenaEconomy.bindUser(state.user);
     renderHome();
     if (state.view === 'profile') renderProfile();
     if (state.view === 'sounds') renderSounds();

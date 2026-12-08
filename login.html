@@ -3,12 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <!-- mobile-shell:start -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="极光竞技场">
+    <meta name="application-name" content="极光竞技场">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/mobile-shell.css?v=20261205z256">
+    <!-- mobile-shell:end -->
   <meta name="theme-color" content="#030506">
+  <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex">
-  <title>极光身份 · 终端登录</title>
+  <title>OmniCode 万象代码 · 终端登录</title>
   <link rel="icon" type="image/png" href="./assets/icons/target.png">
-  <link rel="stylesheet" href="assets/css/arena-auth.css?v=20261204z209">
-  <link rel="stylesheet" href="assets/css/arena-login.css?v=20261204z209">
+  <link rel="stylesheet" href="assets/css/arena-auth.css?v=20261204z225">
+  <link rel="stylesheet" href="assets/css/arena-login.css?v=20261204z225">
+<link rel="stylesheet" href="./assets/css/mobile-ux.css?v=20261205z256">
 </head>
 <body class="login-page">
   <main class="login-stage">
@@ -28,7 +40,7 @@
               <circle cx="12" cy="12" r="2.3" stroke="#e9c98b" stroke-width=".8"/>
             </svg>
           </span>
-          <div class="term-brandcopy"><b>极光身份</b><span>ACCESS CONTROL / S1 · 极光</span></div>
+          <div class="term-brandcopy"><b>OMNI<span>CODE</span></b><span>ACCESS CONTROL / 万象代码</span></div>
         </div>
         <a class="modal-close" id="loginBack" href="arena.html#home" aria-label="返回竞技场">×</a>
       </div>
@@ -36,7 +48,7 @@
       <div class="modal-body">
         <div class="term-boot">
           <span id="authLastLogin">Last login: loading local clock…</span>
-          <span>ARENA ACCESS CONTROL // build 2026.12</span>
+          <span>OMNICODE ACCESS CONTROL // build 2026.12</span>
         </div>
 
         <div class="term-runline" aria-hidden="true">
@@ -50,7 +62,7 @@
 
         <div class="term-title-block">
           <h2 id="authTitle">身份核验</h2>
-          <p id="authSub">输入邮箱与密码，验证极光身份；验证通过后进入竞技场。</p>
+          <p id="authSub">邮箱 / 用户名 + 密码</p>
         </div>
 
         <div class="auth-tabs" role="tablist" aria-label="账号入口">
@@ -80,6 +92,7 @@
         </form>
 
         <div class="auth-switch" id="authSwitch">还没有账号？<button type="button" data-auth-tab="register">用邮箱 + 密码注册</button></div>
+        <p class="login-session-hint">SESSION / 登录后 24 小时内，本机自动免登录</p>
 
         <div class="auth-guest">
           <div class="term-guest-copy"><b>// GUEST SHELL</b>只想看看？游客可以浏览题库、排行榜和音效，但不能进入 1V1 匹配。</div>
@@ -92,8 +105,8 @@
         </div>
       </div>
     </section>
-    <p class="login-caption">极光 ACCESS CONTROL · EDGE AUTHENTICATION</p>
+    <p class="login-caption">OMNICODE 万象代码 · EDGE AUTHENTICATION</p>
   </main>
-  <script src="assets/js/arena-login.js?v=20261204z209"></script>
+  <script src="assets/js/arena-login.js?v=20261205z275"></script>
 </body>
 </html>

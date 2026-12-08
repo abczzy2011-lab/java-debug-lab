@@ -50,6 +50,27 @@
     btn.setAttribute('title', light ? '切换到深色主题' : '切换到浅色主题');
   }
 
+  /* z283 · 聊天 / 群聊 / 团队页复用同一枚主题按钮。
+     这些页面共用 arena-theme.js，但顶栏没有写死按钮；这里补在账号区前，
+     不改变导航结构，也不影响没有顶栏的登录页。 */
+  function createToggle() {
+    var topbar = document.querySelector('.topbar.nav-aurora, .topbar');
+    if (!topbar) return null;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'arenaThemeToggle';
+    btn.className = 'icon-btn arena-theme-btn';
+    btn.setAttribute('aria-label', '切换到浅色主题');
+    btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = '<span class="arena-theme-icon" aria-hidden="true">' +
+      '<svg class="ico-sun" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.35 5.35l1.5 1.5M17.15 17.15l1.5 1.5M18.65 5.35l-1.5 1.5M6.85 17.15l-1.5 1.5"/></svg>' +
+      '<svg class="ico-moon" viewBox="0 0 24 24" focusable="false"><path d="M20.2 14.3A8.45 8.45 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z"/><path d="M16.8 4.2v2.1M15.75 5.25h2.1"/></svg>' +
+      '</span><span class="arena-theme-label sr-only">浅色</span>';
+    var slot = topbar.querySelector('.auth-slot');
+    topbar.insertBefore(btn, slot || null);
+    return btn;
+  }
+
   function apply(theme, persist) {
     theme = normalize(theme);
     root.setAttribute('data-theme', theme);
@@ -131,7 +152,7 @@
   }
 
   function bind() {
-    var btn = document.getElementById('arenaThemeToggle');
+    var btn = document.getElementById('arenaThemeToggle') || createToggle();
     if (!btn) return;
     updateButton(current());
     if (btn.getAttribute('data-theme-bound') === '1') return;
