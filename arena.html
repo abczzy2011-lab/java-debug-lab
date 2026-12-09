@@ -98,7 +98,7 @@
 <link rel="stylesheet" href="./assets/css/arena-auth.css?v=20261204z225">
 <link rel="stylesheet" href="./assets/css/mobile-ux.css?v=20261205z256">
   <link rel="stylesheet" href="./assets/css/arena-mobile.css?v=20261205z256">
-  <link rel="stylesheet" href="./assets/css/arena-economy.css?v=20261204z225">
+  <link rel="stylesheet" href="./assets/css/arena-economy.css?v=20261209z317">
 <link rel="stylesheet" href="./assets/css/arena-nav.css?v=20261205z277">
 </head>
 <body class="arena-home-page">
@@ -271,12 +271,42 @@
             <div class="wallet-copy">
               <small>爪哇币 / JAVA COIN</small>
               <b data-coin-balance><span data-coin-value>0</span></b>
-              <p id="walletNote">新用户登录送 100；每局胜利 +10、失败 +3；赛季/战队周榜第一还有额外奖励。</p>
+              <p id="walletNote">新用户登录送 100；每局胜利 +10、失败 +3；可把自己的币转给其他账号（欢迎赠送币不可转出）。</p>
               <span class="wallet-perk" id="walletPerk" hidden><i>∞</i> FOUNDER · 全部皮肤永久解锁 · 爪哇币无限</span>
               <button class="wallet-ledger-link" type="button" data-ledger="open">查看爪哇币流水 <span aria-hidden="true">→</span></button>
             </div>
           </div>
           <button class="btn btn-gold btn-sm" data-view="sounds" type="button">去音效商城 <span class="arw">→</span></button>
+        </div>
+
+        <div class="glass transfer-panel" id="transferPanel">
+          <div class="transfer-head">
+            <div>
+              <h3>转爪哇币 <span class="mono">TRANSFER</span></h3>
+              <p>从自己的钱包转给对方。欢迎赠送的 100 币不可转出；真人对局奖励、他人转入等非赠送币才计入可转余额。每次确认先由服务端签发一次性转账意图，绑定目标、金额和请求标识；中途改目标或改金额会被拒绝，重复请求不会重复扣款。可附加最多 200 字端到端加密留言，服务端只保存密文。</p>
+            </div>
+            <span class="transfer-shield">服务端原子结算 · 一次性意图 · 端到端附言 · 欢迎币锁定</span>
+          </div>
+          <div class="transfer-form">
+            <label class="field"><span>对方用户名 / 邮箱</span><input id="transferTo" maxlength="64" placeholder="输入对方的用户名" autocomplete="off" aria-label="对方用户名或邮箱"></label>
+            <label class="field"><span>转账数量</span><input id="transferAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="例如 100" aria-label="要转出的爪哇币数量"></label>
+            <button class="btn btn-gold btn-sm" id="transferBtn" type="button">确认转账</button>
+          </div>
+          <label class="transfer-note-field" for="transferNote">
+            <span>加密附言 <small>可选 · 对方私钥才能解密</small></span>
+            <textarea id="transferNote" maxlength="200" rows="2" placeholder="例如：这局打得漂亮，请你喝一杯。" aria-label="端到端加密附言"></textarea>
+            <small class="transfer-note-count" id="transferNoteCount">0 / 200</small>
+          </label>
+          <div class="transfer-e2e-hint" id="transferE2EHint">附言使用 ECDH-P256 + AES-256-GCM 在浏览器内加密；服务端只收密文，不保存明文。</div>
+          <div class="form-error" id="transferError"></div>
+          <div class="form-success" id="transferSuccess">已转出，余额已更新。</div>
+          <div class="transfer-inbox" id="transferInbox" hidden>
+            <div class="transfer-inbox-head">
+              <div><h3>收到的加密附言 <span class="mono">E2E INBOX</span></h3><p id="transferInboxHint">只有本设备私钥能解密。</p></div>
+              <button class="btn btn-ghost btn-sm" id="transferInboxRefresh" type="button">刷新</button>
+            </div>
+            <div class="transfer-inbox-list" id="transferInboxList"></div>
+          </div>
         </div>
 
       <div>
@@ -382,7 +412,7 @@
         <div class="admin-grant-copy"><b>发放爪哇币 / GRANT COINS</b><span>选择账号并填写数量，立刻计入对方钱包，对方可在「爪哇币流水」里看到这笔 admin_grant 记录。</span></div>
         <div class="admin-grant-controls">
           <label class="admin-grant-user"><span>选择用户</span><select id="adminGrantUser" aria-label="选择要发放爪哇币的账号"><option value="">读取账号中…</option></select></label>
-          <label class="admin-grant-amount"><span>发放数量</span><input id="adminGrantAmount" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="例如 500" aria-label="要发放的爪哇币数量"></label>
+          <label class="admin-grant-amount"><span>发放数量</span><input id="adminGrantAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="例如 500" aria-label="要发放的爪哇币数量，不设上限"></label>
           <button class="btn btn-gold btn-sm" id="adminGrantBtn" type="button">发放爪哇币</button>
         </div>
       </div>
@@ -594,13 +624,14 @@
 
 <script src="./assets/js/arena-intro.js?v=20261204z229" defer onerror="document.documentElement.classList.remove('arena-intro-boot')"></script>
 <script src="./assets/js/arena-data.js?v=20261204z225" defer></script>
-<script src="./assets/js/arena-api.js?v=20261206z284" defer></script>
+<script src="./assets/js/arena-api.js?v=20261209z317" defer></script>
+<script src="./assets/js/arena-e2e.js?v=20261209z317" defer></script>
 <script src="./assets/js/human-check.js?v=20261205z254" defer></script>
-<script src="./assets/js/arena-economy.js?v=20261204z225" defer></script>
+<script src="./assets/js/arena-economy.js?v=20261209z317" defer></script>
 <script src="./assets/js/focus-guard.js?v=20261206z285" defer></script>
 <script src="./assets/js/arena-smooth.js?v=20261204z225" defer></script>
 <script src="./assets/js/arena-founder.js?v=20261204z225" defer></script>
-<script src="./assets/js/arena-app.js?v=20261205z276" defer></script>
+<script src="./assets/js/arena-app.js?v=20261209z317" defer></script>
 <script src="./assets/js/arena-nav.js?v=20261205z278" defer></script>
 </body>
 </html>
