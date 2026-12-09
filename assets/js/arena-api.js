@@ -11,6 +11,7 @@
   const TOKEN_COOKIE = 'arena_session_v1';
   const TOKEN_MAX_AGE = 86400; // 24h：登录后 24 小时内免重复登录
   const BASE_KEY = 'arena_api_base_v1';
+  const DEVICE_KEY = 'arena_device_key_v1';
 
   function readCookie(name) {
     try {
@@ -33,6 +34,34 @@
       const secure = location.protocol === 'https:' ? '; Secure' : '';
       document.cookie = name + '=; Path=/; Max-Age=0; SameSite=Lax' + secure;
     } catch (e) {}
+  }
+
+  // 设备密钥保存在本地，只随登录/请求头发给服务端；它不写进 token，
+  // 因此只偷走 token 的脚本没有这台设备的 key，会话会被服务端撤销。
+  function showWalletFrozenNotice(message) {
+    try {
+      if (document.getElementById('arena-frozen-notice')) return;
+      const box = document.createElement('div');
+      box.id = 'arena-frozen-notice';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;max-width:min(560px,calc(100vw - 32px));padding:12px 18px;border:1px solid rgba(255,96,130,.55);border-radius:12px;background:rgba(28,8,18,.96);color:#ffd7df;font:600 13px/1.5 system-ui,-apple-system,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45);text-align:center;';
+      box.textContent = '钱包已被风控冻结：' + (message || '账本与余额不一致') + '。购买、抽卡和装备已暂停。';
+      document.body.appendChild(box);
+      setTimeout(() => { try { box.remove(); } catch (e) {} }, 9000);
+    } catch (e) {}
+  }
+
+  function ensureDeviceKey() {
+    try {
+      const stored = localStorage.getItem(DEVICE_KEY) || '';
+      if (/^[A-Za-z0-9_-]{16,128}$/.test(stored)) return stored;
+      const bytes = new Uint8Array(24);
+      if (typeof crypto !== 'undefined' && crypto.getRandomValues) crypto.getRandomValues(bytes);
+      else for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+      const key = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem(DEVICE_KEY, key);
+      return key;
+    } catch (e) { return ''; }
   }
 
   // Pages 上的前端优先走同源 /api/*（functions/api 代理到 Worker）。
@@ -76,6 +105,7 @@
       this.base = base();
       this.token = localStorage.getItem(TOKEN_KEY) || readCookie(TOKEN_COOKIE) || '';
       if (this.token) { try { localStorage.setItem(TOKEN_KEY, this.token); } catch (e) {} }
+      this.deviceKey = ensureDeviceKey();
       this.timeout = 12000;
       this.metrics = { requests: 0, totalMs: 0, errors: 0, lastMs: 0, lastPath: '', lastAt: 0 };
     }
@@ -101,6 +131,7 @@
       const { method = 'GET', body, auth = true, timeout = this.timeout, keepalive = false, signal = null } = options;
       const headers = { 'Accept': 'application/json' };
       if (body !== undefined) headers['Content-Type'] = 'application/json';
+      if (this.deviceKey) headers['X-Arena-Device'] = this.deviceKey;
       if (auth && this.token) headers['Authorization'] = 'Bearer ' + this.token;
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), timeout);
@@ -165,6 +196,9 @@
       if (!res.ok) {
         this.metrics.errors += 1;
         if (res.status === 401) this.clearToken();
+        if (res.status === 403 && data && data.code === 'WALLET_FROZEN') {
+          showWalletFrozenNotice(data.error || data.message || '');
+        }
         const msg = (data && (data.error || data.message)) || `请求失败（${res.status}）`;
         const err = new Error(msg);
         err.status = res.status;
@@ -258,6 +292,35 @@
     }
     economyMatch(kind, matchId) {
       return this.request('/api/economy/match', { method: 'POST', body: { kind, matchId }, timeout: 12000 });
+    }
+    economyTransferPrepare(toUsername, amount, requestId, note) {
+      const body = { toUsername, amount, requestId };
+      if (note) body.note = note;
+      return this.request('/api/economy/transfer/prepare', {
+        method: 'POST',
+        body,
+        timeout: 16000,
+      });
+    }
+    economyTransfer(toUsername, amount, requestId, intentId) {
+      return this.request('/api/economy/transfer', {
+        method: 'POST',
+        body: { toUsername, amount, requestId, intentId },
+        timeout: 16000,
+      });
+    }
+    registerTransferKey(publicKey) {
+      return this.request('/api/economy/transfer/key', {
+        method: 'POST',
+        body: { publicKey },
+        timeout: 12000,
+      });
+    }
+    transferKey(toUsername) {
+      return this.request('/api/economy/transfer/key?to=' + encodeURIComponent(toUsername), { timeout: 12000 });
+    }
+    transfersInbox(limit = 12) {
+      return this.request('/api/economy/transfers/inbox?limit=' + encodeURIComponent(limit), { timeout: 12000 });
     }
     /* 卡面收藏与抽奖 */
     cards() { return this.request('/api/cards', { timeout: 16000 }); }
