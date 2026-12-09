@@ -390,6 +390,14 @@ html[data-theme="light"] .chapter-precision summary b{color:#2B3033}
 html[data-theme="light"] .chapter-precision summary i{color:#7A7468}
 html[data-theme="light"] .cp-thesis{color:#4A4F4C}
 html[data-theme="light"] .cp-block li{color:#4A4F4C}
+html[data-theme="light"] .cp-block li code,
+html[data-theme="light"] .cp-thesis code,
+html[data-theme="light"] .cp-boundary code{
+  border-color:color-mix(in srgb,var(--accent) 26%,transparent);
+  background:color-mix(in srgb,var(--accent) 8%,white);
+  color:color-mix(in srgb,var(--accent) 72%,#1A1E22);
+}
+html[data-theme="light"] .cp-errors li{color:#6B3A2E}
 html[data-theme="light"] .cp-code{background:#F3EEE4;border-color:rgba(35,40,45,.14)}
 html[data-theme="light"] .cp-code pre{color:#2B3033}
 html[data-theme="light"] .cp-out pre{color:#1E5B46}
