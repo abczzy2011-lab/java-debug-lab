@@ -33,6 +33,8 @@
   ];
 
   let antiCheatPending = null;
+  // 转账失败/响应丢失时复用同一个 requestId 和一次性意图，避免用户手动重试造成二次转账。
+  let pendingTransfer = null;
 
   const state = {
     view: 'home',
@@ -55,6 +57,8 @@
     soundAudio: null,
     killTimer: null,
     pendingPurchase: null,
+    transferInboxFor: '',
+    transferInboxLoading: false,
     toastCount: 0,
     admin: { data: null, loading: false, query: '', filter: 'all', metrics: null }
   };
@@ -178,6 +182,225 @@
     if (!el) return;
     el.textContent = msg || '';
     el.classList.toggle('show', !!msg);
+  }
+
+  function newTransferRequestId() {
+    try {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    } catch (e) {}
+    return 'tr' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+
+  function updateTransferNoteCount() {
+    const input = $('#transferNote');
+    const count = $('#transferNoteCount');
+    if (!input || !count) return;
+    count.textContent = String(input.value || '').length + ' / 200';
+  }
+
+  function updateTransferE2EHint() {
+    const hint = $('#transferE2EHint');
+    if (!hint) return;
+    if (!window.ArenaE2E) {
+      hint.textContent = '当前页面没有加载端到端加密模块，只能转账，不能附加留言。';
+      return;
+    }
+    if (!window.crypto || !window.crypto.subtle) {
+      hint.textContent = '当前浏览器不支持 Web Crypto，无法使用端到端加密附言。';
+      return;
+    }
+    const status = window.ArenaE2E.status();
+    if (!status.ready) {
+      hint.textContent = '正在准备本设备私钥；私钥只在浏览器本地保存，不会上传。';
+    } else if (!status.registered) {
+      hint.textContent = '本设备私钥已生成，公钥还在同步；对方已启用密钥后即可附加留言。';
+    } else {
+      hint.textContent = '本设备端到端密钥已就绪：附言在浏览器内加密，服务端只保存密文。';
+    }
+  }
+
+  function transferTime(value) {
+    const date = value ? new Date(value) : null;
+    if (!date || isNaN(date)) return '';
+    return (date.getMonth() + 1) + '月' + date.getDate() + '日 '
+      + String(date.getHours()).padStart(2, '0') + ':' + String(date.getMinutes()).padStart(2, '0');
+  }
+
+  async function loadTransferInbox(force) {
+    const box = $('#transferInbox');
+    const list = $('#transferInboxList');
+    const hint = $('#transferInboxHint');
+    if (!box || !list) return;
+    if (!state.user) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    if (state.transferInboxLoading && !force) return;
+    state.transferInboxLoading = true;
+    list.innerHTML = '<div class="transfer-inbox-empty">正在读取密文并解密…</div>';
+    if (hint) hint.textContent = '正在准备本设备私钥…';
+    try {
+      if (!window.ArenaE2E) throw new Error('端到端加密模块未加载');
+      await window.ArenaE2E.ensureIdentity();
+      const data = await window.ArenaAPI.transfersInbox(8);
+      const items = data && Array.isArray(data.items) ? data.items : [];
+      if (!items.length) {
+        list.innerHTML = '<div class="transfer-inbox-empty">还没有收到加密附言。对方转账时填写留言，就会出现在这里。</div>';
+      } else {
+        const decrypted = await Promise.all(items.map(async (item) => {
+          let plain = '';
+          let error = '';
+          try {
+            plain = await window.ArenaE2E.decryptNote(item);
+          } catch (err) {
+            error = '这台设备没有对应的私钥，或附言已损坏。';
+          }
+          return { item, plain, error };
+        }));
+        list.innerHTML = decrypted.map(({ item, plain, error }) => {
+          const sender = item.senderNickname || item.senderUsername || '匿名玩家';
+          const when = transferTime(item.createdAt);
+          return '<div class="transfer-message">'
+            + '<div class="transfer-message-top"><b>' + esc(sender) + '</b>'
+            + '<span>+ ' + Number(item.amount || 0).toLocaleString('zh-CN') + ' 爪哇币</span>'
+            + '<small>' + esc(when) + '</small></div>'
+            + '<p>' + (plain ? esc(plain) : '<span class="transfer-message-error">' + esc(error) + '</span>') + '</p>'
+            + '</div>';
+        }).join('');
+      }
+      const status = window.ArenaE2E.status();
+      if (hint) {
+        hint.textContent = status.registered
+          ? '本设备私钥已就绪。附言只在浏览器内解密，服务端没有明文。'
+          : '本设备私钥已生成，但公钥尚未同步；请确认网络后刷新。';
+      }
+    } catch (err) {
+      list.innerHTML = '<div class="transfer-inbox-empty">附言读取失败：' + esc(err && err.message ? err.message : '请稍后重试。') + '</div>';
+      if (hint) hint.textContent = '密钥或网络暂时不可用；转账本身不受影响，但暂时读不了加密附言。';
+    } finally {
+      state.transferInboxLoading = false;
+      updateTransferE2EHint();
+    }
+  }
+
+  async function transferCoins() {
+    if (!state.user || !window.ArenaAPI || !window.ArenaAPI.loggedIn) {
+      toast('登录后才能转账。', 'error');
+      return;
+    }
+    const toInput = $('#transferTo');
+    const amountInput = $('#transferAmount');
+    const noteInput = $('#transferNote');
+    const btn = $('#transferBtn');
+    const error = $('#transferError');
+    const success = $('#transferSuccess');
+    const to = String(toInput ? toInput.value : '').trim().replace(/^@+/, '');
+    const amount = Number(amountInput ? amountInput.value : 0);
+    const noteText = String(noteInput ? noteInput.value : '').trim();
+    if (!to) {
+      showError(error, '请输入对方的用户名或邮箱。');
+      if (toInput) toInput.focus();
+      return;
+    }
+    if (!Number.isSafeInteger(amount) || amount <= 0) {
+      showError(error, '转账数量必须是大于 0 的整数。');
+      if (amountInput) amountInput.focus();
+      return;
+    }
+    if (noteText.length > 200) {
+      showError(error, '加密附言最多 200 个字符。');
+      if (noteInput) noteInput.focus();
+      return;
+    }
+    showError(error, '');
+    if (success) success.classList.remove('show');
+
+    // 失败重试复用同一个 requestId 与意图：即使上一次响应丢了，也只会 already 成功，不会二次扣款。
+    const toKey = to.toLowerCase();
+    const reuse = pendingTransfer && pendingTransfer.toKey === toKey
+      && pendingTransfer.amount === amount
+      && String(pendingTransfer.noteText || '') === noteText;
+    const requestId = reuse ? pendingTransfer.requestId : newTransferRequestId();
+    let intentId = reuse ? pendingTransfer.intentId : '';
+    let preparedTo = reuse ? pendingTransfer.toUsername : '';
+    let noteHash = reuse ? pendingTransfer.noteHash : '';
+    if (btn) { btn.disabled = true; btn.textContent = reuse ? '转账中…' : '准备转账…'; }
+    try {
+      if (!intentId) {
+        let encryptedNote = null;
+        if (noteText) {
+          if (!window.ArenaE2E) throw new Error('端到端加密模块未加载');
+          const recipientKey = await window.ArenaAPI.transferKey(to);
+          if (!recipientKey || !recipientKey.publicKey || !recipientKey.id) {
+            throw new Error('对方还没有可用的加密公钥，无法附加留言。');
+          }
+          const encrypted = await window.ArenaE2E.encryptNote(noteText, {
+            publicKey: recipientKey.publicKey,
+            keyId: recipientKey.keyId,
+            alg: recipientKey.alg,
+          }, {
+            senderId: state.user.id,
+            recipientId: recipientKey.id,
+            amount,
+            requestId,
+          });
+          encryptedNote = encrypted.envelope;
+          noteHash = await window.ArenaE2E.envelopeHash(encryptedNote);
+        }
+        const prepared = await window.ArenaAPI.economyTransferPrepare(to, amount, requestId, encryptedNote);
+        if (!prepared || !prepared.intent) throw new Error('服务器未签发转账意图。');
+        if (String(prepared.requestId || '') !== requestId || Number(prepared.amount) !== amount) {
+          throw new Error('转账意图校验失败，请重试。');
+        }
+        if (noteText && (!prepared.hasNote || String(prepared.noteHash || '') !== noteHash)) {
+          throw new Error('附言完整性校验失败，已取消。');
+        }
+        preparedTo = String((prepared.to && prepared.to.username) || '').trim();
+        if (!preparedTo) throw new Error('服务器未返回收款账号，已取消。');
+        intentId = String(prepared.intent);
+        pendingTransfer = {
+          toKey, amount, requestId, intentId, toUsername: preparedTo,
+          noteText, noteHash, hasNote: Boolean(noteText),
+        };
+      }
+      if (!window.confirm('确认从自己的钱包转出 ' + amount.toLocaleString('zh-CN') + ' 爪哇币给 @' + preparedTo + '？'
+          + (noteText ? '\n\n附言（端到端加密）：' + noteText : ''))) return;
+      if (btn) btn.textContent = '转账中…';
+      const data = await window.ArenaAPI.economyTransfer(to, amount, requestId, intentId);
+      pendingTransfer = null;
+      if (window.ArenaEconomy && window.ArenaEconomy.applyServerBalance) {
+        window.ArenaEconomy.applyServerBalance(data.balance);
+      }
+      if (toInput) toInput.value = '';
+      if (amountInput) amountInput.value = '';
+      if (noteInput) noteInput.value = '';
+      updateTransferNoteCount();
+      if (success) {
+        success.textContent = data.already
+          ? '这笔转账请求已经处理过，不会重复扣款。'
+          : '已转出 ' + amount.toLocaleString('zh-CN') + ' 爪哇币给 @' + (data.to && data.to.username ? data.to.username : preparedTo)
+            + (data.hasNote ? '，加密附言已送达。' : '，余额已更新。');
+        success.classList.add('show');
+      }
+      toast(data.already
+        ? '这笔转账已经处理过，未重复扣款。'
+        : '已转出 ' + amount.toLocaleString('zh-CN') + ' 爪哇币'
+          + (data.hasNote ? ' · 加密附言已送达' : ' · 当前余额 ' + Number(data.balance || 0).toLocaleString('zh-CN')), 'gold');
+    } catch (err) {
+      const code = err && err.data && err.data.code;
+      if ([
+        'INTENT_REQUIRED', 'INTENT_INVALID', 'INTENT_USED', 'INTENT_MISMATCH', 'INTENT_EXPIRED', 'INTENT_CONFLICT',
+        'E2E_KEY_NOT_SET', 'E2E_KEY_ROTATED', 'BAD_NOTE', 'NOTE_INTEGRITY',
+      ].includes(code)) {
+        pendingTransfer = null;
+      }
+      showError(error, err && err.message ? err.message : '转账失败，请稍后重试。');
+      toast(err && err.message ? err.message : '转账失败，请稍后重试。', 'error');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '确认转账'; }
+      updateTransferE2EHint();
+    }
   }
 
   /* ---------------- 视图与导航 ---------------- */
@@ -350,6 +573,7 @@
       if (!data || !data.token) throw new Error('服务器没有返回登录凭证');
       API.setToken(data.token);
       state.user = normUser(data.user || data);
+      if (window.ArenaE2E) window.ArenaE2E.setUser(state.user);
       if (window.ArenaEconomy) window.ArenaEconomy.bindUser(state.user);
       state.admin.data = null;
       state.season = normSeason(data.season || state.season);
@@ -405,6 +629,7 @@
       if (!state.user || !nextUser || state.user.id !== nextUser.id) state.admin.data = null;
       state.user = nextUser;
       writeCachedUser(nextUser);
+      if (window.ArenaE2E) window.ArenaE2E.setUser(nextUser);
       if (data.season) state.season = normSeason(data.season);
       updateAuthUI();
       renderProfile();
@@ -438,6 +663,8 @@
     state.admin.data = null;
     state.leaderboard = [];
     state.boardLoaded = false;
+    state.transferInboxFor = '';
+    if (window.ArenaE2E) window.ArenaE2E.setUser(null);
     if (window.ArenaEconomy) window.ArenaEconomy.bindUser(null);
     updateAuthUI();
     renderProfile();
@@ -895,6 +1122,7 @@
       const adminPanel = $('#adminPanel');
       if (adminPanel) adminPanel.classList.add('hidden');
       $('#banBanner')?.classList.add('hidden');
+      $('#transferInbox')?.setAttribute('hidden', '');
       state.admin.data = null;
       return;
     }
@@ -934,6 +1162,13 @@
     if (u.isAdmin) {
       if (!state.admin.data) loadAdminOverview();
       else renderAdminPanel();
+    }
+    if (window.ArenaE2E) {
+      window.ArenaE2E.setUser(u);
+      if (state.transferInboxFor !== String(u.id)) {
+        state.transferInboxFor = String(u.id);
+        loadTransferInbox();
+      }
     }
     loadHistory();
   }
@@ -1094,7 +1329,7 @@
     const amount = Math.trunc(Number(input ? input.value : 0));
     if (!id) { toast('先选择要发放的账号', 'error'); return; }
     if (!Number.isFinite(amount) || amount <= 0) { toast('发放数量要是正整数', 'error'); if (input) input.focus(); return; }
-    if (amount > 1000000) { toast('单次最多发放 1,000,000', 'error'); return; }
+    if (!Number.isSafeInteger(amount)) { toast('数量超出安全整数范围', 'error'); return; }
     const u = (state.admin.data && state.admin.data.users || []).find(x => String(x.id) === id);
     const name = u ? '@' + u.username : '该账号';
     if (!window.confirm('确认给 ' + name + ' 发放 ' + amount.toLocaleString('zh-CN') + ' 爪哇币？')) return;
@@ -2784,6 +3019,17 @@
     $('#adminSearch')?.addEventListener('input', (e) => { state.admin.query = e.target.value || ''; renderAdminPanel(); });
     $('#adminFilter')?.addEventListener('change', (e) => { state.admin.filter = e.target.value || 'all'; renderAdminPanel(); });
     $('#adminGrantBtn')?.addEventListener('click', adminGrantCoins);
+    $('#transferBtn')?.addEventListener('click', transferCoins);
+    $('#transferNote')?.addEventListener('input', updateTransferNoteCount);
+    $('#transferInboxRefresh')?.addEventListener('click', () => loadTransferInbox(true));
+    updateTransferNoteCount();
+    updateTransferE2EHint();
+    $('#transferAmount')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); transferCoins(); }
+    });
+    $('#transferTo')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); $('#transferAmount')?.focus(); }
+    });
     $('#adminGrantAmount')?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); adminGrantCoins(); }
     });
