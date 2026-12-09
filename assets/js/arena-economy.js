@@ -18,6 +18,9 @@
     allUnlocked: false,
     unlimited: false,
     equipped: 'default',
+    status: 'active',
+    frozen: false,
+    frozenReason: '',
     offline: false,
     localPreview: false,
     error: '',
@@ -101,6 +104,9 @@
     if (data.unlimited == null && data.allUnlocked != null) state.unlimited = Boolean(data.allUnlocked);
     if (data.equipped) state.equipped = String(data.equipped);
     if (data.prices) state.prices = data.prices;
+    if (data.status) state.status = String(data.status);
+    state.frozen = Boolean(data.frozen) || state.status === 'cheat';
+    if (data.frozenReason != null) state.frozenReason = String(data.frozenReason || '');
     if (data.welcome) state.welcome = true;
     if (Array.isArray(data.grants) && data.grants.length) {
       state.grants = data.grants;
@@ -146,19 +152,24 @@
       node.classList.toggle('is-offline', state.offline);
       node.classList.toggle('is-unlocked', state.allUnlocked);
       node.classList.toggle('is-infinite', state.unlimited);
-      node.title = state.offline
-        ? '本地预览钱包 · 部署后自动切换为账号余额'
-        : state.unlimited
-          ? '无限爪哇币 · 全部皮肤与音效永久解锁'
-          : (state.allUnlocked ? '爪哇币 · 该账号已解锁全部音效' : '爪哇币余额');
+      node.title = state.frozen
+        ? '钱包已冻结：账本异常，已标记作弊'
+        : state.offline
+          ? '本地预览钱包 · 部署后自动切换为账号余额'
+          : state.unlimited
+            ? '无限爪哇币 · 全部皮肤与音效永久解锁'
+            : (state.allUnlocked ? '爪哇币 · 该账号已解锁全部音效' : '爪哇币余额');
+      node.classList.toggle('is-frozen', state.frozen);
     });
     const perk = document.getElementById('walletPerk');
     if (perk) perk.hidden = !state.unlimited;
     const note = document.getElementById('walletNote');
     if (note) {
-      note.textContent = state.unlimited
-        ? '创始人账户：全部音效与名片皮肤永久解锁，爪哇币无限，购买不会扣减。'
-        : '新用户登录送 100；每局胜利 +10、失败 +3；赛季/战队周榜第一还有额外奖励。';
+      note.textContent = state.frozen
+        ? '钱包已冻结：账本与余额不一致，已标记作弊。请联系开发者复核。'
+        : state.unlimited
+          ? '创始人账户：全部音效与名片皮肤永久解锁，爪哇币无限，购买不会扣减。'
+          : '新用户登录送 100；真人对局胜利 +10、失败 +3；AI 练习赛不计币，每日/每周有奖励上限；可把自己的币转给其他账号（欢迎赠送币不可转出），可附端到端加密留言。';
     }
     listeners.forEach(fn => { try { fn(state); } catch (e) {} });
   }
@@ -205,6 +216,17 @@
     return state.loading;
   }
 
+  function applyServerBalance(balance) {
+    const value = Number(balance);
+    if (!Number.isSafeInteger(value) || value < 0) return false;
+    state.balance = value;
+    state.loaded = true;
+    state.offline = false;
+    state.error = '';
+    render();
+    return true;
+  }
+
   function bindUser(user) {
     const next = user || null;
     const nextKey = keyOf(next);
@@ -217,6 +239,9 @@
       state.allUnlocked = false;
       state.unlimited = false;
       state.equipped = 'default';
+      state.status = 'active';
+      state.frozen = false;
+      state.frozenReason = '';
       state.offline = false;
       state.error = '';
       render();
@@ -243,7 +268,9 @@
     purchase: ['兑换音效', 'out'],
     equip: ['装备音效', 'out'],
     card_draw: ['卡面抽奖', 'out'],
-    card_refund: ['抽卡返还', 'in']
+    card_refund: ['抽卡返还', 'in'],
+    transfer_out: ['转给对方', 'out'],
+    transfer_in: ['对方转入', 'in']
   };
 
   function ledgerRow(item) {
@@ -427,6 +454,7 @@
     onGrant,
     render,
     pulse,
+    applyServerBalance,
     hostIsLocal
   };
 })();
